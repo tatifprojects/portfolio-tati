@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case EG Serviços Digitais · Tati Ferreira</title>
+<meta name="description" content="Case EG Serviços Digitais: identidade visual criada do zero, do conceito de voo ao foguete com as iniciais dos fundadores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;800&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é de publicidade: a marca entra em cena como campanha.
+   IDEA: a decolagem. As iniciais viram foguete na abertura e o rastro roxo atravessa a página.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, névoa) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   Montserrat, verde e roxo só dentro das peças da marca EG. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --eg-verde:#0AF2B0;--eg-verde2:#0AE1A4;--eg-roxo:#8D08F4;--eg-tinta:#1D1E1E;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--marca:'Montserrat',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+.tbd{display:inline-block;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura: a marca decola ---------- */
+#abertura{position:relative;min-height:100svh;background:#fff;overflow:hidden;padding:150px max(5vw,20px) 120px;display:flex;align-items:center}
+#stage{position:absolute;inset:0;pointer-events:none}
+#stage svg{display:block;width:100%;height:100%}
+.htxt{position:relative;z-index:2;width:100%;max-width:1344px;margin:0 auto}
+.htxt>div{max-width:min(620px,52vw)}
+.pill{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--texto3);background:#fff}
+#abertura h1{margin:28px 0 0;color:var(--tinta)}
+#abertura h1 em{color:var(--eg-roxo)}
+#abertura .intro{margin:30px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--texto2);max-width:560px;background:rgba(255,255,255,.82);border-radius:8px}
+#abertura .intro b{color:var(--tinta);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:var(--nevoa)}
+#abertura .gofade{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s var(--ease)}
+#abertura.go .gofade{opacity:1;transform:none}
+#abertura.go .gofade:nth-of-type(3){transition-delay:.25s}
+.replay{position:absolute;right:max(5vw,20px);bottom:40px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--nevoa);font-size:13px;font-weight:500;opacity:0;transition:opacity .5s,background .2s}
+#abertura.go .replay{opacity:1}
+.replay:hover{background:var(--tinta);color:#fff}
+.scrollhint{position:absolute;left:max(5vw,20px);bottom:44px;z-index:3;font:500 12px var(--mono);color:var(--texto3);opacity:0;transition:opacity .5s .6s}
+#abertura.go .scrollhint{opacity:1}
+@media(max-width:899px){
+  #abertura{align-items:flex-end;padding-top:56svh}
+  .htxt>div{max-width:none}
+  .scrollhint{display:none}
+}
+
+/* ---------- ficha + números ---------- */
+#ficha{background:var(--tinta);color:#fff;padding-top:120px}
+.ficha{display:grid;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:80px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--eg-verde)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+
+/* ---------- 02 · contexto ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--eg-roxo);color:#fff}.ccard.hl .n{color:var(--eg-verde)}.ccard.hl p{color:rgba(255,255,255,.9)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px;width:120px}
+
+/* ---------- 03 · método A.R.T.E. ---------- */
+#metodo{background:#fff}
+#metodo .ccard{background:var(--nevoa);box-shadow:none;min-height:340px}
+#metodo .ccard.hl{background:var(--eg-roxo)}
+.ccard .ltr{display:block;margin-top:18px;font:800 clamp(64px,6vw,96px)/.8 var(--sans);letter-spacing:-.06em;color:var(--royal)}
+.ccard.hl .ltr{color:var(--eg-verde)}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+.ccard.hl .ph{color:#fff;opacity:.85}
+#metodo .ccard .q{margin:22px 0 10px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--tinta)}
+#metodo .ccard.hl .q{color:#fff}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:40px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+
+/* ---------- 04 · processo ---------- */
+#processo{background:var(--nevoa)}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 170px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3{transform:translateX(12px);color:var(--royal)}
+.drow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.15;grid-column:2}
+.drow .e{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:900px){.drow .q,.drow .e,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- 05 · como trabalhei: matriz ---------- */
+#equipe{background:#fff}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:56px 0 20px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mx{margin-top:56px;border-radius:24px;background:var(--nevoa);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mx .seg{background:#fff}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:680px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx th small{display:block;font:500 11px var(--mono);color:var(--texto3);font-weight:400}
+.mx td{padding:14px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s;font-size:13px;color:var(--texto3)}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--tinta)}
+.mx td:first-child small{font:500 11.5px var(--mono);color:var(--texto3)}
+.mx tr:last-child td{border-bottom:0}
+.mx td span.c{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.35,.3,1)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.05);color:var(--tinta)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine tr:not(.t) td{opacity:.22}
+.mx tr.scan td{background:rgba(149,209,246,.2)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- divisores de ato: o rastro ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.4vw,132px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.trail{position:absolute;right:-4%;top:-6%;width:62%;height:116%;pointer-events:none}
+.act svg.trail path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.light .panel{background:#fff}.white .panel{background:var(--nevoa);box-shadow:none}
+.hl-list{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--linha)}
+.hl-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px;color:var(--texto2)}
+.hl-list li b{color:var(--tinta);font-weight:600}
+
+/* ato 1 · alvo */
+.alvo{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.alvo svg{width:100%;height:100%;overflow:visible}
+.alvo .rg{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.alvo.in .rg{transform:none;opacity:1}
+.alvo.in .rg:nth-of-type(2){transition-delay:.12s}.alvo.in .rg:nth-of-type(3){transition-delay:.24s}
+.alvo .dart{opacity:0;transition:transform .9s cubic-bezier(.3,0,.2,1) .8s,opacity .3s .8s;transform:translate(260px,-260px)}
+.alvo.in .dart{transform:none;opacity:1}
+.alvo .hitring{transform-box:fill-box;transform-origin:center;opacity:0}
+.alvo.in .hitring{animation:hit 1.2s ease-out 1.65s}
+@keyframes hit{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.4)}}
+.alvo .lab{font:500 13px var(--sans);fill:var(--texto2)}
+.alvo .lab2{font:italic 400 22px var(--serif);fill:var(--tinta)}
+
+/* ato 2 · subida */
+.climb{position:relative;aspect-ratio:16/11;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.climb svg.path{position:absolute;inset:0;width:100%;height:100%}
+.climb .v{position:absolute;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(20px,2.4vw,34px);color:var(--claro2);transition:color .5s,transform .6s var(--ease2);white-space:nowrap}
+.climb .v small{display:block;font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:inherit}
+.climb .v.on{color:var(--tinta);transform:translateY(-6px)}
+.climb .v.on small{color:var(--royal)}
+.climb .rk{position:absolute;left:0;top:0;width:clamp(70px,9vw,120px);aspect-ratio:1;margin:calc(clamp(70px,9vw,120px)/-2) 0 0 calc(clamp(70px,9vw,120px)/-2);will-change:transform}
+.climb .rk svg{width:100%;height:100%;overflow:visible}
+.climb .peak{position:absolute;left:0;right:0;bottom:0;height:34%}
+
+/* ato 2 · pilares */
+.pil{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center}
+
+.pilstage{position:relative;aspect-ratio:4/3;border-radius:22px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.pilstage svg{width:92%;height:92%;overflow:visible}
+.pilstage .p-body,.pilstage .p-g,.pilstage .p-e{transition:opacity .6s,filter .6s}
+.scrub .p-body,.scrub .p-g,.scrub .p-e{transition:opacity .6s}
+.scrub[data-on="lanc"] .p-g,.scrub[data-on="lanc"] .p-e{opacity:.12!important}
+.scrub[data-on="gui"] .p-body,.scrub[data-on="gui"] .p-e{opacity:.12!important}
+.scrub[data-on="eze"] .p-body,.scrub[data-on="eze"] .p-g{opacity:.12!important}
+.scrub .pilbtns{margin-top:14px}
+.scrub .pilbtns button{padding:12px 14px;background:var(--nevoa)}
+.scrub .pilbtns i{background:#fff}
+.pilbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.pilbtns button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;width:100%;padding:16px 18px;border-radius:16px;cursor:pointer;background:transparent;transition:background .3s,box-shadow .3s}
+.pilbtns button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.pilbtns i{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px var(--marca);background:var(--nevoa);color:var(--eg-tinta);transition:background .3s,color .3s}
+.pilbtns b{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.pilbtns span{font-size:15px;color:var(--texto3)}
+.pilbtns button[aria-pressed="true"]{background:#fff;box-shadow:0 14px 30px -20px rgba(22,29,37,.45)}
+.pilbtns button[aria-pressed="true"] i{background:var(--eg-roxo);color:#fff}
+.pilbtns button[aria-pressed="true"][data-p="lanc"] i{background:var(--eg-verde);color:var(--eg-tinta)}
+
+/* ato 3 · construção (scrub) */
+.scrub{border-radius:22px;background:#fff;padding:22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.scrub svg{display:block;width:100%;aspect-ratio:420/350;overflow:visible}
+.sstages{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.sstages span{font:500 12px var(--mono);padding:5px 10px;border-radius:999px;background:var(--nevoa);color:var(--texto3);transition:background .3s,color .3s}
+.sstages span.on{background:var(--tinta);color:#fff}
+.srange{position:relative;margin-top:16px;height:44px;display:flex;align-items:center}
+.srange input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:ew-resize}
+.srange input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--eg-roxo) var(--v,0%),var(--linha) var(--v,0%))}
+.srange input::-moz-range-track{height:4px;border-radius:4px;background:var(--linha)}
+.srange input::-moz-range-progress{height:4px;border-radius:4px;background:var(--eg-roxo)}
+.srange input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--eg-roxo),0 6px 14px rgba(0,0,0,.2)}
+.srange input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--eg-roxo),0 6px 14px rgba(0,0,0,.2)}
+.shint{margin:6px 0 0;font-size:14px;color:var(--texto3)}
+
+/* galeria de aplicações */
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(5vw,20px) 36px;margin:56px calc(-1 * max(5vw,20px)) 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(78vw,560px);margin:0;scroll-snap-align:center;transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.gal figure:hover{transform:rotate(0) translateY(-8px)}
+.gal .im{border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#e9e8e8;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{margin-top:14px;font-size:14px;color:var(--texto3)}
+.gal figcaption b{color:var(--tinta);font-weight:600;margin-right:6px}
+.galnav{display:flex;gap:8px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:#fff;display:grid;place-items:center;transition:background .2s,color .2s}
+.rbtn:hover{background:var(--tinta);color:#fff}
+
+/* cores */
+.cores{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cor{position:relative;border-radius:22px;padding:26px;min-height:360px;display:flex;flex-direction:column;overflow:hidden;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.cor:hover{transform:rotate(0) translateY(-6px)}
+.cor.v{background:var(--eg-verde);color:var(--eg-tinta)}
+.cor.r{background:var(--eg-roxo);color:#fff}
+.cor .nm{font:800 clamp(40px,4vw,58px)/1 var(--marca);letter-spacing:-.04em}
+.cor .hx{margin-top:8px;font:500 13px var(--mono);opacity:.8}
+.cor ul{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid currentColor}
+.cor li{padding:10px 0;border-bottom:1px solid currentColor;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.05;opacity:.35;transition:opacity .5s,padding .5s var(--ease)}
+.cor li.on{opacity:1;padding-left:12px}
+.cor .tw{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cor .tw span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#fff;color:var(--eg-tinta);font:500 12px var(--mono);box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.cor .tw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cor .tw small{font:inherit;color:var(--texto3)}
+
+/* paleta */
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.pal{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.fam{display:flex;flex-direction:column;gap:4px}
+.fam i{display:block;aspect-ratio:1.6;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s var(--ease)}
+.pal.in .fam i{transform:none}
+.fam i.base{aspect-ratio:1;border-radius:12px}
+.fam span{margin-top:6px;font-size:12px;font-weight:500;color:var(--texto2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palnote{margin:16px 0 0;font-size:13px;color:var(--texto3)}
+
+/* fotografia: usar × evitar */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid figure{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#ddd}
+.fgrid img{width:100%;height:100%;object-fit:cover;transition:filter .8s ease}
+.fgrid figcaption{position:absolute;left:10px;bottom:10px;right:10px;display:flex}
+.fgrid figcaption span{padding:5px 10px;border-radius:999px;background:#fff;color:var(--tinta);font-size:12.5px;font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.fgrid figcaption span::before{content:"●";margin-right:6px;font-size:8px;vertical-align:1px;color:#0d7248}
+.fx[data-m="evitar"] figcaption span::before{color:#c81e2f}
+.fx[data-m="evitar"] .f1 img{filter:grayscale(1)}
+.fx[data-m="evitar"] .f2 img{filter:grayscale(1) sepia(.9) hue-rotate(170deg) saturate(.7)}
+.fx[data-m="evitar"] .f3 img{filter:saturate(.15) contrast(.75) brightness(1.08)}
+.fx[data-m="evitar"] .f4 img{filter:grayscale(1) contrast(.9)}
+.fx .tb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.fx .tb span{font-size:14px;color:var(--texto3)}
+.uev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:28px;font-size:15px}
+.uev h4{margin:0;padding:0 0 10px;font-size:13px;font-weight:600;color:var(--texto3);border-bottom:1px solid var(--linha)}
+.uev p{margin:0;padding:12px 0;border-bottom:1px solid var(--linha);color:var(--texto2)}
+.uev .u p::before{content:"+ ";color:#0d7248;font-weight:700}
+.uev .e p::before{content:"– ";color:#c81e2f;font-weight:700}
+
+/* tratamento: antes × depois */
+.trats{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cmp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:677/446;background:#ddd;box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .dp{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .hand{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4);pointer-events:none}
+.cmp .hand::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M16 14l-6 6 6 6M24 14l6 6-6 6' fill='none' stroke='%23161D25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .cl{position:absolute;top:14px;padding:5px 10px;border-radius:999px;font:600 12px var(--sans);z-index:2;pointer-events:none;background:#fff;color:var(--tinta)}
+.cmp .cl.a{left:14px}.cmp .cl.b{right:14px;background:var(--eg-roxo);color:#fff}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.dtable{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+#fim svg.trail{position:absolute;right:-12%;top:-18%;width:46%;height:70%;pointer-events:none;opacity:.9}
+#fim svg.trail path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.endmark{position:relative;display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.endmark .close{color:#fff;margin-top:36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{position:relative;margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .note{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade,.fam i{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+            <li><a href="#equipe">como trabalhei.<span>03</span></a></li>
+      <li><a href="#ato1">alma.<span>04</span></a></li>
+      <li><a href="#ato2">razão.<span>05</span></a></li>
+      <li><a href="#ato3">transformação.<span>06</span></a></li>
+      <li><a href="#ato4">expressão.<span>07</span></a></li>
+    </ul>
+    <p>case · EG Serviços Digitais · identidade visual</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" aria-labelledby="t-hero">
+  <div id="stage" aria-hidden="true"><svg id="heroSvg"></svg></div>
+  <div class="htxt">
+    <div>
+      <span class="pill gofade">case · identidade visual · marca nova</span>
+      <h1 id="t-hero" class="big"><span class="ln"><span>Uma marca</span></span><span class="ln"><span>que <em>decola</em></span></span></h1>
+      <p class="intro gofade">A EG Serviços Digitais nasceu para oferecer serviços e produtos digitais com foco em resultado. A identidade transforma essa ambição em imagem: um foguete que leva as iniciais dos fundadores, duas cores com significado e uma direção de fotografia que coloca gente real no centro. <b>Assinei o conceito e o design da marca, na agência 2P.</b></p>
+      <ul class="tags gofade" aria-label="Tags">
+        <li>Identidade visual</li><li>Conceito</li><li>Símbolo e logotipo</li><li>Paleta de cores</li><li>Direção de fotografia</li><li>Brandbook</li>
+      </ul>
+    </div>
+  </div>
+  <span class="scrollhint" aria-hidden="true">role para decolar ↓</span>
+  <button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>rever o motion da marca</button>
+</section>
+
+<section id="ficha" class="sec round on-dark" aria-label="Ficha técnica">
+  <div class="wrap">
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>EG Serviços Digitais</dd></div>
+      <div><dt>agência.</dt><dd>2P</dd></div>
+      <div><dt>meu papel.</dt><dd>Conceito e design da identidade</dd></div>
+      <div><dt>equipe.</dt><dd>Gabriel Caiafa (design secundário: mockups, tratamento de fotografia e aplicação da marca) · Frederico (direção de arte: aprovação, validação e finalização de arquivos)</dd></div>
+      <div><dt>entregas.</dt><dd>Conceito, símbolo, logotipo, paleta, significado das cores, direção e tratamento de fotografia, apresentação da marca</dd></div>
+      <div><dt>ferramentas.</dt><dd><span class="tbd">a confirmar</span></dd></div>
+      <div><dt>ano.</dt><dd><span class="tbd">a confirmar</span></dd></div>
+    </dl>
+    <ul class="nums" aria-label="A marca em números">
+      <li><b data-count="3">3</b><span>pilares de construção: Lançamento, Guilherme e Ezequiel</span></li>
+      <li><b data-count="2">2</b><span>cores-assinatura: verde e roxo</span></li>
+      <li><b data-count="10">10</b><span>famílias de cor na paleta, cada uma com variações de tom</span></li>
+      <li><b data-count="3">3</b><span>valores na fotografia: representatividade, humanização e vibração</span></li>
+      <li><b data-count="4">4</b><span>regras do que evitar nas imagens</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big" style="color:var(--tinta)"><span class="ln"><span>Uma empresa nova,</span></span><span class="ln"><span><em>com sede de voar</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Especialistas em cada frente</h3><p>A EG oferece soluções em serviços e produtos digitais. Cresceu segmentando competências e delegando cada frente a especialistas, sempre de olho em resultados reais.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="10" width="34" height="34" rx="8" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="43" y="10" width="34" height="34" rx="8" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="84" y="10" width="34" height="34" rx="8" fill="#0AF2B0"/><path d="M19 52v14M60 52v14M101 52v14" stroke="#161D25" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Nascer já grande</h3><p>Criar do zero uma marca para uma empresa que acabava de nascer, mas que já queria parecer grande, confiável e próxima ao mesmo tempo.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><circle cx="16" cy="54" r="8" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="58" cy="42" r="16" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="98" cy="30" r="24" fill="#95D1F6"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Uma marca que decola</h3><p>Uma marca construída sobre a ideia de decolar: crescer, voar, alcançar e conquistar. Um modelo que todo mundo reconhece, aplicado com precisão e com a personalidade da EG.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 66 52 18M18 66 60 24M32 66 66 32" stroke="#0AF2B0" stroke-width="5"/><circle cx="84" cy="14" r="10" fill="none" stroke="#fff" stroke-width="2"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Pronta para guiar</h3><p>Uma identidade com conceito, símbolo, cores com significado e regras de fotografia, organizada numa apresentação de marca pronta para guiar qualquer peça.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="6" width="50" height="62" rx="6" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="10" y="16" width="24" height="5" rx="2" fill="#8D08F4"/><rect x="10" y="28" width="34" height="3" rx="1.5" fill="#A3A7AE"/><rect x="10" y="36" width="30" height="3" rx="1.5" fill="#A3A7AE"/><path d="M66 40l12 12 30-34" fill="none" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a marca seguiu o Método A.R.T.E.: quatro etapas que partem da essência da EG e terminam na expressão visual. A forma veio depois da estratégia, nunca antes. Cada etapa partiu de uma pergunta, e cada resposta virou parte da marca.</p>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-1.5deg"><span class="n">alma · imersão</span><b class="ltr">A</b><p class="q">Quem é a EG e o que a trouxe até aqui?</p><p>A história da EG: produtividade, foco e crescimento, e uma cultura que dá liberdade a quem constrói a empresa.</p><span class="ph">entrega · história, cultura e objetivo</span></article>
+      <article class="ccard" style="--rot:1deg"><span class="n">razão · estratégia</span><b class="ltr">R</b><p class="q">Que ideia resume a marca?</p><p>Os três pilares de construção (o lançamento da empresa e os fundadores Guilherme e Ezequiel) e o conceito de voo, que organiza toda a narrativa.</p><span class="ph">entrega · conceito de voo e três pilares</span></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">transformação · direção</span><b class="ltr">T</b><p class="q">Como a ideia vira forma?</p><p>Traduzir o conceito em forma: as iniciais E e G viram foguete, o rastro vira linha gráfica, e duas cores carregam o significado da marca.</p><span class="ph">entrega · foguete, logotipo e duas cores</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">expressão · sistema</span><b class="ltr">E</b><p class="q">Como manter tudo coerente?</p><p>O sistema completo: logotipo, paleta ampliada, direção e tratamento de fotografia, e as regras do que evitar.</p><span class="ph">entrega · paleta, fotografia e apresentação</span></article>
+    </div>
+    <p class="checkp fade"><b>checkpoint</b> Cada etapa passou pela validação do diretor de arte, Frederico, antes da apresentação ao cliente. A seguinte só começava com a anterior aprovada.</p>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="equipe" class="sec round white" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-eq" class="h2"><span class="ln"><span>Projeto em equipe,</span></span><span class="ln"><span><em>cada parte com nome.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">O projeto foi feito na agência 2P. O conceito e o design da marca foram meus. Gabriel Caiafa entrou no design secundário e dividiu comigo os mockups, o tratamento de fotografia e a aplicação da marca. Frederico, diretor de arte, aprovou, validou e finalizou os arquivos. A matriz mostra quem fez o quê, etapa por etapa.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="mine" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none;--c:var(--royal)"></i>Tati Ferreira</span><span><i class="dot h" style="transform:none"></i>apoio, aprovação e validação</span><span><i class="dot f" style="transform:none"></i>autoria</span></div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira<small>conceito e design</small></th><th scope="col">Gabriel Caiafa<small>design secundário</small></th><th scope="col">Frederico<small>direção de arte</small></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true"><g fill="none" stroke="#95D1F6" stroke-width="16"><path pathLength="1" d="M-60 760 640 60"/><path pathLength="1" d="M-20 800 680 100" style="--o:.08"/><path pathLength="1" d="M20 840 720 140"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma · a história</span>
+    <h2 id="t-a1" class="big"><span class="ln"><span>Uma empresa</span></span><span class="ln"><span><em>que nasce voando</em></span></span></h2>
+    <p class="quote fade">"Antes do foguete, a pergunta: por que a EG quer subir?"</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Alma">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">imersão.</p>
+        <h3 class="h3">Ouvir, <em>entender,</em> decidir</h3>
+        <p class="lead">A marca começou pela história da EG. O que fez a empresa chegar até aqui foi a forma de produzir: competências bem divididas, especialistas em cada frente e foco em resultado. Somei a isso a cultura da casa, que dá liberdade a quem constrói a empresa, valoriza a pluralidade de ideias e não tem medo do novo.</p>
+        <ul class="hl-list">
+          <li><b>História</b>produtividade, foco e crescimento.</li>
+          <li><b>Cultura</b>liberdade, pluralidade e vontade de crescer junto.</li>
+          <li><b>Objetivo</b>oferecer as melhores soluções em serviços e produtos digitais.</li>
+        </ul>
+      </div>
+      <div class="alvo" id="alvo" role="img" aria-label="Alvo com três anéis: cultura por fora, história no meio e objetivo no centro, atingido por um dardo">
+        <svg viewBox="0 0 400 400">
+          <circle class="rg" cx="200" cy="200" r="190" fill="#fff"/>
+          <circle class="rg" cx="200" cy="200" r="128" fill="#95D1F6"/>
+          <circle class="rg" cx="200" cy="200" r="64" fill="#8D08F4"/>
+          <circle class="hitring" cx="200" cy="200" r="30" fill="none" stroke="#0AF2B0" stroke-width="4"/>
+          <text class="lab" x="200" y="38" text-anchor="middle">cultura</text>
+          <text class="lab2" x="200" y="104" text-anchor="middle">história</text>
+          <text class="lab" x="200" y="252" text-anchor="middle" style="fill:#fff">objetivo</text>
+          <g class="dart">
+            <path d="M276 124 298 102 313.6 106.2 291.6 128.2Z" fill="#0AF2B0"/>
+            <path d="M276 124 298 102 293.8 86.4 271.8 108.4Z" fill="#0AE1A4"/>
+            <path d="M234 166 302 98" stroke="#161D25" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M213 187 238 162" stroke="#161D25" stroke-width="11" stroke-linecap="round"/>
+            <path d="M201 199 213 187" stroke="#5B616B" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · RAZÃO ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true"><g fill="none" stroke="#95D1F6" stroke-width="16"><path pathLength="1" d="M-60 760 640 60"/><path pathLength="1" d="M-20 800 680 100"/><path pathLength="1" d="M20 840 720 140"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão · conceito e pilares</span>
+    <h2 id="t-a2" class="big"><span class="ln"><span>Crescer, voar,</span></span><span class="ln"><span><em>alcançar, conquistar</em></span></span></h2>
+    <p class="quote fade">"Um modelo que todo mundo reconhece, aplicado com precisão."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Razão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">conceito.</p>
+        <h3 class="h3">Uma ideia <em>que todo mundo entende</em></h3>
+        <p class="lead">Escolhi o voo como conceito porque o significado é imediato: crescer, voar, alcançar e conquistar. Em vez de inventar uma metáfora difícil, a marca usa uma imagem conhecida e se diferencia pela personalidade. A narrativa da apresentação segue essa subida, do pico das montanhas ao lançamento.</p>
+      </div>
+      <div class="climb fade" id="climb" role="img" aria-label="O foguete sobe por quatro degraus: crescer, voar, alcançar e conquistar">
+        <svg class="path" viewBox="0 0 1600 1100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 1100 L0 900 260 760 420 860 640 640 820 780 1080 520 1240 640 1600 380 1600 1100Z" fill="#F1F1F3"/>
+          <path d="M120 980 C 420 900, 520 700, 760 640 S 1200 420, 1480 140" fill="none" stroke="#DBDCDE" stroke-width="4" stroke-dasharray="10 14"/>
+        </svg>
+        <span class="v" style="left:7%;top:70%"><small>01</small>crescer</span>
+        <span class="v" style="left:30%;top:47%"><small>02</small>voar</span>
+        <span class="v" style="left:52%;top:28%"><small>03</small>alcançar</span>
+        <span class="v" style="left:62%;top:6%"><small>04</small>conquistar</span>
+        <div class="rk" id="rk"><svg id="rkSvg" viewBox="-180 -180 360 360"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true"><g fill="none" stroke="#0AF2B0" stroke-width="16"><path pathLength="1" d="M-60 760 640 60"/><path pathLength="1" d="M-20 800 680 100"/><path pathLength="1" d="M20 840 720 140"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · transformação · o símbolo e as cores</span>
+    <h2 id="t-a3" class="big"><span class="ln"><span>As iniciais</span></span><span class="ln"><span><em>ganham propulsão</em></span></span></h2>
+    <p class="quote fade">"O foguete não é enfeite: é o E e o G em movimento."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Transformação">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">símbolo e pilares.</p>
+        <h3 class="h3">Três pilares, <em>um só foguete</em></h3>
+        <p class="lead">Defini três pilares de construção para compor a marca de dentro para fora: o lançamento da empresa e os dois fundadores, Guilherme e Ezequiel. Juntos, eles unem ideias, pessoas e talentos de todos os gêneros, raças, crenças e cores.</p>
+        <p class="lead" style="margin-top:16px">O símbolo junta os três numa forma só: os braços do E viram o rastro roxo, o G vira a janela, e o corpo verde é o lançamento. O rastro vira recurso gráfico que atravessa fotos e peças. O logotipo acompanha em tipografia sem serifa, com EG em destaque e "Serviços Digitais" em peso leve.</p>
+      </div>
+      <div class="scrub fade" id="scrub">
+        <svg id="scrubSvg" viewBox="-210 -175 420 350" role="img" aria-label="Construção do símbolo: das letras E e G à marca e ao foguete"></svg>
+        <div class="sstages" aria-hidden="true"><span>iniciais</span><span>marca</span><span>foguete</span></div>
+        <div class="srange"><input type="range" id="scrubR" min="0" max="100" value="0" aria-label="Construção do símbolo, das iniciais ao foguete"></div>
+        <p class="shint">Arraste para ver as iniciais virarem foguete, ou escolha um pilar.</p>
+        <ul class="pilbtns" role="group" aria-label="Pilares do símbolo">
+          <li><button type="button" data-p="lanc" aria-pressed="false"><i aria-hidden="true">↗</i><b>Lançamento</b><span>o corpo e a subida</span></button></li>
+          <li><button type="button" data-p="gui" aria-pressed="false"><i aria-hidden="true">G</i><b>Guilherme</b><span>a janela</span></button></li>
+          <li><button type="button" data-p="eze" aria-pressed="false"><i aria-hidden="true">E</i><b>Ezequiel</b><span>o rastro</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk" style="display:block">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap" class="fade">
+        <div><p class="kicker">o rastro nas peças.</p><h3 class="h3" style="margin:0">A linha que <em>atravessa tudo</em></h3></div>
+        <div class="galnav"><button class="rbtn" type="button" id="galP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="galN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="gal" id="gal">
+        <figure style="--rot:-1.5deg"><div class="im"><img src="img/ap-papel.webp" alt="Marca EG Serviços Digitais impressa em papel" width="1600" height="893" loading="lazy"></div><figcaption><b>Assinatura</b>a marca horizontal, em papel</figcaption></figure>
+        <figure style="--rot:1deg"><div class="im"><img src="img/ap-papelaria.webp" alt="Papelaria da EG: papel timbrado, cartões, pasta, copo e clipe" width="1600" height="895" loading="lazy"></div><figcaption><b>Papelaria</b>o rastro vira a régua do timbrado e do cartão</figcaption></figure>
+        <figure style="--rot:-1deg"><div class="im"><img src="img/ap-camisetas.webp" alt="Duas pessoas com camisetas brancas e o foguete da EG com o rastro atravessando o tecido" width="1600" height="898" loading="lazy"></div><figcaption><b>Camisetas</b>o rastro atravessa o corpo e sai da peça</figcaption></figure>
+        <figure style="--rot:1.5deg"><div class="im"><img src="img/ap-escritorio.webp" alt="Recepção de escritório com parede roxa, painel #BORALÁ e o foguete em relevo na parede de madeira" width="1600" height="898" loading="lazy"></div><figcaption><b>Ambiente</b>o foguete em relevo e as cores no espaço</figcaption></figure>
+        <figure style="--rot:-1deg"><div class="im"><img src="img/ap-caneca.webp" alt="Caneca branca com interior roxo e o foguete da EG" width="1600" height="897" loading="lazy"></div><figcaption><b>Caneca</b>interior roxo e o rastro dando a volta</figcaption></figure>
+        <figure style="--rot:1deg"><div class="im"><img src="img/ap-garrafa.webp" alt="Garrafas grafite com o foguete e o rastro roxo na frente e no verso" width="1600" height="888" loading="lazy"></div><figcaption><b>Garrafa</b>frente com a marca, verso só com o rastro</figcaption></figure>
+        <figure style="--rot:-1.5deg"><div class="im"><img src="img/ap-placa.webp" alt="Placa da EG em relevo sobre fundo grafite" width="1600" height="893" loading="lazy"></div><figcaption><b>Sinalização</b>a marca em relevo, no escuro</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">cores.</p>
+        <h3 class="h3">Duas cores, <em>dois significados</em></h3>
+        <p class="lead">O verde e o roxo dividem o símbolo: o corpo do foguete em dois tons de verde e o rastro, a janela e as iniciais em roxo. Cada cor carrega uma parte do que a EG quer dizer.</p>
+      </div>
+      <div class="cores stg" id="cores">
+        <article class="cor v" style="--rot:-1.5deg"><span class="nm">Verde</span><span class="tw"><span><i style="background:#0AF2B0"></i>#0AF2B0 <small>luz</small></span><span><i style="background:#0AE1A4"></i>#0AE1A4 <small>sombra</small></span></span>
+          <ul><li class="on">crescimento</li><li>harmonia</li><li>segurança</li></ul></article>
+        <article class="cor r" style="--rot:1.5deg"><span class="nm">Roxo</span><span class="tw"><span><i style="background:#8D08F4"></i>#8D08F4</span></span>
+          <ul><li class="on">respeito</li><li>nobreza</li><li>prosperidade</li></ul></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true"><g fill="none" stroke="#95D1F6" stroke-width="16"><path pathLength="1" d="M-60 760 640 60"/><path pathLength="1" d="M-20 800 680 100"/><path pathLength="1" d="M20 840 720 140"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · expressão · o sistema</span>
+    <h2 id="t-a4" class="big"><span class="ln"><span>Regras para a marca</span></span><span class="ln"><span><em>voar sozinha</em></span></span></h2>
+    <p class="quote fade">"Uma marca só decola quando qualquer pessoa consegue aplicá-la."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Expressão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">paleta.</p>
+        <h3 class="h3">Uma paleta <em>para tudo</em></h3>
+        <p class="lead">A EG trabalha com lançamentos, e cada lançamento tem sua cor e sua finalidade. Por isso, além do verde e do roxo, ampliei a escala para dez famílias de cor (verdes, roxo, vermelho, magenta, laranja, amarelo, creme e cinza), cada uma com tons mais escuros e mais claros.</p>
+        <p class="lead" style="margin-top:16px">Essa variedade abre espaço para criar mini marcas dentro do guarda-chuva da EG: cada lançamento ganha identidade própria e continua parecendo da mesma casa.</p>
+      </div>
+      <div class="panel fade">
+        <div class="pal" id="pal" aria-label="Paleta ampliada com dez famílias de cor"></div>
+        <p class="palnote">Tons reconstruídos a partir das peças da marca.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">direção de fotografia.</p>
+        <h3 class="h3">Gente real, <em>com vida</em></h3>
+        <p class="lead">A fotografia precisa transmitir três valores: representatividade, humanização e vibração. A regra vale tanto para o que usar quanto para o que evitar.</p>
+        <div class="uev">
+          <div class="u"><h4>usar</h4><p>Pessoas diversas, juntas</p><p>Cores vivas</p><p>Contraste e energia</p><p>Rostos e expressão</p></div>
+          <div class="e"><h4>evitar</h4><p>Fotos com uma só raça, sem representatividade</p><p>Preto e branco, sem vida nas cores</p><p>Tons monocromáticos, sem vibração</p><p>Mãos e objetos, sem humanização</p></div>
+        </div>
+      </div>
+      <div class="panel fx fade" id="fx" data-m="usar">
+        <div class="tb"><span id="fxl">Estilos de fotografia a utilizar</span>
+          <div class="seg" role="group" aria-label="Usar ou evitar"><button type="button" data-m="usar" aria-pressed="true">usar</button><button type="button" data-m="evitar" aria-pressed="false">evitar</button></div></div>
+        <div class="fgrid">
+          <figure class="f1"><img src="img/foto1.webp" alt="Homem com tablet em escritório iluminado" width="654" height="429" loading="lazy"><figcaption><span data-u="rosto e expressão" data-e="preto e branco">rosto e expressão</span></figcaption></figure>
+          <figure class="f2"><img src="img/foto2.webp" alt="Dupla trabalhando junta com notebook e caderno" width="650" height="430" loading="lazy"><figcaption><span data-u="pessoas juntas" data-e="monocromático">pessoas juntas</span></figcaption></figure>
+          <figure class="f3"><img src="img/foto3.webp" alt="Mulher sorrindo com notebook sobre fundo amarelo" width="661" height="429" loading="lazy"><figcaption><span data-u="cores vivas" data-e="sem vibração">cores vivas</span></figcaption></figure>
+          <figure class="f4"><img src="img/foto4.webp" alt="Equipe diversa reunida em volta de um computador" width="660" height="429" loading="lazy"><figcaption><span data-u="diversidade" data-e="sem cor, sem vida">diversidade</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">tratamento.</p>
+        <h3 class="h3">A cor da marca <em>dentro da foto</em></h3>
+        <p class="lead">Criei um tratamento que puxa a paleta para dentro das imagens: roupas e objetos ganham verde, roxo e amarelo, e elementos como plantas trazem mais vida à cena. Qualquer banco de imagem passa a parecer EG.</p>
+        <p style="font-size:14px;color:var(--texto3);margin-top:18px">Arraste a linha para comparar.</p>
+      </div>
+      <div class="trats">
+        <div class="cmp fade"><img src="img/trat1-antes.webp" alt="Antes: mulher de blusa laranja em videochamada" width="667" height="434"><img class="dp" src="img/trat1-depois.webp" alt="Depois: a blusa fica verde e entra uma planta na cena" width="665" height="432"><span class="cl a">antes</span><span class="cl b">depois</span><span class="hand"></span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do tratamento, foto 1"></div>
+        <div class="cmp fade"><img src="img/trat2-antes.webp" alt="Antes: dupla de roupas neutras" width="665" height="438"><img class="dp" src="img/trat2-depois.webp" alt="Depois: o lenço fica roxo e a camiseta amarela" width="665" height="438"><span class="cl a">antes</span><span class="cl b">depois</span><span class="hand"></span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do tratamento, foto 2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2"><span class="ln"><span>Uma marca do zero,</span></span><span class="ln"><span><em>pronta desde o primeiro dia.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma marca do zero</h3><p>A EG ganhou nome visual, símbolo e cores com significado desde o primeiro dia.</p></article>
+      <article style="--rot:1deg"><h3>Uma história em imagem</h3><p>As iniciais dos fundadores e o lançamento viraram um só símbolo.</p></article>
+      <article style="--rot:-1deg"><h3>Fotografia com regra</h3><p>A marca tem critérios claros do que usar, do que evitar e de como tratar cada imagem.</p></article>
+      <article style="--rot:1.5deg"><h3>Uma apresentação que guia</h3><p>A narrativa e as regras ficaram reunidas num único documento de referência.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez a história da EG guiar o desenho do foguete.</p></li>
+      <li><span>02</span><b>O óbvio bem feito funciona.</b><p>Um conceito conhecido, aplicado com precisão, comunica mais rápido do que uma metáfora difícil.</p></li>
+      <li><span>03</span><b>Marca também é fotografia.</b><p>Definir o que evitar foi tão importante quanto escolher as cores.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="dtable fade">
+      <thead><tr><th>Função</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Agência</td><td>2P</td></tr>
+        <tr><td>Conceito e design</td><td>Tati Ferreira</td></tr>
+        <tr><td>Design secundário (mockups, tratamento de fotografia, aplicação da marca)</td><td>Gabriel Caiafa</td></tr>
+        <tr><td>Direção de arte (aprovação, validação e finalização)</td><td>Frederico</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true"><g fill="none" stroke="#8D08F4" stroke-width="14"><path pathLength="1" d="M-60 760 640 60"/><path pathLength="1" d="M-20 800 680 100"/><path pathLength="1" d="M20 840 720 140"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <div class="endmark">
+      <div>
+        <h2 id="t-fim" class="big"><span class="ln"><span>EG serviços</span></span><span class="ln"><span><em style="color:var(--eg-verde)">digitais</em></span></span></h2>
+        <p class="close fade">Uma marca que nasceu pronta para subir, e para levar os clientes junto.</p>
+      </div>
+      <div class="cta fade">
+        <a class="p" href="/projetos/queima-diaria-esg/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div><p class="pf-note">Imagens tiradas da apresentação da marca EG Serviços Digitais. Projeto da agência 2P.</p></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+<script>
+
+/* EG · logo e motion (geometria tirada das peças da marca; unidades = px/2 da arte original) */
+const EG = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = { green: '#0AF2B0', green2: '#0AE1A4', purple: '#8D08F4', ink: '#1D1E1E' };
+  const BODY = 'M95.5 -6.8 C94.1 -11.7 91.5 -17.8 87.7 -23.0 C83.9 -28.3 78.9 -33.4 72.5 -38.2 C66.1 -43.1 59.3 -47.5 49.5 -52.0 C39.8 -56.5 25.9 -61.6 13.8 -65.1 C1.7 -68.6 -9.7 -70.9 -22.9 -72.9 C-36.1 -74.9 -50.3 -76.4 -65.4 -77.1 C-80.5 -77.8 -100.9 -77.8 -113.5 -77.1 C-126.0 -76.5 -134.3 -74.7 -140.7 -73.2 C-147.1 -71.7 -149.3 -69.9 -152.0 -68.3 C-154.6 -66.7 -155.5 -65.2 -156.6 -63.7 C-157.6 -62.1 -158.3 -62.0 -158.4 -59.1 C-158.4 -56.2 -158.3 -49.5 -156.9 -46.4 C-155.6 -43.2 -151.5 -41.9 -150.2 -40.3 C-148.9 -38.8 -149.2 -39.0 -149.2 -37.2 C-149.2 -35.3 -151.0 -34.0 -150.2 -29.0 C-149.4 -24.1 -145.7 -11.9 -144.2 -7.5 C-142.7 -3.0 -141.5 -4.0 -141.0 -2.2 C-140.6 -0.3 -140.8 2.1 -141.4 3.9 C-142.0 5.6 -143.0 4.1 -144.6 8.4 C-146.2 12.8 -150.0 24.5 -150.9 29.7 C-151.9 34.8 -149.2 36.6 -150.2 39.6 C-151.3 42.5 -155.9 44.1 -157.3 47.3 C-158.7 50.6 -158.5 56.3 -158.4 59.0 C-158.2 61.7 -158.5 61.5 -156.6 63.6 C-154.6 65.7 -150.9 69.4 -146.7 71.4 C-142.4 73.4 -137.3 74.6 -131.1 75.6 C-125.0 76.7 -124.2 77.6 -109.9 77.7 C-95.7 77.9 -60.7 77.1 -45.6 76.3 C-30.4 75.6 -28.8 74.7 -19.1 73.2 C-9.3 71.6 1.6 69.9 12.8 66.8 C24.0 63.7 37.6 59.5 48.1 54.8 C58.6 50.1 69.2 43.1 75.7 38.5 C82.2 33.9 84.1 30.8 87.0 27.2 C90.0 23.5 91.8 20.0 93.4 16.6 C94.9 13.2 95.8 10.6 96.2 6.7 C96.6 2.8 96.9 -1.8 95.5 -6.8';
+  // E (arms) → barras da marca: mesmos pontos, mesma ordem
+  const ARM = [
+    [[-182,-44],[-113.5,-44],[-113.5,-29.5],[-182,-29.5]],
+    [[-182,-7],[-129,-7],[-129,0],[-129,7.5],[-182,7.5],[-182,0]],
+    [[-182,31],[-113.5,31],[-113.5,46],[-182,46]]
+  ];
+  const BAR = [
+    [[-230.5,-45],[-92.5,-45],[-86,-30.5],[-224.5,-30.5]],
+    [[-215,-7.5],[-76.5,-7.5],[-73.5,0],[-76.5,7],[-215,7],[-212,0]],
+    [[-224.5,30.5],[-86,30.5],[-92.5,45],[-231,45]]
+  ];
+  const XBAR = [[-5.5,-2],[36,-2],[36,4.5],[36,11],[-5.5,11],[-5.5,4.5]];   // travessa do G
+  const TAB  = [[25,-7.5],[46,-7.5],[49,0],[46,7],[25,7],[28,0]];
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const E = {
+    out: k => 1 - Math.pow(1 - k, 3),
+    io: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+    expo: k => k === 1 ? 1 : 1 - Math.pow(2, -10 * k),
+    back: k => { const c = 1.5; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); }
+  };
+  const seg = (t, a, b, e = E.io) => e(cl((t - a) / (b - a)));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const lp = (A, B, k) => A.map((p, i) => [lerp(p[0], B[i][0], k), lerp(p[1], B[i][1], k)]);
+  const poly = P => 'M' + P.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+  const mix = (a, b, k) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const x = h(a), y = h(b); return '#' + x.map((v, i) => Math.round(lerp(v, y[i], k)).toString(16).padStart(2, '0')).join(''); };
+  const el = (n, at = {}, p) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; };
+  let uid = 0;
+
+  // linha do tempo (ms)
+  const T = { lettersIn: [150, 900], morph: [1250, 2350], rotate: [2550, 3500], body: [2800, 3700], launch: [3900, 5300], end: 5400 };
+
+  function make(svg, o = {}) {
+    const id = 'eg' + (++uid);
+    const defs = el('defs', {}, svg);
+    const cpA = el('clipPath', { id: id + 'a' }, defs); el('rect', { x: -400, y: -400, width: 800, height: 400 }, cpA);
+    const cpB = el('clipPath', { id: id + 'b' }, defs); el('rect', { x: -400, y: 0, width: 800, height: 400 }, cpB);
+    const pos = el('g', {}, svg);
+    const rot = el('g', {}, pos);
+    const shift = el('g', {}, rot);
+    const body = el('g', { class: 'p-body' }, shift);
+    el('path', { d: BODY, fill: C.green, 'clip-path': `url(#${id}a)` }, body);
+    el('path', { d: BODY, fill: C.green2, 'clip-path': `url(#${id}b)` }, body);
+    el('circle', { cx: 0, cy: 0, r: 36.5, fill: o.win || '#fff' }, body);
+    const ring = el('g', { class: 'p-g' }, shift);
+    const cres = el('circle', { cx: -1.8, cy: 2.2, r: 39.3, fill: C.purple }, ring);
+    const win = el('circle', { cx: 0, cy: 0, r: 36.5, fill: o.win || '#fff' }, ring);
+    const tab = el('path', { fill: C.purple }, ring);
+    const ebar = el('g', { class: 'p-e' }, shift);
+    const bars = BAR.map(() => el('path', { fill: C.purple }, ebar));
+    const stem = el('rect', { x: -182, y: -44, width: 14.5, height: 90, fill: C.ink }, ebar);
+    const gl = el('text', { x: -4.6, y: 46, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 800, 'font-size': 128.6, fill: C.ink }, shift);
+    gl.textContent = 'G';
+    let wm = null;
+    if (o.wordmark) {
+      wm = el('g', { 'font-family': 'Montserrat, sans-serif', fill: o.ink || C.ink }, pos);
+      const a = el('text', { x: -80, y: 199, 'font-weight': 800, 'font-size': 40, 'letter-spacing': '-1' }, wm); a.textContent = 'EG';
+      const b = el('text', { x: -82, y: 238, 'font-weight': 400, 'font-size': 40, 'letter-spacing': '-.8' }, wm); b.textContent = 'Serviços';
+      const c = el('text', { x: -82, y: 277, 'font-weight': 400, 'font-size': 40, 'letter-spacing': '-.8' }, wm); c.textContent = 'Digitais';
+    }
+    const st = { place: () => ({ x: 0, y: 0, s: 1 }), finalPlace: null, trail: 0, extraTrail: 0 };
+
+    function render(t) {
+      const lin = seg(t, ...T.lettersIn, E.out);
+      const m = seg(t, ...T.morph, E.io);
+      const r = seg(t, ...T.rotate, E.io);
+      const b = seg(t, ...T.body, E.back);
+      const L = o.launch ? seg(t, ...T.launch, E.io) : 0;
+      const col = mix(C.ink, C.purple, cl(m * 1.4));
+      // letras → barras
+      bars.forEach((p, i) => {
+        let P = lp(ARM[i], BAR[i], m);
+        const ext = (st.trail * L + st.extraTrail);
+        if (ext) P = P.map(q => q[0] < -150 ? [q[0] - ext, q[1]] : q);
+        p.setAttribute('d', poly(P)); p.setAttribute('fill', col);
+        p.style.opacity = m > 0 ? 1 : lin;
+      });
+      stem.setAttribute('fill', col);
+      stem.style.opacity = lin * (1 - cl(m * 3));
+      stem.setAttribute('transform', `translate(-175 1) scale(${1 - m * .6} ${1 - m}) translate(175 -1)`);
+      // G → anel + aba
+      gl.style.opacity = lin * (1 - cl(m * 2));
+      gl.setAttribute('transform', `translate(0 ${(1 - lin) * 14})`);
+      bars.forEach(p => p.setAttribute('transform', `translate(0 ${(1 - lin) * 14})`));
+      cres.style.opacity = cl(m * 1.8 - .3);
+      cres.setAttribute('transform', `rotate(${(1 - m) * -120})`);
+            tab.setAttribute('d', poly(lp(XBAR, TAB, m))); tab.setAttribute('fill', col);
+      tab.style.opacity = m > 0 ? 1 : lin;
+      // giro + corpo
+      body.setAttribute('transform', `scale(${Math.max(0, b)})`);
+      body.style.opacity = b > 0 ? 1 : 0;
+      // decolagem: recua e dispara
+      const kick = o.launch ? (Math.sin(cl((t - T.launch[0]) / 500) * Math.PI) * -10) : 0;
+      shift.setAttribute('transform', `translate(${kick} 0)`);
+      rot.setAttribute('transform', `rotate(${-45 * r})`);
+      const p0 = st.place(), p1 = st.finalPlace ? st.finalPlace() : p0;
+      const x = lerp(p0.x, p1.x, L), y = lerp(p0.y, p1.y, L), s = lerp(p0.s, p1.s, L);
+      const fly = st.fly || 0;
+      pos.setAttribute('transform', `translate(${x + fly * .7071} ${y - fly * .7071}) scale(${s})`);
+      if (wm) { const w = seg(t, T.launch[1] - 500, T.end + 300, E.out); wm.style.opacity = w; wm.setAttribute('transform', `translate(0 ${(1 - w) * 16})`); }
+    }
+    return { render, st, svg, parts: { body, ring, ebar }, T };
+  }
+  return { make, T, C, E, seg };
+})();
+</script>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('main h2,.fade,.stg,.pal,.alvo').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count; if (RM) return;
+  const t0 = performance.now(), d = 1200;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- 01 · abertura: as iniciais viram foguete e a marca decola ---------- */
+const hero = $('#abertura'), stage = $('#stage'), hsvg = $('#heroSvg'), h1 = $('#t-hero');
+const HL = EG.make(hsvg, { launch: true, wordmark: true });
+let s1 = 1, playing = false, t0 = 0;
+function sizeHero() {
+  const W = stage.clientWidth, Hh = stage.clientHeight, vh = Math.min(Hh, innerHeight), mob = W < 900;
+  hsvg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  s1 = mob ? W / 480 : clamp(vh / 700, 1, 1.6);
+  HL.st.finalPlace = () => ({ x: mob ? W * .58 : W * .79, y: mob ? vh * .2 : vh * .5, s: s1 });
+  HL.st.place = HL.st.finalPlace;
+  HL.st.trail = (W + Hh) * 1.3 / s1;
+}
+function heroScroll() {
+  const fly = RM ? 0 : Math.max(0, scrollY) * .9;
+  HL.st.fly = fly; HL.st.extraTrail = fly / s1;
+  if (!playing) HL.render(EG.T.end);
+}
+function reveal() { hero.classList.add('go'); h1.classList.add('in'); }
+function play() {
+  if (RM) { reveal(); HL.render(EG.T.end); return; }
+  reveal();
+  playing = true; t0 = performance.now();
+  const tick = now => {
+    const t = now - t0; HL.render(Math.min(t, EG.T.end));
+    if (t < EG.T.end) requestAnimationFrame(tick); else { playing = false; heroScroll(); }
+  };
+  requestAnimationFrame(tick);
+}
+sizeHero(); HL.render(0);
+Promise.race([document.fonts.load('800 100px Montserrat'), wait(1500)]).then(() => wait(250)).then(play);
+$('#replay').addEventListener('click', () => { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); play(); });
+new ResizeObserver(() => { sizeHero(); if (!playing) heroScroll(); }).observe(stage);
+
+/* ---------- rastros dos atos ---------- */
+const trails = $$('svg.trail').map(s => ({ sec: s.closest('section'), ps: $$('path', s) }));
+function onScroll() {
+  heroScroll();
+  trails.forEach(({ sec, ps }) => {
+    const r = sec.getBoundingClientRect(); const k = clamp((innerHeight - r.top) / (innerHeight + r.height * .5));
+    ps.forEach((p, i) => p.style.setProperty('--draw', RM ? 0 : 1 - clamp(k * 1.35 - i * .14)));
+  });
+  climbStep();
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- 05 · matriz ---------- */
+const MX = [
+  ['Conceito e narrativa', 'A · alma · R · razão', ['conceito', 'apoio', 'validação']],
+  ['Pilares de construção', 'R · razão', ['estratégia', 'apoio', 'validação']],
+  ['Símbolo e logotipo', 'T · transformação', ['criação', 'apoio', 'aprovação']],
+  ['Cores e paleta', 'T · transformação', ['criação', 'apoio', 'aprovação']],
+  ['Direção de fotografia', 'E · expressão', ['direção', 'apoio', 'aprovação']],
+  ['Tratamento de fotografia', 'E · expressão', ['tratamento', 'tratamento', 'aprovação']],
+  ['Mockups e aplicação da marca', 'E · expressão', ['mockups e aplicação', 'mockups e aplicação', 'validação']],
+  ['Apresentação da marca', 'E · expressão', ['criação', 'apoio', 'validação']],
+  ['Finalização de arquivos', 'E · expressão', ['', '', 'finalização']]
+];
+const cell = v => v ? `<span class="c"><i class="dot ${/^(validação|aprovação|apoio)/.test(v) ? 'h' : 'f'}"></i>${v}</span>` : '<span class="sr-only">não participou</span>';
+$('#mxBody').innerHTML = MX.map(([n, m, c]) => `<tr class="${c[0] ? 't' : ''}"><td><b>${n}</b></td><td class="me">${cell(c[0])}</td><td>${cell(c[1])}</td><td>${cell(c[2])}</td></tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.seg button', mx), mxRows = $$('#mxBody tr');
+io.observe(mx);
+mxBtns.forEach(b => b.addEventListener('click', () => { mx.classList.toggle('mine', b.dataset.m === 'mine'); mxBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+(async function scan() { let i = 0; for (;;) { await wait(1300); if (RM || !isVis(mx)) continue; mxRows.forEach((r, k) => r.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; } })();
+
+/* ---------- ato 2 · a subida ---------- */
+const climb = $('#climb'), rk = $('#rk'), verbs = $$('.v', climb);
+const RK = EG.make($('#rkSvg'), {}); RK.st.place = () => ({ x: 30, y: -10, s: 1 }); RK.render(3700);
+const bz = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+const curve = p => { const [P, t] = p < .5 ? [[120, 980, 420, 900, 520, 700, 760, 640], p * 2] : [[760, 640, 1000, 580, 1200, 420, 1480, 140], p * 2 - 1]; return { x: bz(P[0], P[2], P[4], P[6], t), y: bz(P[1], P[3], P[5], P[7], t) }; };
+function climbStep() {
+  const r = climb.getBoundingClientRect();
+  const p = RM ? 1 : clamp((innerHeight * .9 - r.top) / (r.height + innerHeight * .25));
+  const pt = curve(p);
+  rk.style.transform = `translate(${pt.x / 1600 * r.width}px,${pt.y / 1100 * r.height}px)`;
+  verbs.forEach((v, k) => v.classList.toggle('on', p > [.12, .4, .66, .92][k]));
+}
+
+/* ---------- ato 3 · construção do símbolo + pilares ---------- */
+const scrub = watch($('#scrub')), SR = $('#scrubR'), SC = EG.make($('#scrubSvg'), {}), sst = $$('.sstages span'), pilB = $$('#scrub .pilbtns button');
+SC.st.place = () => ({ x: 60, y: 0, s: 1 });
+let sUser = 0, sv = 0;
+const setPil = p => { scrub.dataset.on = p || ''; pilB.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
+const setS = v => { sv = v; SC.render(900 + v * 28); SR.value = v; SR.style.setProperty('--v', v + '%'); const k = v < 25 ? 0 : v < 62 ? 1 : 2; sst.forEach((s, j) => s.classList.toggle('on', j === k)); };
+SR.addEventListener('input', () => { sUser = Date.now(); setPil(''); setS(+SR.value); });
+pilB.forEach(b => b.addEventListener('click', () => { sUser = Date.now() + 8000; setS(100); setPil(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.p); }));
+setS(RM ? 100 : 0);
+(async function sLoop() {
+  let dir = 1;
+  for (;;) {
+    await wait(30);
+    if (RM || !isVis(scrub) || Date.now() - sUser < 8000) continue;
+    let v = sv + dir * .55;
+    if (v >= 100) {
+      setS(100);
+      for (const p of ['lanc', 'gui', 'eze']) { await wait(1300); if (Date.now() - sUser < 8000) break; setPil(p); }
+      await wait(1300); if (Date.now() - sUser >= 8000) setPil('');
+      await wait(500); dir = -1; continue;
+    }
+    if (v <= 0) { setS(0); dir = 1; await wait(900); continue; }
+    if (dir > 0 && sv < 52 && v >= 52) { setS(52); await wait(900); continue; }
+    setS(v);
+  }
+})();
+
+/* galeria: passa sozinha, pausa quando a pessoa interage */
+const gal = watch($('#gal')); let galHold = 0, galHover = false;
+const gstep = () => gal.querySelector('figure').offsetWidth + 20;
+const galGo = dir => { const max = gal.scrollWidth - gal.clientWidth - 4; if (dir > 0 && gal.scrollLeft >= max) gal.scrollTo({ left: 0, behavior: 'smooth' }); else gal.scrollBy({ left: dir * gstep(), behavior: 'smooth' }); };
+$('#galN').addEventListener('click', () => { galHold = Date.now(); galGo(1); });
+$('#galP').addEventListener('click', () => { galHold = Date.now(); galGo(-1); });
+['pointerenter', 'focusin'].forEach(ev => gal.addEventListener(ev, () => galHover = true));
+['pointerleave', 'focusout'].forEach(ev => gal.addEventListener(ev, () => galHover = false));
+['pointerdown', 'wheel', 'touchstart'].forEach(ev => gal.addEventListener(ev, () => galHold = Date.now(), { passive: true }));
+(async function galLoop() { for (;;) { await wait(3200); if (RM || galHover || !isVis(gal) || Date.now() - galHold < 8000) continue; galGo(1); } })();
+
+/* cores: significados se revezam */
+const cores = watch($('#cores'));
+(async function corLoop() { let i = 0; for (;;) { await wait(1800); if (!isVis(cores)) continue; i = (i + 1) % 3; $$('.cor', cores).forEach(c => $$('li', c).forEach((li, k) => li.classList.toggle('on', k === i))); } })();
+
+/* ---------- ato 4 · paleta ---------- */
+const FAM = [['Menta', '#0AF2B0'], ['Esmeralda', '#0AB386'], ['Floresta', '#0B6B52'], ['Roxo', '#8D08F4'], ['Vermelho', '#E5383B'], ['Magenta', '#D81B7A'], ['Laranja', '#FF7B1C'], ['Amarelo', '#FFC629'], ['Creme', '#F2E8D5'], ['Cinza', '#6E7179']];
+const mixc = (h, t, k) => { const a = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), b = [1, 3, 5].map(i => parseInt(t.slice(i, i + 2), 16)); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+$('#pal').innerHTML = FAM.map(([n, h], f) => {
+  const tones = [[h, 'base'], [mixc(h, '#000000', .4)], [mixc(h, '#000000', .2)], [mixc(h, '#ffffff', .35)], [mixc(h, '#ffffff', .65)]];
+  return `<div class="fam" role="img" aria-label="${n}">${tones.map(([c, cls], k) => `<i class="${cls || ''}" style="background:${c};transition-delay:${f * 50 + k * 40}ms" title="${c.toUpperCase()}"></i>`).join('')}<span>${n}</span></div>`;
+}).join('');
+
+/* fotografia: usar × evitar */
+const fx = watch($('#fx')), fxB = $$('#fx .seg button'), fxl = $('#fxl'); let fxUser = false;
+const setFx = m => { fx.dataset.m = m; fxB.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); fxl.textContent = m === 'usar' ? 'Estilos de fotografia a utilizar' : 'O mesmo banco de imagem, do jeito a evitar'; $$('figcaption span', fx).forEach(s => s.textContent = m === 'usar' ? s.dataset.u : s.dataset.e); };
+fxB.forEach(b => b.addEventListener('click', () => { fxUser = true; setFx(b.dataset.m); }));
+(async function fxLoop() { let m = 'usar'; for (;;) { await wait(3000); if (fxUser || RM || !isVis(fx)) continue; m = m === 'usar' ? 'evitar' : 'usar'; setFx(m); } })();
+
+/* tratamento: antes × depois */
+$$('.cmp').forEach((c, n) => {
+  watch(c); const r = $('input', c); let user = false;
+  const setP = v => c.style.setProperty('--p', v + '%');
+  r.addEventListener('input', () => { user = true; setP(r.value); });
+  (async function sweep() { let t = n * 1.4; for (;;) { await wait(40); if (user || RM || !isVis(c)) continue; t += .02; const v = 50 + Math.sin(t) * 36; setP(v.toFixed(1)); r.value = v; } })();
+});
+
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

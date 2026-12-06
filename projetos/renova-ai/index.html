@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Renova Aí · Tati Ferreira</title>
+<meta name="description" content="Case Renova Aí: identidade visual do treinamento da Melver Educação com a XP Investimentos, do Método A.R.T.E. ao logotipo, ao key visual e às peças.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Titillium+Web:wght@400;700&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a marca entra em cena como marca.
+   IDEA: o foco. Os quatro cantos amarelos funcionam como o visor de uma câmera que procura, erra e trava no "Aí".
+   PICTURE: a abertura É o logotipo em motion: a palavra fora de foco, os cantos vindo das bordas da tela, a imagem ficando nítida.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, névoa) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   LAYOUT: preto, branco, amarelo e linhas finas do Renova Aí só dentro da identidade (abertura, demos e peças). */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --ra-preto:#000;--ra-amarelo:#FCC32F;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ra:'Titillium Web',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.7,.5,1);
+  --finas:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 1px,transparent 1px 13px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,#abertura button:focus-visible{outline-color:var(--ra-amarelo)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+.tbd{display:inline-block;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- logotipo vetorial ---------- */
+svg.logo{display:block;width:100%;height:auto;overflow:visible}
+svg.logo .lt{transform-box:fill-box;transform-origin:50% 100%}
+svg.logo .bkg path{fill:none;stroke:var(--ra-amarelo);stroke-width:6.5}
+
+/* ---------- 01 · abertura: o logotipo procurando o foco ---------- */
+#abertura{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:#000}
+#abertura .finas{position:absolute;inset:0;background:var(--finas);opacity:0;transition:opacity 2s ease .3s;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,transparent 20%,#000 100%);mask-image:radial-gradient(70% 70% at 50% 50%,transparent 20%,#000 100%)}
+#abertura.go .finas{opacity:1}
+.hlogo{position:absolute;left:50%;top:47%;width:min(80vw,1040px);translate:-50% -50%;transform:scale(var(--ls,1));opacity:var(--lo,1);filter:blur(var(--bl,0px));will-change:filter,transform}
+#abertura .lt{opacity:0;transform:translateY(16%)}
+#abertura.go .lt{opacity:1;transform:none;transition:opacity .5s ease calc(var(--i)*70ms),transform .9s var(--ease) calc(var(--i)*70ms)}
+#abertura .ac{opacity:0;transform:translateY(-140%) rotate(-24deg)}
+#abertura.ac-on .ac{opacity:1;transform:none;transition:transform .6s var(--pop),opacity .15s}
+#abertura .sub{clip-path:inset(0 100% 0 0)}
+#abertura.sub-on .sub{clip-path:inset(0 0 0 0);transition:clip-path 1s var(--ease)}
+.bk{position:absolute;left:0;top:0;border:0 solid var(--ra-amarelo);pointer-events:none;will-change:transform;z-index:2}
+.bk.tl{border-top-width:var(--sw);border-left-width:var(--sw)}.bk.tr{border-top-width:var(--sw);border-right-width:var(--sw)}
+.bk.bl{border-bottom-width:var(--sw);border-left-width:var(--sw)}.bk.br{border-bottom-width:var(--sw);border-right-width:var(--sw)}
+.hbar{position:absolute;left:0;right:0;bottom:56px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,20px) 32px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.pill i{width:18px;height:18px;flex:none;background:linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 0 0/6px 2px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 0 0/2px 6px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 100% 100%/6px 2px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 100% 100%/2px 6px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 100% 0/6px 2px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 100% 0/2px 6px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 0 100%/6px 2px no-repeat,linear-gradient(var(--ra-amarelo),var(--ra-amarelo)) 0 100%/2px 6px no-repeat}
+.hbar .gofade{opacity:0;transform:translateY(14px);transition:opacity .8s ease 2.6s,transform .8s var(--ease) 2.6s}
+#abertura.go .hbar .gofade{opacity:1;transform:none}
+.scrollhint{font:500 12px var(--mono);color:rgba(255,255,255,.7)}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#000;font-size:13px;font-weight:500;transition:background .2s}
+.replay:hover{background:var(--ra-amarelo)}
+@media(max-width:640px){.scrollhint{display:none}.hlogo{width:86vw}}
+
+/* ---------- ficha + números ---------- */
+#ficha{background:var(--tinta);color:#fff;padding-top:120px}
+.intro{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:1040px;color:#fff;text-wrap:pretty}
+.intro b{color:var(--ra-amarelo);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 80px;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.08);color:var(--claro2)}
+.ficha{display:grid;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:80px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--ra-amarelo)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+
+/* ---------- contexto + método ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:#000;color:#fff;background-image:var(--finas)}.ccard.hl .n{color:var(--ra-amarelo)}.ccard.hl p{color:rgba(255,255,255,.88)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px;width:120px}
+#metodo{background:#fff}
+#metodo .ccard{background:var(--nevoa);box-shadow:none;min-height:340px}
+#metodo .ccard.hl{background:#000;background-image:var(--finas)}
+.ltr{position:relative;display:grid;place-items:center;width:96px;height:96px;margin-top:20px;font:800 64px/1 var(--sans);letter-spacing:-.06em;color:var(--tinta)}
+.ltr::before{content:"";position:absolute;inset:0;--c:var(--ra-amarelo);
+  background:linear-gradient(var(--c),var(--c)) 0 0/22px 4px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/4px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/22px 4px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/4px 22px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/22px 4px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/4px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/22px 4px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/4px 22px no-repeat;
+  transform:scale(1.35);opacity:0;transition:transform .9s var(--pop),opacity .4s}
+.stg.in .ltr::before{transform:none;opacity:1;transition-delay:.4s}
+.ccard:hover .ltr::before{transform:scale(.9)}
+.ccard.hl .ltr{color:#fff}
+#metodo .ccard .q{margin:22px 0 10px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--tinta)}
+#metodo .ccard.hl .q{color:#fff}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+.ccard.hl .ph{color:var(--ra-amarelo)}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:40px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+
+/* ---------- processo ---------- */
+#processo{background:var(--nevoa)}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 170px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3{transform:translateX(12px);color:var(--royal)}
+.drow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.15;grid-column:2}
+.drow .e{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:900px){.drow .q,.drow .e,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- como trabalhei: matriz ---------- */
+#equipe{background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mx{margin-top:56px;border-radius:24px;background:var(--nevoa);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mx .seg{background:#fff}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:640px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx th small{display:block;font:500 11px var(--mono);color:var(--texto3);font-weight:400}
+.mx td{padding:14px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s;font-size:13px;color:var(--texto3)}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--tinta)}
+.mx tr:last-child td{border-bottom:0}
+.mx td span.c{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.35,.3,1)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.05);color:var(--tinta)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine td:not(.me):not(:first-child),.mx.mine th:not(.me):not(:first-child){opacity:.2}
+.mx tr.scan td{background:rgba(149,209,246,.2)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+
+/* ---------- divisores de ato: linhas finas + o visor ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.4vw,132px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+svg.trail{position:absolute;right:-4%;top:-10%;width:60%;height:120%;pointer-events:none}
+svg.trail path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.aicon{position:absolute;right:10%;top:50%;width:clamp(100px,14vw,200px);aspect-ratio:1;margin-top:calc(clamp(100px,14vw,200px)/-2);pointer-events:none}
+.aicon svg{width:100%;height:100%;overflow:visible}
+.aicon .fr{transform-origin:50% 50%;animation:hunt 4.2s var(--ease2) infinite}
+.aicon .pt{transform-origin:50% 50%;animation:dotp 4.2s ease infinite}
+@keyframes hunt{0%{transform:scale(1.5);opacity:0}18%{opacity:1}40%{transform:scale(.86)}55%{transform:scale(1.06)}68%,88%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes dotp{0%,60%{transform:scale(0)}70%,88%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+@media(max-width:899px){.aicon{right:6%;top:auto;bottom:40px;margin-top:0;width:84px}}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.shint{margin:12px 0 0;font-size:14px;color:var(--texto3)}
+.note{margin:16px 0 0;font-size:13px;color:var(--texto3)}
+.bul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--linha)}
+.bul li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px;color:var(--texto2)}
+.bul b{font:500 12px var(--mono);color:var(--royal);padding-top:4px}
+
+/* ato 1 · ruído × foco */
+.noise{position:relative;aspect-ratio:16/12;border-radius:22px;background:#000;background-image:var(--finas);overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.6)}
+.nz{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;white-space:nowrap;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font:500 clamp(11px,1.15vw,14px) var(--sans);filter:blur(var(--b,2.4px));opacity:var(--o,.75);transition:filter .6s ease,opacity .6s ease,background .4s,color .4s;animation:drift 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.nz i{font-style:normal;color:var(--claro3);margin-right:6px;font-family:var(--mono);font-size:.85em}
+@keyframes drift{to{transform:translate(6px,-8px)}}
+.nz.sharp{--b:0px;--o:1}
+.nz.target{background:var(--ra-amarelo);color:#000;font:700 clamp(15px,1.7vw,22px) var(--ra);text-transform:uppercase;letter-spacing:.01em}
+.noise.found .nz:not(.target){--b:5px;--o:.25}
+.noise.found .nz.target{--b:0px;--o:1}
+.nframe{position:absolute;left:0;top:0;width:var(--w,120px);height:var(--h,50px);transform:translate(var(--fx,0),var(--fy,0));transition:transform .9s cubic-bezier(.65,0,.25,1),width .9s cubic-bezier(.65,0,.25,1),height .9s cubic-bezier(.65,0,.25,1);pointer-events:none;--c:var(--ra-amarelo);
+  background:linear-gradient(var(--c),var(--c)) 0 0/16px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/3px 16px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/16px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/3px 16px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/16px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/3px 16px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/16px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/3px 16px no-repeat}
+.ncap{position:absolute;left:16px;bottom:14px;font:500 12px var(--mono);color:rgba(255,255,255,.7)}
+
+/* ato 2 · a lente */
+.lens{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000;touch-action:pan-y;cursor:crosshair;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens .soft{filter:blur(7px) brightness(.55) saturate(.7);transform:scale(1.04)}
+.lens .sharp{clip-path:inset(var(--t) var(--r) var(--b) var(--l))}
+.lens .lf{position:absolute;left:var(--l);right:var(--r);top:var(--t);bottom:var(--b);pointer-events:none;--c:var(--ra-amarelo);
+  background:linear-gradient(var(--c),var(--c)) 0 0/clamp(22px,3vw,40px) 4px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/4px clamp(22px,3vw,40px) no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/clamp(22px,3vw,40px) 4px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/4px clamp(22px,3vw,40px) no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/clamp(22px,3vw,40px) 4px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/4px clamp(22px,3vw,40px) no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/clamp(22px,3vw,40px) 4px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/4px clamp(22px,3vw,40px) no-repeat}
+.lens .lf span{position:absolute;left:0;top:calc(100% + 8px);font:500 11px var(--mono);color:var(--ra-amarelo);white-space:nowrap}
+
+/* ato 3 · construção do logotipo */
+.build{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.bstage{position:relative;aspect-ratio:16/8;display:grid;place-items:center;padding:0 9%;background:#fff;transition:background .7s ease;overflow:hidden}
+.bstage::before{content:"";position:absolute;inset:0;background:var(--finas);opacity:0;transition:opacity .9s ease}
+.bstage svg.logo{position:relative}
+.bstage .lt,.bstage .ac{fill:#000;transition:fill .7s ease}
+.bstage .bkg{opacity:0;transform-box:view-box;transform-origin:959px 127px;transform:scale(1.9);transition:transform .9s var(--pop),opacity .3s}
+.bstage .sub{fill:#fff;clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease)}
+.build[data-s="1"] .bstage,.build[data-s="2"] .bstage,.build[data-s="3"] .bstage{background:#000}
+.build[data-s="1"] .lt,.build[data-s="1"] .ac,.build[data-s="2"] .lt,.build[data-s="2"] .ac,.build[data-s="3"] .lt,.build[data-s="3"] .ac{fill:#fff}
+.build[data-s="2"] .bkg,.build[data-s="3"] .bkg{opacity:1;transform:none}
+.build[data-s="3"] .sub{clip-path:inset(0 0 0 0)}
+.build[data-s="3"] .bstage::before{opacity:1}
+.bsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:var(--nevoa)}
+.bsteps button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:12px 12px 14px;border-radius:12px;min-height:44px;overflow:hidden;transition:background .3s}
+.bsteps button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.bsteps b{display:block;font:500 11px var(--mono);color:var(--texto3)}
+.bsteps span{display:block;margin-top:2px;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.bsteps button[aria-pressed="true"]{background:#fff;box-shadow:0 10px 24px -18px rgba(22,29,37,.5)}
+.bsteps button[aria-pressed="true"] b{color:var(--royal)}
+.bsteps button::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--royal);transform:scaleX(0);transform-origin:0 50%}
+.build.auto .bsteps button[aria-pressed="true"]::after{animation:fill 2.6s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+@media(max-width:560px){.bsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.els{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media(min-width:700px){.els{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.el{border-radius:18px;background:#fff;padding:14px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.el .sw{position:relative;height:84px;border-radius:12px;margin-bottom:12px;display:grid;place-items:center;overflow:hidden}
+.el b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.el span{display:block;font-size:13.5px;color:var(--texto3);line-height:1.4;margin-top:2px}
+.el code{display:block;margin-top:6px;font:500 11.5px var(--mono);color:var(--royal)}
+.sw.cn{background:#000}.sw.cn i{width:44px;height:44px;--c:var(--ra-amarelo);background:linear-gradient(var(--c),var(--c)) 0 0/12px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/3px 12px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/12px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/3px 12px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/12px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/3px 12px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/12px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/3px 12px no-repeat;animation:hunt 4.2s var(--ease2) infinite}
+.sw.fn{background:var(--ra-amarelo);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 1px,transparent 1px 9px)}
+.sw.pb{background:linear-gradient(90deg,#000 50%,#fff 50%);box-shadow:inset 0 0 0 1px var(--linha)}
+.sw.am{background:var(--ra-amarelo)}
+
+/* ato 4 · key visual */
+.kvf{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transform:perspective(1100px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .5s var(--ease2)}
+.kvf img{width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px));transition:transform .5s var(--ease2)}
+
+/* criativos */
+.chips{margin-top:8px}
+.pecas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:28px}
+.peca{margin:0;animation:pin .6s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.peca button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;border-radius:18px}
+.peca button:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.peca .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--bg,#e7e8ea);box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.peca img{width:100%;height:100%;object-fit:var(--fit,cover);object-position:var(--op,50% 50%);transition:transform .8s var(--ease2)}
+.peca button:hover img{transform:scale(1.04)}
+.peca figcaption{margin-top:12px;font-size:14px;color:var(--texto3);line-height:1.45}
+.peca figcaption b{color:var(--tinta);font-weight:600;margin-right:6px}
+.peca[hidden]{display:none}
+dialog.lb{border:0;padding:0;background:transparent;color:#fff;width:min(1240px,94vw);max-width:none;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(14,19,25,.9);backdrop-filter:blur(6px)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.lb img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px;object-fit:contain}
+.lb figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--claro2)}
+.lb figcaption b{color:#fff;font-weight:600;margin-right:6px}
+.lbnav{display:flex;gap:8px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:grid;place-items:center;transition:background .2s,color .2s}
+.rbtn:hover{background:#fff;color:var(--tinta)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.dtable{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:last-child{font-weight:600}
+#fim{background:#000;color:#fff;overflow:hidden;padding-bottom:48px}
+#fim::before{content:"";position:absolute;inset:0;background:var(--finas);pointer-events:none}
+.endmark{position:relative;display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.ltf{margin:0;width:clamp(260px,46vw,660px)}
+.ltf .lt,.ltf .ac,.ltf .sub{fill:#fff}
+.ltf .bkg{transform-box:view-box;transform-origin:959px 127px;transform:scale(1.6);opacity:0;transition:transform 1s var(--pop) .3s,opacity .3s .3s}
+.ltf.in .bkg{transform:none;opacity:1}
+.endmark .close{color:#fff;margin-top:48px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s,color .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{position:relative;margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .fnote{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#equipe">como trabalhei.<span>04</span></a></li>
+      <li><a href="#ato1">alma.<span>05</span></a></li>
+      <li><a href="#ato3">foco e logotipo.<span>06</span></a></li>
+      <li><a href="#ato4">expressão.<span>07</span></a></li>
+    </ul>
+    <p>case · Renova Aí · identidade visual</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA: motion do logotipo ====================== -->
+<section id="abertura" aria-labelledby="t-hero">
+  <div class="finas" aria-hidden="true"></div>
+  <h1 id="t-hero" class="hlogo" aria-label="Renova Aí, XP e Melver"><span data-logo="hero"></span></h1>
+  <i class="bk tl" aria-hidden="true"></i><i class="bk tr" aria-hidden="true"></i><i class="bk bl" aria-hidden="true"></i><i class="bk br" aria-hidden="true"></i>
+  <div class="hbar">
+    <span class="pill gofade"><i aria-hidden="true"></i>case · identidade visual · campanha de curso</span>
+    <span class="scrollhint gofade" aria-hidden="true">role para sair de foco ↓</span>
+    <button class="replay gofade" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>rever o motion</button>
+  </div>
+</section>
+
+<section id="ficha" class="sec round on-dark" aria-label="Sobre o case e ficha técnica">
+  <div class="wrap">
+    <p class="lbl">Uma marca que coloca em foco.</p>
+    <p class="intro fade">O Renova Aí é o treinamento da Melver Educação com a XP Investimentos para assessores e assessoras de investimento que querem renovar a carreira. Partindo do Método A.R.T.E., transformei a ideia de foco em identidade: um enquadramento de câmera em volta do "Aí", linhas finas de precisão e um key visual que coloca a pessoa no centro. <b>Fiz a direção de arte e o conceito, do logotipo às peças da campanha.</b></p>
+    <ul class="tags stg" aria-label="Tags">
+      <li>Identidade visual</li><li>Campanha de curso</li><li>Conceito</li><li>Direção de arte</li><li>Key visual</li><li>Criativos</li><li>Método A.R.T.E.</li>
+    </ul>
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Melver Educação · XP Investimentos</dd></div>
+      <div><dt>meu papel.</dt><dd>Direção de arte e conceito</dd></div>
+      <div><dt>equipe.</dt><dd>Filipe Rocha (designer) · Frederico (aprovação final)</dd></div>
+      <div><dt>entregas.</dt><dd>Identidade visual, key visual, criativos para redes, stories, mídia exterior e assinatura de e-mail</dd></div>
+      <div><dt>agência.</dt><dd><span class="tbd">a confirmar</span></dd></div>
+      <div><dt>ano.</dt><dd>Dezembro de 2023</dd></div>
+    </dl>
+    <ul class="nums" aria-label="A identidade em números">
+      <li><b data-count="1">1</b><span>conceito: o foco</span></li>
+      <li><b data-count="2">2</b><span>marcas assinando juntas: Melver e XP</span></li>
+      <li><b data-count="3">3</b><span>cores: preto, branco e amarelo</span></li>
+      <li><b data-count="4">4</b><span>frentes de peças: feed, stories, mídia exterior e e-mail</span></li>
+      <li><b data-count="2">2</b><span>versões de assinatura: fundo escuro e fundo claro</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big" style="color:var(--tinta)"><span class="ln"><span>Uma carreira pede</span></span><span class="ln"><span><em>um novo foco</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · o curso</span><h3>Melver × XP</h3><p>A Melver é uma plataforma de estudos do mercado financeiro. Com a XP, criou o Renova Aí, um treinamento completo para assessores e assessoras de investimento que precisam renovar a carreira.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="16" width="40" height="40" rx="8" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="76" y="16" width="40" height="40" rx="8" fill="#161D25"/><path d="M52 36h16" stroke="#161D25" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Séria e com energia</h3><p>Criar uma identidade séria o bastante para o mercado financeiro, mas com energia para convencer um profissional ocupado a parar e se inscrever.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="14" width="52" height="44" rx="4" fill="#161D25"/><rect x="64" y="14" width="52" height="44" rx="4" fill="#FCC32F"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Fazer do foco o conceito</h3><p>Como a lente de uma câmera, a marca enquadra a pessoa e deixa o resto em segundo plano.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M30 18V6h14M90 18V6H76M30 52v12h14M90 52v12H76" fill="none" stroke="#FCC32F" stroke-width="3"/><circle cx="60" cy="35" r="6" fill="#fff"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Do feed ao ponto de ônibus</h3><p>Uma identidade com logotipo, key visual e um sistema de peças que vai do feed ao ponto de ônibus.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="8" width="34" height="34" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="44" y="8" width="22" height="40" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="74" y="8" width="42" height="56" rx="3" fill="#FCC32F"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a identidade seguiu o Método A.R.T.E.: quatro etapas que partem da essência do curso e terminam na expressão visual. A forma veio depois da estratégia, nunca antes.</p>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-1.5deg"><span class="n">alma · imersão</span><b class="ltr">A</b><p class="q">Para quem é o curso?</p><p>Entender o curso e quem ele quer alcançar: profissionais do mercado financeiro em busca de uma virada na carreira.</p><span class="ph">curso · público · promessa</span></article>
+      <article class="ccard" style="--rot:1deg"><span class="n">razão · estratégia</span><b class="ltr">R</b><p class="q">Qual é a força que move o programa?</p><p>Encontrar a força que move o programa, o foco, e transformá-la no conceito da identidade.</p><span class="ph">conceito · mensagem</span></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">transformação · direção</span><b class="ltr">T</b><p class="q">Como o foco vira forma?</p><p>Traduzir o foco em forma: cantos de enquadramento, linhas finas de precisão e um amarelo que chama atenção sobre o preto.</p><span class="ph">enquadramento · linhas · contraste</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">expressão · sistema</span><b class="ltr">E</b><p class="q">A identidade funciona em todo lugar?</p><p>O sistema completo: logotipo, key visual e os criativos da campanha em todos os formatos.</p><span class="ph">logotipo · key visual · peças</span></article>
+    </div>
+    <p class="checkp fade"><b>checkpoint</b> Cada etapa passou pela aprovação de Frederico antes de seguir. A seguinte só começava com a anterior aprovada. <span class="tbd">validação com Melver e XP? a confirmar</span></p>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="sec round light" aria-labelledby="t-pro">
+  <div class="wrap">
+    <p class="lbl">processo.</p>
+    <h2 id="t-pro" class="h2"><span class="ln"><span>Do conceito</span></span><span class="ln"><span><em>ao feed.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Cada etapa partiu de uma pergunta central, e cada resposta virou parte da campanha.</p>
+    <ol class="dlist stg">
+      <li class="drow"><span class="k">01</span><h3>Imersão</h3><p class="q">Para quem é o curso e o que ele promete?</p><p class="e">Leitura do curso, do público e das duas marcas</p><span class="selo">A · alma</span></li>
+      <li class="drow"><span class="k">02</span><h3>Conceito</h3><p class="q">Qual é a força que move o programa?</p><p class="e">O foco como conceito e o texto que o explica</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">03</span><h3>Logotipo</h3><p class="q">Como o foco vira marca?</p><p class="e">Logotipo com cantos de enquadramento e linhas finas</p><span class="selo">T · transformação</span></li>
+      <li class="drow"><span class="k">04</span><h3>Key visual</h3><p class="q">Como a pessoa entra em cena?</p><p class="e">Key visual "Foco em você"</p><span class="selo">E · expressão</span></li>
+      <li class="drow"><span class="k">05</span><h3>Campanha</h3><p class="q">A identidade funciona em todo lugar?</p><p class="e">Feed, stories, mídia exterior e assinatura de e-mail</p><span class="selo">E · expressão</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="equipe" class="sec round white" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-eq" class="h2"><span class="ln"><span>Eu dirigi,</span></span><span class="ln"><span><em>a equipe deu forma.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Liderei a direção de arte e o conceito da identidade. Filipe Rocha atuou no design, e Frederico fez a aprovação final. A matriz mostra quem fez o quê, etapa por etapa.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="mine" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none;--c:var(--royal)"></i>Tati Ferreira</span><span><i class="dot f" style="transform:none"></i>autoria</span><span><i class="dot h" style="transform:none"></i>direção e aprovação</span></div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira<small>direção e conceito</small></th><th scope="col">Filipe Rocha<small>designer</small></th><th scope="col">Frederico<small>aprovação final</small></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-c="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true" data-icon></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma · quem o curso quer alcançar</span>
+    <h2 id="t-a1" class="big"><span class="ln"><span>Antes da marca,</span></span><span class="ln"><span><em>a pessoa</em></span></span></h2>
+    <p class="quote fade">"Quem procura renovar a carreira precisa, antes de tudo, de clareza."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Alma">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">o público.</p>
+        <h3 class="h3">Um público <em>sem tempo a perder</em></h3>
+        <p class="lead">O Renova Aí fala com assessores e assessoras de investimento que querem dar um passo adiante. São pessoas ocupadas, acostumadas com o mercado financeiro e com muita informação disputando a atenção delas. A identidade precisava parecer séria e confiável, à altura da XP, e ao mesmo tempo ser direta o bastante para chamar a atenção no meio de tudo isso.</p>
+        <ul class="bul">
+          <li><b>curso</b>O treinamento mais completo para assessores e assessoras de investimento.</li>
+          <li><b>público</b>Profissionais que precisam de uma renovação na carreira.</li>
+          <li><b>marcas</b>Melver Educação e XP Investimentos, assinando juntas.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="noise" id="noise" role="img" aria-label="Uma tela cheia de notificações fora de foco; um enquadramento amarelo procura entre elas e trava no Renova Aí">
+          <span class="nz" style="--x:22%;--y:14%;--d:-1s"><i>09:02</i>17 e-mails não lidos</span>
+          <span class="nz" style="--x:70%;--y:11%;--d:-3s"><i>mercado</i>Ibovespa +0,8%</span>
+          <span class="nz" style="--x:48%;--y:27%;--d:-2s">reunião com cliente às 14h</span>
+          <span class="nz" style="--x:16%;--y:38%;--d:-4s"><i>alerta</i>Copom hoje</span>
+          <span class="nz" style="--x:80%;--y:36%;--d:-5s">meta do trimestre</span>
+          <span class="nz target" style="--x:50%;--y:52%;--d:-1.5s">Renova Aí</span>
+          <span class="nz" style="--x:20%;--y:64%;--d:-2.5s">carteira recomendada</span>
+          <span class="nz" style="--x:78%;--y:62%;--d:-3.5s"><i>grupo</i>23 mensagens</span>
+          <span class="nz" style="--x:40%;--y:78%;--d:-6s">relatório do cliente</span>
+          <span class="nz" style="--x:76%;--y:84%;--d:-.5s"><i>agenda</i>call com o time</span>
+          <span class="nz" style="--x:14%;--y:88%;--d:-4.5s">webinar amanhã</span>
+          <i class="nframe" id="nframe" aria-hidden="true"></i>
+          <span class="ncap" id="ncap" aria-hidden="true">procurando o foco…</span>
+        </div>
+        <p class="shint">Muita informação disputando a atenção. A identidade precisava ser o ponto onde o olhar para.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-c="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true" data-icon></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão e transformação · do foco ao logotipo</span>
+    <h2 id="t-a3" class="big"><span class="ln"><span>O foco</span></span><span class="ln"><span><em>vira forma</em></span></span></h2>
+    <p class="quote fade">"O 'Aí' é o ponto de foco da marca."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Razão e transformação">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">conceito.</p>
+        <h3 class="h3">Uma lente <em>nítida e direcionada</em></h3>
+        <p class="lead">Defini o foco como o conceito da identidade. Renovar a carreira é escolher para onde olhar, e a marca funciona como uma lente que enquadra o que importa. As linhas finas representam a precisão: cada traço carrega a energia de cada passo na jornada de transformação profissional. O resultado é uma intensidade sutil, mas poderosa.</p>
+      </div>
+      <div>
+        <div class="lens fade" id="lens">
+          <img class="soft" src="img/kv.webp" alt="" width="1920" height="1080" aria-hidden="true">
+          <img class="sharp" src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite sob a luz de uma luminária, dentro dos cantos de foco amarelos" width="1920" height="1080">
+          <div class="lf" aria-hidden="true"><span>foco</span></div>
+        </div>
+        <p class="shint">Mova o cursor (ou o dedo) sobre a imagem: só o que está dentro do quadro fica nítido.</p>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">logotipo.</p>
+        <h3 class="h3">Quatro cantos, <em>um ponto de foco</em></h3>
+        <p class="lead">O logotipo parte de uma tipografia condensada e firme. Sobre o "Aí", quatro cantos amarelos fazem o enquadramento de uma câmera ajustando o foco: é ali que o olhar para. Abaixo, "XP | Melver" assina a parceria em peso leve. A paleta é curta de propósito: preto e branco para a seriedade do mercado financeiro, e amarelo para a energia e o destaque.</p>
+      </div>
+      <div class="build fade auto" id="build" data-s="0">
+        <div class="bstage" role="img" aria-label="Construção do logotipo Renova Aí" id="bstage"><span data-logo="build"></span></div>
+        <div class="bsteps" role="group" aria-label="Etapas da construção">
+          <button type="button" aria-pressed="true"><b>01</b><span>o texto puro</span></button>
+          <button type="button" aria-pressed="false"><b>02</b><span>preto e branco</span></button>
+          <button type="button" aria-pressed="false"><b>03</b><span>os cantos de foco</span></button>
+          <button type="button" aria-pressed="false"><b>04</b><span>assinatura e linhas</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="els stg">
+      <article class="el"><div class="sw cn"><i></i></div><b>Cantos de enquadramento</b><span>O símbolo do foco, repetido em todas as peças</span></article>
+      <article class="el"><div class="sw fn"></div><b>Linhas finas</b><span>Precisão, em fundos e texturas</span></article>
+      <article class="el"><div class="sw pb"></div><b>Preto e branco</b><span>Seriedade e clareza</span><code>#000000 · #FFFFFF</code></article>
+      <article class="el"><div class="sw am"></div><b>Amarelo</b><span>Energia e destaque</span><code>#FCC32F</code></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-c="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true" data-icon></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · expressão · a campanha</span>
+    <h2 id="t-a4" class="big"><span class="ln"><span>Foco</span></span><span class="ln"><span><em>em você</em></span></span></h2>
+    <p class="quote fade">"Em cada peça, a pessoa está dentro do quadro."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Expressão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">key visual.</p>
+        <h3 class="h3">Foco <em>em você</em></h3>
+        <p class="lead">O key visual leva o conceito para a cena: uma pessoa estudando à noite, com os cantos de foco em volta dela e a frase "Foco em você" em primeiro plano. O enquadramento deixa claro que o curso é sobre quem está do outro lado.</p>
+      </div>
+      <div class="kvf fade" id="kvf">
+        <img src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite com os cantos de foco amarelos em volta dele e a frase em primeiro plano" width="1920" height="1080" loading="lazy">
+      </div>
+    </div>
+
+    <div class="blk" style="display:block">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap" class="fade">
+        <div><p class="kicker">criativos.</p><h3 class="h3" style="margin:0">Um sistema, <em>muitos formatos</em></h3></div>
+        <div class="seg chips" role="group" aria-label="Filtrar peças" id="chips">
+          <button type="button" data-f="all" aria-pressed="true">todas</button><button type="button" data-f="feed" aria-pressed="false">feed</button><button type="button" data-f="sto" aria-pressed="false">stories</button><button type="button" data-f="ext" aria-pressed="false">mídia exterior</button><button type="button" data-f="mail" aria-pressed="false">e-mail</button>
+        </div>
+      </div>
+      <p class="lead fade" style="margin-top:24px">Dirigi o desdobramento da identidade em todas as peças, sempre com a mesma regra: a pessoa no centro, dentro dos cantos de foco.</p>
+      <div class="pecas" id="pecas"></div>
+    </div>
+  </div>
+</section>
+
+<dialog class="lb" id="lb" aria-label="Peça ampliada">
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span>
+      <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2"><span class="ln"><span>Um curso com cara própria,</span></span><span class="ln"><span><em>reconhecível de longe.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Um curso com cara própria</h3><p>O Renova Aí ganhou uma identidade que se reconhece de longe, mesmo assinando com a XP.</p></article>
+      <article style="--rot:1deg"><h3>Um conceito que se explica</h3><p>O foco aparece no nome, no logotipo e em cada peça.</p></article>
+      <article style="--rot:-1deg"><h3>Um sistema fácil de aplicar</h3><p>Os cantos de enquadramento funcionam em qualquer foto e em qualquer formato.</p></article>
+      <article style="--rot:1.5deg"><h3>Uma campanha completa</h3><p>Do feed ao ponto de ônibus, passando pela assinatura de e-mail.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez o foco guiar cada escolha visual.</p></li>
+      <li><span>02</span><b>Um bom recurso gráfico carrega a marca.</b><p>Quatro cantos bastaram para dar unidade a todas as peças.</p></li>
+      <li><span>03</span><b>Dirigir é dar clareza.</b><p>Com o conceito bem definido, o design ganhou velocidade e coerência.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="dtable fade">
+      <thead><tr><th>Função</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Direção de arte e conceito</td><td>Tatiane Ferreira</td></tr>
+        <tr><td>Design</td><td>Filipe Rocha</td></tr>
+        <tr><td>Aprovação final</td><td>Frederico</td></tr>
+        <tr><td>Clientes</td><td>Melver Educação · XP Investimentos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap" style="position:relative">
+    <div class="endmark">
+      <div>
+        <h2 id="t-fim" class="ltf fade" aria-label="Renova Aí"><span data-logo="end"></span></h2>
+        <p class="close fade">Renovar uma carreira começa por saber para onde olhar.</p>
+      </div>
+      <div class="cta fade">
+        <a class="p" href="/projetos/queima-diaria-cobranding/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+
+/* ---------- logotipo vetorial (traçado da arte final) ---------- */
+const LG = {"R":"M4.2 51.2 4.2 200.2 33.8 200.0 34.0 151.0 34.8 150.2 62.8 150.2 63.8 151.0 67.0 160.0 67.2 161.8 68.8 165.0 69.0 166.8 70.0 168.5 70.0 169.8 71.0 171.5 72.0 175.5 75.0 183.0 76.2 187.8 77.8 191.0 78.0 192.8 79.0 194.5 79.0 195.8 80.0 197.5 80.0 198.5 81.2 200.2 113.0 200.2 113.2 199.0 111.5 194.0 108.8 187.8 106.8 181.2 105.8 179.8 105.5 178.0 103.8 174.2 103.8 173.2 102.8 171.5 101.5 167.2 100.8 166.2 98.8 159.8 97.8 158.2 95.8 151.8 94.8 150.2 94.8 149.2 92.8 144.8 92.8 143.2 99.0 138.5 102.8 134.8 107.8 128.0 107.8 127.2 108.8 126.2 108.8 125.5 110.8 122.0 110.8 121.0 112.5 116.8 113.0 113.0 113.8 111.0 114.5 97.8 113.5 87.5 110.8 77.5 106.5 69.5 100.5 62.8 94.2 58.2 87.2 55.0 76.8 52.2 67.8 51.2ZM34.2 77.0 66.0 77.0 70.2 78.0 75.5 80.8 79.8 85.5 82.0 89.5 82.0 90.8 83.0 92.8 83.8 98.0 83.8 103.2 82.8 109.5 81.0 114.0 78.0 118.5 75.8 120.8 73.8 122.0 69.0 124.0 62.8 124.8 34.5 124.5 34.0 124.0Z","E":"M140.2 51.2 140.2 200.0 235.8 200.2 236.5 199.5 236.5 174.5 235.8 174.0 170.8 174.0 170.0 173.5 170.0 139.2 170.8 138.2 222.8 138.0 223.2 137.5 223.2 113.2 222.5 112.5 171.0 112.5 170.0 111.5 170.0 78.2 170.8 77.5 235.5 77.5 236.5 76.5 236.5 51.8 236.0 51.2Z","N":"M380.8 51.2 351.8 51.0 351.0 51.5 351.0 173.5 350.5 174.0 349.0 174.0 347.8 172.2 345.8 164.0 344.8 162.0 342.8 153.8 341.8 151.8 341.8 150.5 339.8 144.8 338.8 140.0 338.0 139.0 336.8 133.2 335.8 131.2 333.8 123.0 332.8 121.0 330.8 112.8 329.8 110.8 328.8 106.0 325.8 97.0 324.5 91.5 323.8 90.2 323.8 89.0 322.8 86.8 321.8 82.0 320.8 80.0 320.8 78.8 319.8 76.5 319.8 75.2 317.8 69.8 316.8 65.0 314.8 59.5 314.8 58.2 312.8 51.8 312.2 51.2 262.0 51.2 261.8 199.8 262.2 200.2 291.2 200.2 291.8 199.5 291.8 78.0 292.2 77.5 293.5 77.5 295.0 79.8 295.0 81.0 296.0 83.0 297.0 87.8 297.8 88.8 298.0 91.0 301.0 99.5 301.0 100.8 303.0 106.2 304.0 110.8 304.8 111.8 305.0 114.0 308.0 122.5 308.0 123.8 310.0 129.2 310.0 130.5 313.0 139.0 314.0 143.8 314.8 144.8 315.0 147.0 318.0 155.5 318.0 156.8 320.0 162.2 321.0 166.8 321.8 167.8 322.0 170.0 325.0 178.5 325.0 179.8 327.0 185.2 327.2 187.2 328.0 188.5 328.0 189.8 329.0 191.8 329.0 193.0 330.0 195.0 331.0 199.5 332.0 200.2 380.8 200.0Z","O":"M457.8 49.0 453.5 50.0 451.2 50.0 448.5 51.0 446.0 51.2 441.8 53.0 440.5 53.0 439.2 54.0 438.0 54.0 436.8 55.0 436.0 55.0 433.2 57.0 432.5 57.0 428.2 60.0 422.0 66.2 418.0 72.2 415.8 77.5 415.0 78.2 412.2 85.5 412.0 87.8 410.2 93.0 408.2 105.0 407.2 116.8 407.2 136.0 408.0 141.8 408.0 146.5 410.0 158.5 414.0 172.2 414.8 173.0 416.0 176.5 418.0 179.5 418.0 180.2 422.8 186.8 428.0 191.8 432.2 194.8 437.5 197.0 438.2 197.8 443.8 199.8 445.0 199.8 450.8 201.5 458.0 202.5 478.0 202.8 487.2 201.5 499.8 197.8 508.5 192.8 511.8 190.0 517.8 183.5 523.5 172.8 524.8 168.5 525.5 167.5 528.5 155.5 530.5 139.0 530.8 118.0 529.8 109.0 529.8 105.0 528.8 100.8 528.8 98.5 525.8 86.0 524.8 84.2 524.8 83.0 522.8 78.0 521.8 76.8 520.8 74.0 518.8 70.5 514.8 65.2 509.5 60.0 506.8 58.0 497.8 53.2 487.8 50.2 482.8 49.8 482.0 49.2 474.8 48.8ZM464.2 74.8 474.0 74.8 479.0 75.8 484.5 78.0 488.8 81.0 492.8 86.0 494.0 88.2 494.0 89.2 495.0 90.5 495.0 91.5 496.0 93.2 496.0 94.5 497.0 96.8 499.0 107.2 500.0 124.8 499.8 136.2 498.8 147.2 497.0 156.2 496.2 157.5 496.0 159.2 492.0 167.5 487.5 172.0 481.8 175.0 473.8 176.8 464.5 176.8 458.5 175.8 455.2 174.8 450.2 172.0 445.8 167.5 442.8 162.0 442.8 161.0 441.8 159.2 441.8 158.0 440.8 155.8 438.8 144.5 438.0 132.2 438.0 121.5 438.8 109.0 440.8 97.2 443.0 90.2 446.0 84.8 450.5 80.0 456.0 76.8Z","V":"M670.8 190.2 668.8 199.2 669.2 200.2 670.8 200.2ZM542.2 51.2 544.2 61.2 545.0 62.8 545.0 64.5 546.0 67.0 547.2 74.2 549.0 80.0 550.0 86.0 553.0 97.2 554.2 104.2 555.0 105.8 555.0 107.5 556.0 110.0 556.0 111.8 556.8 113.5 557.2 117.2 558.0 118.8 558.0 120.5 559.0 123.0 559.0 124.8 560.0 127.5 560.0 129.0 562.0 136.0 563.0 142.0 563.8 143.5 567.2 160.2 568.0 161.8 568.0 163.5 570.0 170.5 570.2 173.2 571.0 174.8 573.0 185.0 576.8 199.8 577.2 200.2 632.5 200.0 634.8 191.2 634.8 189.8 635.8 187.0 635.8 185.5 636.8 182.8 636.8 181.2 637.5 179.5 637.8 176.8 638.5 175.2 640.8 164.0 641.5 162.2 641.8 159.5 642.8 157.0 642.8 155.2 643.8 152.8 643.8 151.0 644.8 148.2 645.8 142.5 646.8 139.8 646.8 138.0 647.5 136.5 647.8 133.8 648.5 132.2 650.8 120.8 651.5 119.2 652.0 115.5 652.8 114.0 652.8 112.2 656.8 96.8 656.8 95.0 659.8 83.8 660.8 77.8 661.5 76.2 662.8 69.2 665.8 58.0 665.8 56.2 666.8 53.8 666.8 51.2 636.0 51.2 635.2 52.2 633.8 60.8 632.2 66.0 632.0 69.0 631.0 72.0 631.0 73.8 630.2 75.5 630.0 78.5 628.2 85.0 628.0 88.0 627.0 91.0 627.0 92.8 626.2 94.5 626.0 97.5 624.2 104.0 624.0 107.0 623.0 110.0 623.0 111.8 622.2 113.5 622.0 116.5 620.2 123.0 620.0 126.0 619.0 129.0 619.0 130.8 618.2 132.5 618.0 135.5 616.2 142.0 616.0 145.0 615.0 147.8 615.0 149.8 614.2 151.5 612.0 164.0 611.0 166.8 611.0 168.8 609.5 174.0 600.0 174.0 599.0 172.2 598.5 168.2 596.8 161.8 596.8 160.0 595.0 153.2 594.5 149.2 593.8 147.5 593.5 144.5 592.8 142.8 592.8 141.0 591.0 134.2 590.5 130.2 589.8 128.5 589.5 125.5 588.0 120.2 587.8 117.2 585.8 109.5 584.8 103.0 584.0 101.2 582.8 93.5 581.8 90.8 581.5 87.5 580.8 85.8 580.8 84.0 580.0 82.2 579.8 79.2 577.8 71.8 577.8 69.8 576.8 66.8 576.8 65.0 576.0 63.2 575.8 60.2 573.8 51.5 573.0 51.0Z","A":"M702.2 51.2 699.2 63.0 697.8 71.2 697.0 73.0 697.0 74.8 695.0 82.0 694.0 88.0 693.0 90.8 692.0 97.0 690.2 103.0 690.0 106.0 689.2 107.5 688.8 111.2 688.0 113.0 688.0 114.8 686.0 122.0 685.8 124.8 684.0 130.8 683.0 137.0 681.2 143.0 681.0 146.0 680.2 147.5 679.8 151.2 679.0 153.0 679.0 154.8 677.0 162.0 676.8 164.8 675.0 170.8 675.0 172.5 672.2 183.0 672.0 186.0 671.2 187.5 670.8 191.2 670.0 193.0 670.0 194.8 668.8 199.2 669.0 200.0 698.2 200.2 698.8 199.8 699.8 196.0 700.0 193.0 700.8 191.2 704.0 175.0 705.2 173.2 756.5 173.2 758.0 177.0 758.0 178.8 760.0 186.0 760.0 188.0 760.8 189.8 762.2 198.2 763.2 200.2 792.5 200.2 792.5 197.5 791.8 196.0 791.8 194.2 788.8 182.8 788.8 181.0 786.8 173.8 786.8 172.0 786.0 170.2 785.5 166.5 784.8 165.0 783.5 157.5 782.8 156.0 782.8 154.2 779.8 142.8 779.8 141.0 777.8 133.8 777.8 132.0 777.0 130.2 776.5 126.5 775.8 125.0 774.5 117.5 773.8 116.0 773.8 114.2 770.8 102.8 770.8 101.0 768.8 93.8 768.8 92.0 768.0 90.2 767.5 86.5 766.8 85.0 766.8 83.2 765.8 80.2 765.5 77.5 764.8 76.0 764.8 74.2 763.8 71.5 762.8 65.5 761.8 62.8 761.8 61.0 759.8 53.8 759.8 52.0 759.0 51.2ZM726.0 76.0 735.0 75.8 736.0 76.2 736.8 78.2 737.2 82.2 739.0 88.8 739.0 90.5 741.0 98.0 741.0 99.8 741.8 101.5 742.0 104.5 744.0 112.0 744.0 113.8 744.8 115.5 745.0 118.5 747.0 126.0 747.0 127.8 747.8 129.5 748.0 132.5 749.0 135.2 749.0 137.2 750.0 140.0 750.2 143.2 751.0 144.8 750.8 147.0 711.0 147.0 710.5 146.5 711.0 142.5 712.8 136.0 712.8 134.2 714.8 126.8 715.0 123.8 715.8 122.0 716.0 119.0 717.5 113.8 717.8 110.8 718.8 108.0 718.8 106.2 720.5 99.8 720.8 96.8 721.8 94.0 722.0 91.0 722.5 90.2 723.8 82.8 724.8 79.8 724.8 78.0ZM666.8 51.2 665.0 51.2 665.0 60.5 666.0 55.2 666.8 53.8Z","A2":"M899.5 51.2 896.0 65.0 896.0 66.8 894.0 74.0 894.0 75.8 891.2 86.2 891.0 89.0 890.0 91.8 889.0 98.0 887.0 105.0 887.0 106.8 885.0 114.0 885.0 115.8 882.2 126.2 882.0 129.0 881.0 131.8 880.0 138.0 878.0 145.0 878.0 146.8 876.0 154.0 876.0 155.8 873.2 166.2 873.0 169.0 872.0 171.8 871.0 178.0 869.0 185.0 869.0 186.8 867.0 194.0 866.0 200.0 895.5 200.2 896.8 197.0 896.8 195.2 898.8 187.8 900.0 180.5 900.8 178.8 900.8 177.0 901.5 174.2 902.2 173.2 953.5 173.2 955.0 176.0 955.0 177.8 957.0 185.0 957.0 187.0 957.8 188.8 959.2 197.2 960.5 200.2 989.5 200.2 989.5 196.5 987.8 190.8 987.8 188.8 987.0 187.2 986.8 184.5 985.8 181.8 985.8 180.0 983.8 172.8 982.5 165.5 981.8 164.0 980.5 156.5 978.8 150.8 978.8 148.8 978.0 147.2 977.8 144.5 976.8 141.8 976.8 140.0 974.8 132.8 973.5 125.5 972.8 124.0 971.5 116.5 969.8 110.8 969.8 108.8 969.0 107.2 966.8 95.5 965.8 92.8 962.5 76.5 961.8 75.0 961.8 73.2 960.8 70.8 960.8 68.8 960.0 67.2 959.8 64.5 958.8 61.8 958.8 60.0 956.5 51.2ZM923.0 76.0 932.8 76.0 933.8 77.2 935.0 84.8 937.0 92.2 937.2 95.2 938.0 97.0 938.0 98.8 938.8 100.5 939.0 103.5 940.0 106.5 941.0 112.8 942.0 115.8 942.0 117.5 946.0 134.5 946.0 136.2 947.0 139.0 947.0 140.8 948.2 145.8 947.8 147.0 907.8 146.8 908.0 143.5 908.8 141.8 909.8 135.2 911.8 127.8 911.8 126.0 912.8 123.0 914.0 115.5 914.5 114.8 914.8 111.8 915.8 109.0 915.8 107.2 917.5 100.8 917.8 97.8 918.8 95.0 918.8 93.2 920.5 86.8 920.8 83.8 921.8 81.0 922.0 78.0Z","I":"M1040.2 68.0 1029.0 71.0 1026.8 72.0 1021.0 73.2 1019.8 74.0 1011.2 76.0 1010.8 77.0 1010.8 199.5 1011.2 200.2 1039.8 200.2 1040.5 199.8 1040.8 68.5Z","ac":"M1043.2 33.2 1042.5 32.8 1002.2 49.0 1002.2 51.0 1004.0 55.0 1006.2 62.5 1007.2 63.0 1009.0 62.8 1014.5 60.8 1019.8 59.8 1021.8 58.8 1024.0 58.5 1036.0 54.8 1038.2 54.5 1039.5 53.8 1044.5 52.8 1046.5 51.8 1048.8 51.5 1049.2 50.2 1047.8 46.8 1046.8 42.8 1045.8 41.2 1045.8 40.0 1044.8 38.2 1044.8 37.0Z","sub":"M320.5 229.8 320.0 230.2 320.0 265.5 322.8 265.8 323.0 265.2 323.0 252.0 324.0 251.5 333.5 251.5 335.0 252.5 335.0 253.2 335.8 254.0 336.0 255.2 336.8 256.0 337.0 257.2 341.0 264.5 341.0 265.2 341.5 265.8 344.5 265.8 344.5 265.0 343.8 264.2 343.8 263.5 343.0 262.8 342.8 261.5 342.0 260.8 341.8 259.5 337.8 252.2 337.8 251.0 340.5 249.8 342.8 247.5 343.8 245.5 344.5 242.2 344.5 238.2 342.8 233.2 340.0 231.0 337.2 230.0ZM323.0 233.0 323.5 232.5 335.5 232.5 337.0 232.8 338.8 233.8 341.0 236.5 341.2 238.8 341.0 244.2 340.0 246.0 338.2 247.8 334.8 249.0 323.2 248.8ZM285.0 230.0 285.0 265.8 306.5 265.5 306.5 263.8 306.0 263.2 288.5 263.2 287.8 262.5 287.8 249.2 288.2 248.8 303.2 248.5 303.2 246.5 302.5 246.0 288.2 246.0 287.8 245.5 287.8 233.0 288.2 232.5 305.5 232.5 306.5 231.5 306.5 230.2 305.5 229.8ZM245.2 230.0 247.2 238.2 248.0 239.8 248.0 241.0 248.8 242.5 249.0 244.8 250.0 247.2 250.0 248.5 252.0 254.5 252.0 256.0 253.0 258.2 253.0 259.8 254.0 262.0 254.2 264.2 255.0 265.8 262.5 265.8 263.5 263.0 263.8 260.8 264.5 259.5 264.8 257.0 266.8 251.0 266.8 249.5 267.5 248.2 267.8 245.8 268.5 244.5 268.8 242.0 269.5 240.8 272.0 230.2 271.5 229.8 269.8 229.8 269.0 230.2 266.8 239.8 266.0 241.2 266.0 242.8 265.2 244.0 264.8 247.2 264.0 248.8 263.0 254.0 262.2 255.5 262.0 257.8 261.2 259.2 260.8 262.5 259.5 263.2 257.8 263.2 256.8 262.5 256.8 261.2 255.8 259.0 254.8 253.8 253.8 251.5 253.8 250.0 250.8 240.0 250.5 237.8 249.8 236.2 249.8 234.8 248.8 232.5 248.8 231.0 247.5 229.8ZM220.5 229.8 220.0 230.2 220.0 265.5 239.5 265.8 239.5 263.2 224.0 263.2 223.0 262.8 223.0 230.5 222.2 229.8ZM185.0 230.0 185.0 265.8 206.5 265.5 206.5 263.8 206.0 263.2 188.5 263.2 187.8 262.5 187.8 249.2 188.2 248.8 203.2 248.5 203.2 246.5 202.5 246.0 188.2 246.0 187.8 245.5 187.8 233.0 188.2 232.5 205.5 232.5 206.5 231.5 206.5 230.2 205.5 229.8ZM135.0 230.0 135.0 265.8 137.8 265.5 137.8 233.5 138.2 233.0 139.0 233.5 140.0 236.0 140.2 237.8 142.0 241.5 142.0 242.8 147.0 255.5 147.0 256.8 148.0 258.5 149.2 262.8 150.5 264.8 153.8 264.5 154.8 261.2 155.5 260.2 155.8 258.5 156.5 257.5 156.8 255.8 157.8 254.0 159.0 249.5 160.5 246.5 160.8 244.5 161.5 243.5 161.8 241.8 162.8 240.0 164.8 233.5 165.2 233.0 166.0 233.2 166.0 265.5 168.8 265.8 169.0 230.2 168.5 229.8 163.8 229.8 163.0 230.2 156.0 249.8 154.8 254.5 153.2 257.5 153.0 259.2 152.2 260.2 151.8 260.2 150.8 259.2 149.8 255.0 148.8 253.2 148.8 252.2 147.8 250.5 145.8 243.8 144.8 242.2 144.8 241.0 143.8 239.2 143.8 238.2 140.8 230.2 140.2 229.8ZM63.8 231.0 61.2 230.0 59.0 229.8 44.0 230.0 44.2 265.8 46.8 265.5 46.8 254.2 47.5 253.2 57.8 253.2 61.8 252.8 63.8 251.8 66.8 248.8 67.8 246.5 68.2 243.2 67.8 236.0 66.5 233.5ZM47.5 232.5 59.5 232.5 61.5 233.0 64.0 235.2 65.0 237.8 65.0 244.8 63.8 247.5 62.5 249.0 60.8 250.0 57.2 250.8 47.5 250.8 47.0 250.2 46.8 233.2ZM5.8 230.0 6.0 231.2 8.0 234.0 9.0 236.2 16.0 247.0 16.2 248.8 15.0 250.2 14.0 252.5 13.0 253.2 12.0 255.5 5.5 265.5 8.8 265.5 16.8 252.5 18.5 250.5 20.0 252.2 21.0 254.5 22.0 255.5 22.2 256.5 28.0 265.5 31.0 265.8 31.2 265.2 20.8 248.8 20.8 247.2 26.8 238.0 26.8 237.2 27.8 236.5 31.2 230.0 28.8 229.8 28.0 230.2 18.8 245.2 17.8 245.0 8.8 230.0ZM99.0 228.2 98.8 276.8 99.2 277.8 101.2 277.8 101.8 277.2 101.8 228.8 101.5 228.2Z"};
+const BK = 'M833.25 51V6.25H878M1039 6.25H1084.75V51M833.25 203V247.75H878M1039 247.75H1084.75V203';
+const logo = () => `<svg class="logo" viewBox="0 0 1090 282" aria-hidden="true"><g fill="#fff">${['R','E','N','O','V','A'].map((k, i) => `<path class="lt" style="--i:${i}" fill-rule="evenodd" d="${LG[k]}"/>`).join('')}<path class="lt" style="--i:7" fill-rule="evenodd" d="${LG.A2}"/><path class="lt" style="--i:8" d="${LG.I}"/><path class="ac" d="${LG.ac}" style="transform-box:fill-box;transform-origin:50% 100%"/><path class="sub" fill-rule="evenodd" d="${LG.sub}"/></g><g class="bkg"><path d="${BK}"/></g></svg>`;
+$$('[data-logo]').forEach(s => s.outerHTML = logo());
+$('#abertura .bkg').remove();
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('main h2,.fade,.stg').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .15 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); } });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count; if (RM) return;
+  const t0 = performance.now(), d = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- 01 · abertura: o visor procura, erra e trava no "Aí" ---------- */
+const hero = watch($('#abertura')), hlogo = $('.hlogo'), hsvg = $('svg', hlogo), bks = $$('.bk', hero);
+/* s: 1 = cantos nas bordas da tela; 0 = travados no "Aí"; negativo = passou do ponto */
+let sIntro = 1, kScroll = 0, mC = [0, 0], mT = [0, 0], introT0 = 0, intro = false;
+const easeO = k => 1 - Math.pow(1 - k, 3), easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function introS(t) {
+  if (t < 650) return 1;
+  if (t < 1650) return lerp(1, -.14, easeO((t - 650) / 1000));
+  if (t < 2050) return lerp(-.14, .05, easeIO((t - 1650) / 400));
+  if (t < 2350) return lerp(.05, 0, easeIO((t - 2050) / 300));
+  return 0;
+}
+function placeHero() {
+  const hr = hero.getBoundingClientRect(), r = hsvg.getBoundingClientRect(), sc = r.width / 1090;
+  const s = Math.max(sIntro, kScroll * 1.1);
+  const arm = 48 * sc * (1 + Math.max(0, s) * 1.6), sw = Math.max(3, 6.5 * sc * (1 + Math.max(0, s) * .4));
+  const bx0 = r.left - hr.left + 830 * sc, by0 = r.top - hr.top + 3 * sc, bx1 = r.left - hr.left + 1088 * sc, by1 = r.top - hr.top + 251 * sc;
+  const pad = Math.min(hr.width, hr.height) * .07;
+  const cx0 = pad, cy0 = pad + 40, cx1 = hr.width - pad, cy1 = hr.height - pad - 60;
+  const ox = mC[0] * 10 * (1 - s), oy = mC[1] * 8 * (1 - s);
+  const X0 = lerp(bx0, cx0, s) + ox, Y0 = lerp(by0, cy0, s) + oy, X1 = lerp(bx1, cx1, s) + ox, Y1 = lerp(by1, cy1, s) + oy;
+  const P = [[X0, Y0], [X1 - arm, Y0], [X0, Y1 - arm], [X1 - arm, Y1 - arm]];
+  bks.forEach((b, i) => { b.style.width = b.style.height = arm + 'px'; b.style.setProperty('--sw', sw + 'px'); b.style.transform = `translate(${P[i][0]}px,${P[i][1]}px)`; });
+  const blur = RM ? 0 : Math.min(18, Math.abs(sIntro) * 22 + kScroll * 14);
+  hlogo.style.setProperty('--bl', blur.toFixed(2) + 'px');
+  hlogo.style.setProperty('--ls', (1 - kScroll * .18).toFixed(3));
+  hlogo.style.setProperty('--lo', (1 - kScroll * 1.1).toFixed(3));
+  bks.forEach(b => b.style.opacity = (1 - kScroll * .9).toFixed(3));
+}
+function playHero() {
+  hero.classList.remove('go', 'ac-on', 'sub-on'); void hero.offsetWidth; hero.classList.add('go');
+  if (RM) { sIntro = 0; hero.classList.add('ac-on', 'sub-on'); placeHero(); return; }
+  intro = true; introT0 = performance.now(); sIntro = 1;
+  setTimeout(() => hero.classList.add('ac-on'), 2250);
+  setTimeout(() => hero.classList.add('sub-on'), 2550);
+}
+function heroLoop(now) {
+  if (intro) { sIntro = introS(now - introT0); if (now - introT0 > 2400) intro = false; }
+  if (isVis(hero) || intro) { mC[0] += (mT[0] - mC[0]) * .07; mC[1] += (mT[1] - mC[1]) * .07; placeHero(); }
+  requestAnimationFrame(heroLoop);
+}
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mT = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
+hero.addEventListener('pointerleave', () => mT = [0, 0]);
+addEventListener('resize', placeHero);
+placeHero();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => wait(250)).then(() => { playHero(); requestAnimationFrame(heroLoop); });
+$('#replay').addEventListener('click', () => { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); playHero(); });
+
+/* ---------- divisores: linhas finas que se desenham + visor ---------- */
+$$('svg.trail[data-c]').forEach(s => {
+  const c = s.dataset.c, lines = [];
+  for (let i = 0; i < 22; i++) { const x = 40 + i * 30; lines.push(`<path pathLength="1" d="M${x} 720 L${x + 420} 0" stroke-width="${i % 4 ? 1.2 : 2.4}"/>`); }
+  s.innerHTML = `<g fill="none" stroke="${c}" stroke-linecap="round" opacity=".45">${lines.join('')}</g>`;
+});
+const trails = $$('svg.trail').map(s => ({ sec: s.closest('section'), ps: $$('path', s) }));
+$$('[data-icon]').forEach(d => d.innerHTML = `<svg viewBox="0 0 100 100"><g class="fr" fill="none" stroke="#FCC32F" stroke-width="5"><path d="M8 30V8h22M92 30V8H70M8 70v22h22M92 70v22H70"/></g><circle class="pt" cx="50" cy="50" r="5" fill="#fff"/></svg>`);
+
+/* ---------- ato 2 · a lente ---------- */
+const lens = watch($('#lens'));
+const LW = .52, LH = .48;
+let lp = [.5, .39], lt = [.5, .39], lUser = 0;
+const setLens = () => {
+  const l = clamp(lp[0] - LW / 2, 0, 1 - LW), t = clamp(lp[1] - LH / 2, 0, 1 - LH);
+  lens.style.setProperty('--l', (l * 100).toFixed(2) + '%'); lens.style.setProperty('--r', ((1 - l - LW) * 100).toFixed(2) + '%');
+  lens.style.setProperty('--t', (t * 100).toFixed(2) + '%'); lens.style.setProperty('--b', ((1 - t - LH) * 100).toFixed(2) + '%');
+};
+lens.addEventListener('pointermove', e => { const r = lens.getBoundingClientRect(); lt = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; lUser = performance.now(); });
+lens.addEventListener('pointerleave', () => { lUser = performance.now() - 2500; });
+(function lensLoop(now) {
+  if (isVis(lens) && !RM) {
+    if (now - lUser > 3000) { const t = now / 1000, a = Math.max(0, Math.sin(t * .45)); lt = [.5 + Math.sin(t * .9) * .24 * a, .39 + Math.sin(t * 1.3) * .2 * a]; }
+    lp[0] += (lt[0] - lp[0]) * .08; lp[1] += (lt[1] - lp[1]) * .08; setLens();
+  }
+  requestAnimationFrame(lensLoop);
+})(0);
+setLens();
+
+/* ---------- ato 4 · key visual com profundidade ---------- */
+const kvf = $('#kvf');
+kvf.addEventListener('pointermove', e => { if (RM) return; const r = kvf.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; kvf.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); kvf.style.setProperty('--ty', (-y * 6).toFixed(2) + 'deg'); kvf.style.setProperty('--px', x * 2); kvf.style.setProperty('--py', y * 2); });
+kvf.addEventListener('pointerleave', () => ['--tx', '--ty', '--px', '--py'].forEach(v => kvf.style.removeProperty(v)));
+
+function onScroll() {
+  kScroll = RM ? 0 : clamp(scrollY / (innerHeight * .8));
+  if (RM) placeHero();
+  trails.forEach(({ sec, ps }) => {
+    const r = sec.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight + r.height * .5));
+    ps.forEach((p, i) => p.style.setProperty('--draw', RM ? 0 : 1 - clamp(q * 1.6 - (i % 7) * .07)));
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+/* ---------- matriz ---------- */
+const MX = [
+  ['Conceito do foco', ['fez', '', 'aprovação']],
+  ['Direção de arte', ['fez', '', 'aprovação']],
+  ['Logotipo', ['direção', 'execução', 'aprovação']],
+  ['Key visual', ['direção', 'execução', 'aprovação']],
+  ['Criativos da campanha', ['direção', 'execução', 'aprovação']]
+];
+const cell = v => {
+  if (!v) return '<span class="sr-only">não participou</span>';
+  if (v === '?') return '<span class="tbd">a confirmar</span>';
+  const t = v.replace(' ?', ''), q = v.endsWith('?') ? ' <span class="tbd">a confirmar</span>' : '';
+  return `<span class="c"><i class="dot ${t === 'fez' || t === 'execução' ? 'f' : 'h'}"></i>${t === 'fez' ? 'autoria' : t}</span>${q}`;
+};
+$('#mxBody').innerHTML = MX.map(([n, c]) => `<tr><td><b>${n}</b></td><td class="me">${cell(c[0])}</td><td>${cell(c[1])}</td><td>${cell(c[2])}</td></tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.seg button', mx), mxRows = $$('#mxBody tr');
+io.observe(mx);
+mxBtns.forEach(b => b.addEventListener('click', () => { mx.classList.toggle('mine', b.dataset.m === 'mine'); mxBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+(async function scan() { let i = 0; for (;;) { await wait(1300); if (RM || !isVis(mx)) continue; mxRows.forEach((r, k) => r.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; } })();
+
+/* ---------- ato 1 · ruído × foco ---------- */
+const noise = watch($('#noise')), nzs = $$('.nz', noise), nframe = $('#nframe'), ncap = $('#ncap'), target = $('.nz.target', noise);
+const frameOn = el => {
+  const nr = noise.getBoundingClientRect(), r = el.getBoundingClientRect(), p = 10;
+  nframe.style.setProperty('--fx', (r.left - nr.left - p) + 'px'); nframe.style.setProperty('--fy', (r.top - nr.top - p) + 'px');
+  nframe.style.setProperty('--w', (r.width + p * 2) + 'px'); nframe.style.setProperty('--h', (r.height + p * 2) + 'px');
+  nzs.forEach(n => n.classList.toggle('sharp', n === el));
+};
+if (RM) { noise.classList.add('found'); setTimeout(() => frameOn(target), 50); ncap.textContent = 'em foco'; }
+(async function nLoop() {
+  if (RM) return;
+  const others = nzs.filter(n => n !== target);
+  for (;;) {
+    await wait(300); if (!isVis(noise)) continue;
+    noise.classList.remove('found'); ncap.textContent = 'procurando o foco…';
+    const pick = others.slice().sort(() => Math.random() - .5).slice(0, 3);
+    for (const n of pick) { frameOn(n); await wait(1100); }
+    frameOn(target); await wait(700);
+    noise.classList.add('found'); ncap.textContent = 'em foco';
+    await wait(3600);
+  }
+})();
+addEventListener('resize', () => { if (noise.classList.contains('found')) frameOn(target); });
+
+/* ---------- ato 3 · construção do logotipo ---------- */
+const build = watch($('#build')), bbs = $$('.bsteps button', build);
+let bi = 0, bUser = 0;
+const setB = i => { bi = i; build.dataset.s = i; bbs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+bbs.forEach((b, i) => b.addEventListener('click', () => { bUser = Date.now(); build.classList.remove('auto'); setB(i); }));
+if (RM) { build.classList.remove('auto'); setB(3); }
+(async function bLoop() { for (;;) { await wait(2600); if (RM || !isVis(build)) continue; if (Date.now() - bUser < 10000) continue; build.classList.add('auto'); setB((bi + 1) % 4); } })();
+
+/* ---------- criativos + lightbox ---------- */
+const PECAS = [
+  ['f1', 'feed', 'Você já está inscrito(a)?', 'o convite, com data e horário da primeira aula', 'Post de feed: homem sorrindo dentro dos cantos de foco, com o logotipo Renova Aí e a pergunta Você já está inscrito(a)?', 451, 451, 'contain', '#0b0b0b'],
+  ['f2', 'feed', 'É amanhã!', 'a expectativa para a aula 1, com Raony Rossetti', 'Post de feed com o retrato de Raony Rossetti enquadrado e a frase É amanhã! em amarelo', 451, 451, 'contain', '#0b0b0b'],
+  ['f3', 'feed', 'Aula 1', 'apresenta o treinamento e a primeira aula', 'Post de feed apresentando o treinamento mais completo para assessores e a aula 1, com Raony Rossetti', 451, 451, 'contain', '#0b0b0b'],
+  ['feed', 'feed', 'Sequência de feed', 'convite, expectativa e a aula 1, lado a lado', 'Três posts de feed lado a lado sobre fundo amarelo', 1800, 1012, 'cover', '#FCC32F'],
+  ['s2', 'sto', 'Story em amarelo', 'a foto enquadrada sobre o amarelo com linhas finas', 'Story amarelo com o logotipo Renova Aí e a foto de um homem com tablet dentro dos cantos de foco', 291, 517, 'contain', '#FCC32F'],
+  ['s3', 'sto', 'Story em foto', 'a pessoa em tela cheia, dentro do quadro', 'Story em foto: homem sorrindo para o celular dentro dos cantos de foco amarelos', 291, 517, 'contain', '#0b0b0b'],
+  ['stories', 'sto', 'Stories', 'versões em foto e em amarelo para o vertical', 'Três stories da campanha, um deles num celular', 1400, 788, 'cover', '#fff'],
+  ['onibus', 'ext', 'Mídia exterior', 'painéis em pontos de ônibus, em amarelo e em foto', 'Ponto de ônibus com dois painéis do Renova Aí, um amarelo e um em foto', 1800, 1012, 'cover', '#e7e8ea'],
+  ['email', 'mail', 'Assinatura de e-mail', 'duas versões, fundo escuro e fundo claro, para a equipe da Melver', 'Duas assinaturas de e-mail do Renova Aí, uma em fundo preto e outra em fundo branco', 980, 710, 'cover', '#fff']
+];
+const pecas = $('#pecas');
+pecas.innerHTML = PECAS.map(([f, c, t, d, alt, w, h, fit, bg], i) => `<figure class="peca" data-c="${c}" style="--fit:${fit};--bg:${bg}"><button type="button" data-i="${i}" aria-label="Ampliar: ${t}"><div class="im"><img src="img/${f}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy"></div></button><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+const figs = $$('.peca', pecas), chips = $$('#chips button');
+chips.forEach(b => b.addEventListener('click', () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === b));
+  figs.forEach(f => { const show = b.dataset.f === 'all' || f.dataset.c === b.dataset.f; f.hidden = !show; if (show) { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; } });
+}));
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'); let lbI = 0;
+const shown = () => figs.filter(f => !f.hidden).map(f => +$('button', f).dataset.i);
+const openLb = i => { lbI = i; const [f, , t, d, alt, w, h] = PECAS[i]; lbImg.src = `img/${f}.webp`; lbImg.alt = alt; lbImg.width = w; lbImg.height = h; lbCap.innerHTML = `<b>${t}</b>${d}`; if (!lb.open) lb.showModal(); };
+const moveLb = dir => { const s = shown(), k = s.indexOf(lbI); openLb(s[(k + dir + s.length) % s.length]); };
+pecas.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });
+$('#lbN').addEventListener('click', () => moveLb(1));
+$('#lbP').addEventListener('click', () => moveLb(-1));
+$('#lbX').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') moveLb(1); if (e.key === 'ArrowLeft') moveLb(-1); });
+
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

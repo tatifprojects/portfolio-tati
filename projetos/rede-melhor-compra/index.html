@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Rede Melhor Compra · Tati Ferreira</title>
+<meta name="description" content="Case Rede Melhor Compra: identidade visual da campanha de endomarketing Juntos Somos Imbatíveis, do Método A.R.T.E. ao key visual e às peças.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Gochi+Hand&family=Quicksand:wght@400;500;700&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a campanha entra em cena como campanha.
+   IDEA: o key visual. O lettering "Juntos, somos imbatíveis!" chega com estouro e os símbolos da farmácia voam em zoom radial na direção de quem olha.
+   PICTURE: a abertura É o key visual, vivo; os atos repetem os raios; no fim, a campanha toda em peças.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, névoa) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   LAYOUT: azul, verdes e lettering da Melhor Compra só dentro das peças da campanha. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --mc-oliva:#A6BC17;--mc-lima:#AFCA08;--mc-lima2:#B4CF54;--mc-azul:#1389CA;--mc-azul2:#00509E;--mc-marinho:#043067;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --mao:'Gochi Hand','Comic Sans MS',cursive;--redonda:'Quicksand',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.7,.5,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,#abertura button:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+.tbd{display:inline-block;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura: o key visual, vivo ---------- */
+#abertura{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:radial-gradient(120% 95% at 50% 46%,#1D9BD9 0%,#1389CA 32%,#00509E 76%,#043067 100%)}
+#abertura::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 94% 4%,rgba(24,164,150,.55),transparent 70%),radial-gradient(30% 34% at 2% 100%,rgba(4,48,103,.7),transparent 70%);pointer-events:none}
+#abertura canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cvB{z-index:1}#cvF{z-index:3;pointer-events:none}
+.kv{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:0 6vw 40px;pointer-events:none}
+.kv-in{transform:translate(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px)) scale(var(--zs,1));opacity:var(--zo,1);will-change:transform}
+.lt{margin:0;font-family:var(--mao);font-weight:400;line-height:.8;text-align:left;letter-spacing:.005em;transform:rotate(-7deg);-webkit-text-stroke:.022em currentColor;paint-order:stroke fill;text-shadow:0 .035em 0 rgba(4,48,103,.35)}
+.lt .l{display:block;white-space:nowrap}
+.lt .l1{font-size:clamp(84px,15vw,232px);color:var(--mc-lima)}
+.lt .l2{font-size:clamp(56px,9.4vw,148px);color:#fff;margin:-.16em 0 0 .95em}
+.lt .l3{font-size:clamp(54px,9.4vw,150px);color:var(--mc-lima);margin:-.02em 0 0 -.12em;text-transform:uppercase}
+.ltk{margin:0;width:clamp(300px,66vw,1020px)}
+.lw{position:relative;display:block;aspect-ratio:1845/1035}
+.lw img{position:absolute;max-width:none;height:auto;filter:drop-shadow(0 .5vw 0 rgba(4,48,103,.28))}
+#abertura .l1{opacity:0;transform:scale(.2) rotate(-16deg);transform-origin:35% 70%;transition:transform 1.05s var(--pop),opacity .25s}
+#abertura .l2{opacity:0;transform:translateX(-12%) skewX(-14deg);transition:transform .8s var(--pop) .32s,opacity .3s .32s}
+#abertura .ch{opacity:0;transform:translateY(-60%) rotate(var(--r,0deg));transition:transform .75s var(--pop) calc(.6s + var(--i)*90ms),opacity .2s calc(.6s + var(--i)*90ms)}
+#abertura.go .l1,#abertura.go .l2,#abertura.go .ch{opacity:1;transform:none}
+#abertura.go .ltk{animation:flt 6s ease-in-out 2.4s infinite}
+@keyframes flt{50%{transform:rotate(1.2deg) translateY(-10px)}}
+.hbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,20px) 32px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 16px 8px 8px;font-size:13px;font-weight:500;color:#fff;background:rgba(4,48,103,.5);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pill svg{width:28px;height:28px;flex:none}
+.hbar .gofade{opacity:0;transform:translateY(14px);transition:opacity .8s ease 1.6s,transform .8s var(--ease) 1.6s}
+#abertura.go .hbar .gofade{opacity:1;transform:none}
+.scrollhint{font:500 12px var(--mono);color:rgba(255,255,255,.8)}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--tinta);font-size:13px;font-weight:500;transition:background .2s,color .2s}
+.replay:hover{background:var(--mc-lima);color:var(--tinta)}
+@media(max-width:640px){.scrollhint{display:none}.kv{padding-bottom:90px}}
+
+/* ---------- ficha + números ---------- */
+#ficha{background:var(--tinta);color:#fff;padding-top:120px}
+.intro{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:1040px;color:#fff;text-wrap:pretty}
+.intro b{color:var(--mc-lima);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 80px;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.08);color:var(--claro2)}
+.ficha{display:grid;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:80px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--mc-lima)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+
+/* ---------- 02 · contexto + 03 · método ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--mc-azul2);color:#fff}.ccard.hl .n{color:var(--mc-lima)}.ccard.hl p{color:rgba(255,255,255,.92)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px;width:120px}
+#metodo{background:#fff}
+#metodo .ccard{background:var(--nevoa);box-shadow:none;min-height:340px}
+#metodo .ccard.hl{background:var(--mc-azul2)}
+.ccard .ltr{display:block;margin-top:18px;font:800 clamp(64px,6vw,96px)/.8 var(--sans);letter-spacing:-.06em;color:var(--royal)}
+.ccard.hl .ltr{color:var(--mc-lima)}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+.ccard.hl .ph{color:#fff;opacity:.85}
+#metodo .ccard .q{margin:22px 0 10px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--tinta)}
+#metodo .ccard.hl .q{color:#fff}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:40px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+
+/* ---------- 04 · processo ---------- */
+#processo{background:var(--nevoa)}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 170px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3{transform:translateX(12px);color:var(--royal)}
+.drow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.15;grid-column:2}
+.drow .e{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:900px){.drow .q,.drow .e,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- 05 · como trabalhei: matriz ---------- */
+#equipe{background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mx{margin-top:56px;border-radius:24px;background:var(--nevoa);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mx .seg{background:#fff}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:760px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx th small{display:block;font:500 11px var(--mono);color:var(--texto3);font-weight:400}
+.mx td{padding:14px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s;font-size:13px;color:var(--texto3)}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--tinta)}
+.mx td:first-child small{font:500 11.5px var(--mono);color:var(--texto3)}
+.mx tr:last-child td{border-bottom:0}
+.mx td span.c{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.35,.3,1)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.05);color:var(--tinta)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine td:not(.me):not(:first-child),.mx.mine th:not(.me):not(:first-child){opacity:.2}
+.mx tr.scan td{background:rgba(149,209,246,.2)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- divisores de ato: os raios do key visual ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.4vw,132px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+svg.trail{position:absolute;right:-6%;top:-10%;width:64%;height:120%;pointer-events:none}
+svg.trail path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.aicon{position:absolute;right:9%;top:50%;width:clamp(90px,13vw,190px);aspect-ratio:1;margin-top:calc(clamp(90px,13vw,190px)/-2);pointer-events:none;animation:bob 5s ease-in-out infinite}
+.aicon svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg) scale(1.04)}}
+@media(max-width:899px){.aicon{right:6%;top:auto;bottom:40px;margin-top:0;width:84px;opacity:.9}}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+.shint{margin:12px 0 0;font-size:14px;color:var(--texto3)}
+.note{margin:16px 0 0;font-size:13px;color:var(--texto3)}
+
+/* ato 1 · os três pilares */
+.pilares svg{display:block;width:100%;max-width:460px;margin:0 auto;overflow:visible}
+.pilares .pc{transform-box:fill-box;transform-origin:center;transform:scale(.4);opacity:0;transition:transform 1s var(--pop),opacity .5s}
+.pilares.in .pc{transform:none;opacity:1}
+.pilares.in .pc:nth-of-type(2){transition-delay:.12s}.pilares.in .pc:nth-of-type(3){transition-delay:.24s}
+.pilares .pc circle.f{fill:var(--mc-lima);opacity:0;transition:opacity .5s}
+.pilares .pc text{font:600 17px var(--sans);fill:var(--tinta);transition:fill .4s}
+.pilares .pc.on circle.f{opacity:1}
+.pilares .pc.on text{fill:var(--mc-marinho)}
+.pilbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.pilbtns button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;width:100%;padding:14px 16px;border-radius:16px;cursor:pointer;background:transparent;transition:background .3s,box-shadow .3s}
+.pilbtns button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.pilbtns i{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 18px var(--redonda);font-style:normal;background:var(--nevoa);color:var(--tinta);transition:background .3s,color .3s}
+.pilbtns b{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.pilbtns span{font-size:15px;color:var(--texto3);line-height:1.45}
+.pilbtns button[aria-pressed="true"]{background:var(--nevoa)}
+.pilbtns button[aria-pressed="true"] i{background:var(--mc-lima);color:var(--mc-marinho)}
+
+/* ato 2 · os três públicos se juntam */
+.merge{position:relative;aspect-ratio:16/12;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.mc{position:absolute;left:var(--x);top:var(--y);width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:inset 0 0 0 4px var(--c);display:grid;place-items:center;will-change:left,top}
+.mc::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:var(--f,0)}
+.mc span{position:relative;font:600 clamp(14px,1.5vw,19px) var(--sans);color:var(--tinta);opacity:calc(1 - var(--f,0) * 1.6);text-align:center;line-height:1.15}
+.mlt{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.mlt img{width:118%;max-width:none;opacity:0;transform:scale(.3);transition:transform .7s var(--pop),opacity .3s}
+.merge.on .mlt img{opacity:1;transform:none}
+.mburst i{position:absolute;left:50%;top:50%;width:clamp(26px,3.4vw,44px);aspect-ratio:1;margin:calc(clamp(26px,3.4vw,44px)/-2) 0 0 calc(clamp(26px,3.4vw,44px)/-2);opacity:0;transform:rotate(var(--a)) translateX(0) rotate(calc(var(--a) * -1)) scale(.2);transition:transform .9s var(--ease),opacity .4s}
+.mburst i svg{width:100%;height:100%;overflow:visible}
+.merge.on .mburst i{opacity:1;transform:rotate(var(--a)) translateX(var(--d)) rotate(calc(var(--a) * -1)) scale(1)}
+.pubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:14px;color:var(--texto3)}
+.pubs span{padding:6px 12px;border-radius:999px;background:#fff;color:var(--tinta);font-weight:500;box-shadow:0 8px 20px -14px rgba(22,29,37,.5)}
+.pubs b{font-weight:500}
+
+/* ato 3 · cores: o volume */
+.vol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:clamp(220px,28vw,340px);--v:1}
+.vol i{display:block;border-radius:14px 14px 6px 6px;height:calc((34% + 66% * var(--v)) * var(--o,1));background:var(--c);filter:saturate(calc(.18 + .82 * var(--v))) brightness(calc(1.12 - .12 * var(--v)));transition:height .25s var(--ease2)}
+.volhex{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.volhex span{font:500 11px var(--mono);color:var(--texto3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.volctl{display:flex;align-items:center;gap:14px;margin-top:22px}
+.volctl svg{flex:none;width:26px;height:26px;color:var(--tinta)}
+.volctl output{flex:none;width:52px;text-align:right;font:500 14px var(--mono)}
+.range{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:transparent;margin:0;cursor:ew-resize}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--mc-lima) var(--p,100%),var(--linha) var(--p,100%))}
+.range::-moz-range-track{height:6px;border-radius:6px;background:var(--linha)}
+.range::-moz-range-progress{height:6px;border-radius:6px;background:var(--mc-lima)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--mc-azul2),0 6px 14px rgba(0,0,0,.2)}
+.range::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--mc-azul2),0 6px 14px rgba(0,0,0,.2)}
+
+/* ato 3 · tipografia */
+.types{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.types{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.tcard{position:relative;border-radius:22px;padding:24px;min-height:380px;display:flex;flex-direction:column;overflow:hidden;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.tcard:hover{transform:rotate(0) translateY(-6px)}
+.tcard.a{background:var(--mc-azul2);color:#fff}
+.tcard.b{background:#fff;color:var(--mc-marinho);box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .tcard.b{background:var(--nevoa);box-shadow:none}
+.tcard .tn{font:500 12px var(--mono);letter-spacing:.04em;opacity:.85}
+.tcard .aa{font-size:clamp(96px,10vw,150px);line-height:.9;margin:14px 0 6px}
+.tcard.a .aa{font-family:var(--mao);color:var(--mc-lima);-webkit-text-stroke:.02em currentColor}
+.tcard.b .aa{font-family:var(--redonda);font-weight:700;color:var(--mc-azul)}
+.tcard .role{margin:auto 0 0;padding-top:18px;font-size:15px;line-height:1.45}
+.tcard.a .role{color:rgba(255,255,255,.88)}.tcard.b .role{color:var(--texto2)}
+.tcard .live{font-family:var(--mao);font-size:clamp(30px,3vw,42px);line-height:1;color:#fff;transform:rotate(-4deg);transform-origin:0 50%;margin:8px 0 0;overflow-wrap:anywhere;min-height:1em;-webkit-text-stroke:.015em currentColor}
+.tcard .body{font-family:var(--redonda);font-size:17px;line-height:1.5;color:var(--mc-azul);margin:6px 0 0}
+.tinput{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.tinput label{font-size:13px;color:rgba(255,255,255,.8)}
+.tinput input{font:16px var(--sans);min-height:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff}
+.tinput input::placeholder{color:rgba(255,255,255,.6)}
+.tinput input:focus-visible{outline:2px solid var(--mc-lima);outline-offset:2px}
+
+/* ato 3 · símbolos */
+.simb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.simb{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.simb button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:20px;aspect-ratio:1;display:grid;place-items:center;background:var(--mc-azul2);position:relative;overflow:hidden;transition:background .3s}
+.simb button:nth-child(2n){background:var(--mc-azul)}
+.simb button:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.simb button svg{width:58%;height:58%;overflow:visible}
+.simb .sh{transition:transform .5s var(--pop)}
+.simb button:hover .sh,.simb button.pulse .sh{transform:translate(-6px,-6px)}
+.simb button.pulse svg{animation:beat .9s var(--pop)}
+@keyframes beat{30%{transform:scale(1.14) rotate(-4deg)}}
+.simb span{position:absolute;left:12px;bottom:10px;font:500 12px var(--mono);color:rgba(255,255,255,.85)}
+
+/* ato 4 · key visual */
+.kvf{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1400/837;box-shadow:0 40px 80px -40px rgba(4,48,103,.6);transform:perspective(1100px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .5s var(--ease2)}
+.kvf img{width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px));transition:transform .5s var(--ease2)}
+.kvf .fl{position:absolute;width:var(--s);aspect-ratio:1;left:var(--x);top:var(--y);transform:translateY(var(--sy,0px)) rotate(var(--r,0deg));pointer-events:none;filter:drop-shadow(0 10px 14px rgba(4,48,103,.35))}
+.kvf .fl svg{width:100%;height:100%;overflow:visible}
+
+/* desdobramentos */
+.chips{margin-top:8px}
+.pecas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:28px}
+.peca{margin:0;animation:pin .6s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.peca button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;border-radius:18px}
+.peca button:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.peca .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#e7e8ea;box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.peca img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform .8s var(--ease2)}
+.peca button:hover img{transform:scale(1.05)}
+.peca figcaption{margin-top:12px;font-size:14px;color:var(--texto3);line-height:1.45}
+.peca figcaption b{color:var(--tinta);font-weight:600;margin-right:6px}
+.peca[hidden]{display:none}
+dialog.lb{border:0;padding:0;background:transparent;color:#fff;width:min(1240px,94vw);max-width:none;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(14,19,25,.88);backdrop-filter:blur(6px)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.lb img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px;object-fit:contain;background:#fff}
+.lb figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--claro2)}
+.lb figcaption b{color:#fff;font-weight:600;margin-right:6px}
+.lbnav{display:flex;gap:8px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--tinta);display:grid;place-items:center;transition:background .2s,color .2s}
+.rbtn:hover{background:var(--tinta);color:#fff}
+.lb .rbtn{border-color:rgba(255,255,255,.3);background:transparent;color:#fff}
+.lb .rbtn:hover{background:#fff;color:var(--tinta)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.dtable{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+#fim canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.endmark{position:relative;display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.ltf{margin:0;width:clamp(260px,44vw,640px)}
+.endmark .close{color:#fff;margin-top:48px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{position:relative;margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .fnote{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#equipe">como trabalhei.<span>04</span></a></li>
+      <li><a href="#ato1">alma.<span>05</span></a></li>
+      <li><a href="#ato2">razão.<span>06</span></a></li>
+      <li><a href="#ato3">transformação.<span>07</span></a></li>
+      <li><a href="#ato4">expressão.<span>08</span></a></li>
+    </ul>
+    <p>case · Rede Melhor Compra · identidade de campanha</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" aria-labelledby="t-hero">
+  <canvas id="cvB" aria-hidden="true"></canvas>
+  <div class="kv"><div class="kv-in" id="kvIn">
+    <h1 id="t-hero" class="ltk" aria-label="Juntos, somos imbatíveis!"><span class="lw" aria-hidden="true"><img class="l1" src="img/lt/juntos.webp" alt="" style="left:2.602%;top:0.0%;width:79.512%"><img class="l2" src="img/lt/somos.webp" alt="" style="left:14.255%;top:34.01%;width:63.794%"><img class="ch" src="img/lt/c0.webp" alt="" style="left:0.108%;top:65.507%;width:20.542%;--i:0;--r:-10deg"><img class="ch" src="img/lt/c1.webp" alt="" style="left:21.463%;top:71.594%;width:9.106%;--i:1;--r:8deg"><img class="ch" src="img/lt/c2.webp" alt="" style="left:31.382%;top:70.145%;width:21.138%;--i:2;--r:-7deg"><img class="ch" src="img/lt/c3.webp" alt="" style="left:52.846%;top:61.643%;width:15.122%;--i:3;--r:9deg"><img class="ch" src="img/lt/c4.webp" alt="" style="left:68.618%;top:46.184%;width:30.407%;--i:4;--r:-6deg"></span></h1>
+  </div></div>
+  <canvas id="cvF" aria-hidden="true"></canvas>
+  <div class="hbar">
+    <span class="pill gofade"><svg viewBox="-64 -64 128 128" aria-hidden="true" class="ico" data-k="heart" data-c="#AFCA08"></svg>case · identidade visual · campanha de endomarketing</span>
+    <span class="scrollhint gofade" aria-hidden="true">role e a campanha vem até você ↓</span>
+    <button class="replay gofade" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>rever o motion</button>
+  </div>
+</section>
+
+<section id="ficha" class="sec round on-dark" aria-label="Sobre o case e ficha técnica">
+  <div class="wrap">
+    <p class="lbl">Rede Melhor Compra.</p>
+    <p class="intro fade">A Rede Melhor Compra é uma rede associativista de farmácias. "Juntos Somos Imbatíveis" é a campanha institucional criada para transmitir a ideia de união e parceria entre associados, colaboradores e a rede. Partindo do Método A.R.T.E., a campanha ganhou um conceito, um key visual cheio de energia e um sistema próprio de cores e tipografia, sem sair da identidade da marca. <b>Fiz a direção de arte e o conceito, à frente de uma equipe de design e copy.</b></p>
+    <ul class="tags stg" aria-label="Tags">
+      <li>Endomarketing</li><li>Identidade de campanha</li><li>Conceito</li><li>Direção de arte</li><li>Key visual</li><li>Cores e tipografia</li><li>Método A.R.T.E.</li>
+    </ul>
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Rede Melhor Compra</dd></div>
+      <div><dt>meu papel.</dt><dd>Direção de arte e conceito</dd></div>
+      <div><dt>equipe.</dt><dd>Keven Ralf (designer principal) · Felippe Talles (designer) · Cindyane Miranda (copywriting)</dd></div>
+      <div><dt>entregas.</dt><dd>Conceito, key visual, paleta da campanha, tipografia, recursos gráficos e as peças: painel, cartazes, adesivo de porta, posts internos, wallpaper, avatares e assinatura de e-mail, camiseta, moletom, bonés, pulseiras, bottons, adesivos, copos e papelaria</dd></div>
+      <div><dt>agência.</dt><dd><span class="tbd">a confirmar</span></dd></div>
+      <div><dt>ano.</dt><dd><span class="tbd">a confirmar</span></dd></div>
+    </dl>
+    <ul class="nums" aria-label="A campanha em números">
+      <li><b data-count="1">1</b><span>conceito para toda a rede</span></li>
+      <li><b data-count="3">3</b><span>públicos: associados, colaboradores e a rede</span></li>
+      <li><b data-count="3">3</b><span>pilares: reconhecimento, crescimento e união</span></li>
+      <li><b data-count="6">6</b><span>cores, da paleta da marca com mais saturação</span></li>
+      <li><b data-count="2">2</b><span>famílias tipográficas</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big" style="color:var(--tinta)"><span class="ln"><span>Uma rede é feita</span></span><span class="ln"><span><em>de gente junta</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Farmácias que crescem juntas</h3><p>A Rede Melhor Compra reúne farmácias associadas que compram, crescem e se fortalecem em conjunto.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><circle cx="20" cy="40" r="16" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="60" cy="40" r="16" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="100" cy="40" r="16" fill="#AFCA08"/><path d="M36 40h8M76 40h8" stroke="#161D25" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Falar para dentro</h3><p>Fazer associados e colaboradores se sentirem parte de uma mesma rede, sem perder a identidade que o público já conhece.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 60 30 36 6 12M114 60 90 36 114 12" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="60" cy="36" r="18" fill="#95D1F6"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>União em energia visual</h3><p>Uma campanha que transforma a união em energia visual: as cores da marca mais intensas, uma letra feita à mão e os símbolos da farmácia em movimento.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><g stroke="#AFCA08" stroke-width="3" stroke-linecap="round"><path d="M60 36 18 8M60 36 8 40M60 36 20 66M60 36 102 8M60 36 112 40M60 36 100 66"/></g><circle cx="60" cy="36" r="9" fill="#fff"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Pronta para circular</h3><p>Uma identidade de campanha completa, com conceito, key visual, cores e tipografia, pronta para circular por toda a rede.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="6" width="50" height="62" rx="6" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="10" y="16" width="24" height="5" rx="2" fill="#1389CA"/><rect x="10" y="28" width="34" height="3" rx="1.5" fill="#A3A7AE"/><rect x="10" y="36" width="30" height="3" rx="1.5" fill="#A3A7AE"/><path d="M66 40l12 12 30-34" fill="none" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a campanha seguiu o Método A.R.T.E.: quatro etapas que partem da essência da Rede Melhor Compra e terminam na expressão visual. A forma veio depois da estratégia, nunca antes.</p>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-1.5deg"><span class="n">alma · imersão</span><b class="ltr">A</b><p class="q">O que une a rede?</p><p>Entender a rede por dentro: visão, missão e valores, e a relação entre associados, colaboradores e a marca.</p><span class="ph">visão · missão · valores</span></article>
+      <article class="ccard" style="--rot:1deg"><span class="n">razão · estratégia</span><b class="ltr">R</b><p class="q">Que frase resume essa união?</p><p>Organizar a mensagem em três pilares (reconhecimento, crescimento e união) e definir o conceito "Juntos Somos Imbatíveis", com a copy de Cindyane Miranda.</p><span class="ph">pilares · conceito · mensagem</span></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">transformação · direção</span><b class="ltr">T</b><p class="q">Como dar mais emoção sem sair da marca?</p><p>Decidir o que muda e o que fica: as cores da marca continuam, mas com mais saturação; a letra ganha traço de mão; os símbolos da farmácia ganham movimento.</p><span class="ph">saturação · lettering · energia</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">expressão · sistema</span><b class="ltr">E</b><p class="q">Como isso vira imagem?</p><p>O sistema da campanha: key visual, paleta, tipografia, recursos gráficos e as peças.</p><span class="ph">key visual · cores · tipografia · peças</span></article>
+    </div>
+    <p class="checkp fade"><b>checkpoint</b> Cada etapa terminou com uma validação <span class="tbd">com a Rede Melhor Compra? a confirmar</span>. A seguinte só começava com a anterior aprovada.</p>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="sec round light" aria-labelledby="t-pro">
+  <div class="wrap">
+    <p class="lbl">processo.</p>
+    <h2 id="t-pro" class="h2"><span class="ln"><span>Do valor</span></span><span class="ln"><span><em>à campanha.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Cada etapa partiu de uma pergunta central, e cada resposta virou parte da campanha.</p>
+    <ol class="dlist stg">
+      <li class="drow"><span class="k">01</span><h3>Imersão</h3><p class="q">O que une a rede?</p><p class="e">Leitura da visão, missão e valores</p><span class="selo">A · alma</span></li>
+      <li class="drow"><span class="k">02</span><h3>Conceito</h3><p class="q">Que frase resume essa união?</p><p class="e">Três pilares e o conceito "Juntos Somos Imbatíveis"</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">03</span><h3>Direção</h3><p class="q">Como dar mais emoção sem sair da marca?</p><p class="e">Direção de arte: cores saturadas, lettering e movimento</p><span class="selo">T · transformação</span></li>
+      <li class="drow"><span class="k">04</span><h3>Key visual</h3><p class="q">Como isso vira imagem?</p><p class="e">Key visual, paleta e tipografia</p><span class="selo">E · expressão</span></li>
+      <li class="drow"><span class="k">05</span><h3>Desdobramento</h3><p class="q">A campanha chega a todos?</p><p class="e">Apresentação e peças: ambiente, comunicação interna, vestuário, brindes e papelaria</p><span class="selo">E · expressão</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="equipe" class="sec round white" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-eq" class="h2"><span class="ln"><span>Eu dirigi,</span></span><span class="ln"><span><em>a equipe deu forma.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Liderei a direção de arte e o conceito da campanha. Keven Ralf foi o designer principal, Felippe Talles atuou no design e Cindyane Miranda assinou a copy. A matriz mostra quem fez o quê, etapa por etapa.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="mine" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none;--c:var(--royal)"></i>Tati Ferreira</span><span><i class="dot f" style="transform:none"></i>autoria</span><span><i class="dot h" style="transform:none"></i>direção e apoio</span></div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira<small>direção e conceito</small></th><th scope="col">Keven Ralf<small>designer principal</small></th><th scope="col">Felippe Talles<small>designer</small></th><th scope="col">Cindyane Miranda<small>copywriting</small></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-rays="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128" class="ico" data-k="heart" data-c="#AFCA08"></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma · o que une a rede</span>
+    <h2 id="t-a1" class="big"><span class="ln"><span>Primeiro,</span></span><span class="ln"><span><em>ouvir a rede</em></span></span></h2>
+    <p class="quote fade">"Uma campanha interna só funciona se as pessoas se reconhecem nela."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Alma">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">visão, missão e valores.</p>
+        <h3 class="h3">Três palavras, <em>uma rede</em></h3>
+        <p class="lead">A campanha nasceu da visão, da missão e dos valores da Rede Melhor Compra. Li cada um deles como um pilar e transformei os três no ponto de partida da mensagem.</p>
+      </div>
+      <div class="panel fade pilares" id="pilares">
+        <svg viewBox="0 0 420 380" role="img" aria-label="Três círculos com contorno verde, um para cada pilar: reconhecimento, crescimento e união">
+          <g class="pc" data-p="0"><circle class="f" cx="110" cy="112" r="92"/><circle cx="110" cy="112" r="92" fill="none" stroke="#AFCA08" stroke-width="6"/><text x="110" y="118" text-anchor="middle">reconhecimento</text></g>
+          <g class="pc" data-p="1"><circle class="f" cx="310" cy="112" r="92"/><circle cx="310" cy="112" r="92" fill="none" stroke="#AFCA08" stroke-width="6"/><text x="310" y="118" text-anchor="middle">crescimento</text></g>
+          <g class="pc" data-p="2"><circle class="f" cx="210" cy="278" r="92"/><circle cx="210" cy="278" r="92" fill="none" stroke="#AFCA08" stroke-width="6"/><text x="210" y="284" text-anchor="middle">união</text></g>
+        </svg>
+        <ul class="pilbtns" role="group" aria-label="Pilares da campanha">
+          <li><button type="button" data-p="0" aria-pressed="true"><i aria-hidden="true">R</i><b>Reconhecimento</b><span>Ser reconhecida como uma rede associativista sólida e eficiente, que supera as expectativas de todos os envolvidos.</span></button></li>
+          <li><button type="button" data-p="1" aria-pressed="false"><i aria-hidden="true">C</i><b>Crescimento</b><span>Oferecer aos associados as melhores ferramentas e oportunidades, e crescer junto com fornecedores e parceiros.</span></button></li>
+          <li><button type="button" data-p="2" aria-pressed="false"><i aria-hidden="true">U</i><b>União</b><span>Colaboração, respeito, reciprocidade, ética e integridade.</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · RAZÃO ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-rays="#AFCA08"></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128" class="ico" data-k="cross" data-c="#AFCA08"></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão · o conceito</span>
+    <h2 id="t-a2" class="big"><span class="ln"><span>Uma frase</span></span><span class="ln"><span><em>para todo mundo</em></span></span></h2>
+    <p class="quote fade">"União é o pilar que sustenta os outros dois."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Razão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">conceito.</p>
+        <h3 class="h3">Juntos, <em>e não sozinhos</em></h3>
+        <p class="lead">Dos três pilares, a união era o que ligava todos. Por isso o conceito da campanha nasceu dela: "Juntos Somos Imbatíveis". A frase fala ao mesmo tempo com o associado, com o colaborador do balcão e com a rede, e coloca todo mundo do mesmo lado. Construí o conceito junto com a copy de Cindyane Miranda. <span class="tbd">divisão a confirmar</span></p>
+      </div>
+      <div>
+        <div class="merge" id="merge" role="img" aria-label="Três círculos, associados, colaboradores e a rede, se aproximam até virar um só, com a frase Juntos, somos imbatíveis no centro">
+          <div class="mc" style="--c:#AFCA08" data-sx="25" data-sy="30"><span>associados</span></div>
+          <div class="mc" style="--c:#1389CA" data-sx="75" data-sy="30"><span>colaboradores</span></div>
+          <div class="mc" style="--c:#00509E" data-sx="50" data-sy="72"><span>a rede</span></div>
+          <div class="mburst" id="mburst" aria-hidden="true"></div>
+          <div class="mlt" aria-hidden="true"><img src="img/lt/full.webp" alt="" width="1845" height="1035"></div>
+        </div>
+        <p class="pubs"><span>associados</span><b>+</b><span>colaboradores</span><b>+</b><span>a rede</span><b>=</b> o mesmo lado</p>
+        <p class="shint">Role a página: os três públicos se juntam na mesma frase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-rays="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128" class="ico" data-k="capsule" data-c="#AFCA08"></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · transformação · a direção de arte</span>
+    <h2 id="t-a3" class="big"><span class="ln"><span>A mesma marca,</span></span><span class="ln"><span><em>com mais emoção</em></span></span></h2>
+    <p class="quote fade">"Não era preciso mudar a marca. Era preciso aumentar o volume."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Transformação">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">cores.</p>
+        <h3 class="h3">As cores da rede, <em>mais vivas</em></h3>
+        <p class="lead">Decidi manter as cores da identidade da Rede Melhor Compra, mas com mais saturação. A paleta da campanha tem três verdes e três azuis: eles trazem vivacidade, intensidade e uma dose extra de emoção, e ao mesmo tempo reforçam o que a marca já transmite, como confiança, harmonia, serenidade e prosperidade.</p>
+      </div>
+      <div class="panel fade" id="volp">
+        <div class="vol" id="vol" role="img" aria-label="As seis cores da campanha: três verdes e três azuis"></div>
+        <div class="volhex" id="volhex" aria-hidden="true"></div>
+        <div class="volctl">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="range" class="range" id="volR" min="0" max="100" value="100" aria-label="Volume da cor: da marca de sempre à campanha">
+          <output id="volO" for="volR">100%</output>
+        </div>
+        <p class="note">Arraste o volume. Abaixo de 100%, a saturação cai para simular o ponto de partida; os tons exatos são os da campanha.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">tipografia.</p>
+        <h3 class="h3">Uma letra <em>de mão</em></h3>
+        <p class="lead">Duas famílias dividem o trabalho. A Casual Sketchy, com traço de mão, dá o tom humano e animado do título. A Aristotelica, arredondada e limpa, cuida dos textos e da leitura.</p>
+      </div>
+      <div>
+        <div class="types stg">
+          <article class="tcard a" style="--rot:-1.2deg">
+            <span class="tn">Casual Sketchy</span>
+            <span class="aa" aria-hidden="true">Aa</span>
+            <p class="live" id="live" aria-live="polite">Equipe imbatível!</p>
+            <div class="tinput"><label for="liveIn">Escreva no traço da campanha</label><input id="liveIn" type="text" maxlength="40" placeholder="Equipe imbatível!" autocomplete="off"></div>
+            <p class="role">Títulos e lettering: proximidade e energia.</p>
+          </article>
+          <article class="tcard b" style="--rot:1.2deg">
+            <span class="tn">Aristotelica</span>
+            <span class="aa" aria-hidden="true">Aa</span>
+            <p class="body">Somos um time e nossa missão é clara: impulsionar o crescimento de todos os nossos associados.</p>
+            <p class="role">Textos de apoio: clareza e leveza.</p>
+          </article>
+        </div>
+        <p class="note">No site, as duas aparecem por aproximação (Gochi Hand e Quicksand), já que as fontes originais não carregam na web.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">recursos gráficos.</p>
+        <h3 class="h3">Os símbolos <em>da farmácia</em></h3>
+        <p class="lead">Cruzes, cápsulas e corações ganham contorno branco e uma sombra deslocada em verde ou azul. O polegar para cima, que já é da marca, vira personagem nas peças.</p>
+        <p class="shint">Toque em um símbolo.</p>
+      </div>
+      <div class="simb stg" id="simb">
+        <button type="button" aria-label="Cruz"><svg viewBox="-64 -64 128 128" class="ico" data-k="cross" data-c="#AFCA08" aria-hidden="true"></svg><span>cruz</span></button>
+        <button type="button" aria-label="Coração"><svg viewBox="-64 -64 128 128" class="ico" data-k="heart" data-c="#AFCA08" aria-hidden="true"></svg><span>coração</span></button>
+        <button type="button" aria-label="Cápsula"><svg viewBox="-64 -64 128 128" class="ico" data-k="capsule" data-c="#AFCA08" aria-hidden="true"></svg><span>cápsula</span></button>
+        <button type="button" aria-label="Polegar para cima"><svg viewBox="-64 -64 128 128" class="ico" data-k="thumb" data-c="#AFCA08" aria-hidden="true"></svg><span>joinha</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="trail" viewBox="0 0 600 700" aria-hidden="true" data-rays="#95D1F6"></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128" class="ico" data-k="thumb" data-c="#AFCA08"></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · expressão · o key visual</span>
+    <h2 id="t-a4" class="big"><span class="ln"><span>Tudo voando</span></span><span class="ln"><span><em>para o mesmo lugar</em></span></span></h2>
+    <p class="quote fade">"Cada símbolo da farmácia vem na direção de quem olha."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Expressão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">key visual.</p>
+        <h3 class="h3">Um key visual <em>em movimento</em></h3>
+        <p class="lead">O key visual junta tudo: o lettering no centro, em verde e branco, e os símbolos do universo da farmácia (cruzes, cápsulas e corações) em 3D, voando para fora da tela com um efeito de zoom radial. O movimento traduz a energia da frase: todos juntos, indo para o mesmo lado. O desenho final do key visual foi feito por Keven Ralf, sob a minha direção. <span class="tbd">a confirmar</span></p>
+      </div>
+      <div class="kvf fade" id="kvf">
+        <img src="img/kv.webp" alt="Key visual da campanha: o lettering Juntos, somos imbatíveis! no centro, com cruzes, cápsulas e corações em 3D voando em zoom radial sobre fundo azul" width="1400" height="837" loading="lazy">
+        <span class="fl" data-d="-60" style="--x:4%;--y:62%;--s:12%;--r:-14deg"><svg viewBox="-64 -64 128 128" class="ico" data-k="cross" data-c="#AFCA08" aria-hidden="true"></svg></span>
+        <span class="fl" data-d="40" style="--x:84%;--y:8%;--s:10%;--r:12deg"><svg viewBox="-64 -64 128 128" class="ico" data-k="heart" data-c="#AFCA08" aria-hidden="true"></svg></span>
+        <span class="fl" data-d="-30" style="--x:78%;--y:70%;--s:13%;--r:0deg"><svg viewBox="-64 -64 128 128" class="ico" data-k="capsule" data-c="#043067" aria-hidden="true"></svg></span>
+      </div>
+    </div>
+
+    <div class="blk" style="display:block">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap" class="fade">
+        <div><p class="kicker">desdobramentos.</p><h3 class="h3" style="margin:0">A campanha <em>em todo lugar</em></h3></div>
+        <div class="seg chips" role="group" aria-label="Filtrar peças" id="chips">
+          <button type="button" data-f="all" aria-pressed="true">todas</button><button type="button" data-f="amb" aria-pressed="false">ambiente</button><button type="button" data-f="com" aria-pressed="false">comunicação interna</button><button type="button" data-f="bri" aria-pressed="false">vestuário e brindes</button><button type="button" data-f="pap" aria-pressed="false">papelaria</button>
+        </div>
+      </div>
+      <p class="lead fade" style="margin-top:24px">Do painel ao copo de café: o mesmo lettering, as mesmas cores e os mesmos símbolos, em cada lugar onde a rede se encontra.</p>
+      <div class="pecas" id="pecas"></div>
+    </div>
+  </div>
+</section>
+
+<dialog class="lb" id="lb" aria-label="Peça ampliada">
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span>
+      <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2"><span class="ln"><span>Uma frase só,</span></span><span class="ln"><span><em>a rede inteira do mesmo lado.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma mensagem para toda a rede</h3><p>Associados, colaboradores e a rede passaram a falar a mesma frase.</p></article>
+      <article style="--rot:1deg"><h3>A marca com mais emoção</h3><p>As cores de sempre ganharam intensidade sem perder o reconhecimento.</p></article>
+      <article style="--rot:-1deg"><h3>Um sistema de campanha</h3><p>Conceito, key visual, cores e tipografia prontos para qualquer peça.</p></article>
+      <article style="--rot:1.5deg"><h3>Valores que viram imagem</h3><p>Reconhecimento, crescimento e união saíram do papel e entraram na campanha.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez os valores da rede guiarem cada escolha visual.</p></li>
+      <li><span>02</span><b>Endomarketing é marca também.</b><p>Uma campanha interna precisa do mesmo cuidado de uma campanha para o público.</p></li>
+      <li><span>03</span><b>Dirigir é dar clareza.</b><p>Com o conceito e a direção bem definidos, a equipe criou com mais liberdade e mais coerência.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="dtable fade">
+      <thead><tr><th>Função</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Direção de arte e conceito</td><td>Tatiane Ferreira</td></tr>
+        <tr><td>Designer principal</td><td>Keven Ralf</td></tr>
+        <tr><td>Designer</td><td>Felippe Talles</td></tr>
+        <tr><td>Copywriting</td><td>Cindyane Miranda</td></tr>
+        <tr><td>Cliente</td><td>Rede Melhor Compra</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <canvas id="cvFim" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="endmark">
+      <div>
+        <h2 id="t-fim" class="ltf fade" aria-label="Juntos, somos imbatíveis!"><img src="img/lt/full.webp" alt="" width="1845" height="1035" loading="lazy"></h2>
+        <p class="close fade">Uma rede fica mais forte quando todo mundo se vê do mesmo lado.</p>
+      </div>
+      <div class="cta fade">
+        <a class="p" href="/projetos/tesouro-direto/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+/* ---------- símbolos da campanha: contorno branco + sombra deslocada ---------- */
+const P = {
+  cross: 'M-15 -42h30v27h27v30h-27v27h-30v-27h-27v-30h27z',
+  heart: 'M0 38C-30 18-50 2-50-18C-50-36-36-46-22-46C-12-46-4-40 0-32C4-40 12-46 22-46C36-46 50-36 50-18C50 2 30 18 0 38Z',
+  thumb: 'M-38 -6h18v46h-18zM-14 -4C-6 -12 2 -26 4 -40C5 -50 20 -48 20 -34C20 -26 17 -18 14 -10H36C46 -10 50 -2 46 6C50 10 49 18 43 21C46 27 43 34 36 36C38 42 33 48 26 48H-2C-8 48 -12 46 -14 42Z'
+};
+const icon = (k, fill, line = '#fff') => k === 'capsule'
+  ? `<g transform="rotate(-32)"><g class="sh" transform="translate(6 6)"><path d="M0-20H-28a20 20 0 0 0 0 40H0Z" fill="${fill}"/></g><rect x="-48" y="-20" width="96" height="40" rx="20" fill="none" stroke="${line}" stroke-width="6"/><path d="M0-20V20" stroke="${line}" stroke-width="6"/></g>`
+  : `<g transform="translate(7 7)"><path class="sh" d="${P[k]}" fill="${fill}"/></g><path d="${P[k]}" fill="none" stroke="${line}" stroke-width="6" stroke-linejoin="round"/>`;
+$$('svg.ico').forEach(s => s.innerHTML = icon(s.dataset.k, s.dataset.c));
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('main h2,.fade,.stg,.pilares').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .15 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count; if (RM) return;
+  const t0 = performance.now(), d = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- motor do key visual: símbolos em zoom radial ---------- */
+const COLS = ['#AFCA08', '#AFCA08', '#043067', '#B4CF54', '#1389CA'];
+const KINDS = ['cross', 'heart', 'capsule', 'cross', 'heart'];
+const sprites = {};
+const sprite = (k, c) => {
+  const key = k + c; if (sprites[key]) return sprites[key];
+  const im = new Image();
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" width="256" height="256">${icon(k, c)}</svg>`);
+  return sprites[key] = im;
+};
+function Burst(cv, o) {
+  const front = o.front, ctx = cv.getContext('2d'), fctx = front ? front.getContext('2d') : null;
+  let W = 0, H = 0, D = 1, cx = 0, cy = 0, rMin = 0, rMax = 0, mx = 0, my = 0, on = o.on ?? 1;
+  const spawn = z => ({ a: Math.random() * Math.PI * 2, z, v: .55 + Math.random() * .7, k: KINDS[Math.random() * KINDS.length | 0], c: o.cols[Math.random() * o.cols.length | 0], rot: (Math.random() - .5) * 1.4, sp: (Math.random() - .5) * 1.6, s: .7 + Math.random() * .6 });
+  let parts = [];
+  const rays = Array.from({ length: o.rays || 0 }, () => ({ a: Math.random() * Math.PI * 2, w: .002 + Math.random() * .006, r1: .25 + Math.random() * .35, r2: .7 + Math.random() * .6, al: .12 + Math.random() * .22 }));
+  function size() {
+    D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    [cv, front].forEach(c => { if (c) { c.width = W * D; c.height = H * D; } });
+    cx = W * (o.cx ?? .5); cy = H * (o.cy ?? .5); rMin = Math.min(W, H) * .07; rMax = Math.hypot(W, H) * .62;
+    const n = Math.round(o.n * (W < 700 ? .6 : 1));
+    while (parts.length < n) parts.push(spawn(Math.random()));
+    parts.length = n;
+  }
+  function burst() { parts.forEach(p => { Object.assign(p, spawn(Math.random() * .14)); }); }
+  function step(dt, speed) { parts.forEach(p => { p.z += dt * .00011 * p.v * speed; p.rot += p.sp * dt * .0006 * Math.min(speed, 4); if (p.z > 1.05) Object.assign(p, spawn(0)); }); }
+  function draw() {
+    ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (fctx) { fctx.setTransform(D, 0, 0, D, 0, 0); fctx.clearRect(0, 0, W, H); }
+    const ox = cx + mx * 26, oy = cy + my * 20, ex = Math.max(1, W / H * .75);
+    if (rays.length) {
+      ctx.fillStyle = '#043067';
+      rays.forEach(r => {
+        ctx.globalAlpha = r.al * on;
+        const a1 = r.a - r.w, a2 = r.a + r.w, R1 = r.r1 * rMax, R2 = r.r2 * rMax;
+        ctx.beginPath();
+        ctx.moveTo(ox + Math.cos(r.a) * R1 * ex, oy + Math.sin(r.a) * R1);
+        ctx.lineTo(ox + Math.cos(a1) * R2 * ex, oy + Math.sin(a1) * R2);
+        ctx.lineTo(ox + Math.cos(a2) * R2 * ex, oy + Math.sin(a2) * R2);
+        ctx.fill();
+      });
+    }
+    const base = Math.min(W, H) * (o.size || .11);
+    parts.slice().sort((a, b) => a.z - b.z).forEach(p => {
+      const z = p.z, r = rMin + z * z * rMax, sc = base * p.s * (.16 + z * z * 2.1);
+      const x = ox + mx * z * 40 + Math.cos(p.a) * r * ex, y = oy + my * z * 30 + Math.sin(p.a) * r;
+      const al = clamp(z * 7) * on, c = fctx && z > .7 ? fctx : ctx, im = sprite(p.k, p.c);
+      if (!im.complete) return;
+      const ghosts = z > .45 ? 2 : 0;
+      for (let g = ghosts; g >= 0; g--) {
+        const back = 1 - g * .035 * (1 + z);
+        c.globalAlpha = al * (g ? .18 : 1);
+        c.save(); c.translate(ox + Math.cos(p.a) * r * back * ex + mx * z * 40, oy + Math.sin(p.a) * r * back + my * z * 30); c.rotate(p.rot);
+        c.drawImage(im, -sc / 2, -sc / 2, sc, sc); c.restore();
+      }
+    });
+    ctx.globalAlpha = 1; if (fctx) fctx.globalAlpha = 1;
+  }
+  return { size, burst, step, draw, set: (k, v) => { if (k === 'm') { mx = v[0]; my = v[1]; } if (k === 'on') on = v; } };
+}
+
+/* ---------- 01 · abertura: o lettering estoura, os símbolos voam ---------- */
+const hero = watch($('#abertura')), kvIn = $('#kvIn');
+const HB = Burst($('#cvB'), { front: $('#cvF'), n: 46, cols: COLS, rays: 70, cy: .47, size: .12, on: 0 });
+let speed = 1, tBurst = 0, intro = false, last = performance.now(), mT = [0, 0], mC = [0, 0];
+function playHero() {
+  hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go');
+  if (RM) { HB.set('on', 1); HB.draw(); return; }
+  intro = true; tBurst = performance.now() + 380; HB.set('on', 0);
+  setTimeout(() => { HB.burst(); }, 380);
+}
+function heroLoop(now) {
+  const dt = Math.min(48, now - last); last = now;
+  if (isVis(hero) && !RM) {
+    const k = clamp(scrollY / innerHeight);
+    let sp = 1 + k * 5;
+    if (intro && now >= tBurst) { const e = (now - tBurst); sp += 16 * Math.exp(-e / 420); HB.set('on', clamp(e / 160)); if (e > 3000) intro = false; }
+    mC[0] += (mT[0] - mC[0]) * .06; mC[1] += (mT[1] - mC[1]) * .06; HB.set('m', mC);
+    hero.style.setProperty('--mx', mC[0].toFixed(3)); hero.style.setProperty('--my', mC[1].toFixed(3));
+    HB.step(dt, sp); HB.draw();
+  }
+  requestAnimationFrame(heroLoop);
+}
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mT = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; });
+hero.addEventListener('pointerleave', () => mT = [0, 0]);
+HB.size(); new ResizeObserver(() => { HB.size(); if (RM) HB.draw(); }).observe(hero);
+Promise.race([Promise.all($$('.lw img').map(i => i.decode().catch(() => 0))), wait(2500)]).then(() => wait(200)).then(() => { playHero(); requestAnimationFrame(heroLoop); });
+if (RM) setTimeout(() => HB.draw(), 300);
+$('#replay').addEventListener('click', () => { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); playHero(); });
+
+/* ---------- raios dos atos ---------- */
+$$('svg.trail[data-rays]').forEach(s => {
+  const c = s.dataset.rays, lines = [];
+  for (let i = 0; i < 16; i++) { const a = Math.PI * (.62 + i * .05), L = 520 + (i * 97) % 260; lines.push(`<path pathLength="1" d="M520 350 L${(520 + Math.cos(a) * L).toFixed(1)} ${(350 + Math.sin(a) * L * 1.1).toFixed(1)}" stroke-width="${i % 3 ? 5 : 12}"/>`); }
+  s.innerHTML = `<g fill="none" stroke="${c}" stroke-linecap="round" opacity=".9">${lines.join('')}</g>`;
+});
+const trails = $$('svg.trail').map(s => ({ sec: s.closest('section'), ps: $$('path', s) }));
+
+/* ---------- ato 2 · os públicos se juntam ---------- */
+const merge = $('#merge'), mcs = $$('.mc', merge);
+$('#mburst').innerHTML = Array.from({ length: 8 }, (_, i) => `<i style="--a:${i * 45 + 20}deg;--d:${i % 2 ? 'clamp(110px,14vw,205px)' : 'clamp(95px,11.5vw,170px)'}"><svg viewBox="-64 -64 128 128">${icon(['cross', 'heart', 'capsule'][i % 3], i % 2 ? '#AFCA08' : '#043067', '#1389CA')}</svg></i>`).join('');
+function mergeStep() {
+  const r = merge.getBoundingClientRect();
+  const p = RM ? 1 : clamp((innerHeight - r.top) / (innerHeight * .55 + r.height * .5));
+  const e = eio(clamp(p / .8)), f = clamp((p - .62) / .25);
+  mcs.forEach(m => { m.style.setProperty('--x', lerp(+m.dataset.sx, 50, e) + '%'); m.style.setProperty('--y', lerp(+m.dataset.sy, 50, e) + '%'); m.style.setProperty('--f', f.toFixed(3)); });
+  merge.classList.toggle('on', p > .9);
+}
+
+/* ---------- ato 4 · camadas do key visual ---------- */
+const kvf = $('#kvf'), fls = $$('.fl', kvf);
+kvf.addEventListener('pointermove', e => { if (RM) return; const r = kvf.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; kvf.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); kvf.style.setProperty('--ty', (-y * 6).toFixed(2) + 'deg'); kvf.style.setProperty('--px', x * 2); kvf.style.setProperty('--py', y * 2); });
+kvf.addEventListener('pointerleave', () => ['--tx', '--ty', '--px', '--py'].forEach(v => kvf.style.removeProperty(v)));
+
+function onScroll() {
+  const k = clamp(scrollY / innerHeight);
+  if (!RM) { kvIn.style.setProperty('--zs', (1 + k * .7).toFixed(3)); kvIn.style.setProperty('--zo', (1 - k * 1.3).toFixed(3)); }
+  trails.forEach(({ sec, ps }) => {
+    const r = sec.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight + r.height * .5));
+    ps.forEach((p, i) => p.style.setProperty('--draw', RM ? 0 : 1 - clamp(q * 1.5 - (i % 5) * .08)));
+  });
+  mergeStep();
+  if (!RM) { const r = kvf.getBoundingClientRect(), q = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; fls.forEach(f => f.style.setProperty('--sy', (q * +f.dataset.d).toFixed(1) + 'px')); }
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+/* ---------- 05 · matriz ---------- */
+const MX = [
+  ['Conceito da campanha', 'A · alma · R · razão', ['fez', '', '', 'apoio']],
+  ['Copy e mensagem', 'R · razão', ['direção', '', '', 'fez']],
+  ['Direção de arte', 'T · transformação', ['fez', '', '', '']],
+  ['Paleta e tipografia', 'T · transformação', ['direção', 'fez', 'fez', '']],
+  ['Key visual', 'E · expressão', ['direção', 'fez', 'fez', '']],
+  ['Peças e desdobramentos', 'E · expressão', ['direção', 'fez', 'fez', '']]
+];
+const cell = v => {
+  if (!v) return '<span class="sr-only">não participou</span>';
+  if (v === '?') return '<span class="tbd">a confirmar</span>';
+  const t = v.replace(' ?', ''), q = v.endsWith('?') ? ' <span class="tbd">a confirmar</span>' : '';
+  return `<span class="c"><i class="dot ${t === 'fez' ? 'f' : 'h'}"></i>${t === 'fez' ? 'autoria' : t}</span>${q}`;
+};
+$('#mxBody').innerHTML = MX.map(([n, m, c]) => `<tr><td><b>${n}</b></td><td class="me">${cell(c[0])}</td><td>${cell(c[1])}</td><td>${cell(c[2])}</td><td>${cell(c[3])}</td></tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.seg button', mx), mxRows = $$('#mxBody tr');
+io.observe(mx);
+mxBtns.forEach(b => b.addEventListener('click', () => { mx.classList.toggle('mine', b.dataset.m === 'mine'); mxBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+(async function scan() { let i = 0; for (;;) { await wait(1300); if (RM || !isVis(mx)) continue; mxRows.forEach((r, k) => r.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; } })();
+
+/* ---------- ato 1 · pilares ---------- */
+const pil = watch($('#pilares')), pcs = $$('.pc', pil), pb = $$('.pilbtns button', pil); let pUser = 0;
+const setP = i => { pcs.forEach((c, k) => c.classList.toggle('on', k === i)); pb.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+setP(0);
+pb.forEach((b, i) => b.addEventListener('click', () => { pUser = Date.now(); setP(i); }));
+pcs.forEach((c, i) => c.addEventListener('click', () => { pUser = Date.now(); setP(i); }));
+(async function pLoop() { let i = 0; for (;;) { await wait(2600); if (RM || !isVis(pil) || Date.now() - pUser < 9000) continue; i = (i + 1) % 3; setP(i); } })();
+
+/* ---------- ato 3 · o volume da cor ---------- */
+const CORES = [['#A6BC17', 1], ['#AFCA08', .86], ['#B4CF54', .94], ['#1389CA', .8], ['#00509E', .92], ['#043067', 1]];
+const vol = $('#vol'), volR = $('#volR'), volO = $('#volO'), volp = watch($('#volp'));
+vol.innerHTML = CORES.map(([c, o]) => `<i style="--c:${c};--o:${o}" title="${c}"></i>`).join('');
+$('#volhex').innerHTML = CORES.map(([c]) => `<span>${c}</span>`).join('');
+const setV = v => { vol.style.setProperty('--v', (v / 100).toFixed(3)); volR.value = v; volR.style.setProperty('--p', v + '%'); volO.textContent = Math.round(v) + '%'; };
+let vUser = false, vDone = false;
+volR.addEventListener('input', () => { vUser = true; setV(+volR.value); });
+setV(100);
+(async function vLoop() {
+  for (;;) {
+    await wait(200); if (vUser || vDone || RM || !isVis(volp)) continue;
+    vDone = true; setV(20); await wait(900);
+    for (let v = 20; v <= 100 && !vUser; v += 2) { setV(v); await wait(28); }
+  }
+})();
+
+/* ---------- ato 3 · lettering ao vivo ---------- */
+const live = $('#live'), liveIn = $('#liveIn');
+liveIn.addEventListener('input', () => live.textContent = liveIn.value.trim() || 'Equipe imbatível!');
+
+/* ---------- ato 3 · símbolos ---------- */
+const simb = watch($('#simb')), sbs = $$('button', simb);
+sbs.forEach(b => b.addEventListener('click', () => { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }));
+(async function sLoop() { let i = 0; for (;;) { await wait(1400); if (RM || !isVis(simb)) continue; const b = sbs[i]; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); i = (i + 1) % sbs.length; } })();
+
+/* ---------- desdobramentos: peças + lightbox ---------- */
+const PECAS = [
+  ['painel', 'amb', 'Painel', 'o key visual com fotos da rede, em grande formato', 'Painel da campanha com o lettering Juntos, somos imbatíveis, o polegar verde e fotos de associados e da equipe em círculos', 1600, 846, '50% 50%'],
+  ['cartazes', 'amb', 'Cartazes', 'um rosto da equipe em cada peça', 'Três cartazes na parede de uma estação, cada um com um colaborador diferente e o lettering da campanha', 1600, 775, '50% 50%'],
+  ['porta', 'amb', 'Adesivo de porta', 'Equipe imbatível na sala de marketing, qualidade e T.I.', 'Porta de vidro com o adesivo Equipe imbatível e o polegar verde', 600, 648, '50% 60%'],
+  ['posts', 'com', 'Posts internos', 'aniversário de rede, casual day e aniversariantes', 'Três posts internos: aniversário de rede, casual day e feliz aniversário', 1400, 640, '50% 40%'],
+  ['aniversariantes', 'com', 'Aniversariantes', 'do mês e de rede, em azul e em verde', 'Dois cards de aniversariantes, do mês em azul e de rede em verde, com o polegar e o selo da campanha', 1600, 702, '50% 50%'],
+  ['wallpaper', 'com', 'Wallpaper', 'o key visual no desktop e no notebook', 'Monitor e notebook com o key visual da campanha como papel de parede', 1600, 938, '50% 50%'],
+  ['assinatura', 'com', 'Avatares e assinatura', 'fotos de perfil, assinatura de e-mail e apresentações', 'Avatares circulares da equipe, assinatura de e-mail e posts de apresentação de colaboradores', 1600, 1593, '50% 18%'],
+  ['vestuario', 'bri', 'Camiseta e moletom', 'o lettering em azul e em verde', 'Camiseta azul e moletom verde com o lettering Juntos, somos imbatíveis', 1400, 802, '50% 50%'],
+  ['bones', 'bri', 'Bonés', 'o lettering bordado', 'Três bonés azuis com o lettering da campanha', 1600, 724, '50% 50%'],
+  ['pulseiras', 'bri', 'Pulseiras', 'silicone azul com o selo da rede', 'Duas pulseiras azuis de silicone com o lettering e a marca Melhor Compra', 600, 600, '50% 50%'],
+  ['bottons', 'bri', 'Bottons', 'marca, polegar, lettering e Equipe imbatível', 'Quatro bottons: a marca Melhor Compra, o polegar, o lettering e Equipe imbatível', 1600, 793, '45% 50%'],
+  ['adesivos', 'bri', 'Adesivos', 'Associado imbatível, Equipe imbatível e o polegar', 'Cinco adesivos da campanha, com o polegar, o lettering, Associado imbatível e Equipe imbatível', 1600, 778, '50% 50%'],
+  ['copos', 'bri', 'Copos', 'um brinde à melhor parceria', 'Três copos azuis com a marca, o polegar e o lettering da campanha', 1400, 2397, '50% 42%'],
+  ['papelaria', 'pap', 'Papelaria', 'timbrado, cartões, pasta e copo', 'Papel timbrado, cartões de visita, pasta e copo com o lettering da campanha', 1600, 883, '50% 50%']
+];
+const pecas = $('#pecas');
+pecas.innerHTML = PECAS.map(([f, c, t, d, alt, w, h, op], i) => `<figure class="peca" data-c="${c}" style="--op:${op}"><button type="button" data-i="${i}" aria-label="Ampliar: ${t}"><div class="im"><img src="img/${f}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy"></div></button><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+const figs = $$('.peca', pecas), chips = $$('#chips button');
+chips.forEach(b => b.addEventListener('click', () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === b));
+  figs.forEach(f => { const show = b.dataset.f === 'all' || f.dataset.c === b.dataset.f; f.hidden = !show; if (show) { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; } });
+}));
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'); let lbI = 0;
+const shown = () => figs.filter(f => !f.hidden).map(f => +$('button', f).dataset.i);
+const openLb = i => { lbI = i; const [f, , t, d, alt, w, h] = PECAS[i]; lbImg.src = `img/${f}.webp`; lbImg.alt = alt; lbImg.width = w; lbImg.height = h; lbCap.innerHTML = `<b>${t}</b>${d}`; if (!lb.open) lb.showModal(); };
+const moveLb = dir => { const s = shown(), k = s.indexOf(lbI); openLb(s[(k + dir + s.length) % s.length]); };
+pecas.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });
+$('#lbN').addEventListener('click', () => moveLb(1));
+$('#lbP').addEventListener('click', () => moveLb(-1));
+$('#lbX').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') moveLb(1); if (e.key === 'ArrowLeft') moveLb(-1); });
+
+/* ---------- fim: os símbolos seguem voando ---------- */
+const fim = watch($('#fim')), FB = Burst($('#cvFim'), { n: 22, cols: ['#AFCA08', '#1389CA', '#B4CF54'], cx: .78, cy: .38, size: .09 });
+FB.size(); new ResizeObserver(() => FB.size()).observe(fim);
+let lf = performance.now();
+(function fimLoop(now) { const dt = Math.min(48, (now || lf) - lf); lf = now || lf; if (isVis(fim)) { if (!RM) FB.step(dt, .7); FB.draw(); } requestAnimationFrame(fimLoop); })();
+
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

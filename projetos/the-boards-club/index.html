@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case The Boards Club · Tati Ferreira</title>
+<meta name="description" content="Case The Boards Club: a copy da página de lançamento da plataforma de surf criada por Filipe Toledo, da imersão às 9 dobras, à oferta e ao FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a abertura se comporta como anúncio.
+   IDEA: o texto antes da página. O doc de copy, marcado à mão, que vira a página de vendas.
+   PICTURE: abertura de campanha (headline gigante, etiqueta de preço, fita de CTAs); a página percorrida dobra a dobra pela rolagem.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, azul-noite) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   O verde-azulado do Boards Club aparece só nas réplicas de botão e nas telas da página. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --bc1:#34C389;--bc2:#2A78C0;--bcg:linear-gradient(90deg,#34C389,#2A78C0);
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,.on-dark input:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+
+/* entradas */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s,color .3s,box-shadow .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.04s}#menu li:nth-child(3){transition-delay:.08s}#menu li:nth-child(4){transition-delay:.12s}#menu li:nth-child(5){transition-delay:.16s}#menu li:nth-child(6){transition-delay:.2s}#menu li:nth-child(7){transition-delay:.24s}#menu li:nth-child(8){transition-delay:.28s}#menu li:nth-child(9){transition-delay:.32s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 0;font-size:clamp(28px,3.8vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura (anúncio) ---------- */
+#abertura{background:var(--noite);color:#fff;padding-top:150px;padding-bottom:0;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2;background:url(img/hero-bg.webp) center 30%/cover;opacity:.32;transform:scale(1.08);filter:saturate(.7)}
+#abertura::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,29,37,.55),var(--noite) 78%)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.12;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:220px}
+#waves{position:absolute;left:0;right:0;bottom:120px;width:100%;height:60%;z-index:-1;pointer-events:none}
+#waves path{fill:none;stroke:rgba(149,209,246,.16);stroke-width:1.2}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hgrid{position:relative;display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){.hgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end}}
+.hero-t{margin:28px 0 0;font-size:clamp(54px,8vw,132px)}
+.hero-t em{display:inline-block}
+.hero-t .ln:nth-child(2){padding-bottom:.2em;margin-bottom:-.2em}.hero-t .ln:nth-child(3){padding-bottom:.36em;margin-bottom:-.3em}
+.hero-t .ul{position:relative;display:inline-block}
+.hero-t .ul svg{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.3em;overflow:visible}
+.hero-t .ul path{fill:none;stroke:var(--ceu);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease) 1s}
+.in .hero-t .ul path,.hero-t.in .ul path{stroke-dashoffset:0}
+.intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:560px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+
+/* composição do anúncio */
+.ad{position:relative;width:100%;max-width:600px;justify-self:center;aspect-ratio:1/1.04}
+.ad .poster{position:absolute;right:0;top:0;width:76%;border-radius:18px;overflow:hidden;box-shadow:0 50px 80px -30px rgba(0,0,0,.8);transform:rotate(4deg)}
+.ad .poster img{width:100%;aspect-ratio:954/461;object-fit:cover}
+.ad .poster span{position:absolute;left:12px;top:12px;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:6px}
+.doc{position:absolute;left:0;top:20%;width:72%;padding:22px 22px 26px;border-radius:6px;background:#fff;color:#202124;box-shadow:0 50px 80px -30px rgba(0,0,0,.85);transform:rotate(-3deg);font-family:Arial,var(--sans)}
+.doc .dh{display:flex;align-items:center;gap:8px;font:500 10.5px var(--mono);color:#5f6368;letter-spacing:.04em;border-bottom:1px solid #e8eaed;padding-bottom:10px;margin-bottom:14px}
+.doc .dh i{width:14px;height:18px;border-radius:2px;background:#4285F4;position:relative}
+.doc .dh i::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:1.5px;background:#fff;box-shadow:0 3px 0 #fff,0 6px 0 #fff}
+.doc .dk{font:700 11px Arial,sans-serif;color:#202124;letter-spacing:.02em;margin:0 0 8px}
+.doc .h1t{font:italic 700 clamp(17px,1.6vw,22px)/1.28 Arial,sans-serif;margin:0;min-height:3.9em}
+.doc .h1t .car{display:inline-block;width:2px;height:1em;background:var(--royal);vertical-align:-.12em;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.doc mark{background:none;color:inherit;position:relative;padding:0 1px}
+.doc mark::before{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.5em;background:var(--rosa);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.doc .h1t{position:relative;z-index:0}
+.doc.mk mark::before{transform:none}
+.doc .h2t{margin:10px 0 0;font:13px/1.45 Arial,sans-serif;color:#3c4043}
+.doc .cta{display:inline-block;margin-top:12px;font:700 11.5px Arial,sans-serif;color:#202124}
+.note{position:absolute;padding:6px 11px;font:italic 400 clamp(15px,1.3vw,19px)/1.05 var(--serif);color:var(--tinta);box-shadow:0 12px 22px -12px rgba(0,0,0,.6);white-space:nowrap;opacity:0;transform:translateY(8px) rotate(var(--r,-3deg)) scale(.9);transition:opacity .35s,transform .6s cubic-bezier(.2,1.4,.3,1)}
+.note.on{opacity:1;transform:rotate(var(--r,-3deg))}
+.n1{left:-4%;top:12%;background:var(--rosa);--r:-5deg}
+.n2{right:-3%;top:50%;background:var(--ceu);--r:4deg;z-index:3}
+.n3{left:30%;bottom:0;background:#fff;--r:-2deg;z-index:3}
+.tagp{position:absolute;right:2%;bottom:8%;z-index:4;width:clamp(120px,13vw,160px);aspect-ratio:1;border-radius:50%;background:var(--rosa);color:var(--tinta);display:grid;place-items:center;text-align:center;box-shadow:0 30px 40px -20px rgba(0,0,0,.7);transform:rotate(-10deg);animation:bob 5s ease-in-out infinite}
+.tagp::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(22,29,37,.35)}
+.tagp s{display:block;font:500 13px var(--mono);color:var(--texto3);text-decoration:none;position:relative}
+.tagp s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:#E2304A;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.tagp.cut s::after{transform:none}
+.tagp b{display:block;font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.05em;line-height:1}
+.tagp small{display:block;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+@keyframes bob{50%{translate:0 -8px}}
+.lpbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:999px;background:var(--bcg);color:#fff;font:800 12.5px/1 var(--sans);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(42,120,192,.8);transition:transform .15s,filter .3s}
+.ad .lpbtn{position:absolute;left:6%;bottom:9%;z-index:4;transform:rotate(-2deg)}
+.ad .lpbtn.press{transform:rotate(-2deg) scale(.94);filter:brightness(1.15)}
+.hcur{position:absolute;z-index:6;left:0;top:0;pointer-events:none;transition:transform 1.1s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.hcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 11px/1.3 var(--sans);white-space:nowrap}
+@media(max-width:600px){.ad{aspect-ratio:1/1.32}.doc{width:90%;top:15%;padding:16px 16px 18px}.ad .poster{width:88%}.n2{display:none}.n1{top:9%}.ad .lpbtn{bottom:7%;font-size:11px}.tagp{bottom:15%;right:-2%}.n3{left:22%;bottom:0}}
+/* fita de CTAs */
+.tape{position:relative;margin:96px calc(-1 * max(5vw,20px)) 0;transform:rotate(-2deg);background:var(--royal);color:#fff;overflow:hidden;padding:18px 0;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.tape.b{background:var(--rosa);color:var(--tinta);margin-top:-46px;transform:rotate(1.4deg);z-index:-1}
+.tape .tr{display:flex;width:max-content;animation:tape 38s linear infinite}
+.tape.b .tr{animation-direction:reverse;animation-duration:46s}
+.tape span{display:flex;align-items:center;gap:28px;padding-right:28px;font-weight:800;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.tape span em{font:italic 400 1.15em var(--serif);text-transform:none;letter-spacing:0;color:var(--rosa)}
+.tape.b span em{color:var(--royal)}
+.tape i{font-style:normal;color:var(--ceu)}.tape.b i{color:var(--royal)}
+@keyframes tape{to{transform:translateX(-50%)}}
+.hbottom{padding:120px 0 112px}
+.ficha{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14);margin:0}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:72px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--ceu)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:200px}
+
+/* ---------- contexto ---------- */
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--ceu)}.ccard.hl p{color:rgba(255,255,255,.86)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:64px}
+.ccard.img{padding:0;overflow:hidden;background:var(--tinta);color:#fff}
+.ccard.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.2s var(--ease2),opacity .6s}
+.ccard.img:hover img{transform:scale(1.05);opacity:.7}
+.ccard.img .in2{position:relative;padding:28px 26px 30px;display:flex;flex-direction:column;height:100%}
+.ccard.img .n{color:var(--ceu)}.ccard.img p{color:rgba(255,255,255,.9)}
+.ccard.img b.k{margin-top:auto;font-size:clamp(64px,6vw,92px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:var(--rosa)}
+
+/* ---------- meu papel ---------- */
+.roles{position:relative;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:64px}
+@media(min-width:900px){.roles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.role{position:relative;border-radius:22px;padding:26px;background:var(--nevoa);transition:background .5s,color .5s,transform .6s var(--ease2)}
+.role .rt{display:flex;align-items:center;justify-content:space-between}
+.role .ri{width:52px;height:52px}
+.role .ri .acc{transform:translate(2.4px,2.4px);transition:transform .6s var(--ease2) .1s}
+.role.on{background:var(--tinta);color:#fff;transform:translateY(-8px)}
+.role.on .ri .acc{transform:none}
+.role .step{font:500 12px var(--mono);color:var(--royal)}.role.on .step{color:var(--ceu)}
+.role h3{margin:22px 0 10px;font-size:26px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.role p{margin:0;font-size:15.5px;line-height:1.5;color:var(--texto2);transition:color .5s}.role.on p{color:var(--claro2)}
+.role .out{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.role .out span{font-size:12px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--tinta);transition:background .5s}
+.role.on .out span{background:rgba(255,255,255,.1);color:#fff}
+.rtrack{position:relative;height:2px;background:var(--linha);margin-top:40px;border-radius:2px;overflow:hidden}
+.rtrack i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .9s var(--ease)}
+.mcur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transition:transform 1s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mcur svg{display:block}
+.mcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.mcur.click svg{transform:scale(.85);transform-origin:3px 3px;transition:transform .15s}
+
+/* ---------- método A.R.T.E. ---------- */
+.arte{position:relative;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:64px}
+@media(min-width:900px){.arte{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.letter{position:relative;border-radius:22px;padding:26px 26px 28px;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);overflow:hidden;transition:background .5s,color .5s,transform .6s var(--ease2)}
+.letter .L{position:absolute;right:-6px;top:-34px;font-weight:800;font-size:170px;line-height:1;letter-spacing:-.08em;color:rgba(3,58,255,.07);transition:color .5s,transform .8s var(--ease2)}
+.letter .w{position:relative;display:block;margin-top:66px;font-size:30px;font-weight:500;letter-spacing:-.04em}
+.letter .s{position:relative;display:block;font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.letter p{position:relative;margin:14px 0 0;font-size:15.5px;color:var(--texto2);transition:color .5s}
+.letter .out{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.letter .out span{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--nevoa);transform:scale(.85);opacity:.5;transition:transform .5s cubic-bezier(.2,1.4,.3,1),opacity .4s,background .4s,color .4s}
+.letter.on{background:var(--royal);color:#fff;transform:translateY(-8px)}
+.letter.on .L{color:rgba(255,255,255,.12);transform:translateY(8px)}
+.letter.on .s{color:var(--ceu)}.letter.on p{color:rgba(255,255,255,.86)}
+.letter.on .out span,.letter.done .out span{transform:none;opacity:1}
+.letter.on .out span{background:rgba(255,255,255,.14);color:#fff}
+.letter.done .L{color:var(--rosa)}
+.atrack{position:relative;height:56px;margin-top:28px}
+.atrack .line{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--linha);border-radius:2px;overflow:hidden}
+.atrack .line i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 1.1s var(--ease)}
+.atrack .stop{position:absolute;top:20px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--nevoa);box-shadow:inset 0 0 0 2px var(--linha);transition:box-shadow .4s,background .4s}
+.atrack .stop.ok{background:var(--royal);box-shadow:none}
+.atrack .stop.ok::after{content:"";position:absolute;left:5px;top:3.5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.atrack .pkt{position:absolute;top:4px;left:0;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:10px;background:var(--tinta);color:#fff;font:500 11px var(--mono);white-space:nowrap;translate:-50% 0;transition:left 1.1s cubic-bezier(.65,0,.25,1);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.atrack .pkt i{width:10px;height:13px;border-radius:2px;background:#4285F4}
+.checkp{display:flex;gap:14px;align-items:flex-start;margin:36px 0 0;max-width:720px;font-size:16px;color:var(--texto2)}
+.checkp b{flex:none;font:500 12px var(--mono);color:#fff;background:var(--royal);padding:5px 10px;border-radius:999px;letter-spacing:.04em}
+
+/* duas escolas */
+.schools{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:900px){.schools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.school{border-radius:22px;background:#fff;padding:30px 28px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.school .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.school h3{margin:14px 0 12px;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.school p{margin:0;color:var(--texto2);font-size:16px}
+.school .take{margin-top:20px;padding-top:16px;border-top:1px solid var(--linha);font-size:15px}
+.school .take b{color:var(--tinta);font-weight:600}
+.phs{list-style:none;margin:30px 0 0;padding:0;display:flex;gap:6px}
+.phs li{flex:1;position:relative;padding:12px 10px;border-radius:12px;background:var(--nevoa);font-weight:700;font-size:18px;letter-spacing:-.03em;transition:background .5s,color .5s,transform .5s var(--ease2)}
+.phs li small{display:block;font:500 11px var(--mono);letter-spacing:0;color:var(--texto3);margin-top:4px;transition:color .5s}
+.phs li.on{background:var(--tinta);color:#fff;transform:translateY(-4px)}
+.phs li.on small{color:var(--ceu)}
+.phs li.pg::after{content:"a página";position:absolute;left:50%;top:-12px;translate:-50% 0;padding:2px 8px;border-radius:999px;background:var(--rosa);color:var(--tinta);font:600 10.5px var(--sans);white-space:nowrap}
+.phs.lad li{font-size:16px;transition:background .3s}
+.phs.lad li:hover{background:var(--rosa)}
+/* ---------- a página, dobra a dobra (rolagem) ---------- */
+#pagina{position:relative;background:var(--grafite);color:#fff;height:900vh;padding:0}
+.pstage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:96px max(4vw,16px) 26px;gap:20px;overflow:hidden}
+.phead{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.phead{grid-template-columns:minmax(0,1fr) 480px;align-items:end}}
+.phead .h3 em{color:var(--rosa)}
+.psteps{position:relative;min-height:96px}
+.pstep{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s var(--ease)}
+.pstep.on{opacity:1;transform:none}
+.pstep b{display:block;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.pstep b small{font:500 12px var(--mono);color:var(--ceu);margin-right:8px;letter-spacing:.04em}
+.pstep p{margin:6px 0 0;color:var(--claro2);font-size:15px;line-height:1.5}
+.pdots{display:flex;gap:5px;margin-top:4px}
+.pdots i{height:3px;flex:1;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.pdots i::after{content:"";position:absolute;inset:0;background:var(--ceu);transform:scaleX(var(--f,0));transform-origin:0 50%}
+.pgrid{flex:1;min-height:0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.pgrid{grid-template-columns:150px minmax(0,.9fr) minmax(0,1.1fr)}}
+.pmap{display:none;flex-direction:column;gap:6px;min-height:0}
+@media(min-width:900px){.pmap{display:flex}}
+.pmap .mt{font:500 11px var(--mono);color:var(--claro3);letter-spacing:.06em;margin-bottom:4px}
+.pmap button{all:unset;box-sizing:border-box;flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:500 11px var(--mono);color:var(--claro3);cursor:pointer;transition:background .4s,color .4s,flex .6s var(--ease)}
+.pmap button:hover{color:#fff}
+.pmap button:focus-visible{outline:2px solid var(--ceu);outline-offset:2px}
+.pmap button em{font-style:normal;font-size:10px;opacity:.7}
+.pmap button.past{background:rgba(149,209,246,.1);color:var(--claro2)}
+.pmap button.on{flex:2.2;background:var(--ceu);color:var(--tinta)}
+.pmap button.on em{opacity:1}
+.aida{display:flex;flex-wrap:wrap;gap:6px}
+.aida span{font:500 11px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--claro3);transition:background .4s,color .4s}
+.aida span.on{background:var(--rosa);color:var(--tinta)}
+.pdoc{position:relative;min-height:0;border-radius:10px;background:#fff;color:#202124;padding:22px 26px;overflow:hidden;font-family:Arial,var(--sans);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.pdoc .dh{display:flex;align-items:center;gap:8px;font:500 10.5px var(--mono);color:#5f6368;border-bottom:1px solid #e8eaed;padding-bottom:10px;margin-bottom:14px}
+.pdoc .dh i{width:14px;height:18px;border-radius:2px;background:#4285F4;flex:none}
+.pdoc .dh span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdoc .dh em{font-style:normal;color:#1a73e8}
+.dpane{position:absolute;left:26px;right:26px;top:62px;bottom:22px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .6s var(--ease);overflow:hidden}
+.dpane.on{opacity:1;transform:none}
+.dpane h4{margin:0 0 10px;font:700 clamp(18px,1.6vw,24px) Arial,sans-serif;letter-spacing:-.01em}
+.dpane p,.dpane li{font:clamp(13px,1.05vw,15px)/1.5 Arial,sans-serif;color:#3c4043;margin:0 0 8px}
+.dpane ul{margin:0 0 8px;padding-left:18px}
+.dpane .k{font:700 12px Arial,sans-serif;color:#202124}
+.dpane s{color:#9aa0a6}
+.dpane mark{background:none;color:#202124;position:relative;z-index:0;font-weight:700}
+.dpane mark::before{content:"";position:absolute;left:-2px;right:-2px;bottom:.05em;height:.55em;background:var(--rosa);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.dpane.on mark::before{transform:none}
+.dpane.on mark:nth-of-type(2)::before{transition-delay:.35s}.dpane.on mark:nth-of-type(3)::before{transition-delay:.7s}.dpane.on mark:nth-of-type(4)::before{transition-delay:1.05s}
+.dpane .sug{display:inline-block;margin-top:6px;font:italic 700 11px Arial,sans-serif;color:#1a73e8}
+.pview{position:relative;min-height:0;border-radius:12px;overflow:hidden;background:#0B0E13;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 100px -40px rgba(0,0,0,.9);display:grid;grid-template-rows:30px minmax(0,1fr)}
+.pview .bar{display:flex;align-items:center;gap:6px;padding:0 12px;background:#232A35}
+.pview .bar i{width:9px;height:9px;border-radius:50%;background:#3A4352}
+.pview .bar u{margin-left:10px;flex:0 1 300px;height:16px;border-radius:8px;background:#2E3644;color:#8b93a1;font:11px/16px var(--mono);text-decoration:none;padding-left:10px;white-space:nowrap;overflow:hidden}
+.pview .vw{position:relative;overflow:hidden;background:#0B0E13}
+.pview .vw img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
+.pview .spot{position:absolute;left:6px;right:6px;top:0;height:0;border-radius:10px;box-shadow:0 0 0 2px var(--ceu),0 0 0 9999px rgba(5,8,20,.5);transition:top 1.2s cubic-bezier(.65,0,.25,1),height 1.2s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.pview .spot b{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:var(--ceu);color:var(--tinta);font:600 12px var(--sans);white-space:nowrap}
+@media(max-width:899px){.pgrid{grid-template-rows:minmax(0,1fr) minmax(0,.8fr)}.pdoc{padding:16px 18px}.dpane{left:18px;right:18px;top:52px}.psteps{min-height:118px}}
+
+/* ---------- atos ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(48px,9vw,140px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1);transition:stroke-dashoffset .1s linear}
+.light{background:var(--nevoa)}.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+.panel h4{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--texto3)}
+
+/* anatomia da headline */
+.anat{position:relative;border-radius:22px;background:var(--noite);color:#fff;padding:72px 28px 88px;overflow:hidden;min-height:380px;display:grid;place-items:center}
+.anat::before{content:"";position:absolute;inset:0;background:url(img/hero-bg.webp) center/cover;opacity:.22}
+.hl{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:1em .35em;max-width:640px;font-weight:800;font-size:clamp(24px,2.7vw,38px);letter-spacing:-.04em;line-height:1.12;text-align:center}
+.hl .pt{position:relative;display:inline-block;border-radius:8px;padding:0 .08em;transition:transform .9s var(--ease),background .5s,box-shadow .5s}
+.hl .tg{position:absolute;left:50%;top:-30px;translate:-50% 0;width:22px;height:22px;border-radius:50%;background:var(--k);color:#fff;font:600 11px/22px var(--sans);text-align:center;letter-spacing:0;opacity:0;transform:scale(.4);transition:opacity .3s,transform .5s cubic-bezier(.2,1.4,.3,1)}
+.anat.ex .hl .pt{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px var(--k)}
+.anat.ex .hl .tg{opacity:1;transform:none;transition-delay:.35s}
+.anat.ex .p1{transform:translate(-10px,-14px) rotate(-2deg)}.anat.ex .p2{transform:translate(8px,-18px) rotate(1.5deg)}.anat.ex .p3{transform:translateY(6px) rotate(-3deg)}.anat.ex .p4{transform:translate(-8px,16px) rotate(1deg)}.anat.ex .p5{transform:translate(12px,18px) rotate(-1.5deg)}
+.p1{--k:#033AFF}.p2{--k:#E5487D}.p3{--k:#0DA271}.p4{--k:#F28C18}.p5{--k:#8B5CF6}
+.anat .sub{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:500 12px var(--mono);color:var(--claro2);letter-spacing:.04em}
+.alist{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--linha)}
+.alist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15.5px;color:var(--texto2)}
+.alist b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px}
+.alist strong{color:var(--tinta);font-weight:600}
+.alist li:nth-child(1) b{background:#033AFF}.alist li:nth-child(2) b{background:#E5487D}.alist li:nth-child(3) b{background:#0DA271}.alist li:nth-child(4) b{background:#F28C18}.alist li:nth-child(5) b{background:#8B5CF6}
+
+/* perfis × dobras */
+.perf{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.perf{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.pchips{display:flex;flex-direction:column;gap:8px}
+.pchips button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha);transition:background .35s,color .35s,box-shadow .35s,transform .5s var(--ease2)}
+.pchips button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.pchips button svg{width:40px;height:40px}
+.pchips button b{display:block;font-size:16px;font-weight:600}
+.pchips button small{display:block;font-size:13.5px;color:var(--texto3);line-height:1.35;transition:color .35s}
+.pchips button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:none;transform:translateX(6px)}
+.pchips button[aria-pressed="true"] small{color:var(--claro2)}
+.pchips .acc{transform:translate(2px,2px);transition:transform .5s var(--ease2)}
+.pchips button[aria-pressed="true"] .acc{transform:none}
+.mini{border-radius:18px;background:#fff;padding:16px;box-shadow:inset 0 0 0 1px var(--linha)}
+.mini h4{margin:0 0 10px;font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.mini ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.mini li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;background:var(--nevoa);font-size:13.5px;color:var(--texto3);transition:background .4s,color .4s,transform .5s var(--ease2)}
+.mini li span{font:500 11px var(--mono);width:20px}
+.mini li.on{background:var(--royal);color:#fff;transform:translateX(4px)}
+.mini li.on span{color:var(--ceu)}
+.mini p{margin:12px 0 0;font-size:14px;color:var(--texto2);min-height:3em}
+
+/* oferta */
+.offer{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.offer .top{position:relative;padding:34px 28px 28px;background:linear-gradient(135deg,#2DA977,#24725C);color:#fff;text-align:center;overflow:hidden}
+.offer .top::after{content:"";position:absolute;inset:0;background:url(img/onda.webp) center/cover;opacity:.12;mix-blend-mode:screen}
+.offer .old{position:relative;display:inline-block;font:500 16px var(--mono);color:rgba(255,255,255,.8)}
+.offer .old::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:2.5px;background:#FF6B81;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.offer.s1 .old::after{transform:none}
+.offer .now{position:relative;z-index:1;display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:6px}
+.offer .now small{font-weight:600;font-size:18px}
+.offer .now b{font-weight:800;font-size:clamp(56px,6vw,84px);letter-spacing:-.06em;line-height:1}
+.offer .now em{font-style:normal;font-weight:600;font-size:18px}
+.offer .lock{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+.offer.s4 .lock{opacity:1;transform:none}
+.offer .rows{padding:20px 24px 24px;display:grid;gap:12px}
+.orow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;opacity:.35;transition:opacity .5s}
+.orow.on{opacity:1}
+.orow .ch{font:500 11px var(--mono);padding:5px 10px;border-radius:999px;background:var(--nevoa);color:var(--texto3);text-align:center;transition:background .4s,color .4s}
+.orow.on .ch{background:var(--tinta);color:#fff}
+.orow .day{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--texto2)}
+.orow .day b{font-weight:800;font-size:26px;letter-spacing:-.04em;color:var(--tinta)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days i{height:22px;border-radius:5px;background:var(--nevoa);position:relative;overflow:hidden}
+.days i::after{content:"";position:absolute;inset:0;background:#E2304A;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.days i.on::after{transform:none}
+.days i span{position:absolute;inset:0;display:grid;place-items:center;font:500 10px var(--mono);color:var(--texto3);z-index:1}
+.days i.on span{color:#fff}
+/* gatilhos no texto */
+.trig{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.trig{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}}
+.tpaper{position:relative;border-radius:8px;background:#fff;padding:26px 28px;font:16px/1.75 Arial,sans-serif;color:#3c4043;box-shadow:0 30px 60px -40px rgba(22,29,37,.45),0 0 0 1px #eceef1}
+.white .tpaper{box-shadow:0 0 0 1px var(--linha)}
+.tpaper .k{display:block;font:700 12px Arial,sans-serif;color:#202124;margin-bottom:8px}
+.tpaper span[data-t]{position:relative;z-index:0;border-radius:3px;transition:color .3s}
+.tpaper span[data-t]::before{content:"";position:absolute;left:-3px;right:-3px;top:.1em;bottom:.05em;border-radius:4px;background:var(--hc,var(--ceu));z-index:-1;opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .3s,transform .6s var(--ease)}
+.tpaper span[data-t].on{color:#202124}
+.tpaper span[data-t].on::before{opacity:1;transform:none}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tlist li button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:12px;cursor:pointer;font-size:15px;color:var(--texto3);transition:background .3s,color .3s}
+.tlist li button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.tlist li button i{width:12px;height:12px;border-radius:4px;background:var(--hc);opacity:.4;transition:opacity .3s,transform .3s}
+.tlist li button.on{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 14px 30px -20px rgba(22,29,37,.45)}
+.white .tlist li button.on{background:var(--nevoa);box-shadow:none}
+.tlist li button.on i{opacity:1;transform:scale(1.3)}
+.tdesc{margin:14px 0 0;font-size:15px;color:var(--texto2);min-height:3.2em}
+
+/* CTAs */
+.ctas{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.ctas{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;position:relative}
+.rail li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:38px;padding:0 10px;border-radius:10px;background:#fff;font-size:13.5px;color:var(--texto3);transition:background .35s,color .35s,transform .5s var(--ease2)}
+.rail li span{font:500 11px var(--mono)}
+.rail li button{all:unset;box-sizing:border-box;cursor:pointer;font:800 9.5px/1 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:#fff;padding:6px 10px;border-radius:999px;background:var(--cc);white-space:nowrap;transition:transform .3s,box-shadow .3s}
+.rail li button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.rail li.on{background:var(--tinta);color:#fff;transform:translateX(6px)}
+.rail li.on button{box-shadow:0 0 0 2px var(--tinta),0 0 0 4px #fff}
+.cstage{position:relative;border-radius:22px;padding:40px 28px 30px;background:var(--noite);color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:360px}
+.cstage::before{content:"";position:absolute;inset:0;background:url(img/onda.webp) center/cover;opacity:.18}
+.cstage>*{position:relative}
+.cstage .ty{font:500 12px var(--mono);letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--cc,#fff);color:#fff;transition:background .4s}
+.cstage .where{margin-top:12px;font:500 12px var(--mono);color:var(--claro2)}
+.bigbtn{margin-top:30px;display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 34px;border-radius:999px;background:var(--bcg);font:800 clamp(15px,1.6vw,20px)/1 var(--sans);letter-spacing:.01em;text-transform:uppercase;box-shadow:0 20px 40px -16px rgba(42,120,192,.9);transition:transform .2s}
+.bigbtn .tx{display:inline-block;transition:opacity .25s,transform .4s var(--ease)}
+.bigbtn.sw .tx{opacity:0;transform:translateY(10px)}
+.cstage p{margin:26px auto 0;max-width:420px;font-size:15.5px;color:var(--claro2);min-height:4.6em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13.5px;color:var(--texto3)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%;background:var(--cc)}
+
+/* FAQ */
+.faq{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.fcats{display:flex;flex-direction:column;gap:8px}
+.fcats button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border-radius:14px;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha);font-size:15.5px;font-weight:500;transition:background .3s,color .3s,box-shadow .3s}
+.fcats button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.fcats button span{display:flex;align-items:center;gap:10px}
+.fcats button i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.fcats button b{font:500 13px var(--mono);color:var(--texto3)}
+.fcats button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:none}
+.fcats button[aria-pressed="true"] b{color:var(--ceu)}
+.fbars{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:12px}
+.fbars i{background:var(--cc);transition:flex .6s var(--ease)}
+.qa{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.qa li{border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);overflow:hidden;transition:opacity .4s,box-shadow .3s}
+.qa li.dim{opacity:.35}
+.qa li.open{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto 20px;gap:10px;align-items:center;min-height:46px;padding:8px 14px;cursor:pointer;font-size:14.5px;font-weight:500}
+.qa button:focus-visible{outline:2px solid var(--royal);outline-offset:-2px}
+.qa button span{font:500 11px var(--mono);color:var(--texto3)}
+.qa button em{font-style:normal;font:500 10.5px var(--mono);padding:3px 8px;border-radius:999px;color:#fff;background:var(--cc)}
+.qa button svg{transition:transform .4s var(--ease)}
+.qa li.open button svg{transform:rotate(180deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa li.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{margin:0;padding:0 16px 14px 54px;font-size:14px;color:var(--texto2)}
+
+/* doc × página */
+.cmp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:954/461;box-shadow:0 50px 90px -40px rgba(22,29,37,.6),0 0 0 1px rgba(22,29,37,.08);background:#fff;user-select:none}
+.cmp .lp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .dv{position:absolute;inset:0;background:#fff;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0);display:grid;place-items:center;padding:4% 8%;font-family:Arial,sans-serif;color:#202124}
+.cmp .dv .pg{width:100%;max-width:560px;font-size:clamp(9px,1.1vw,14px);line-height:1.45}
+.cmp .dv .k{font-weight:700;font-size:1.05em;margin:0 0 .5em}
+.cmp .dv .t{font-style:italic;font-weight:700;font-size:1.35em;line-height:1.25;margin:0 0 .6em}
+.cmp .dv ul{margin:.4em 0;padding-left:1.4em}
+.cmp .dv p{margin:.3em 0}
+.cmp .hand{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--royal);pointer-events:none}
+.cmp .hand::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:var(--royal);box-shadow:0 6px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'><path d='M17 15l-6 6 6 6M25 15l6 6-6 6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .cl{position:absolute;top:14px;padding:5px 10px;border-radius:999px;font:600 12px var(--sans);z-index:2;pointer-events:none}
+.cmp .cl.a{left:14px;background:var(--tinta);color:#fff}.cmp .cl.b{right:14px;background:#fff;color:var(--tinta)}
+/* sugestões de dobra */
+.sugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.sugs figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 50px -30px rgba(22,29,37,.5);transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.sugs figure:hover{transform:rotate(0) translateY(-6px)}
+.sugs img{width:100%;aspect-ratio:954/560;object-fit:cover;object-position:top}
+.sugs figcaption{font-size:12.5px;padding:8px 12px;color:var(--texto3)}
+/* páginas finais */
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.vtabs button{border:0;padding:9px 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;min-height:40px;color:var(--texto2);box-shadow:inset 0 0 0 1px var(--linha);transition:background .3s,color .3s}
+.light .vtabs button{background:#fff}
+.vtabs button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:none}
+.lps{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:1000px){.lps{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.bwin{position:relative;border-radius:14px;overflow:hidden;background:#0B0E13;box-shadow:0 60px 100px -40px rgba(22,29,37,.65),0 0 0 1px rgba(22,29,37,.1)}
+.bwin .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#232A35}
+.bwin .bar i{width:10px;height:10px;border-radius:50%}
+.bwin .bar u{margin-left:12px;flex:0 1 340px;height:20px;border-radius:10px;background:#2E3644;color:#9aa3b1;font:11.5px/20px var(--mono);text-decoration:none;padding-left:12px;white-space:nowrap;overflow:hidden}
+.bwin .vw{position:relative;aspect-ratio:16/10;overflow:hidden}
+.bwin .vw img{position:absolute;left:0;top:0;width:100%;transform:translateY(0);opacity:0;transition:opacity .5s}
+.bwin .vw img.on{opacity:1}
+.bwin .prog{position:absolute;right:10px;top:44px;bottom:10px;width:4px;border-radius:4px;background:rgba(255,255,255,.18);z-index:3}
+.bwin .prog i{position:absolute;left:0;right:0;top:0;height:18%;border-radius:4px;background:#fff;transform:translateY(calc(var(--sp,0) * 455%))}
+.vinfo h3{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.vinfo p{margin:14px 0 0;font-size:17px;color:var(--texto2);max-width:440px}
+.vinfo .vt{animation:tin .6s var(--ease)}
+@keyframes tin{from{opacity:0;translate:0 10px}}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.vmeta span{font:500 12px var(--mono);padding:5px 10px;border-radius:999px;background:#fff;color:var(--texto2);box-shadow:inset 0 0 0 1px var(--linha)}
+
+/* resultado */
+.res{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end;margin-top:48px}
+@media(min-width:1000px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.res .k{font-weight:500;font-size:clamp(120px,17vw,260px);letter-spacing:-.07em;line-height:.8;color:var(--royal)}
+.res .k sup{font-size:.4em;vertical-align:.9em;margin-left:.04em}
+.res .kc{margin:18px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.3;max-width:440px}
+.clock{position:relative;width:min(240px,60vw);aspect-ratio:1;justify-self:start}
+.clock svg{width:100%;height:100%}
+.clock .arc{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)}
+.in .clock .arc,.clock.in .arc{stroke-dashoffset:.8333}
+.facts{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:72px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.facts article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.facts .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.facts h3{margin:12px 0 8px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.facts p{margin:0;color:var(--texto2)}
+.src{margin:28px 0 0;font-size:13.5px;color:var(--texto3)}
+.proof{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:72px;align-items:start}
+@media(min-width:960px){.proof{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px}}
+.press{display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -36px rgba(22,29,37,.45),0 0 0 1px rgba(22,29,37,.08);text-decoration:none;color:var(--tinta);transform:rotate(-1.2deg);transition:transform .6s var(--ease2),box-shadow .3s}
+.press:hover{transform:rotate(0) translateY(-4px);box-shadow:0 30px 60px -30px rgba(22,29,37,.5),0 0 0 2px var(--royal)}
+.press .pbar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:var(--nevoa)}
+.press .pbar i{width:8px;height:8px;border-radius:50%;background:var(--claro2)}
+.press .pbar u{margin-left:10px;text-decoration:none;font:500 11px/1 var(--mono);color:var(--texto3);background:#fff;border-radius:6px;padding:5px 10px}
+.press img{display:block;width:100%;height:auto}
+.press .pft{display:flex;align-items:center;gap:16px;background:#000;color:#fff;padding:12px 18px}.press .pft b{font:800 18px/1 var(--sans);letter-spacing:.02em}.press .pft span{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.press .pbody{padding:6px 18px 18px}
+.press .pkick{display:inline-block;margin:12px 0 2px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--texto3)}
+.press .phead{margin:0 -18px;width:calc(100% + 36px)!important}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.pstats div{border-radius:12px;background:var(--nevoa);padding:12px}
+.pstats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--royal)}
+.pstats span{display:block;font-size:12px;line-height:1.3;color:var(--texto2)}
+.pq{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--royal);background:#F6F8FF;font-size:15px;line-height:1.45;font-weight:500;border-radius:0 10px 10px 0}
+.pline{margin:14px 0 4px;font:400 16px/1.7 Lato,'Helvetica Neue',Arial,sans-serif;color:#111}
+.pline mark{background:linear-gradient(transparent 12%,#FFE14D 12%,#FFE14D 88%,transparent 88%);color:#111;font-weight:700;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pq cite{display:block;margin-top:6px;font:500 11px/1 var(--mono);font-style:normal;color:var(--texto3)}
+.press .pcap{display:block;padding:14px 18px;border-top:1px solid var(--linha);font-size:14px;font-weight:600;color:var(--royal)}
+.crh{margin:10px 0 20px;font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.crh em{font-family:var(--serif);font-weight:400;font-style:italic}
+.crl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.crl li{display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--nevoa);transition:background .3s}
+.crl li:hover{background:var(--ceu)}
+.crl .av{grid-row:1/3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;font:600 13px/1 var(--sans);background-size:cover;background-position:center}
+.crl b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.crl small{font-size:12.5px;color:var(--texto3);line-height:1.3}
+.src a{color:var(--royal)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.endmark .big em{color:var(--ceu)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .note2{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#papel">meu papel.<span>02</span></a></li>
+      <li><a href="#metodo">método.<span>03</span></a></li>
+      <li><a href="#pagina">dobra a dobra.<span>04</span></a></li>
+      <li><a href="#ato1">a mensagem.<span>05</span></a></li>
+      <li><a href="#ato2">a oferta.<span>06</span></a></li>
+      <li><a href="#ato3">a ação.<span>07</span></a></li>
+      <li><a href="#ato4">a página.<span>08</span></a></li>
+      <li><a href="#resultado">resultado.<span>09</span></a></li>
+    </ul>
+    <p>case · The Boards Club · copy de lançamento</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <div class="hbg" data-par="0.12" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <svg id="waves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap" style="position:relative">
+    <div class="hgrid">
+      <div>
+        <span class="pill fade">case · copywriting · lançamento de produto digital</span>
+        <h1 id="t-hero" class="big hero-t reveal"><span class="ln"><span>A maior onda</span></span><span class="ln"><span><em>começa no</em></span></span><span class="ln"><span><em><span class="ul">texto.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7C30 2 60 2 98 5"/></svg></span></em></span></span></h1>
+        <p class="intro fade">O The Boards Club é a plataforma de surf criada por Filipe Toledo. Escrevi a copy da página de lançamento: a promessa, a ordem dos argumentos, a oferta de 7 dias, os chamados para a ação e as respostas para quem ainda estava em dúvida.</p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Copywriting</li><li>Página de vendas</li><li>Lançamento</li><li>Oferta</li><li>FAQ</li><li>Produto digital</li>
+        </ul>
+      </div>
+      <div class="ad fade" id="ad" aria-hidden="true">
+        <div class="poster" data-par="-0.05"><img src="img/d1.webp" alt="" width="954" height="461"><span>a página</span></div>
+        <div class="doc" id="hdoc">
+          <div class="dh"><i></i>COPY - The Board Club</div>
+          <p class="dk"># 1 DOBRA · H1</p>
+          <p class="h1t" id="h1t"></p>
+          <p class="h2t">A Maior Comunidade de Surf do Brasil Chegou! Agora você encontra tudo do esporte em um só lugar.</p>
+          <span class="cta">CTA: QUERO FAZER PARTE DO CLUBE</span>
+        </div>
+        <span class="note n1" id="nt1">emoção primeiro</span>
+        <span class="note n2" id="nt2">três públicos, uma frase</span>
+        <span class="note n3" id="nt3">CTA de pertencer, não de comprar</span>
+        <span class="lpbtn" id="hbtn">Quero fazer parte do clube</span>
+        <div class="tagp" id="tagp"><div><s>R$49,90</s><b>29,90</b><small>por mês · lançamento</small></div></div>
+        <div class="hcur" id="hcur"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tape" aria-hidden="true"><div class="tr" id="tape1"></div></div>
+  <div class="tape b" aria-hidden="true"><div class="tr" id="tape2"></div></div>
+
+  <div class="wrap hbottom">
+    <dl class="ficha stg">
+      <div><dt>meu papel.</dt><dd>Copywriter: estratégia de mensagem, redação da página de vendas e sugestões de layout por dobra</dd></div>
+      <div><dt>cliente.</dt><dd>The Boards Club, plataforma de conteúdo e comunidade de surf criada por Filipe Toledo</dd></div>
+      <div><dt>tipo.</dt><dd>Página de vendas para o lançamento de uma assinatura digital</dd></div>
+      <div><dt>entregas.</dt><dd>Doc de copy com 9 dobras, oferta de lançamento, 7 chamadas para ação, FAQ com 13 respostas e rodapé</dd></div>
+      <div><dt>lançamento.</dt><dd>26 de janeiro de 2025 · vendas pela Hotmart</dd></div>
+    </dl>
+    <ul class="nums" aria-label="O case em números">
+      <li><b data-count="50" data-suf="+">50+</b><span>assinaturas nos 10 primeiros minutos de vendas</span></li>
+      <li><b data-count="9">9</b><span>dobras na página, cada uma com uma função</span></li>
+      <li><b data-count="7">7</b><span>chamadas para ação ao longo da rolagem</span></li>
+      <li><b data-count="13">13</b><span>perguntas respondidas no FAQ</span></li>
+      <li><b data-count="50" data-suf="%">50%</b><span>de desconto nos 7 dias de lançamento</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="h2 reveal"><span class="ln"><span>Um clube que ninguém conhecia,</span></span><span class="ln"><span><em>sete dias para lotar.</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · o produto</span><h3>Surf por assinatura</h3><p>Uma plataforma criada por Filipe Toledo, com aulas, documentários, entrevistas, eventos e uma comunidade com os atletas. Tudo novo, ainda sem nenhum assinante.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M2 44c14-10 26-10 40 0s26 10 40 0 26-10 36-4" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M2 56c14-10 26-10 40 0s26 10 40 0 26-10 36-4" fill="none" stroke="#95D1F6" stroke-width="1.5"/><rect x="70" y="6" width="44" height="26" rx="5" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M88 13v12l9-6Z" fill="#033AFF"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Vender o invisível</h3><p>Convencer alguém a pagar todo mês por algo que ainda não viu, numa janela curta: a oferta de lançamento valia só nos 7 primeiros dias.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#161D25" stroke-width="1.5"><rect x="2" y="14" width="14" height="40" rx="3"/><rect x="20" y="14" width="14" height="40" rx="3"/><rect x="38" y="14" width="14" height="40" rx="3"/><rect x="56" y="14" width="14" height="40" rx="3"/><rect x="74" y="14" width="14" height="40" rx="3"/><rect x="92" y="14" width="14" height="40" rx="3"/></g><rect x="2" y="14" width="14" height="40" rx="3" fill="#95D1F6"/><rect x="20" y="14" width="14" height="40" rx="3" fill="#95D1F6"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Vender pertencimento</h3><p>Não vender um catálogo de vídeos, e sim a entrada num clube: fãs, surfistas e lendas no mesmo lugar. O preço vem depois que o leitor já se vê lá dentro.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="54" cy="32" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="78" cy="32" r="18" fill="#95D1F6" fill-opacity=".9"/><text x="78" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#161D25">clube</text></svg></article>
+      <article class="ccard img" style="--rot:2deg"><img src="img/praia.webp" alt="" width="554" height="600" loading="lazy"><div class="in2"><span class="n">04 · o resultado</span><h3>Mais de 50 em 10 minutos</h3><p>Assim que as vendas abriram, a plataforma passou de 50 assinaturas nos primeiros 10 minutos.</p><b class="k" aria-hidden="true">10'</b></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== MEU PAPEL ====================== -->
+<section id="papel" class="sec round white" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="h2 reveal"><span class="ln"><span>Da primeira pesquisa</span></span><span class="ln"><span><em>à última pergunta do FAQ.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Fiquei com o texto da página de ponta a ponta. Cada etapa entregou uma peça para a seguinte: a pesquisa virou estratégia, a estratégia virou texto, e o texto chegou ao design já organizado em dobras.</p>
+    <div class="roles" id="roles">
+      <div class="mcur" id="rcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <article class="role"><div class="rt"><span class="step">01</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="10.5" cy="10.5" r="6" fill="#95D1F6"/></g><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Imersão</h3><p>Entender o que o clube oferece, quem são os atletas e o que move quem acompanha o surf.</p>
+        <div class="out"><span>produto</span><span>atletas</span><span>público</span></div></article>
+      <article class="role"><div class="rt"><span class="step">02</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="12" cy="12" r="5.5" fill="#95D1F6"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Estratégia</h3><p>A promessa central, os quatro perfis de leitor, a oferta e a ordem em que cada argumento aparece.</p>
+        <div class="out"><span>promessa</span><span>4 perfis</span><span>9 dobras</span></div></article>
+      <article class="role"><div class="rt"><span class="step">03</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><path d="M4 20h7l-3-3Z" fill="#95D1F6"/></g><path d="M4 20l1-4L16 5l3 3L8 19Z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>Redação</h3><p>Headlines, listas de benefícios, oferta, chamadas para ação e as 13 respostas do FAQ.</p>
+        <div class="out"><span>headlines</span><span>7 CTAs</span><span>FAQ</span></div></article>
+      <article class="role"><div class="rt"><span class="step">04</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="4" y="4" width="16" height="6" rx="1.5" fill="#95D1F6"/></g><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18M10 10v11" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Passagem ao design</h3><p>O doc chegou ao design dobra a dobra, com sugestões de layout de referência para as partes mais visuais.</p>
+        <div class="out"><span>doc por dobra</span><span>referências</span></div></article>
+    </div>
+    <div class="rtrack" aria-hidden="true"><i id="rprog"></i></div>
+  </div>
+</section>
+
+<!-- ====================== MÉTODO ====================== -->
+<section id="metodo" class="sec round light" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big reveal" style="color:var(--tinta)"><span class="ln"><span>Copy de lançamento</span></span><span class="ln"><span><em style="color:var(--royal)">tem fórmula.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">A copy seguiu duas escolas brasileiras de lançamento de produtos digitais: a Fórmula de Lançamento, de Érico Rocha, e o jeito de escrever de Leandro Ladeira. Uma organiza o lançamento no tempo; a outra, o texto que vende dentro dele.</p>
+    <div class="schools stg" id="schools">
+      <article class="school">
+        <span class="n">escola 01 · Érico Rocha</span>
+        <h3>Fórmula de Lançamento</h3>
+        <p>Adaptação brasileira do Product Launch Formula, de Jeff Walker. O lançamento acontece em fases: o pré-pré-lançamento aquece a audiência, o pré-lançamento entrega conteúdos gratuitos (os CPLs) e o lançamento abre o carrinho por poucos dias.</p>
+        <ul class="phs" id="phs" aria-label="Fases da Fórmula de Lançamento"><li>PPL<small>aquecer</small></li><li>PL<small>CPLs</small></li><li class="pg">L<small>carrinho aberto</small></li><li>pós<small>entrega</small></li></ul>
+        <p class="take"><b>O que levei para a página:</b> a janela curta de 7 dias e os gatilhos mentais da fase de carrinho aberto, como escassez, autoridade e prova social.</p>
+      </article>
+      <article class="school">
+        <span class="n">escola 02 · Leandro Ladeira</span>
+        <h3>Light Copy e Venda Todo Santo Dia</h3>
+        <p>Criador do método Venda Todo Santo Dia, que junta as vendas contínuas do perpétuo com os picos de lançamento. Na escrita, defende a Light Copy: texto leve, com narrativa e repertório, que vende sem gritar.</p>
+        <ul class="phs lad" aria-label="Princípios de Light Copy"><li>narrativa<small>uma história de marca</small></li><li>repertório<small>swipe file</small></li><li>leveza<small>conversa, não grito</small></li></ul>
+        <p class="take"><b>O que levei para a página:</b> o tom de conversa entre fãs, a narrativa do clube ("a maior onda da sua vida") e o humor nas partes práticas, como o modo offline "até em um submarino".</p>
+      </article>
+    </div>
+
+    <p class="lbl" style="margin-top:96px">o processo, com as duas escolas juntas.</p>
+    <div class="arte" id="arte">
+      <article class="letter"><span class="L" aria-hidden="true">1</span><span class="s">01 · avatar</span><span class="w">Público</span><p>Como pede a Fórmula: mapear quem compra, seus desejos e suas objeções. Daqui saíram os quatro perfis e as perguntas do FAQ.</p><div class="out"><span>4 perfis</span><span>desejos</span><span>objeções</span></div></article>
+      <article class="letter"><span class="L" aria-hidden="true">2</span><span class="s">02 · narrativa</span><span class="w">Promessa</span><p>Como pede a Light Copy: uma história antes do produto. O clube não vende vídeos, vende um lugar perto dos ídolos.</p><div class="out"><span>promessa</span><span>headline</span><span>tom</span></div></article>
+      <article class="letter"><span class="L" aria-hidden="true">3</span><span class="s">03 · oferta</span><span class="w">Gatilhos</span><p>A oferta de carrinho aberto: preço ancorado, prazo de 7 dias, autoridade das lendas e o valor travado para sempre.</p><div class="out"><span>escassez</span><span>autoridade</span><span>ancoragem</span></div></article>
+      <article class="letter"><span class="L" aria-hidden="true">4</span><span class="s">04 · página</span><span class="w">Carrinho</span><p>Tudo vira a página de vendas: 9 dobras, 7 chamadas para ação e um FAQ que responde as objeções do primeiro passo.</p><div class="out"><span>9 dobras</span><span>7 CTAs</span><span>FAQ</span></div></article>
+    </div>
+    <div class="atrack" id="atrack" aria-hidden="true">
+      <div class="line"><i id="aprog"></i></div>
+      <span class="stop" style="left:12.5%"></span><span class="stop" style="left:37.5%"></span><span class="stop" style="left:62.5%"></span><span class="stop" style="left:87.5%"></span>
+      <span class="pkt" id="apkt"><i></i><em style="font-style:normal" id="apktT">avatar</em></span>
+    </div>
+    <p class="src fade">Sobre as metodologias: <a href="https://systeme.io/br/blog/formula-lancamento-erico-rocha" target="_blank" rel="noopener">Fórmula de Lançamento (systeme.io) ↗</a> · <a href="https://herospark.com/blog/o-que-e-cpl/" target="_blank" rel="noopener">PPL, PL e CPL (HeroSpark) ↗</a> · <a href="https://reportei.com/leandro-ladeira-quem-e-tudo-sobre-o-criador-do-metodo-venda-todo-santo-dia/" target="_blank" rel="noopener">Leandro Ladeira e o VTSD (Reportei) ↗</a></p>
+  </div>
+</section>
+
+<!-- ====================== DOBRA A DOBRA (rolagem) ====================== -->
+<section id="pagina" class="round on-dark" aria-labelledby="t-pag">
+  <div class="pstage" id="pstage">
+    <div class="phead">
+      <h2 id="t-pag" class="h3">A página, <em>dobra a dobra</em></h2>
+      <div>
+        <div class="psteps" id="psteps" aria-live="polite"></div>
+        <div class="pdots" id="pdotsP" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="pgrid">
+      <div class="pmap">
+        <span class="mt">roteiro · 9 dobras</span>
+        <div id="pmapBtns" style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0"></div>
+        <div class="aida" id="aida" aria-label="Função da dobra"><span>atenção</span><span>interesse</span><span>desejo</span><span>ação</span><span>objeção</span></div>
+      </div>
+      <div class="pdoc" aria-label="Trecho do doc de copy">
+        <div class="dh"><i></i><span>COPY - The Board Club · Google Docs</span><em id="pdocN"># 1 DOBRA</em></div>
+        <div id="dpanes"></div>
+      </div>
+      <div class="pview" role="img" aria-label="A dobra correspondente na página final">
+        <div class="bar"><i></i><i></i><i></i><u>theboardsclub.com.br</u></div>
+        <div class="vw" id="pvw"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · MENSAGEM ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · a mensagem</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>A promessa</span></span><span class="ln"><span><em>antes das palavras</em></span></span></h2>
+    <p class="quote fade">"Quem assina não compra vídeos. Compra um lugar perto dos seus ídolos."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="A mensagem">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">anatomia da headline.</p>
+        <h3 class="h3">Uma frase, <em>cinco trabalhos</em></h3>
+        <p class="lead">O título precisava apresentar uma marca nova e, ao mesmo tempo, dizer para quem ela é. Cada parte da frase tem uma função.</p>
+        <ol class="alist">
+          <li><b>1</b><span><strong>A marca</strong> abre a frase, porque ninguém ainda conhecia o nome.</span></li>
+          <li><b>2</b><span><strong>A emoção</strong>: paixão pelo surf, o que todo leitor tem em comum.</span></li>
+          <li><b>3</b><span><strong>O verbo</strong> "une" promete comunidade, não catálogo.</span></li>
+          <li><b>4</b><span><strong>Os públicos</strong>: fã e surfista se reconhecem logo na primeira linha.</span></li>
+          <li><b>5</b><span><strong>A autoridade</strong>: as lendas do esporte entram como parte do clube.</span></li>
+        </ol>
+      </div>
+      <div class="anat fade" id="anat" role="img" aria-label="A headline se separa em cinco partes: marca, emoção, verbo, públicos e autoridade">
+        <div class="hl" aria-hidden="true">
+          <span class="pt p1">The Board Club:<span class="tg">1</span></span>
+          <span class="pt p2">Onde a Paixão pelo Surf<span class="tg">2</span></span>
+          <span class="pt p3">Une<span class="tg">3</span></span>
+          <span class="pt p4">Fãs, Surfistas<span class="tg">4</span></span>
+          <span class="pt p5">e Lendas do esporte<span class="tg">5</span></span>
+        </div>
+        <span class="sub" aria-hidden="true">H1 · dobra 1</span>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">para quem.</p>
+        <h3 class="h3">Quatro leitores, <em>uma página</em></h3>
+        <p class="lead">Organizei o público em quatro perfis e conferi se cada um encontrava o seu motivo ao longo da rolagem. Escolha um perfil para ver em quais dobras ele é atendido.</p>
+      </div>
+      <div class="perf fade" id="perf">
+        <div class="pchips" id="pchips" role="group" aria-label="Perfis de leitor"></div>
+        <div class="mini"><h4>dobras que falam com ele</h4><ol id="miniList"></ol><p id="miniTxt"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · OFERTA ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 600C160 640 300 540 260 430S60 360 140 250 420 170 620 120" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · a oferta</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Uma oferta</span></span><span class="ln"><span><em>que se explica sozinha</em></span></span></h2>
+    <p class="quote fade">"Menos de R$1,00 por dia" pesa menos que "R$29,90 por mês", e é o mesmo preço.</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="A oferta">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">a construção do preço.</p>
+        <h3 class="h3">Do riscado <em>ao travado</em></h3>
+        <p class="lead">O preço nunca aparece sozinho. Primeiro o valor comum, riscado; depois o de lançamento; depois a conta por dia; por fim, o prazo e a promessa de que o valor não muda. Cada passo responde a uma pergunta que o leitor ainda nem fez.</p>
+      </div>
+      <div class="offer fade" id="offer" aria-label="Oferta: de R$49,90 por R$29,90 por mês, menos de R$1,00 por dia, válida nos 7 primeiros dias e com valor garantido para sempre">
+        <div class="top" aria-hidden="true">
+          <span class="old">de R$49,90/mês</span>
+          <div class="now"><small>R$</small><b id="price">49,90</b><em>/mês</em></div>
+          <span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>esse valor é para sempre</span>
+        </div>
+        <div class="rows" aria-hidden="true">
+          <div class="orow" data-s="1"><span class="ch">ancoragem</span><span class="day">O preço comum aparece riscado ao lado.</span></div>
+          <div class="orow" data-s="2"><span class="ch">oferta</span><span class="day"><b>50%</b> de desconto no lançamento</span></div>
+          <div class="orow" data-s="3"><span class="ch">por dia</span><span class="day">R$29,90 ÷ 30 = <b id="pday">R$0,99</b></span></div>
+          <div class="orow" data-s="4"><span class="ch">escassez</span><div class="days" id="days"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">gatilhos no texto.</p>
+        <h3 class="h3">Cada frase <em>empurra um pouco</em></h3>
+        <p class="lead">A dobra 6 concentra a decisão. Marquei no próprio texto onde cada recurso de persuasão aparece. Passe pelos nomes para ver o trecho.</p>
+      </div>
+      <div class="trig fade" id="trig">
+        <div class="tpaper"><span class="k"># 6 DOBRA</span>
+          <span data-t="0" style="--hc:#95D1F6">Imagine ter acesso exclusivo a tudo o que o mundo do surf tem a oferecer...</span> No The Board Club, você está <span data-t="1" style="--hc:#95D1F6">prestes a se conectar com os gigantes do surf</span> e mergulhar em um oceano de conteúdos que vão transformar sua paixão em algo épico.
+          <span data-t="2" style="--hc:#FFD99A">Por tempo limitado, durante os 7 primeiros dias de lançamento</span>, o The Board Club está com uma oferta exclusiva para você! <span data-t="3" style="--hc:#C9B8FF">De R$49,90 por apenas R$29,90/mês</span>, e <span data-t="4" style="--hc:#A8E6C8">esse valor é para sempre!</span> Garanta seu acesso agora e desfrute de conteúdos inéditos + uma comunidade exclusiva no Discord. <span data-t="5" style="--hc:#FFC2B3">É menos de R$1,00 por dia...</span> Não perca essa oportunidade de fazer parte da <span data-t="6" style="--hc:#B8D8FF">maior comunidade de surf do Brasil</span> a um preço especial, que nunca vai mudar!
+        </div>
+        <div><ul class="tlist" id="tlist"></ul><p class="tdesc" id="tdesc"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · AÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 620C440 660 300 560 340 440S560 360 460 230 160 140 -20 90" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · a ação</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>Sete convites</span></span><span class="ln"><span><em>e nenhuma dúvida</em></span></span></h2>
+    <p class="quote fade">"O botão muda de voz conforme o leitor desce: primeiro convida, depois pede."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Chamadas para ação e FAQ">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">chamadas para ação.</p>
+        <h3 class="h3">O botão <em>acompanha a leitura</em></h3>
+        <p class="lead">No topo, quem lê ainda está decidindo, então o botão fala em primeira pessoa e em pertencer. Depois que o preço aparece, ele vira posse. Perto do fim, é um pedido direto.</p>
+        <div class="legend"><span style="--cc:#033AFF"><i></i>pertencimento</span><span style="--cc:#E5487D"><i></i>posse</span><span style="--cc:#0DA271"><i></i>ação direta</span></div>
+      </div>
+      <div class="ctas fade" id="ctas">
+        <ol class="rail" id="rail"></ol>
+        <div class="cstage" id="cstage" aria-live="polite">
+          <span class="ty" id="cty">pertencimento</span>
+          <span class="where" id="cwhere">dobra 1 · abertura</span>
+          <span class="bigbtn" id="cbtn"><span class="tx" id="ctx">Quero fazer parte do clube</span></span>
+          <p id="cdesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">FAQ.</p>
+        <h3 class="h3">Treze respostas <em>para treze freios</em></h3>
+        <p class="lead">Cada pergunta do FAQ é uma objeção que poderia travar a compra. Agrupei as 13 por tipo para ver onde estava o medo do leitor: no produto, no acesso, no preço ou no risco de se arrepender.</p>
+        <div class="fbars" id="fbars" aria-hidden="true"></div>
+      </div>
+      <div class="faq fade" id="faq">
+        <div class="fcats" id="fcats" role="group" aria-label="Filtrar perguntas por tipo de objeção"></div>
+        <ul class="qa" id="qa"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · PÁGINA ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 320 200 260 300S80 420 200 520 460 600 620 560" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · a página</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>Do doc</span></span><span class="ln"><span><em>para a página</em></span></span></h2>
+    <p class="quote fade">"O texto chegou ao design já dizendo o que cada dobra precisava mostrar."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Da copy à página">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">doc × página.</p>
+        <h3 class="h3">A mesma dobra, <em>duas formas</em></h3>
+        <p class="lead">À esquerda, a primeira dobra no doc de copy. À direita, a mesma dobra na página publicada. A ordem, a hierarquia e o botão saíram do texto.</p>
+        <p style="font-size:14px;color:var(--texto3);margin-top:18px">Arraste a linha para comparar.</p>
+      </div>
+      <div class="fade">
+        <div class="cmp" id="cmp">
+          <img class="lp" src="img/d1.webp" alt="Primeira dobra da página publicada do The Board Club" width="954" height="461">
+          <div class="dv" aria-hidden="true"><div class="pg">
+            <p class="k"># 1 DOBRA</p>
+            <p class="t">H1: The Board Club: Onde a Paixão pelo Surf Une Fãs, Surfistas e Lendas do esporte.</p>
+            <p>H2: A Maior Comunidade de Surf do Brasil Chegou! Agora você encontra tudo do esporte em um só lugar.</p>
+            <ul><li>Aulas</li><li>Cobertura e organização de eventos</li><li>Entrevistas · Documentários</li><li>Sorteios e premiações para assinantes</li><li>Muito mais e sem limites.</li></ul>
+            <p><b>CTA: QUERO FAZER PARTE DO CLUBE</b></p>
+          </div></div>
+          <span class="cl a">doc de copy</span><span class="cl b">página</span><span class="hand"></span>
+          <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Comparar o doc de copy com a página publicada">
+        </div>
+        <div class="sugs stg">
+          <figure style="--rot:-2deg"><img src="img/d3a.webp" alt="Dobra de conteúdos exclusivos na página" width="954" height="566" loading="lazy"><figcaption>Conteúdos exclusivos</figcaption></figure>
+          <figure style="--rot:1.5deg"><img src="img/d3b.webp" alt="Dobra de eventos e encontros na página" width="954" height="567" loading="lazy"><figcaption>Eventos e encontros</figcaption></figure>
+          <figure style="--rot:-1deg"><img src="img/d3d.webp" alt="Dobra de acesso VIP na página" width="954" height="552" loading="lazy"><figcaption>Acesso VIP</figcaption></figure>
+        </div>
+        <p style="font-size:14px;color:var(--texto3);margin-top:14px">Os quatro benefícios da dobra 3 viraram faixas próprias na página, cada uma com o seu botão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec round light" aria-label="As páginas finais">
+  <div class="wrap">
+    <p class="lbl">as páginas.</p>
+    <div class="lps">
+      <div class="vinfo">
+        <div class="vtabs" role="group" aria-label="Versão da página" id="vtabs"></div>
+        <h3 class="vt" id="vT"></h3>
+        <p id="vC"></p>
+        <div class="vmeta" id="vM"></div>
+      </div>
+      <div class="bwin fade" id="bwin">
+        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><u id="vUrl">theboardsclub.com.br</u></div>
+        <div class="vw" id="bvw" role="img" aria-label="Página do The Boards Club rolando de cima a baixo"></div>
+        <div class="prog" aria-hidden="true"><i id="bprog"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== RESULTADO ====================== -->
+<section id="resultado" class="sec round white" aria-labelledby="t-res">
+  <div class="wrap">
+    <p class="lbl">o que aconteceu.</p>
+    <h2 id="t-res" class="h2 reveal"><span class="ln"><span>A onda veio</span></span><span class="ln"><span><em>nos primeiros minutos.</em></span></span></h2>
+    <div class="res">
+      <div class="fade">
+        <div class="k"><span data-count="50">50</span><sup>+</sup></div>
+        <p class="kc">assinaturas nos 10 primeiros minutos depois da abertura das vendas, no domingo, 26 de janeiro de 2025.</p>
+      </div>
+      <div class="clock fade" id="clock" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="#F1F1F3" stroke-width="18"/><circle class="arc" pathLength="1" cx="100" cy="100" r="86" fill="none" stroke="#033AFF" stroke-width="18" transform="rotate(-90 100 100)"/><text x="100" y="98" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="500" font-size="46" letter-spacing="-2" fill="#161D25">10'</text><text x="100" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#5B616B">de vendas abertas</text></svg>
+      </div>
+    </div>
+    <div class="proof">
+      <a class="press fade" href="https://ft77.com.br/2025/noticias/the-boards-club-sucesso-no-lancamento/" target="_blank" rel="noopener" aria-label="Abrir a matéria do FT77 sobre o lançamento (abre em nova aba)">
+        <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><u>ft77.com.br/2025/noticias</u></div>
+        <div class="pft" aria-hidden="true"><b>FT77</b><span>sobre Filipe · competições · news · projetos</span></div>
+        <div class="pbody">
+          <span class="pkick">news · marketing, notícias</span>
+          <img class="phead" src="img/materia-ft77.webp" alt="Print da matéria do FT77: título The Boards Club: sucesso no lançamento, 26.01.2025, com foto de Filipe Toledo" width="1100" height="970" loading="lazy">
+          <p class="pline">… recebido com entusiasmo: <mark>mais de 50 assinaturas foram feitas nos primeiros 10 minutos</mark> …</p>
+        </div>
+        <span class="pcap">o resultado saiu na imprensa · ler a matéria ↗</span>
+      </a>
+      <div class="crew fade">
+        <p class="lbl">projeto realizado por grandes nomes.</p>
+        <h3 class="crh">Um clube com a <em>elite do surf</em> brasileiro.</h3>
+        <ul class="crl"><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-filipe.webp)"></span><b>Filipe Toledo</b><small>criador do clube; conduziu a live e lidera o treino mental</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-jadson.webp)"></span><b>Jadson André</b><small>live de lançamento e aulas práticas</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-michael.webp)"></span><b>Michael Rodrigues</b><small>live e análises técnicas de ondas</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-caio.webp)"></span><b>Caio Ibelli</b><small>live e aulas práticas</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-pupo.webp)"></span><b>Miguel Pupo</b><small>live de lançamento</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-luel.webp)"></span><b>Luel Felipe</b><small>live de lançamento</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-ricardo.webp)"></span><b>Ricardo Toledo</b><small>bastidores da preparação do Filipe</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-adriano.webp)"></span><b>Adriano de Souza</b><small>aulas práticas e técnicas</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-peterson.webp)"></span><b>Peterson Crisanto</b><small>aulas práticas e técnicas</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-medina.webp)"></span><b>Gabriel Medina</b><small>lycras autografadas nos sorteios</small></li><li><span class="av ph" aria-hidden="true" style="background-image:url(img/at-scooby.webp)"></span><b>Pedro Scooby</b><small>apoio nas redes sociais</small></li></ul>
+      </div>
+    </div>
+    <div class="facts stg">
+      <article style="--rot:-1.5deg"><span class="n">o lançamento</span><h3>Live com os atletas</h3><p>A plataforma foi apresentada numa live no Instagram, com Filipe Toledo e outros surfistas da elite brasileira.</p></article>
+      <article style="--rot:1deg"><span class="n">a oferta</span><h3>50% nos primeiros dias</h3><p>O desconto de lançamento da página foi o mesmo anunciado na abertura, com planos mensal, semestral e anual.</p></article>
+      <article style="--rot:-1deg"><span class="n">os sorteios</span><h3>Pranchas e lycras</h3><p>Quem assinou no começo concorreu a pranchas usadas por atletas e a lycras autografadas, como a página prometia.</p></article>
+    </div>
+    <p class="src">Fonte dos números do lançamento: <a href="https://ft77.com.br/2025/noticias/the-boards-club-sucesso-no-lancamento/" target="_blank" rel="noopener">matéria do site FT77 sobre o lançamento ↗</a></p>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Pertencer vende mais que acessar.</b><p>Ninguém assina um catálogo. Assina um lugar perto de quem admira.</p></li>
+      <li><span>02</span><b>Preço é narrativa.</b><p>Riscado, dividido por dia e travado, o mesmo número conta outra história.</p></li>
+      <li><span>03</span><b>O FAQ é a última dobra de venda.</b><p>Cada resposta tira uma razão para deixar a compra para depois.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap">
+    <div class="endmark">
+      <h2 id="t-fim" class="big reveal"><span class="ln"><span>The Boards</span></span><span class="ln"><span>Club <em>no ar</em></span></span></h2>
+      <div class="cta fade">
+        <a class="p" href="/projetos/segcoop/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pad2 = n => String(n).padStart(2, '0');
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('.reveal,.fade,.stg').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, suf = el.dataset.suf || '';
+  if (RM) return; const t0 = performance.now(), d = 1400;
+  const step = t => { const k = Math.min(1, (t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v + (k === 1 ? suf : ''); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+const clock = $('#clock'); io.observe(clock);
+
+/* ---------- abertura: ondas ---------- */
+const wv = $('#waves');
+wv.innerHTML = Array.from({ length: 9 }, () => '<path/>').join('');
+const wps = $$('path', wv);
+const hero = watch($('#abertura'));
+function waves(t) {
+  wps.forEach((p, i) => {
+    const y0 = 60 + i * 38, a = 10 + i * 2.2, f = .004 + i * .0004, ph = t * (.00035 + i * .00004) + i;
+    let d = '';
+    for (let x = -20; x <= 1460; x += 40) { const y = y0 + Math.sin(x * f + ph) * a + Math.sin(x * f * 2.3 - ph * 1.4) * a * .35; d += (x < 0 ? 'M' : 'L') + x + ' ' + y.toFixed(1); }
+    p.setAttribute('d', d);
+  });
+  if (!RM) requestAnimationFrame(t2 => { if (isVis(hero) !== false) waves(t2); else setTimeout(() => waves(performance.now()), 400); });
+}
+waves(0);
+
+/* abertura: fitas de CTA */
+const T1 = ['Quero fazer parte do clube', '<em>surfe com os melhores</em>', 'Garantir minha assinatura', '<em>menos de R$1,00 por dia</em>', 'Assine agora', '<em>cancele quando quiser</em>'];
+const T2 = ['Paixão', 'Comunidade', 'Lendas', '7 dias', '50% off', 'para sempre', 'FAQ', 'a maior onda da sua vida'];
+const tp = (arr, sep) => { const one = arr.map(t => `<span>${t}<i>${sep}</i></span>`).join(''); return one + one; };
+$('#tape1').innerHTML = tp(T1, '✺'); $('#tape2').innerHTML = tp(T2.map(t => t === 'a maior onda da sua vida' ? `<em>${t}</em>` : t), '●');
+
+/* abertura: o doc é digitado, marcado e vira página */
+const H1 = [['The Board Club: Onde a ', 0], ['Paixão pelo Surf', 1], [' Une ', 0], ['Fãs, Surfistas e Lendas', 1], [' do esporte.', 0]];
+const h1t = $('#h1t'), hdoc = $('#hdoc'), ad = watch($('#ad')), hbtn = $('#hbtn'), hcur = $('#hcur'), tagp = $('#tagp');
+const notes = [$('#nt1'), $('#nt2'), $('#nt3')];
+const renderH1 = n => { let left = n, out = ''; for (const [s, m] of H1) { if (left <= 0) break; const part = s.slice(0, left); left -= s.length; out += m ? `<mark>${part}</mark>` : part; } return out; };
+const total = H1.reduce((a, [s]) => a + s.length, 0);
+const moveCur = (el, dx = .6, dy = .6) => { const b = ad.getBoundingClientRect(), r = el.getBoundingClientRect(); hcur.style.transform = `translate(${r.left - b.left + r.width * dx}px,${r.top - b.top + r.height * dy}px)`; };
+(async function heroLoop() {
+  if (RM) { h1t.innerHTML = renderH1(total); hdoc.classList.add('mk'); notes.forEach(n => n.classList.add('on')); tagp.classList.add('cut'); return; }
+  await wait(900);
+  for (;;) {
+    while (!isVis(ad)) await wait(400);
+    hdoc.classList.remove('mk'); notes.forEach(n => n.classList.remove('on')); tagp.classList.remove('cut');
+    moveCur(h1t, .05, .2);
+    for (let i = 0; i <= total; i++) { h1t.innerHTML = renderH1(i) + '<span class="car"></span>'; await wait(i % 7 ? 38 : 90); }
+    await wait(400); hdoc.classList.add('mk');
+    const marks = $$('mark', h1t);
+    moveCur(marks[0], .5, .9); await wait(700); notes[0].classList.add('on');
+    moveCur(marks[1], .5, .9); await wait(900); notes[1].classList.add('on');
+    await wait(700); moveCur(hbtn, .7, .6); await wait(1100);
+    hbtn.classList.add('press'); await wait(160); hbtn.classList.remove('press'); notes[2].classList.add('on');
+    await wait(600); moveCur(tagp, .5, .3); await wait(1000); tagp.classList.add('cut');
+    h1t.innerHTML = renderH1(total);
+    await wait(5200);
+  }
+})();
+
+/* ---------- paralaxe + pinceladas ---------- */
+const parEls = $$('[data-par]'), loops = $$('.act svg.loop path');
+const onScroll = () => {
+  const y = scrollY;
+  if (!RM && y < innerHeight * 1.5) parEls.forEach(el => el.style.translate = `0 ${y * +el.dataset.par}px`);
+  loops.forEach(p => { const r = p.closest('section').getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4))); p.style.setProperty('--draw', 1 - k); });
+  pagina();
+};
+addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- meu papel: cursor percorre as etapas ---------- */
+const roles = $$('.role'), rcur = $('#rcur'), rprog = $('#rprog'), rolesEl = watch($('#roles'));
+(async function papel() {
+  let i = 0;
+  for (;;) {
+    await wait(i ? 2300 : 600);
+    if (!isVis(rolesEl)) { await wait(400); continue; }
+    const r = roles[i], box = rolesEl.getBoundingClientRect(), rb = r.getBoundingClientRect();
+    rcur.style.transform = `translate(${rb.left - box.left + rb.width - 70}px,${rb.top - box.top + 26}px)`;
+    await wait(950);
+    rcur.classList.add('click'); setTimeout(() => rcur.classList.remove('click'), 180);
+    roles.forEach((x, k) => x.classList.toggle('on', k === i));
+    rprog.style.setProperty('--p', (i + 1) / roles.length);
+    i = (i + 1) % roles.length;
+  }
+})();
+
+/* ---------- método A.R.T.E.: o doc passa de etapa em etapa ---------- */
+const letters = $$('.letter'), arte = watch($('#arte')), apkt = $('#apkt'), apktT = $('#apktT'), aprog = $('#aprog'), stops = $$('#atrack .stop');
+const PK = ['avatar', 'promessa', 'oferta', 'página'];
+(async function arteLoop() {
+  if (RM) { letters.forEach(l => l.classList.add('done')); stops.forEach(s => s.classList.add('ok')); aprog.style.setProperty('--p', 1); return; }
+  for (;;) {
+    while (!isVis(arte)) await wait(400);
+    letters.forEach(l => l.classList.remove('on', 'done')); stops.forEach(s => s.classList.remove('ok')); aprog.style.setProperty('--p', 0);
+    apkt.style.transition = 'none'; apkt.style.left = '0%'; void apkt.offsetWidth; apkt.style.transition = '';
+    await wait(600);
+    for (let i = 0; i < 4; i++) {
+      apktT.textContent = PK[i];
+      apkt.style.left = (12.5 + i * 25) + '%'; aprog.style.setProperty('--p', (12.5 + i * 25) / 100);
+      await wait(1000);
+      letters.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', k < i); });
+      await wait(2000);
+      stops[i].classList.add('ok');
+    }
+    letters[3].classList.remove('on'); letters[3].classList.add('done'); aprog.style.setProperty('--p', 1); apktT.textContent = 'carrinho aberto ✓';
+    await wait(3200);
+  }
+})();
+
+/* fases da Fórmula de Lançamento acendem em sequência */
+const phs = $$('#phs li'), phsEl = watch($('#phs'));
+(async function phLoop() { let i = 0; if (RM) { phs[2].classList.add('on'); return; } for (;;) { await wait(1500); if (!isVis(phsEl)) continue; phs.forEach((x, k) => x.classList.toggle('on', k === i)); await wait(i === 2 ? 1800 : 0); i = (i + 1) % phs.length; } })();
+
+/* ---------- dobra a dobra ---------- */
+const DOB = [
+  { n: 'Abertura', f: [0], img: 'd1', t: 'Atenção', p: 'A promessa em uma linha: paixão, comunidade e os públicos. Logo abaixo, tudo o que o clube tem, em seis itens, e um botão que fala em pertencer.',
+    doc: `<h4>H1: The Board Club: Onde a <mark>Paixão pelo Surf</mark> Une <mark>Fãs, Surfistas e Lendas</mark> do esporte.</h4><p>H2: A Maior Comunidade de Surf do Brasil Chegou! Agora você encontra tudo do esporte em um só lugar.</p><ul><li>Aulas · Cobertura e organização de eventos</li><li>Entrevistas · Documentários</li><li>Sorteios e premiações para assinantes</li><li>Muito mais e sem limites.</li></ul><p class="k">CTA: <mark>QUERO FAZER PARTE DO CLUBE</mark></p>` },
+  { n: 'Oferta', f: [1, 3], img: 'd2', t: 'Interesse', p: 'O preço aparece cedo e já com contexto: a oferta comum riscada ao lado da oferta de lançamento. Quem desce já sabe quanto custa.',
+    doc: `<p class="k">OFERTA COMUM!</p><p><s>O conteúdo que você adora por apenas R$49,90. Assine o plano padrão sem anúncios.</s></p><p class="k">SUPER OFERTA DE LANÇAMENTO:</p><p>O conteúdo que você adora por apenas <mark>R$29,90/mês</mark>. Assine o plano padrão sem anúncios.</p><p>Saiba mais!</p><span class="sug">+ sugestão de layout para a dobra</span>` },
+  { n: 'O que é', f: [1], img: 'd3', t: 'Interesse', p: 'Mais que plataforma, uma experiência. O preço é reenquadrado por dia, e o catálogo vira quatro benefícios: conteúdo, eventos, sorteios e acesso VIP.',
+    doc: `<h4>O que é o The Board Club?</h4><p>Mais do que uma plataforma com conteúdos do esporte, é uma <mark>experiência imersiva</mark> criada por e para apaixonados pelo surf. Por <mark>menos de R$1,00 por dia</mark>, você terá acesso a:</p><ul><li>Conteúdos Exclusivos</li><li>Eventos e Encontros</li><li>Sorteios e premiações</li><li>Acesso VIP</li></ul><p class="k">CTA: GARANTIR MINHA ASSINATURA</p>` },
+  { n: 'Lendas', f: [2], img: 'd4', t: 'Desejo', p: 'Prova com nome e sobrenome: Filipe Toledo, João Chianca e Miguel Pupo, cada um com a sua credencial. O clube empresta a autoridade deles.',
+    doc: `<h4>Você sempre conectado as maiores lendas do esporte:</h4><ul><li><mark>Filipe Toledo</mark>: atual bicampeão mundial de surfe.</li><li><mark>João Chianca</mark>: o "Chumbinho", estreou na elite em 2022.</li><li><mark>Miguel Pupo</mark>: campeão da etapa de Teahupoo, no top 6 do mundo.</li></ul><p class="k">CTA: QUERO FAZER PARTE DA COMUNIDADE</p>` },
+  { n: 'Conteúdos', f: [1, 4], img: 'd5', t: 'Interesse', p: 'O catálogo aparece, e a primeira objeção é respondida na mesma frase: assista onde quiser, cancele quando quiser.',
+    doc: `<p>Documentários, entrevistas, aulas, cobertura e organização de eventos, sorteios e premiações para assinantes e muito mais, sem limites.</p><h4><mark>Assista onde quiser. Cancele quando quiser.</mark></h4><p class="k">conteúdos em destaque</p><span class="sug">+ sugestão de layout para a dobra</span><p class="k">CTA: ASSINE AGORA</p>` },
+  { n: 'Oferta 50%', f: [3], img: 'd6', t: 'Ação', p: 'A oferta completa, com todos os recursos juntos: imaginar, prazo de 7 dias, preço riscado, valor por dia e a promessa de que o preço não muda.',
+    doc: `<h4>Imagine ter acesso exclusivo a tudo o que o mundo do surf tem a oferecer...</h4><p class="k"><mark>50% DE DESCONTO!</mark></p><p>Por tempo limitado, durante os <mark>7 primeiros dias</mark> de lançamento...</p><p>De R$49,90 por apenas R$29,90/mês, e <mark>esse valor é para sempre!</mark></p><p>É menos de R$1,00 por dia...</p><p class="k">CTA: ASSINE AGORA</p>` },
+  { n: 'Para quem', f: [2], img: 'd7', t: 'Desejo', p: 'Quatro perfis para o leitor se reconhecer. Quem ainda não tinha se visto na página encontra aqui o seu motivo.',
+    doc: `<h4>Para quem é esta plataforma?</h4><ul><li><mark>Fãs de Surf</mark>: mais perto do que acontece no esporte.</li><li><mark>Surfistas</mark>: aulas e dicas de especialistas.</li><li><mark>Entusiastas do Surf</mark>: entrevistas e documentários.</li><li><mark>Comunidade de Surf</mark>: conexão com ídolos e outros fãs.</li></ul><p class="k">CTA: ASSINE AGORA</p>` },
+  { n: 'Diferenciais', f: [2, 3], img: 'd8', t: 'Desejo', p: 'Seis vantagens práticas da plataforma e a pergunta que fecha a venda e retoma o tema da página: a maior onda da sua vida.',
+    doc: `<ul><li>Acesso Multicanal · Visualização Ilimitada</li><li>Retome de Onde Parou · Acesso Simultâneo</li><li>Modo Offline: "até em um submarino"</li><li>Área de membros</li></ul><h4><mark>Você está pronto para surfar na maior onda da sua vida?</mark></h4><p>Junte-se ao The Board Club e viva o surf como nunca antes.</p><p class="k">CTA: ASSINE AGORA</p>` },
+  { n: 'FAQ', f: [4], img: 'd9', t: 'Objeção', p: 'Treze respostas para as dúvidas que adiam a compra: o que tem, quanto custa, se dá para cancelar, em quais telas funciona.',
+    doc: `<h4>FAQ - The Board Club</h4><ul><li>O que é o The Board Club?</li><li>Quais conteúdos estão disponíveis?</li><li><mark>Qual é o custo da assinatura?</mark></li><li><mark>Posso cancelar a qualquer momento?</mark></li><li>Existe algum período de teste gratuito?</li><li>O que acontece se eu não gostar?</li></ul><p>+ 7 perguntas</p>` }
+];
+const N = DOB.length, pstage = $('#pstage'), pagSec = $('#pagina');
+$('#psteps').innerHTML = DOB.map((d, i) => `<div class="pstep"><b><small>${pad2(i + 1)} · ${d.t.toLowerCase()}</small>${d.n}</b><p>${d.p}</p></div>`).join('');
+$('#pdotsP').innerHTML = DOB.map(() => '<i></i>').join('');
+$('#pmapBtns').innerHTML = DOB.map((d, i) => `<button type="button" aria-label="Ir para a dobra ${i + 1}, ${d.n}">${pad2(i + 1)}<em>${d.n}</em></button>`).join('');
+$('#dpanes').innerHTML = DOB.map(d => `<div class="dpane">${d.doc}</div>`).join('');
+$('#pvw').innerHTML = '<img src="img/lp1.webp" alt="" width="954" height="8000" id="pimg"><div class="spot" id="pspot"><b id="pspotT"></b></div>';
+const psteps = $$('.pstep'), pdots = $$('#pdotsP i'), pmapB = $$('#pmapBtns button'), dpanes = $$('.dpane'), pimg = $('#pimg'), pspot = $('#pspot'), pvw = $('#pvw'), aidaS = $$('#aida span');
+pmapB.forEach((b, i) => b.addEventListener('click', () => { const tot = pagSec.offsetHeight - innerHeight; scrollTo({ top: pagSec.offsetTop + tot * (i + .5) / N, behavior: RM ? 'auto' : 'smooth' }); }));
+let pStep = -1;
+function pagina() {
+  const r = pagSec.getBoundingClientRect(), tot = r.height - innerHeight;
+  const p = Math.min(.9999, Math.max(0, -r.top / tot)), s = Math.floor(p * N), f = p * N - s;
+  pdots.forEach((d, k) => d.style.setProperty('--f', k < s ? 1 : k === s ? f : 0));
+  if (s === pStep) return; pStep = s;
+  psteps.forEach((x, k) => x.classList.toggle('on', k === s));
+  dpanes.forEach((x, k) => x.classList.toggle('on', k === s));
+  placeView();
+  pmapB.forEach((x, k) => { x.classList.toggle('on', k === s); x.classList.toggle('past', k < s); x.setAttribute('aria-current', k === s ? 'step' : 'false'); });
+  aidaS.forEach((x, k) => x.classList.toggle('on', DOB[s].f.includes(k)));
+  $('#pdocN').textContent = `# ${s + 1} DOBRA`;
+}
+
+const DY = [[0, 462], [447, 705], [775, 4040], [4048, 4570], [4883, 5439], [5439, 5842], [5871, 6284], [6666, 7143], [7232, 7660]];
+function placeView() {
+  if (pStep < 0) return;
+  const k = pvw.clientWidth / 954, H = pvw.clientHeight, [a, b] = DY[pStep];
+  const h = Math.min((b - a) * k, H - 24), off = Math.max(0, Math.min(8000 * k - H, a * k - Math.max(12, (H - h) / 2)));
+  pimg.style.transform = `translateY(${-off}px)`;
+  pspot.style.top = (a * k - off) + 'px'; pspot.style.height = h + 'px';
+  $('#pspotT').textContent = `dobra ${pStep + 1} · ${DOB[pStep].n.toLowerCase()}`;
+}
+
+/* ---------- ato 1 · anatomia ---------- */
+const anat = watch($('#anat'));
+(async function anatLoop() { if (RM) { anat.classList.add('ex'); return; } for (;;) { await wait(1400); if (!isVis(anat)) continue; anat.classList.add('ex'); await wait(3600); anat.classList.remove('ex'); await wait(1400); } })();
+
+/* perfis × dobras */
+const ic = d => `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor" opacity=".08"/>${d}</svg>`;
+const PERF = [
+  { n: 'Fãs de surf', s: 'Querem estar perto do que acontece no esporte.', d: [0, 2, 3, 4], t: 'Encontram o clube na abertura, os bastidores na dobra 3, os ídolos na 4 e os documentários na 5.', i: '<g class="acc"><circle cx="20" cy="17" r="5" fill="#95D1F6"/></g><circle cx="20" cy="17" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 30c1.5-5 5-7.5 9-7.5s7.5 2.5 9 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
+  { n: 'Surfistas', s: 'Praticam e querem melhorar com quem sabe.', d: [0, 2, 4, 7], t: 'As aulas aparecem logo na lista da abertura, voltam na dobra 3 e ganham as vantagens práticas na 8, como o modo offline.', i: '<g class="acc"><path d="M12 28c4-10 10-16 18-18-2 8-8 14-18 18Z" fill="#95D1F6"/></g><path d="M11 29c4-10 10-16 18-18-2 8-8 14-18 18Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' },
+  { n: 'Entusiastas', s: 'Gostam de histórias, entrevistas e documentários.', d: [3, 4, 6], t: 'São fisgados pelas lendas da dobra 4, pelo catálogo da 5 e se reconhecem na lista de perfis da 7.', i: '<g class="acc"><rect x="13" y="13" width="14" height="10" rx="2" fill="#95D1F6"/></g><rect x="11" y="12" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18 16v5l4-2.5Z" fill="currentColor"/><path d="M15 29h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
+  { n: 'Comunidade', s: 'Querem se conectar com outros fãs e com os ídolos.', d: [0, 2, 3, 7], t: 'A palavra comunidade abre a página, os eventos e o Discord VIP aparecem na dobra 3, e a área de membros fecha a lista da 8.', i: '<g class="acc"><circle cx="15" cy="18" r="3.5" fill="#95D1F6"/><circle cx="25" cy="18" r="3.5" fill="#95D1F6"/></g><circle cx="15" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 29c1-4 4-6 7-6s6 2 7 6M18 29c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' }
+];
+$('#pchips').innerHTML = PERF.map((p, k) => `<button type="button" aria-pressed="${k === 0}">${ic(p.i)}<span><b>${p.n}</b><small>${p.s}</small></span></button>`).join('');
+$('#miniList').innerHTML = DOB.map((d, i) => `<li><span>${pad2(i + 1)}</span>${d.n}</li>`).join('');
+const pch = $$('#pchips button'), mli = $$('#miniList li'), perf = watch($('#perf'));
+let pi = 0, pUser = 0;
+const setPerf = k => { pi = k; pch.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); mli.forEach((li, j) => li.classList.toggle('on', PERF[k].d.includes(j))); $('#miniTxt').textContent = PERF[k].t; };
+setPerf(0);
+pch.forEach((b, k) => b.addEventListener('click', () => { pUser = Date.now(); setPerf(k); }));
+(async function perfLoop() { for (;;) { await wait(3000); if (RM || !isVis(perf) || Date.now() - pUser < 12000) continue; setPerf((pi + 1) % PERF.length); } })();
+
+/* ---------- ato 2 · oferta ---------- */
+const offer = watch($('#offer')), price = $('#price'), orows = $$('.orow', offer);
+$('#days').innerHTML = Array.from({ length: 7 }, (_, i) => `<i><span>d${i + 1}</span></i>`).join('');
+const dayEls = $$('#days i');
+const countTo = (from, to, d = 900) => new Promise(res => { if (RM) { price.textContent = to.toFixed(2).replace('.', ','); return res(); } const t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / d), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); price.textContent = v.toFixed(2).replace('.', ','); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
+const setOS = s => { for (let i = 1; i <= 4; i++) offer.classList.toggle('s' + i, s >= i); orows.forEach(r => r.classList.toggle('on', +r.dataset.s <= s)); };
+(async function offerLoop() {
+  if (RM) { setOS(4); price.textContent = '29,90'; dayEls.forEach(d => d.classList.add('on')); return; }
+  for (;;) {
+    while (!isVis(offer)) await wait(400);
+    setOS(0); price.textContent = '49,90'; dayEls.forEach(d => d.classList.remove('on'));
+    await wait(1200); setOS(1);
+    await wait(1300); setOS(2); await countTo(49.9, 29.9);
+    await wait(1200); setOS(3);
+    await wait(1400); setOS(4); for (const d of dayEls) { d.classList.add('on'); await wait(220); }
+    await wait(4200);
+  }
+})();
+
+/* gatilhos */
+const TRG = [
+  ['Imaginação', 'Abre com "imagine": o leitor se vê dentro do clube antes de ver o preço.'],
+  ['Autoridade', 'Os "gigantes do surf" emprestam credibilidade a uma marca que acabou de nascer.'],
+  ['Escassez', 'Prazo concreto, os 7 primeiros dias, em vez de um vago "por tempo limitado".'],
+  ['Ancoragem', 'O preço comum ao lado do de lançamento faz o desconto ser visto, não calculado.'],
+  ['Preço travado', 'A garantia de que o valor não sobe tira o medo de reajuste depois do lançamento.'],
+  ['Reenquadramento', 'O mesmo valor dividido por dia: menos que um café.'],
+  ['Pertencimento', 'Fecha voltando à ideia da abertura: fazer parte da maior comunidade de surf do Brasil.']
+];
+const tspans = $$('#trig span[data-t]'), trig = watch($('#trig'));
+$('#tlist').innerHTML = TRG.map(([n], k) => `<li><button type="button" style="--hc:${tspans[k].style.getPropertyValue('--hc')}"><i></i>${n}</button></li>`).join('');
+const tbtn = $$('#tlist button');
+let ti = 0, tUser = 0;
+const setTrig = k => { ti = k; tspans.forEach((s, j) => s.classList.toggle('on', j === k)); tbtn.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k); }); $('#tdesc').textContent = TRG[k][1]; };
+setTrig(0);
+tbtn.forEach((b, k) => { b.addEventListener('mouseenter', () => { tUser = Date.now(); setTrig(k); }); b.addEventListener('click', () => { tUser = Date.now(); setTrig(k); }); });
+(async function trigLoop() { for (;;) { await wait(2400); if (RM || !isVis(trig) || Date.now() - tUser < 10000) continue; setTrig((ti + 1) % TRG.length); } })();
+
+/* ---------- ato 3 · CTAs ---------- */
+const CT = { p: ['pertencimento', '#033AFF'], o: ['posse', '#E5487D'], a: ['ação direta', '#0DA271'] };
+const CTA = [
+  { d: 0, t: 'Quero fazer parte do clube', k: 'p', x: 'Na abertura, o leitor ainda não sabe o preço. O botão convida a entrar num grupo, em primeira pessoa, como se fosse a voz dele.' },
+  { d: 2, t: 'Garantir minha assinatura', k: 'o', x: 'Depois de ver o preço e os benefícios, o verbo muda para posse: a assinatura já é "minha", só falta garantir.' },
+  { d: 3, t: 'Quero fazer parte da comunidade', k: 'p', x: 'Ao lado das lendas, o convite volta a ser de pertencer: não ao clube, mas à comunidade onde elas estão.' },
+  { d: 4, t: 'Assine agora', k: 'a', x: 'Com o catálogo à vista e o "cancele quando quiser" respondido, o pedido fica direto e curto.' },
+  { d: 5, t: 'Assine agora', k: 'a', x: 'Na dobra da oferta, o mesmo pedido curto, agora com prazo: os 7 dias de lançamento.' },
+  { d: 6, t: 'Assine agora', k: 'a', x: 'Depois de cada perfil se reconhecer, o pedido se repete para quem acabou de encontrar o seu motivo.' },
+  { d: 7, t: 'Assine agora', k: 'a', x: 'Logo após a pergunta "Você está pronto para surfar na maior onda da sua vida?": o botão é a resposta.' }
+];
+$('#rail').innerHTML = DOB.map((d, i) => { const c = CTA.findIndex(x => x.d === i); return `<li${c < 0 ? '' : ` data-c="${c}"`}><span>${pad2(i + 1)}</span>${d.n}${c < 0 ? '<i></i>' : `<button type="button" style="--cc:${CT[CTA[c].k][1]}" aria-label="Ver CTA da dobra ${i + 1}">${CTA[c].k === 'a' ? 'assine' : CTA[c].k === 'o' ? 'garantir' : 'quero'}</button>`}</li>`; }).join('');
+const rli = $$('#rail li'), cbtn = $('#cbtn'), ctx = $('#ctx'), ctas = watch($('#ctas'));
+let ci = 0, cUser = 0;
+async function setCta(k) {
+  ci = k; const c = CTA[k];
+  rli.forEach((li, j) => li.classList.toggle('on', j === c.d));
+  const ty = $('#cty'); ty.textContent = CT[c.k][0]; ty.style.setProperty('--cc', CT[c.k][1]);
+  $('#cwhere').textContent = `dobra ${c.d + 1} · ${DOB[c.d].n.toLowerCase()}`; $('#cdesc').textContent = c.x;
+  cbtn.classList.add('sw'); await wait(RM ? 0 : 220); ctx.textContent = c.t; cbtn.classList.remove('sw');
+}
+setCta(0);
+$$('#rail button').forEach(b => b.addEventListener('click', () => { cUser = Date.now(); setCta(+b.closest('li').dataset.c); }));
+(async function ctaLoop() { for (;;) { await wait(2800); if (RM || !isVis(ctas) || Date.now() - cUser < 12000) continue; setCta((ci + 1) % CTA.length); } })();
+
+/* FAQ */
+const FC = { produto: ['#033AFF', 'o que eu levo'], acesso: ['#2A78C0', 'como funciona'], preco: ['#E5487D', 'quanto custa'], risco: ['#0DA271', 'e se eu me arrepender'], suporte: ['#F28C18', 'quem me ajuda'] };
+const FN = { produto: 'produto', acesso: 'acesso', preco: 'preço', risco: 'risco', suporte: 'suporte' };
+const QA = [
+  ['O que é o The Board Club?', 'produto', 'A maior comunidade de surf do Brasil, com aulas, documentários, entrevistas, eventos e encontros com ídolos do esporte.'],
+  ['Quais conteúdos estão disponíveis na plataforma?', 'produto', 'Aulas de surf, documentários, entrevistas com lendas e eventos exclusivos, sem limites e em qualquer dispositivo.'],
+  ['Como faço para me inscrever?', 'acesso', 'Basta informar e-mail e telefone no formulário da página e seguir as instruções.'],
+  ['Qual é o custo da assinatura?', 'preco', 'R$49,90 por mês. Nos 7 primeiros dias de lançamento, R$29,90 por mês, um valor que nunca será reajustado.'],
+  ['Posso cancelar a qualquer momento?', 'risco', 'Sim, sem multas nem complicações. "Queremos que você fique porque ama o conteúdo, não por estar preso a um contrato."'],
+  ['Em quais dispositivos posso assistir?', 'acesso', 'Smart TVs, Chromecast, Apple TV, celulares, tablets e laptops, com opção de baixar para ver offline.'],
+  ['Como funciona a oferta de lançamento?', 'preco', 'Nos 7 primeiros dias, R$29,90 por mês em vez de R$49,90, garantido enquanto a assinatura estiver ativa.'],
+  ['O que significa "acesso VIP"?', 'produto', 'Conexão direta com estrelas como Filipe Toledo, João Chianca e Miguel Pupo.'],
+  ['Existem eventos presenciais?', 'produto', 'Sim: encontros com ídolos, clínicas de surf e conexão com outros fãs, anunciados na plataforma.'],
+  ['Existe algum período de teste gratuito?', 'risco', 'Não, mas a oferta de lançamento permite experimentar a plataforma por um preço reduzido.'],
+  ['Como entro em contato com o suporte?', 'suporte', 'Por e-mail ou telefone de suporte, com a equipe pronta para ajudar.'],
+  ['Há limite de dispositivos conectados?', 'acesso', 'Não, a conta funciona em quantos dispositivos você quiser.'],
+  ['O que acontece se eu não gostar?', 'risco', 'Você cancela quando quiser, sem compromisso.']
+];
+const cnt = {}; QA.forEach(q => cnt[q[1]] = (cnt[q[1]] || 0) + 1);
+$('#fcats').innerHTML = `<button type="button" aria-pressed="true" data-c="all"><span>todas</span><b>13</b></button>` + Object.keys(FC).map(k => `<button type="button" aria-pressed="false" data-c="${k}" style="--cc:${FC[k][0]}"><span><i></i>${FN[k]} · ${FC[k][1]}</span><b>${cnt[k]}</b></button>`).join('');
+$('#fbars').innerHTML = Object.keys(FC).map(k => `<i style="--cc:${FC[k][0]};flex:${cnt[k]}"></i>`).join('');
+const chev = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+$('#qa').innerHTML = QA.map(([q, c, a], i) => `<li data-c="${c}"><button type="button" aria-expanded="false" aria-controls="qa${i}"><span>${pad2(i + 1)}</span>${q}<em style="--cc:${FC[c][0]}">${FN[c]}</em>${chev}</button><div class="ans" id="qa${i}"><div><p>${a}</p></div></div></li>`).join('');
+const qli = $$('#qa li'), fcb = $$('#fcats button'), faq = watch($('#faq'));
+let qi = -1, qUser = 0, fcat = 'all';
+const openQ = k => { qi = k; qli.forEach((li, j) => { li.classList.toggle('open', j === k); $('button', li).setAttribute('aria-expanded', j === k); }); };
+const setCat = c => { fcat = c; fcb.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c)); qli.forEach(li => li.classList.toggle('dim', c !== 'all' && li.dataset.c !== c)); const first = qli.findIndex(li => c === 'all' || li.dataset.c === c); openQ(first); };
+fcb.forEach(b => b.addEventListener('click', () => { qUser = Date.now(); setCat(b.dataset.c); }));
+qli.forEach((li, k) => $('button', li).addEventListener('click', () => { qUser = Date.now(); openQ(qi === k ? -1 : k); }));
+openQ(0);
+(async function faqLoop() {
+  for (;;) {
+    await wait(2600); if (RM || !isVis(faq) || Date.now() - qUser < 15000) continue;
+    const pool = qli.map((li, j) => j).filter(j => fcat === 'all' || qli[j].dataset.c === fcat);
+    openQ(pool[(pool.indexOf(qi) + 1) % pool.length]);
+  }
+})();
+
+/* ---------- ato 4 · doc × página ---------- */
+const cmp = watch($('#cmp')), cmpR = $('#cmpR'); let cmpUser = false;
+const setP = v => cmp.style.setProperty('--p', v + '%');
+cmpR.addEventListener('input', () => { cmpUser = true; setP(cmpR.value); });
+(async function sweep() { let t = 0; for (;;) { await wait(40); if (cmpUser || RM || !isVis(cmp)) continue; t += .018; const v = 50 + Math.sin(t) * 36; setP(v.toFixed(1)); cmpR.value = v; } })();
+
+/* páginas finais rolando */
+const VERS = [
+  { k: 'lp1', b: 'lançamento', t: 'A página de lançamento', c: 'A copy aplicada inteira, na ordem do doc: das 9 dobras aos 4 benefícios em faixas próprias, com o FAQ e o rodapé.', u: 'theboardsclub.com.br', w: 954, h: 8000, m: ['9 dobras', '7 CTAs', 'FAQ'] },
+  { k: 'lp2', b: 'com vídeo', t: 'A versão com vídeo', c: 'A mesma estrutura, com um vídeo de apresentação logo depois da abertura e o nome já como The Boards Club.', u: 'theboardsclub.com.br/assista', w: 681, h: 6000, m: ['vídeo', 'mesma copy'] },
+  { k: 'lp3', b: 'treinamento', t: 'A página do treinamento', c: 'Uma página irmã no mesmo universo visual, voltada ao treinamento avançado com Filipe Toledo e outras lendas.', u: 'theboardsclub.com.br/treinamento', w: 904, h: 5000, m: ['página irmã', 'mesmo universo'] }
+];
+$('#vtabs').innerHTML = VERS.map((v, k) => `<button type="button" aria-pressed="${k === 0}">${v.b}</button>`).join('');
+$('#bvw').innerHTML = VERS.map((v, k) => `<img src="img/${v.k}.webp" alt="" width="${v.w}" height="${v.h}" ${k ? 'loading="lazy"' : ''}>`).join('');
+const vtb = $$('#vtabs button'), bimgs = $$('#bvw img'), bvw = $('#bvw'), bwin = watch($('#bwin')), bprog = $('#bprog');
+let vi = 0, vRun = 0, vUser = 0;
+function setVer(k) {
+  vi = k; const v = VERS[k], id = ++vRun;
+  vtb.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+  const T = $('#vT'); T.textContent = v.t; T.style.animation = 'none'; void T.offsetWidth; T.style.animation = '';
+  $('#vC').textContent = v.c; $('#vUrl').textContent = v.u; $('#vM').innerHTML = v.m.map(x => `<span>${x}</span>`).join('');
+  bimgs.forEach((im, j) => { im.classList.toggle('on', j === k); im.style.transition = 'opacity .5s'; im.style.transform = 'translateY(0)'; });
+  bprog.style.transition = 'none'; bprog.style.setProperty('--sp', 0);
+  scrollLp(id);
+}
+async function scrollLp(id) {
+  await wait(1200);
+  while (id === vRun) {
+    if (!isVis(bwin) || RM) { await wait(500); continue; }
+    const im = bimgs[vi], v = VERS[vi], H = bvw.clientWidth * v.h / v.w, dy = Math.max(0, H - bvw.clientHeight), dur = Math.max(9, dy / 90);
+    im.style.transition = `opacity .5s, transform ${dur}s cubic-bezier(.45,0,.55,1)`; im.style.transform = `translateY(${-dy}px)`;
+    bprog.style.transition = `transform ${dur}s cubic-bezier(.45,0,.55,1)`; bprog.style.setProperty('--sp', 1);
+    await wait(dur * 1000 + 1500); if (id !== vRun) return;
+    if (Date.now() - vUser > 25000) { setVer((vi + 1) % VERS.length); return; }
+    im.style.transition = 'opacity .5s, transform 2.4s cubic-bezier(.65,0,.35,1)'; im.style.transform = 'translateY(0)';
+    bprog.style.transition = 'transform 2.4s cubic-bezier(.65,0,.35,1)'; bprog.style.setProperty('--sp', 0);
+    await wait(3600);
+  }
+}
+vtb.forEach((b, k) => b.addEventListener('click', () => { vUser = Date.now(); setVer(k); }));
+setVer(0);
+
+onScroll();
+addEventListener('resize', () => { pStep = -1; pagina(); });
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

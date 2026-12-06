@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Certificação CEA · Tati Ferreira</title>
+<meta name="description" content="Case Certificação CEA: a landing page de venda do curso preparatório da Melver, do briefing à inscrição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio e dos cases de landing page (Tesouro Direto, Melver e Camocim, Estudei).
+   METHOD: Entender · Organizar · Desenhar · Entregar (diamante duplo), no lugar do A.R.T.E.
+   O Jobs to Be Done entra como lente dentro do Entender (o trabalho e as forças). */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+  /* Certificação CEA (cores da página) */
+  --pe:#021A1B;--pv:#072F36;--pm:#0A3E42;--ci:#2AFBFC;--ct:#0E8C8A;--lp:'Titillium Web',var(--sans);
+  --glass:linear-gradient(135deg,rgba(42,251,252,.22),rgba(255,255,255,.06));
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--ci)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.98;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.big .ln>span{padding-bottom:.04em}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:1.08;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:1.02;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+
+/* entradas */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 0;font-size:clamp(32px,4.4vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ci)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- elementos da página CEA, recriados ---------- */
+.gtag{position:absolute;display:grid;place-items:center;padding:.5em 1.1em;border-radius:8px;font:600 clamp(11px,1.1vw,15px)/1 var(--lp);letter-spacing:.42em;color:rgba(42,251,252,.85);background:rgba(10,62,66,.55);box-shadow:inset 0 0 0 1px rgba(42,251,252,.22);backdrop-filter:blur(6px);white-space:nowrap}
+.cline{fill:none;stroke:var(--ci);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.cline.glow{stroke-width:6;opacity:.18;filter:blur(3px)}
+
+/* ---------- 01 · abertura ---------- */
+#abertura{background:radial-gradient(120% 90% at 85% 10%,#0A3E42 0%,var(--pe) 55%,#010D0E 100%);color:#fff;padding-top:150px;padding-bottom:140px;overflow:hidden}
+.hero{position:relative;display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0;font-size:clamp(40px,5.4vw,88px)}
+.hero h1 em{color:var(--ci)}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:640px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cover{position:relative;aspect-ratio:1/1;max-width:580px;width:100%;justify-self:center}
+.cover .chart{position:absolute;left:-14%;right:-14%;top:2%;width:128%;height:auto;z-index:0;transform:translate(calc(var(--mx,0)*-16px),calc(var(--my,0)*-10px));transition:transform .6s var(--ease2)}
+.cover .bw{position:absolute;left:2%;right:2%;top:16%;z-index:1;border-radius:16px;overflow:hidden;background:var(--pe);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(42,251,252,.18),0 0 60px -10px rgba(42,251,252,.25);transform:rotate(-2.5deg) translate(calc(var(--mx,0)*-8px),calc(var(--my,0)*-6px));transition:transform .5s var(--ease2)}
+.bbar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#EDEEF0}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#C5C8CD}
+.bbar span{margin-left:10px;font:500 11px var(--mono);color:#6B717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar.dk{background:#0B2426}.bbar.dk i{background:#1E4447}.bbar.dk span{color:#7FA3A5}
+.cover .bw .vv{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:size}
+.cover .bw .vv img{position:absolute;left:0;top:0;width:100%;animation:hsc 48s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes hsc{0%,5%{transform:none}95%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.cover .gtag{z-index:3;transform:translate(calc(var(--mx,0)*var(--dz,20px)),calc(var(--my,0)*var(--dz,20px)));transition:transform .6s var(--ease2),opacity .8s,scale 1s cubic-bezier(.2,1.3,.3,1);opacity:0;scale:.7;animation:bob 6s ease-in-out infinite}
+.cover.in .gtag{opacity:1;scale:1}
+.cover .gtag:nth-of-type(2){animation-delay:-2s;transition-delay:.2s,.2s,.2s}.cover .gtag:nth-of-type(3){animation-delay:-4s;transition-delay:.4s,.4s,.4s}
+@keyframes bob{50%{translate:0 -8px}}
+.float-tok{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;padding:10px 14px 9px;border-radius:12px;background:linear-gradient(160deg,rgba(150,230,232,.75),rgba(80,160,165,.6));backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(42,251,252,.7),0 18px 30px -14px rgba(0,0,0,.6);color:var(--pe);font:700 clamp(22px,2.4vw,32px)/1 var(--lp);letter-spacing:-.01em;white-space:nowrap;transform:translate(calc(var(--mx,0)*26px),calc(var(--my,0)*22px));transition:transform .5s var(--ease2)}
+.float-tok small{font:600 11px/1.15 var(--lp);text-align:center;margin-top:3px}
+.ft1{left:-6%;bottom:30%}.ft2{right:-2%;bottom:24%}
+.ctag{position:absolute;z-index:4;left:8%;bottom:16%;display:flex;align-items:stretch;border-radius:6px;overflow:hidden;box-shadow:0 0 30px -4px rgba(42,251,252,.65);font:700 13px/1 var(--lp);letter-spacing:.03em;color:var(--pe);transform:translate(calc(var(--mx,0)*18px),calc(var(--my,0)*14px));transition:transform .5s var(--ease2)}
+.ctag b{background:linear-gradient(90deg,#2AFBFC,#8EFDFC);padding:12px 18px;font-weight:700}
+.ctag i{display:grid;place-items:center;width:42px;background:#E6FFFF;font-style:normal;font-size:16px}
+.ficha{display:grid;gap:0;margin:96px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:72px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--ci)}
+.nums b small{font-size:.5em;letter-spacing:-.02em}
+.nums li>span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:200px}
+
+/* ---------- 02 · contexto ---------- */
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px;position:relative}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--pe);color:#fff}.ccard.hl .n{color:var(--ci)}.ccard.hl p{color:var(--claro2)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px}
+
+/* ---------- 03 · metodologia (diamante duplo) ---------- */
+#metodo{background:#fff}
+.dd{position:relative;margin-top:64px;border-radius:28px;background:var(--noite);color:#fff;padding:28px clamp(16px,3vw,40px) 32px;overflow:hidden}
+.dd::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(149,209,246,.09) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.ddends{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.endp{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13.5px;transition:background .4s,box-shadow .4s,color .4s}
+.endp i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rosa);color:var(--tinta);font:600 12px var(--sans);font-style:normal}
+.endp small{display:block;font:500 11px var(--mono);color:var(--claro3)}
+.endp.on{background:var(--rosa);color:var(--tinta);box-shadow:none}.endp.on small{color:var(--texto2)}.endp.on i{background:var(--tinta);color:#fff}
+.ddsvg{position:relative;display:block;width:100%;height:auto;margin:18px 0 8px;overflow:visible}
+.ddsvg .q{fill:rgba(255,255,255,.03);stroke:rgba(149,209,246,.35);stroke-width:1.5;transition:fill .6s}
+.ddsvg .q.on{fill:rgba(149,209,246,.14)}
+.ddsvg .fan{fill:none;stroke:var(--ceu);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.1s var(--ease),opacity .4s}
+.ddsvg .fan.on{stroke-dashoffset:0;opacity:.75}
+.ddsvg .fan.done{stroke-dashoffset:0;opacity:.22;transition:opacity .6s}
+.ddsvg .lk{stroke:rgba(255,255,255,.25);stroke-width:1.5;stroke-dasharray:4 6}
+.ddsvg text{font-family:var(--sans);fill:#fff}
+.ddsvg .qn{font:500 15px var(--mono);fill:var(--ceu)}
+.ddsvg .qt{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.ddsvg .qs{font:500 14px var(--mono);fill:var(--claro3)}
+.ddsvg .phase{font:500 13px var(--mono);fill:var(--claro3);letter-spacing:.08em;text-transform:uppercase}
+.ddsvg .dot{fill:var(--rosa)}
+.ddsvg .pin{fill:var(--noite);stroke:var(--ceu);stroke-width:2}
+.ddsvg .lens{font:500 12px var(--mono);fill:var(--ci)}
+.ddsvg .lensb{fill:rgba(42,251,252,.1);stroke:rgba(42,251,252,.6);stroke-width:1}
+@media(max-width:640px){.ddsvg .qt{font-size:34px}.ddsvg .qs,.ddsvg .phase,.ddsvg .lens,.ddsvg .lensb{display:none}.ddsvg .qn{font-size:22px}}
+.mcards{position:relative;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:700px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;padding:20px 20px 22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .5s,color .5s,transform .6s var(--ease2)}
+.mcard:focus-visible{outline:2px solid var(--ceu);outline-offset:3px}
+.mcard .k{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--ceu)}
+.mcard .k span:last-child{color:var(--claro3)}
+.mcard b{display:block;margin:14px 0 8px;font-size:24px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.mcard p{margin:0;color:var(--claro2);font-size:15px;line-height:1.5}
+.mcard q{display:block;margin-top:12px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.2;quotes:none;color:#fff}
+.mcard .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.mcard .ch span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.mcard[aria-pressed="true"]{background:#fff;color:var(--tinta);transform:translateY(-6px)}
+.mcard[aria-pressed="true"] .k{color:var(--royal)}.mcard[aria-pressed="true"] p{color:var(--texto2)}.mcard[aria-pressed="true"] q{color:var(--tinta)}
+.mcard[aria-pressed="true"] .ch span{background:var(--nevoa)}
+.lensbox{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:40px;border-radius:24px;background:var(--nevoa);padding:clamp(20px,3vw,34px)}
+@media(min-width:900px){.lensbox{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:40px}}
+.lensbox h3{margin:8px 0 10px;font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.lensbox p{margin:0;color:var(--texto2)}
+.lensbox small{font:500 12px var(--mono);color:var(--royal)}
+.jtbd{display:flex;flex-direction:column;gap:8px}
+.jtbd div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;border-radius:14px;background:#fff;padding:14px 16px}
+.jtbd span{font:500 12px var(--mono);color:var(--texto3)}
+.jtbd b{font-size:clamp(17px,1.6vw,21px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.jtbd b i{font-style:normal;border-right:2px solid var(--royal);padding-right:2px;animation:caret .8s steps(1) infinite}
+.jtbd b i.done{border-color:transparent;animation:none}
+@keyframes caret{50%{border-color:transparent}}
+.checkpt{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;max-width:860px}
+.checkpt svg{flex:none;width:44px;height:44px}
+.checkpt circle{fill:var(--ci)}
+.checkpt p{margin:0;font-size:17px;line-height:1.6;color:var(--texto2)}.checkpt b{color:var(--tinta)}
+
+/* ---------- 04 · como trabalhei ---------- */
+#papel{background:var(--nevoa)}
+.handoff{display:grid;gap:0;grid-template-columns:minmax(0,1fr);align-items:stretch;margin-top:56px}
+@media(min-width:1000px){.handoff{grid-template-columns:minmax(0,.8fr) 48px minmax(0,1.4fr) 48px minmax(0,.85fr) 48px minmax(0,1fr) 48px minmax(0,.85fr)}}
+.hnode{position:relative;border-radius:22px;padding:22px 24px;background:#fff}
+.hnode .who{font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.hnode h3{margin:10px 0 6px;font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.hnode p{margin:0;color:var(--texto2);font-size:15px;line-height:1.5}
+.hnode.me{background:var(--tinta);color:#fff}.hnode.me .who{color:var(--ci)}.hnode.me p{color:var(--claro2)}
+.hnode.mel{background:var(--rosa)}.hnode.mel .who,.hnode.mel .tick{color:#8A2846}
+.hnode.dev{background:#fff;box-shadow:inset 0 0 0 1px var(--linha)}.hnode.dev .who{color:var(--royal)}
+.hnode.out{background:var(--pe);color:#fff}.hnode.out .who{color:var(--ci)}.hnode.out p{color:var(--claro2)}
+.hnode .mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.hnode .mini i{font:500 11px var(--mono);font-style:normal;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.hnode .tick{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:500 12px var(--mono)}
+.hnode .code{display:inline-block;margin-top:14px;font:500 13px var(--mono);color:var(--royal);padding:4px 10px;border-radius:8px;background:rgba(3,58,255,.08)}
+.pipe{position:relative;min-height:48px}
+.pipe::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--claro2)}
+@media(min-width:1000px){.pipe::before{left:6px;right:6px;top:50%;bottom:auto;border-left:0;border-top:2px dashed var(--claro2)}}
+.pipe i{position:absolute;left:calc(50% - 5px);top:0;width:10px;height:10px;border-radius:3px;background:var(--royal);animation:pv 2.4s linear infinite}
+.pipe i:nth-child(2){animation-delay:-.8s;background:var(--ct)}.pipe i:nth-child(3){animation-delay:-1.6s;background:var(--ci)}
+@keyframes pv{from{top:0;opacity:0}15%,85%{opacity:1}to{top:calc(100% - 10px);opacity:0}}
+@media(min-width:1000px){.pipe i{top:calc(50% - 4px);left:0;animation-name:ph}@keyframes ph{from{left:0;opacity:0}15%,85%{opacity:1}to{left:calc(100% - 10px);opacity:0}}}
+.pipe span{position:absolute;left:calc(50% + 14px);top:50%;translate:0 -50%;font:500 11px var(--mono);color:var(--texto3);white-space:nowrap}
+@media(min-width:1000px){.pipe span{display:none}}
+.roles{position:relative;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:64px}
+@media(min-width:700px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.roles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.role{position:relative;border-radius:22px;padding:24px 22px;background:#fff;transition:background .5s,color .5s,transform .6s var(--ease2)}
+.role .rt{display:flex;align-items:center;justify-content:space-between}
+.role .ri{width:48px;height:48px}
+.role .ri .acc{transform:translate(2.4px,2.4px);transition:transform .6s var(--ease2) .1s}
+.role.on{background:var(--tinta);color:#fff;transform:translateY(-8px)}
+.role.on .ri .acc{transform:none}
+.role .step{font:500 12px var(--mono);color:var(--royal)}.role.on .step{color:var(--ci)}
+.role h3{margin:20px 0 10px;font-size:24px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.role p{margin:0;font-size:15px;line-height:1.5;color:var(--texto2);transition:color .5s}.role.on p{color:var(--claro2)}
+.role .out{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.role .out span{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--nevoa);color:var(--tinta);transition:background .5s}
+.role.on .out span{background:rgba(255,255,255,.1);color:#fff}
+.rtrack{position:relative;height:2px;background:var(--linha);margin-top:40px;border-radius:2px;overflow:hidden}
+.rtrack i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .9s var(--ease)}
+.mcur,.pcur,.scur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .4s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mcur svg,.pcur svg,.scur svg{display:block}
+.mcur b,.pcur b,.scur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.click svg{transform:scale(.85);transform-origin:3px 3px;transition:transform .15s}
+.mtx{margin-top:72px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.mtx{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:start}}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:36px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mtable{width:100%;border-collapse:collapse;border-radius:22px;overflow:hidden;background:#fff;font-size:15.5px}
+.mtable th,.mtable td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--linha)}
+.mtable thead th{font-size:13px;font-weight:600;color:var(--texto3);background:var(--nevoa)}
+.mtable th.c,.mtable td.c{text-align:center;width:132px;transition:opacity .5s,background .5s}
+.mtable tbody th{font-weight:500}
+.mtable tr:last-child th,.mtable tr:last-child td{border-bottom:0}
+.mtable .dash{color:var(--claro3)}
+.mtx[data-m="me"] td.f,.mtx[data-m="me"] th.f{opacity:.18}
+.mtx[data-m="me"] td.t{background:rgba(3,58,255,.07)}
+.mtx .tot{display:flex;gap:28px;margin-top:28px}
+.mtx .tot b{display:block;font-size:56px;font-weight:500;letter-spacing:-.06em;line-height:.9;color:var(--royal)}
+.mtx .tot div:nth-child(2) b{color:var(--ct)}.mtx .tot div:nth-child(3) b{color:#B03A5B}
+.mtx .tot span{font-size:14px;color:var(--texto3)}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:7px 11px;border-radius:999px;transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.3,1) var(--d,0s),opacity .3s var(--d,0s)}
+.mtx.go .tag{transform:none;opacity:1}
+.tag.fz{background:var(--tinta);color:#fff}
+.tag.cd{background:var(--royal);color:#fff}
+.tag.pt{background:var(--rosa);color:#8A2846}
+.tag.vl{background:#D2FBFB;color:#05595A}
+.tag.dv{background:rgba(3,58,255,.1);color:var(--royal)}
+.legend2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.legend2 .tag{transform:none;opacity:1}
+@media(max-width:520px){.mtable th.c,.mtable td.c{width:auto;padding-left:2px;padding-right:2px}.mtable th,.mtable td{font-size:13px;padding:11px 6px}.tag{font-size:10px;padding:5px 6px}}
+
+/* ---------- processo (rolagem) ---------- */
+#processo{position:relative;background:var(--grafite);color:#fff;height:700vh;padding:0}
+.pstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;padding:92px max(5vw,20px) 24px;overflow:hidden}
+@media(min-width:1000px){.pstage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:56px;padding-top:80px}}
+.pside .lbl{margin-bottom:18px}
+.pside .h3{line-height:1.06}
+.pside .h3 em{color:var(--ci)}
+.pside .sub{margin:18px 0 0;color:var(--claro2);font-size:17px;max-width:460px}
+.psteps{list-style:none;margin:24px 0 0;padding:0;display:none}
+@media(min-width:1000px){.psteps{display:block}}
+.psteps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);opacity:.4;transition:opacity .5s}
+.psteps li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.psteps li.on{opacity:1}
+.psteps li b{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.psteps li b small{font:500 11px var(--mono);color:var(--ci);margin-left:8px;letter-spacing:.04em}
+.psteps li .n{font:500 12px var(--mono);color:var(--ceu);padding-top:6px}
+.psteps li p{grid-column:2;margin:0;color:var(--claro2);font-size:15px;line-height:1.45;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.psteps li.on p{max-height:120px}
+.psteps li q{display:block;grid-column:2;font-family:var(--serif);font-style:italic;font-size:19px;color:#fff;quotes:none;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.psteps li.on q{max-height:80px;margin-top:4px}
+.psteps li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--f,0)*100%);background:var(--ci)}
+.pmob{display:block}
+@media(min-width:1000px){.pmob{display:none}}
+.pmob .cur{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.pmob .cur b{font-size:22px;font-weight:500;letter-spacing:-.02em}.pmob .cur span{font:500 12px var(--mono);color:var(--ceu)}
+.pmob p{margin:4px 0 0;color:var(--claro2);font-size:14.5px;line-height:1.45}
+.pdots2{display:flex;gap:6px;margin-top:12px}.pdots2 i{height:3px;flex:1;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.pdots2 i::after{content:"";position:absolute;inset:0;background:var(--ci);transform:scaleX(var(--f,0));transform-origin:0 50%}
+.pwrap{display:grid;place-items:center;min-height:0;height:100%}
+.morph{position:relative;width:min(100%,calc(100svh - 330px),600px);aspect-ratio:1;border-radius:28px;background:#0E1C1F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+@media(min-width:1000px){.morph{width:min(100%,calc(100svh - 150px),640px)}}
+.morph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px}
+.mx{position:absolute;transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease),background-color .7s,border-radius .9s var(--ease),opacity .6s,box-shadow .6s}
+.bit{overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.bit .lb{position:absolute;left:0;right:0;top:50%;translate:0 -50%;padding:0 7%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;font:600 clamp(8px,1.25vw,12px)/1 var(--sans);color:var(--tinta);text-align:center}
+.bit .l2{font:500 clamp(7px,1.1vw,11px)/1 var(--mono);color:#fff;padding:0 4%;text-align:left}
+.bit.c0 .l0,.bit.c0 .l1{font-size:clamp(10px,1.6vw,15px);font-weight:800;letter-spacing:-.02em}
+.morph[data-step="0"] .l0,.morph[data-step="1"] .l1,.morph[data-step="2"] .l2{opacity:1;transition-delay:.55s}
+.mx.page{background:#fff}
+.fx{position:absolute;opacity:0;transition:opacity .5s;pointer-events:none;z-index:6}
+.morph[data-step="0"] .s0,.morph[data-step="1"] .s1,.morph[data-step="2"] .s2,.morph[data-step="3"] .s3,.morph[data-step="4"] .s4,.morph[data-step="5"] .s5{opacity:1;transition-delay:.45s}
+.mlines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.mlines line{stroke:rgba(42,251,252,.35);stroke-width:.35;stroke-dasharray:1 1.2}
+.farr{position:absolute;inset:0;width:100%;height:100%}
+.farr path{fill:none;stroke-width:.6;stroke-dasharray:1.2 1}
+.mchip{font:500 clamp(9px,1.2vw,12px)/1.3 var(--mono);color:var(--tinta);background:#fff;border-radius:999px;padding:6px 10px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.mchip.ci{background:var(--ci);color:var(--pe)}.mchip.ro{background:var(--rosa);color:#8A2846}.mchip.dk{background:var(--pm);color:var(--ci);box-shadow:inset 0 0 0 1px rgba(42,251,252,.4)}
+.ann{display:flex;align-items:center;gap:6px;font:500 clamp(8px,1.1vw,11px) var(--mono);color:#fff}
+.ann::before{content:"";width:clamp(14px,3vw,30px);height:1px;background:var(--ci)}
+.ann b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ci);color:var(--pe);font-size:10px}
+.wfsvg *{vector-effect:non-scaling-stroke}
+.wfnote{position:absolute;font:500 clamp(9px,1.1vw,11px)/1.3 var(--mono);color:var(--claro3);max-width:24%}
+.wfnote::before{content:"— "}
+.dscr{position:absolute;overflow:hidden;opacity:0;transition:opacity .25s,filter .6s;border-radius:2px;z-index:5;container-type:size}
+.dscr img{width:100%}
+.morph[data-step="4"] .dscr,.morph[data-step="5"] .dscr{opacity:1;transition:opacity .5s .1s,filter .6s}
+.morph[data-step="5"] .dscr{filter:brightness(.45) saturate(.7)}
+.morph[data-step="4"] .dscr img,.morph[data-step="5"] .dscr img{animation:asc3 30s cubic-bezier(.45,0,.55,1) .8s infinite alternate}
+@keyframes asc3{0%,5%{transform:none}95%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.stamp{display:flex;align-items:center;gap:8px;font:500 clamp(9px,1.2vw,12px)/1.25 var(--mono);color:#fff;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(14,28,31,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.stamp i{flex:none;display:grid;place-items:center;width:clamp(22px,3vw,30px);height:clamp(22px,3vw,30px);border-radius:50%;font-style:normal;font-weight:700;font-size:clamp(10px,1.3vw,13px);transform:scale(0);transition:transform .5s cubic-bezier(.2,1.5,.3,1)}
+.stamp small{display:block;color:var(--claro3);font-size:.9em}
+.morph[data-step="5"] .stamp i{transform:none}
+.morph[data-step="5"] .stamp.b i{transition-delay:.3s}.morph[data-step="5"] .stamp.c i{transition-delay:.6s}.morph[data-step="5"] .stamp.d i{transition-delay:.9s}
+.morph[data-step="0"]{cursor:crosshair}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(48px,9vw,140px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act .lensp{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font:500 12px var(--mono);color:#fff;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.45;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1);transition:stroke-dashoffset .1s linear}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-of-type{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:var(--pe);box-shadow:0 40px 70px -40px rgba(22,29,37,.55);transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.shot:hover{transform:rotate(0) translateY(-6px)}
+.shot figcaption{font:500 12px var(--mono);color:var(--claro3);padding:10px 14px;border-top:1px solid rgba(255,255,255,.08);background:#0B2426}
+
+/* ato 1 · briefing */
+.brief{border-radius:24px;background:#fff;padding:20px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.brief .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px var(--mono);color:var(--texto3);padding:2px 4px 16px;border-bottom:1px dashed var(--linha)}
+.brief .bh b{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);color:var(--tinta)}
+.brief .bh b i{width:10px;height:10px;border-radius:50%;background:var(--royal);animation:rec 1.4s ease-in-out infinite}
+@keyframes rec{50%{opacity:.25}}
+.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:560px){.bcols{grid-template-columns:minmax(0,1fr)}}
+.bcol2{border-radius:16px;background:var(--nevoa);padding:14px;min-height:190px}
+.bcol2 h4{margin:0 0 12px;font:500 12px var(--mono);color:var(--texto3);display:flex;align-items:center;gap:8px}
+.bcol2 h4 span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--fg,#fff);font:700 11px var(--sans)}
+.bcol2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bcol2 li{font-size:14px;font-weight:500;line-height:1.3;padding:9px 11px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .4s,transform .6s cubic-bezier(.2,1.3,.3,1),box-shadow .4s}
+.bcol2 li.on{opacity:1;transform:none}
+.bcol2 li.hot{box-shadow:inset 0 0 0 2px var(--c)}
+.bprog{height:4px;border-radius:4px;background:var(--nevoa);margin-top:16px;overflow:hidden}
+.bprog i{display:block;height:100%;width:100%;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .5s var(--ease)}
+/* ato 1 · produto x identidade */
+.swap{border-radius:24px;background:var(--pe);color:#fff;padding:clamp(20px,3vw,34px);position:relative;overflow:hidden}
+.swap .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.swap .hd small{font:500 12px var(--mono);color:var(--claro3)}
+.swap .seg{background:rgba(255,255,255,.08);box-shadow:none}.swap .seg button{color:var(--claro2)}.swap .seg button[aria-pressed="true"]{background:var(--ci);color:var(--pe)}
+.swap .k{font:400 clamp(13px,1.3vw,17px)/1 var(--lp);letter-spacing:.02em;color:#E6F0F0;text-transform:uppercase}
+.swap .k span{color:var(--ci)}
+.swap .ttl{position:relative;margin-top:12px;min-height:3.6em;font:700 clamp(24px,2.7vw,38px)/1.15 var(--lp);letter-spacing:-.01em}
+.swap .ttl>div{position:absolute;inset:0;transition:opacity .5s,transform .7s var(--ease)}
+.swap .ttl .a{color:#AFC3C4}
+.swap .ttl .b{opacity:0;transform:translateY(14px)}
+.swap .ttl em{font-style:normal;color:var(--ci)}
+.swap.id .ttl .a{opacity:0;transform:translateY(-14px)}.swap.id .ttl .b{opacity:1;transform:none}
+.swap .why{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.swap .why span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);transition:background .5s,color .5s}
+.swap.id .why span.p{background:rgba(42,251,252,.16);color:var(--ci)}
+.where{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.where span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);font-size:14px;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .5s var(--d),transform .7s var(--ease) var(--d)}
+.where.in span{opacity:1;transform:none}
+.where span i{width:8px;height:8px;border-radius:50%;background:var(--ct)}
+
+/* ato 2 · forças */
+.forces{position:relative;border-radius:24px;background:var(--pe);color:#fff;padding:clamp(18px,2.6vw,30px);overflow:hidden}
+.forces .fh{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--claro3);margin-bottom:14px}
+.fsvg{display:block;width:100%;height:auto;overflow:visible}
+.fsvg .ar{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-width .5s,opacity .5s}
+.fsvg .ar.push{stroke:var(--ci)}.fsvg .ar.pull{stroke:var(--rosa)}
+.fsvg .ar.off{opacity:.12}
+.fsvg text{font-family:var(--sans);font-size:15px;fill:#fff;transition:opacity .5s}
+.fsvg text.off{opacity:.3}
+.fsvg .lbl2{font:500 12px var(--mono);fill:var(--claro3)}
+.fsvg .core{fill:var(--pm);stroke:var(--ci);stroke-width:2}
+.fsvg .knob{transition:transform 1s var(--ease)}
+.meter{display:flex;align-items:center;gap:12px;margin-top:10px;font:500 12px var(--mono);color:var(--claro3)}
+.meter div{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.meter div i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ct),var(--ci));transform-origin:0 50%;transform:scaleX(var(--p,.2));transition:transform .9s var(--ease)}
+.meter b{color:var(--ci);font-weight:500;min-width:42px;text-align:right}
+/* ato 2 · força → seção */
+.iamap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:1000px){.iamap{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start}}
+.secs{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.secs li{border-bottom:1px solid var(--linha)}
+.secs button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:13px 8px;border-radius:10px;transition:background .35s}
+.secs button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.secs .k{font:500 12px var(--mono);color:var(--texto3)}
+.secs b{font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.secs small{grid-column:2;font-size:14px;color:var(--texto3);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.secs .pil{grid-row:1;grid-column:3;font:500 11.5px var(--mono);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.secs .pil.push{background:#D2FBFB;color:#05595A}.secs .pil.pull{background:var(--rosa);color:#8A2846}
+.secs li.on button{background:#fff;box-shadow:0 14px 30px -22px rgba(22,29,37,.5)}
+.secs li.on small{max-height:60px}
+.bwin{position:relative;border-radius:14px;overflow:hidden;background:var(--pe);box-shadow:0 50px 90px -40px rgba(22,29,37,.6),0 0 0 1px rgba(22,29,37,.08)}
+@media(min-width:1000px){.bwin.sticky{position:sticky;top:110px}}
+.bview{position:relative;height:min(560px,70svh);overflow:hidden}
+.bscroll{position:absolute;left:0;top:0;width:100%;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.bscroll img{width:100%}
+.band{position:absolute;left:0;right:0;box-shadow:inset 0 0 0 3px var(--ci),0 0 0 9999px rgba(1,10,11,.55);transition:top 1.1s cubic-bezier(.65,0,.25,1),height 1.1s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.band span{position:absolute;left:12px;top:12px;font:600 12px var(--sans);padding:5px 10px;border-radius:999px;background:var(--ci);color:var(--pe);white-space:nowrap}
+.conv{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:15px;color:var(--texto2)}
+.conv i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--ci);box-shadow:0 0 0 3px var(--pe)}
+/* jornada */
+.walk{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.walk{grid-template-columns:150px minmax(0,1fr);column-gap:150px;align-items:start}}
+.wmap{position:relative;width:150px;justify-self:center;border-radius:12px;box-shadow:0 30px 60px -30px rgba(22,29,37,.55)}
+.wmap img{width:150px;border-radius:12px}
+.wdot{position:absolute;left:-16px;top:0;width:182px;height:2px;background:var(--royal);transition:top 1.1s cubic-bezier(.65,0,.25,1);z-index:2}
+.wdot::before{content:"";position:absolute;left:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--royal);box-shadow:0 0 0 5px rgba(3,58,255,.2)}
+.wdot b{position:absolute;left:-18px;top:10px;padding:3px 8px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 11px var(--sans);white-space:nowrap}
+.wflag{position:absolute;right:-12px;translate:100% -50%;font:600 11.5px var(--sans);padding:5px 10px;border-radius:999px;background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha);transition:background .4s,transform .5s cubic-bezier(.2,1.4,.3,1);white-space:nowrap}
+.wflag.hit{background:var(--ci);transform:scale(1.08)}
+.wlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.wlist li{border-radius:18px;padding:14px 20px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);transition:background .4s,box-shadow .4s,transform .5s var(--ease2)}
+.wlist li b{display:block;font-size:18px;font-weight:500;letter-spacing:-.02em}
+.wlist li span{font:500 12px var(--mono);color:var(--royal)}
+.wlist li p{margin:4px 0 0;color:var(--texto2);font-size:15px}
+.wlist li.on{background:var(--tinta);color:#fff;box-shadow:none;transform:translateX(8px)}
+.wlist li.on span{color:var(--ci)}.wlist li.on p{color:var(--claro2)}
+.wcount{display:flex;align-items:baseline;gap:12px;margin:22px 0 0}
+.wcount b{font-size:64px;font-weight:500;letter-spacing:-.06em;line-height:.9;color:var(--royal)}
+.wcount span{font-size:15px;color:var(--texto3)}
+@media(max-width:759px){.wflag{right:auto;left:calc(100% + 12px);translate:0 -50%}}
+/* ato 2 · oferta */
+.offer{border-radius:24px;background:radial-gradient(120% 120% at 80% 0%,#0A3E42,var(--pe) 60%);color:#fff;padding:clamp(20px,3vw,34px);display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.offer{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}}
+.pcard{position:relative;border-radius:10px;padding:18px 18px 34px;background:linear-gradient(160deg,rgba(170,220,222,.8),rgba(110,170,175,.65));box-shadow:inset 0 0 0 1.5px rgba(42,251,252,.6);color:var(--pe);font-family:var(--lp)}
+.pcard .row{display:flex;align-items:flex-end;justify-content:center;gap:6px;line-height:.85}
+.pcard .x{display:flex;flex-direction:column;font-size:clamp(18px,2vw,26px);font-weight:600;line-height:1}
+.pcard .v{font-size:clamp(64px,7vw,96px);font-weight:700;letter-spacing:-.03em}
+.pcard .c{font-size:clamp(26px,3vw,40px);font-weight:600;padding-bottom:.15em}
+.pcard .av{margin-top:8px;text-align:center;font-size:13px;letter-spacing:.24em}
+.pcard .bt{position:absolute;left:10%;right:10%;bottom:-18px;display:flex;border-radius:5px;overflow:hidden;box-shadow:0 0 24px -2px rgba(42,251,252,.7);font:700 12.5px/1 var(--lp);letter-spacing:.03em}
+.pcard .bt b{flex:1;padding:12px;background:linear-gradient(90deg,#2AFBFC,#9DFDFD);text-align:center}
+.pcard .bt i{display:grid;place-items:center;width:38px;background:#E6FFFF;font-style:normal}
+.cmp{display:flex;flex-direction:column;gap:14px}
+.cmp small{font:500 12px var(--mono);color:var(--claro3)}
+.cmp .bar{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.cmp .bar div{height:34px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}
+.cmp .bar div i{display:flex;align-items:center;justify-content:flex-end;height:100%;padding-right:10px;border-radius:8px;font:600 13px var(--mono);font-style:normal;white-space:nowrap;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.offer.in .cmp .bar div i{transform:scaleX(1)}
+.cmp .mk i{background:rgba(254,246,240,.85);color:#8A2846;width:100%}
+.cmp .me i{background:var(--ci);color:var(--pe);width:79%;transition-delay:.4s!important}
+.cmp p{margin:0;font-size:14px;color:var(--claro2)}
+/* ato 2 · garantia e passos */
+.risk{border-radius:24px;background:var(--pe);color:#fff;padding:clamp(20px,3vw,34px);position:relative;overflow:hidden}
+.risk .gw{position:absolute;left:-2%;right:-2%;top:-14px;font:700 clamp(70px,12vw,170px)/1 var(--lp);letter-spacing:.02em;color:transparent;background:linear-gradient(180deg,rgba(42,251,252,.16),rgba(42,251,252,0) 75%);-webkit-background-clip:text;background-clip:text;white-space:nowrap;text-align:center;transform:translateX(calc((var(--gk,0) - .5)*-60px))}
+.rrow{position:relative;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:620px){.rrow{grid-template-columns:200px minmax(0,1fr)}}
+.seal{position:relative;width:180px;justify-self:center;padding:28px 18px 14px;box-shadow:inset 0 0 0 1px rgba(42,251,252,.45);background:rgba(10,62,66,.3)}
+.seal .sp{position:absolute;left:50%;top:-14px;translate:-50% 0;padding:6px 16px;border-radius:999px;background:var(--ci);color:var(--pe);font:600 10px var(--lp);letter-spacing:.3em}
+.seal svg{display:block;width:100%;height:auto}
+.seal .s7{fill:none;stroke:var(--ci);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.seal .s7f{fill:#063A3C;opacity:0;transition:opacity .6s .9s}
+.seal .dias{font:400 15px var(--lp);fill:#5E9A9B;letter-spacing:.06em;opacity:0;transition:opacity .6s 1.2s}
+.seal .st{fill:var(--ci);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.risk.go .s7{stroke-dashoffset:0}.risk.go .s7f,.risk.go .dias{opacity:1}.risk.go .st{transform:none}
+.risk h4{margin:0;font:700 clamp(22px,2.4vw,30px)/1.15 var(--lp);color:var(--ci)}
+.risk p{margin:10px 0 0;color:var(--claro2);font-size:15px}
+.risk p b{color:var(--ci)}
+.steps3{position:relative;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media(min-width:620px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps3>div:not(.pcur){position:relative;border-radius:10px;padding:16px 14px;text-align:center;background:linear-gradient(135deg,#0E7472,#04292B 70%);box-shadow:inset 0 0 0 1px rgba(42,251,252,.3);transition:box-shadow .4s,transform .5s var(--ease2),opacity .4s;opacity:.5}
+.steps3>div.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--ci),0 0 30px -8px rgba(42,251,252,.7);transform:translateY(-4px)}
+.steps3>div.done{opacity:1}
+.steps3 b{display:block;font:700 18px var(--lp);color:var(--ci)}
+.steps3 span{font:400 13.5px/1.35 var(--lp);color:#E6F0F0}
+.steps3 .mail{position:absolute;right:8px;top:8px;font:600 10px var(--mono);padding:3px 7px;border-radius:999px;background:var(--ci);color:var(--pe);transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.steps3>div.done .mail{transform:none}
+.risk .pcur b{background:var(--ci);color:var(--pe)}
+
+/* ato 3 · referências */
+.refs{position:relative;border-radius:24px;background:var(--grafite);color:#fff;height:440px;overflow:hidden}
+.refs .rc{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;font-weight:500;transition:left 1.1s var(--ease),top 1.1s var(--ease),transform 1.1s var(--ease),background .6s,box-shadow .6s,color .6s;white-space:nowrap}
+.refs .rc i{width:10px;height:10px;border-radius:3px;background:var(--sw)}
+.refs .rc.drop{opacity:.25;transform:scale(.9) rotate(var(--r,0deg))}
+.refs.go .rc.keep{background:rgba(42,251,252,.12);box-shadow:inset 0 0 0 1px rgba(42,251,252,.5);color:var(--ci);transform:none}
+.refs .zone{position:absolute;right:5%;top:12%;width:42%;height:76%;border-radius:18px;box-shadow:inset 0 0 0 1.5px rgba(42,251,252,.35);background:rgba(42,251,252,.04);opacity:0;transition:opacity .6s}
+.refs.go .zone{opacity:1}
+.refs .zone span{position:absolute;left:14px;top:12px;font:500 11px var(--mono);color:var(--ci)}
+.refs .lg{position:absolute;left:5%;top:5%;font:500 11px var(--mono);color:var(--claro3)}
+/* ato 3 · cores */
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pal div{border-radius:16px;min-height:118px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font:500 12px var(--mono);color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transform:translateY(20px) scale(.94);opacity:0;transition:transform .8s cubic-bezier(.2,1.3,.3,1),opacity .5s}
+.pal div b{font:600 15px var(--sans);margin-bottom:2px}
+.pal.in div{transform:none;opacity:1}
+.pal.in div:nth-child(2){transition-delay:.07s}.pal.in div:nth-child(3){transition-delay:.14s}.pal.in div:nth-child(4){transition-delay:.21s}.pal.in div:nth-child(5){transition-delay:.28s}
+.pal .big2{grid-column:span 2}
+/* ato 3 · vidro e gráfico */
+.stage{position:relative;border-radius:24px;background:radial-gradient(120% 100% at 30% 0%,#0A3E42,var(--pe) 60%,#010D0E);overflow:hidden;aspect-ratio:16/10}
+.stage svg.gl{position:absolute;inset:0;width:100%;height:100%}
+.stage .gtag{transform:translate(calc(var(--mx,0)*var(--dz,20px)),calc(var(--my,0)*var(--dz,20px)));transition:transform .6s var(--ease2);animation:bob 6s ease-in-out infinite}
+.stage .float-tok{position:absolute;transform:none}
+.stage small.cap{position:absolute;left:14px;bottom:12px;font:500 12px var(--mono);color:#7FA3A5;background:rgba(2,26,27,.8);padding:4px 10px;border-radius:999px}
+/* ato 3 · depoimentos */
+.chats{position:relative;display:flex;justify-content:center;align-items:center;height:270px;perspective:900px;border-radius:24px;background:radial-gradient(120% 120% at 50% 0%,#0A3E42,var(--pe) 65%);overflow:hidden}
+.chat{position:absolute;width:40%;aspect-ratio:1.55;border-radius:10px;background:#0B2426;box-shadow:0 0 0 1.5px rgba(42,251,252,.75),0 0 28px -6px rgba(42,251,252,.5);padding:10px;transition:transform 1s var(--ease),opacity .8s,filter .8s;overflow:hidden}
+.chat .tb{height:12px;border-radius:3px;background:#173436;margin-bottom:8px}
+.chat p{margin:0 0 5px;max-width:78%;padding:5px 7px;border-radius:5px;background:#203B3E;font:400 9.5px/1.3 var(--lp);color:#D8E4E4}
+.chat p.sm{max-width:46%}
+.chats .chat[data-p="-1"]{transform:translateX(-66%) rotateY(28deg) scale(.8);opacity:.6;filter:blur(.5px)}
+.chats .chat[data-p="0"]{transform:none;opacity:1;z-index:2}
+.chats .chat[data-p="1"]{transform:translateX(66%) rotateY(-28deg) scale(.8);opacity:.6;filter:blur(.5px)}
+.chats .chat[data-p="2"]{transform:translateX(0) scale(.6);opacity:0}
+/* ato 3 · componentes */
+.dtable{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:first-child{font-weight:600;white-space:nowrap}
+.dtable td:last-child{color:var(--texto2)}
+.dtable tr{transition:background .4s}
+.dtable tr.on td{background:#E8FEFE}
+@media(max-width:600px){.dtable thead{display:none}.dtable tr{display:grid;padding:12px 0;border-bottom:1px solid var(--linha)}.dtable td{border:0;padding:2px 0;white-space:normal!important}}
+
+/* ato 4 · entregar */
+.fullp{position:relative;padding:40px clamp(20px,6vw,80px) 60px;border-radius:28px;background:var(--pe);overflow:hidden}
+.fullp .bwin .bview{height:min(560px,64svh)}
+.fullp .bview img{animation:fsc 56s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes fsc{0%,4%{transform:none}96%,100%{transform:translateY(calc(-100% + min(560px,64svh)))}}
+.fullp svg.cl{position:absolute;left:0;right:0;top:50%;width:100%;height:220px;translate:0 -50%;pointer-events:none;z-index:0}
+.fullp .bwin{position:relative;z-index:1}
+.fullp .gtag{z-index:2}
+.ship{position:relative;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.ship{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sst{position:relative;border-radius:20px;background:#fff;padding:20px;box-shadow:inset 0 0 0 1px var(--linha);transition:background .5s,color .5s,transform .6s var(--ease2),box-shadow .5s}
+.sst .who{font:500 12px var(--mono);color:var(--texto3)}
+.sst h4{margin:10px 0 6px;font-size:21px;font-weight:500;letter-spacing:-.03em}
+.sst p{margin:0;font-size:14.5px;color:var(--texto2);line-height:1.45;transition:color .5s}
+.sst .sm{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 13px var(--sans);transform:scale(0) rotate(-30deg);transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.sst.done .sm{transform:none}
+.sst.on{background:var(--tinta);color:#fff;transform:translateY(-6px);box-shadow:none}
+.sst.on .who{color:var(--ci)}.sst.on p{color:var(--claro2)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:#fff;padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.cred{display:grid;gap:0;margin:48px 0 0;border-top:1px solid var(--linha)}
+.cred div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:760px){.cred div{grid-template-columns:320px minmax(0,1fr);gap:24px}}
+.cred dt{color:var(--texto3);font-size:15px}.cred dd{margin:0;font-size:17px}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.endmark .big em{color:var(--ci)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .note{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  .bcol2 li,.tag,.pal div,.where span,.cover .gtag{transform:none!important;opacity:1!important;scale:1!important}
+  .cline{stroke-dashoffset:0!important}
+  .offer .cmp .bar div i{transform:none!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">metodologia.<span>02</span></a></li>
+      <li><a href="#papel">como trabalhei.<span>03</span></a></li>
+      <li><a href="#processo">processo.<span>04</span></a></li>
+      <li><a href="#ato1">entender.<span>05</span></a></li>
+      <li><a href="#ato2">organizar.<span>06</span></a></li>
+      <li><a href="#ato3">desenhar.<span>07</span></a></li>
+      <li><a href="#ato4">entregar.<span>08</span></a></li>
+    </ul>
+    <p>case · Certificação CEA · landing page de venda</p>
+  </nav>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="ecg" pathLength="1" d="M0 120C60 120 100 119 140 116C165 112 178 98 190 110C201 122 210 128 222 108C234 86 238 62 250 56C262 50 262 32 274 28C288 23 296 8 306 12C314 16 312 148 320 158C330 168 342 150 344 118C347 88 352 72 362 82C369 90 373 108 381 96C387 82 389 70 395 84C401 98 420 100 440 112C470 108 540 104 580 112C600 118 612 124 640 124"/>
+</defs></svg>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div>
+        <span class="pill fade">case · landing page · UX/UI e conversão</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>Da prova</span></span><span class="ln"><span><em>à carreira</em></span></span></h1>
+        <p class="intro fade">O curso preparatório da Melver para a Certificação CEA, da ANBIMA, ajuda profissionais do mercado financeiro a se tornarem especialistas em investimento. Seguindo um processo de UX/UI em quatro etapas, planejei e desenhei a landing page de venda do curso: uma página escura, tecnológica e direta, que mostra a aprovação como passo de carreira e leva a pessoa à inscrição com o mínimo de dúvida. <b style="color:#fff;font-weight:600">Fiz o briefing, o planejamento, a pesquisa de referências, o design e a apresentação, e conduzi a aprovação com a Melver. A copy veio da equipe da Melver; a F.Design fez a validação final e o desenvolvimento.</b></p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Landing page</li><li>UX/UI</li><li>CRO</li><li>Página de venda</li><li>Educação financeira</li><li>Dark mode</li>
+        </ul>
+      </div>
+      <div class="cover fade" id="cover" aria-hidden="true">
+        <svg class="chart" viewBox="0 0 640 180"><use href="#ecg" class="cline glow"/><use href="#ecg" class="cline" id="heroLine"/></svg>
+        <div class="bw"><div class="bbar dk"><i></i><i></i><i></i><span>melver.com.br · certificação CEA</span></div><div class="vv"><img src="img/d-full.webp" alt="" width="1100" height="3313"></div></div>
+        <span class="gtag" style="left:-4%;top:6%;--dz:-22px">CEA</span>
+        <span class="gtag" style="right:-6%;top:38%;--dz:30px">CEA</span>
+        <span class="gtag" style="left:44%;top:-2%;--dz:14px">CEA</span>
+        <span class="float-tok ft1">+92%<small>de taxa de<br>aprovação</small></span>
+        <span class="float-tok ft2">+80<small>mil alunos<br>e alunas</small></span>
+        <span class="ctag"><b>CLIQUE E INSCREVA-SE</b><i>↗</i></span>
+      </div>
+    </div>
+
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Melver Educação · com a XP</dd></div>
+      <div><dt>produto.</dt><dd>Curso preparatório para a Certificação CEA (ANBIMA)</dd></div>
+      <div><dt>categoria.</dt><dd>Educação para o mercado financeiro</dd></div>
+      <div><dt>meu papel.</dt><dd>Briefing, planejamento, referências, UX/UI, apresentação e aprovação com a Melver</dd></div>
+      <div><dt>equipe.</dt><dd>Tati Ferreira, do briefing à aprovação · equipe Melver, na copy · F.Design, na validação final e no desenvolvimento</dd></div>
+      <div><dt>entregas.</dt><dd>Landing page de venda</dd></div>
+      <div><dt>ferramentas.</dt><dd>Figma</dd></div>
+      <div><dt>ano.</dt><dd>2023</dd></div>
+    </dl>
+
+    <ul class="nums" aria-label="O projeto em números">
+      <li><b><small>+</small><span data-count="92">92</span><small>%</small></b><span>de taxa de aprovação, em destaque no hero</span></li>
+      <li><b><small>+</small><span data-count="80">80</span><small> mil</small></b><span>alunos e alunas</span></li>
+      <li><b><small>+</small><span data-count="280">280</span></b><span>aulas curtas no curso</span></li>
+      <li><b data-count="7">7</b><span>dias de garantia</span></li>
+      <li><b data-count="3">3</b><span>passos para acessar o curso</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="h2 reveal"><span class="ln"><span>Uma prova difícil,</span></span><span class="ln"><span><em>uma decisão simples.</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · o curso</span><h3>A certificação dos especialistas</h3><p>A CEA é a certificação da ANBIMA para especialistas em investimento, exigida por bancos e corretoras. A Melver prepara candidatos com aulas curtas, simulados e suporte.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="8" width="58" height="44" rx="5" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M12 22h38M12 31h30M12 40h22" stroke="#161D25" stroke-width="1.5" stroke-linecap="round"/><circle cx="92" cy="32" r="20" fill="#2AFBFC"/><path d="M84 32l6 6 11-12" fill="none" stroke="#021A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Muitas escolas, um clique</h3><p>Vender um curso pago num mercado com muitas escolas preparatórias, para um público que compara preço, taxa de aprovação e confiança antes de decidir.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="14" width="30" height="40" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="44" y="6" width="30" height="48" rx="4" fill="#95D1F6" stroke="#161D25" stroke-width="1.5"/><rect x="84" y="20" width="30" height="34" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M-2 62h124" stroke="#161D25" stroke-width="2.5" stroke-linecap="round"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>A certificação como salto</h3><p>Uma página que trata a certificação como o que ela é para o aluno, um salto na carreira, e responde em sequência às perguntas que travam a compra: funciona, quanto custa, e se eu me arrepender?</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><use href="#ecg" transform="scale(.19 .38)" fill="none" stroke="#2AFBFC" stroke-width="6"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Uma página que vende</h3><p>Uma landing page de venda com prova, oferta, garantia e um caminho de três passos até o acesso, desenvolvida pela F.Design.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="4" width="84" height="56" rx="6" fill="#021A1B"/><rect x="10" y="14" width="40" height="5" rx="2" fill="#2AFBFC"/><rect x="10" y="24" width="30" height="4" rx="2" fill="#fff" opacity=".6"/><rect x="10" y="40" width="34" height="10" rx="2" fill="#2AFBFC"/><circle cx="104" cy="32" r="13" fill="#161D25"/><path d="m98 32.5 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · METODOLOGIA ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="h2 reveal"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Entender, organizar,</em></span></span><span class="ln"><span><em>desenhar, entregar.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">A página seguiu o mesmo processo de UX/UI que uso nas landing pages: quatro etapas, organizadas como um diamante duplo. Primeiro, abrir o olhar para o curso e para quem compra e fechar numa estrutura. Depois, abrir de novo para explorar referências e visual e fechar no layout que segue para o desenvolvimento. Numa página de venda, o primeiro diamante ganhou uma lente a mais: o Jobs to Be Done.</p>
+
+    <div class="dd fade" id="dd">
+      <div class="ddends">
+        <span class="endp" id="endA"><i>M</i><span>briefing<small>Melver · abre o processo</small></span></span>
+        <span class="endp" id="endB"><i>F</i><span>validação final<small>F.Design · antes do desenvolvimento</small></span></span>
+      </div>
+      <svg class="ddsvg" id="ddsvg" viewBox="0 0 1000 350" role="img" aria-label="Diamante duplo com as quatro etapas: entender e organizar no primeiro diamante, com a lente Jobs to Be Done; desenhar e entregar no segundo. Um ponto percorre as etapas em sequência.">
+        <text class="phase" x="260" y="22" text-anchor="middle">o problema certo</text>
+        <text class="phase" x="740" y="22" text-anchor="middle">a página certa</text>
+        <line class="lk" x1="20" y1="175" x2="60" y2="175"/><line class="lk" x1="460" y1="175" x2="540" y2="175"/><line class="lk" x1="940" y1="175" x2="980" y2="175"/>
+        <polygon class="q" points="60,175 260,45 260,305"/>
+        <polygon class="q" points="260,45 460,175 260,305"/>
+        <polygon class="q" points="540,175 740,45 740,305"/>
+        <polygon class="q" points="740,45 940,175 740,305"/>
+        <g id="fans"></g>
+        <g id="qlabels"></g>
+        <rect class="lensb" x="150" y="318" width="220" height="28" rx="14"/><text class="lens" x="260" y="337" text-anchor="middle">lente: jobs to be done</text>
+        <circle class="pin" cx="20" cy="175" r="7"/><circle class="pin" cx="980" cy="175" r="7"/>
+        <circle class="dot" id="ddot" cx="60" cy="175" r="9"/>
+      </svg>
+      <div class="mcards" id="mcards"></div>
+    </div>
+
+    <div class="lensbox fade" id="lens">
+      <div>
+        <small>a lente do primeiro diamante</small>
+        <h3>Que trabalho a pessoa contrata?</h3>
+        <p>O Jobs to Be Done parte de uma pergunta: que "trabalho" a pessoa está contratando quando compra o curso? Ninguém quer um curso; quer passar na prova e avançar na carreira. A página foi desenhada para responder a esse trabalho, e não só para listar o produto.</p>
+      </div>
+      <div class="jtbd" aria-live="off">
+        <div><span>quando</span><b data-t="trabalho ou quero trabalhar no mercado financeiro,"><i></i></b></div>
+        <div><span>eu quero</span><b data-t="passar na prova da CEA,"><i></i></b></div>
+        <div><span>para</span><b data-t="virar um especialista requisitado em bancos e corretoras."><i></i></b></div>
+      </div>
+    </div>
+
+    <div class="checkpt fade">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="m13 22.5 6 6 12-13" fill="none" stroke="#021A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>Pontos de controle.</b> Cada etapa foi alinhada com a Melver, e a página só seguiu para o código depois da validação final da F.Design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 04 · COMO TRABALHEI ====================== -->
+<section id="papel" class="sec round light" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="h2 reveal"><span class="ln"><span>Eu estruturei,</span></span><span class="ln"><span><em>a F.Design colocou no ar.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Conduzi o briefing, planejei a página, pesquisei as referências, fiz o design e a apresentação e conduzi a aprovação com a Melver. A copy veio da equipe da Melver, e a F.Design fez a validação final e o desenvolvimento. O fluxo abaixo mostra a ordem; a matriz, quem fez o quê.</p>
+
+    <div class="handoff fade" aria-label="Quem fez o quê, na ordem">
+      <div class="hnode mel"><span class="who">melver</span><h3>O curso e a copy</h3><p>Abre o briefing e entrega os textos da página.</p></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>briefing</span></div>
+      <div class="hnode me"><span class="who">tati · ux/ui</span><h3>Do briefing à aprovação</h3><p>Planejamento, referências, hierarquia, layout e a condução da aprovação.</p><div class="mini" aria-hidden="true"><i>briefing</i><i>planejamento</i><i>referências</i><i>hierarquia</i><i>UI</i></div></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>apresentação</span></div>
+      <div class="hnode mel"><span class="who">melver</span><h3>Aprovação</h3><p>A página completa, apresentada e ajustada.</p><span class="tick">✓ aprovado</span></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>handoff</span></div>
+      <div class="hnode dev"><span class="who">f.design</span><h3>Validação final e desenvolvimento</h3><p>A última revisão do layout e a página em código.</p><span class="code" aria-hidden="true">&lt;/&gt;</span></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>no ar</span></div>
+      <div class="hnode out"><span class="who">inscrição</span><h3>Clique e inscreva-se</h3><p>Para quem quer passar na CEA.</p></div>
+    </div>
+
+    <div class="roles" id="roles">
+      <div class="mcur" id="rcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <article class="role"><div class="rt"><span class="step">01</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="5" y="3" width="14" height="5" rx="1" fill="#95D1F6"/></g><path d="M6 4h12v17H6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11h6M9 14h6M9 17h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Briefing</h3><p>O curso, a oferta e o trabalho que o aluno quer resolver.</p>
+        <div class="out"><span>público</span><span>o trabalho</span></div></article>
+      <article class="role"><div class="rt"><span class="step">02</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="4" y="4" width="7" height="5" rx="1" fill="#2AFBFC"/></g><path d="M4 4h7v5H4ZM13 15h7v5h-7ZM4 15h7v5H4ZM7.5 9v6M7.5 12h9v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>Planejamento</h3><p>As forças mapeadas e a ordem das seções, uma objeção por vez.</p>
+        <div class="out"><span>forças</span><span>9 seções</span></div></article>
+      <article class="role"><div class="rt"><span class="step">03</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="9" cy="9" r="4" fill="#2AFBFC"/></g><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m14.5 14.5 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Referências</h3><p>Produtos financeiros e tecnológicos até chegar a uma direção.</p>
+        <div class="out"><span>pesquisa</span><span>direção</span></div></article>
+      <article class="role"><div class="rt"><span class="step">04</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="3" y="5" width="12" height="4" rx="1" fill="#95D1F6"/></g><path d="M4 6h16M4 11h16M4 16h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m17 14 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Hierarquia</h3><p>A copy da Melver organizada no layout: o que vira título, destaque e chamada.</p>
+        <div class="out"><span>títulos</span><span>destaques</span></div></article>
+      <article class="role"><div class="rt"><span class="step">05</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="3" y="4" width="13" height="5" rx="1" fill="#95D1F6"/></g><path d="M3 4h13v12H3ZM18 8h3v12h-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 19h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>UX/UI</h3><p>O layout escuro, com vidro, ciano e a linha de gráfico.</p>
+        <div class="out"><span>layout</span><span>componentes</span></div></article>
+      <article class="role"><div class="rt"><span class="step">06</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="12" cy="10" r="3" fill="#95D1F6"/></g><path d="M3 4h18v12H3ZM8 21l4-5 4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <h3>Aprovação</h3><p>A apresentação à Melver, os ajustes e o handoff para a F.Design.</p>
+        <div class="out"><span>ajustes</span><span>handoff</span></div></article>
+    </div>
+    <div class="rtrack" aria-hidden="true"><i id="rprog"></i></div>
+
+    <div class="mtx" id="mtx" data-m="all">
+      <div class="fade">
+        <p class="kicker">quem fez o quê.</p>
+        <h3 class="h3" style="font-size:clamp(28px,3.2vw,46px);line-height:1.05">Oito entregas,<br><em>três frentes.</em></h3>
+        <p class="lead" style="margin-top:20px">Troque a visão para ver só a minha parte.</p>
+        <div class="seg" id="mseg" style="margin-top:18px"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="me" aria-pressed="false">só a minha parte</button></div>
+        <div class="tot"><div><b>5</b><span>feitas pela Tati</span></div><div><b>2</b><span>com a F.Design</span></div><div><b>3</b><span>com a Melver</span></div></div>
+        <div class="legend2" aria-hidden="true"><span class="tag fz">fez</span><span class="tag cd">conduziu</span><span class="tag pt">participou</span><span class="tag vl">validou</span><span class="tag dv">desenvolveu</span></div>
+      </div>
+      <table class="mtable" id="mtable">
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="c t">Tati</th><th scope="col" class="c f">F.Design</th><th scope="col" class="c f">Melver</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 05 · PROCESSO (rolagem) ====================== -->
+<section id="processo" class="round on-dark" aria-labelledby="t-proc">
+  <div class="pstage">
+    <div class="pside">
+      <p class="lbl">processo.</p>
+      <h2 id="t-proc" class="h3">Do briefing <em>à inscrição</em></h2>
+      <p class="sub">Cada etapa partiu de uma pergunta central, e cada resposta virou parte da página.</p>
+      <ol class="psteps" id="psteps"></ol>
+      <div class="pmob" aria-live="polite"><div class="cur"><span id="pmN">01</span><b id="pmT">Briefing</b></div><p id="pmP"></p><div class="pdots2" id="pdots2"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="pwrap">
+      <div class="morph" id="morph" data-step="0" role="img" aria-label="Animação em seis etapas: o mapa do trabalho do aluno vira um mapa de forças, depois uma pilha de nove seções, um wireframe com as referências, a página real e, por fim, os selos de apresentação, aprovação, validação e desenvolvimento."></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ENTENDER ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#2AFBFC" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · entender</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Ninguém quer</span></span><span class="ln"><span><em>um curso</em></span></span></h2>
+    <p class="quote fade">"A pessoa não compra aulas. Compra a aprovação e o próximo passo da carreira."</p>
+    <span class="lensp fade">jobs to be done · o trabalho</span>
+  </div>
+</section>
+<section class="sec round light" aria-label="Entender">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">o briefing.</p>
+        <h3 class="h3">Quem compra<br><em>e por quê.</em></h3>
+        <p class="lead">Conduzi o briefing com a Melver para entender o curso, a oferta e, principalmente, o trabalho que o aluno quer resolver. O público já trabalha ou quer trabalhar no mercado financeiro e vê a CEA como uma porta.</p>
+      </div>
+      <div class="brief fade" id="brief" aria-label="O briefing organizado em três perguntas">
+        <div class="bh"><b><i></i>briefing com a Melver</b><span id="bcount">0 de 9 pontos</span></div>
+        <div class="bcols">
+          <div class="bcol2" style="--c:var(--royal)"><h4><span>1</span>o curso</h4><ul><li>+280 aulas curtas</li><li>Simulados e suporte</li><li>12x R$ 79 · 7 dias de garantia</li></ul></div>
+          <div class="bcol2" style="--c:var(--ct)"><h4><span>2</span>para quem</h4><ul><li>Quem já está no mercado financeiro</li><li>Quem quer entrar em banco ou corretora</li><li>Quem compara escolas</li></ul></div>
+          <div class="bcol2" style="--c:var(--ci);--fg:#021A1B"><h4><span>3</span>o trabalho</h4><ul><li>Passar na prova da CEA</li><li>Recomendar investimentos</li><li>Ser um profissional requisitado</li></ul></div>
+        </div>
+        <div class="bprog" aria-hidden="true"><i id="bprog"></i></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">hierarquia.</p>
+        <h3 class="h3">Um especialista<br><em>em formação.</em></h3>
+        <p class="lead">Com a CEA, o profissional pode recomendar investimentos a clientes e assessorar gerentes de contas. A copy da Melver já falava de identidade, e não de produto: "Torne-se um especialista em investimento". Meu trabalho foi dar a essa promessa a hierarquia certa no layout, com o trabalho do aluno em ciano. A troca ao lado mostra o mesmo título sem e com esse destaque.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="swap id fade" id="swap">
+          <div class="hd"><small>o título do hero, com a copy da Melver</small><div class="seg" id="sseg"><button type="button" data-k="0" aria-pressed="false">sem hierarquia</button><button type="button" data-k="1" aria-pressed="true">com destaque</button></div></div>
+          <p class="k">Curso preparatório | <span>CEA – ANBIMA</span></p>
+          <div class="ttl"><div class="a">Torne-se um especialista em investimento acessando o curso preparatório da escola que mais certifica!</div><div class="b">Torne-se um <em>especialista em investimento</em> acessando o curso preparatório da escola que mais certifica!</div></div>
+          <div class="why"><span class="p">carreira</span><span class="p">identidade</span><span>aulas</span><span>simulados</span><span class="p">prova social</span></div>
+        </div>
+        <figure class="shot fade" style="--rot:1deg"><img src="img/prof.webp" alt="Seção Seja um profissional requisitado, com a foto de um profissional de terno e o texto sobre onde o profissional CEA trabalha" width="900" height="265" loading="lazy"><figcaption>"seja um profissional requisitado" na página</figcaption></figure>
+        <div class="where" id="where" aria-label="Onde o profissional CEA trabalha"><span style="--d:.1s"><i></i>bancos</span><span style="--d:.25s"><i></i>corretoras</span><span style="--d:.4s"><i></i>recomendar investimentos</span><span style="--d:.55s"><i></i>assessorar gerentes de contas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · ORGANIZAR ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 600C160 640 300 540 260 430S60 360 140 250 420 170 620 120" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · organizar</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Uma ordem</span></span><span class="ln"><span><em>que vende</em></span></span></h2>
+    <p class="quote fade">"Para cada motivo de desistir, a página tem uma resposta."</p>
+    <span class="lensp fade">jobs to be done · as forças</span>
+  </div>
+</section>
+<section class="sec round white" aria-label="As forças">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">as forças.</p>
+        <h3 class="h3">O que empurra<br><em>e o que segura.</em></h3>
+        <p class="lead">Mapeei o que leva a pessoa a se inscrever (carreira, salário, exigência do mercado) e o que a faz hesitar (preço, medo de não passar, desconfiança). A animação mostra o leitor descendo a página: cada seção desarma uma força que segura, até a decisão pender para a inscrição.</p>
+      </div>
+      <div class="forces fade" id="forces">
+        <div class="fh"><span>empurra →</span><span>← segura</span></div>
+        <svg class="fsvg" id="fsvg" viewBox="0 0 600 300" role="img" aria-label="Diagrama de forças: três forças empurram para a inscrição e cinco seguram. Uma a uma, as forças que seguram se apagam."></svg>
+        <div class="meter"><span>decisão</span><div><i id="fmeter"></i></div><b id="fpct">20%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec round light" aria-label="Uma objeção, uma seção">
+  <div class="wrap">
+    <p class="kicker">o planejamento.</p>
+    <h3 class="h3 reveal" style="max-width:900px"><span class="ln"><span>Uma objeção,</span></span><span class="ln"><span><em>uma seção.</em></span></span></h3>
+    <p class="lead fade" style="margin-top:24px">Planejei a página para seguir o caminho da decisão: promessa e oferta no hero, carreira, prova social, conteúdo, garantia, preço, passos de acesso e FAQ. Clique numa força para ver a seção que responde a ela.</p>
+    <div class="iamap">
+      <div>
+        <ol class="secs" id="secs"></ol>
+        <p class="conv"><i></i>O CTA "Clique e inscreva-se" aparece nos pontos em que a pessoa está pronta para decidir.</p>
+      </div>
+      <div class="bwin sticky" id="bwin">
+        <div class="bbar dk"><i></i><i></i><i></i><span>página inteira · desktop</span></div>
+        <div class="bview" id="bview"><div class="bscroll" id="bscroll"><img src="img/d-full.webp" alt="A landing page inteira, com a seção que responde a cada força destacada" width="1100" height="3313"><div class="band" id="band"><span id="bandT"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec round white" aria-label="Oferta e risco">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">oferta.</p>
+        <h3 class="h3">O preço<br><em>na primeira dobra.</em></h3>
+        <p class="lead">Para um público que compara escolas, deixei o preço à vista: o card do hero mostra 12x de R$ 79,00 ou R$ 790,00 à vista. Mais abaixo, a seção de custo-benefício compara com a média do mercado, de R$ 1.000 ou mais.</p>
+      </div>
+      <div class="offer fade" id="offer">
+        <div class="pcard" aria-label="Card de preço recriado: 12 vezes de R$ 79,00 ou R$ 790,00 à vista">
+          <div class="row" aria-hidden="true"><span class="x"><span>12x</span><span>R$</span></span><span class="v" id="pval">79</span><span class="c">,00</span></div>
+          <p class="av" aria-hidden="true">OU <b>R$ 790,00</b> À VISTA</p>
+          <span class="bt" aria-hidden="true"><b>CLIQUE E INSCREVA-SE</b><i>↗</i></span>
+        </div>
+        <div class="cmp">
+          <small>o custo-benefício, como a página compara</small>
+          <div class="bar mk"><span>média do mercado</span><div><i>R$ 1.000+</i></div></div>
+          <div class="bar me"><span>Melver</span><div><i>R$ 790</i></div></div>
+          <p>"Garantindo sua vaga conosco por menos de R$ 800, você poderá acessar tudo isso."</p>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">risco zero.</p>
+        <h3 class="h3">Um 7<br><em>que tranquiliza.</em></h3>
+        <p class="lead">A garantia ganhou um selo próprio, com um 7 em perspectiva, cinco estrelas e a palavra "garantia" em tamanho gigante ao fundo. Logo depois, três cards explicam o acesso: clicar, preencher os dados e receber o acesso por e-mail.</p>
+      </div>
+      <div class="risk fade" id="risk">
+        <div class="gw" aria-hidden="true">GARANTIA</div>
+        <div class="rrow">
+          <div class="seal" aria-hidden="true"><span class="sp">SATISFAÇÃO</span>
+            <svg viewBox="0 0 140 180"><path class="s7f" d="M18 10H122V40L70 150H40L88 40H18Z"/><path class="s7" pathLength="1" d="M18 10H122V40L70 150H40L88 40H18Z"/><text class="dias" x="60" y="104" transform="rotate(-62 60 104)">DIAS</text>
+              <g transform="translate(14 156)"><path class="st" style="transition-delay:0.9s" d="M10 0l3 6.5 7 .7-5.3 4.7 1.6 7L10 15.3 3.7 19l1.6-7L0 7.2l7-.7Z"/></g><g transform="translate(37 156)"><path class="st" style="transition-delay:1.0s" d="M10 0l3 6.5 7 .7-5.3 4.7 1.6 7L10 15.3 3.7 19l1.6-7L0 7.2l7-.7Z"/></g><g transform="translate(60 156)"><path class="st" style="transition-delay:1.1s" d="M10 0l3 6.5 7 .7-5.3 4.7 1.6 7L10 15.3 3.7 19l1.6-7L0 7.2l7-.7Z"/></g><g transform="translate(83 156)"><path class="st" style="transition-delay:1.2s" d="M10 0l3 6.5 7 .7-5.3 4.7 1.6 7L10 15.3 3.7 19l1.6-7L0 7.2l7-.7Z"/></g><g transform="translate(106 156)"><path class="st" style="transition-delay:1.3s" d="M10 0l3 6.5 7 .7-5.3 4.7 1.6 7L10 15.3 3.7 19l1.6-7L0 7.2l7-.7Z"/></g>
+            </svg></div>
+          <div><h4>Garantimos a sua satisfação!</h4><p>Se não se adaptar ou se arrepender nos primeiros 7 dias, <b>devolvemos 100% do dinheiro investido</b>. Sem complicações, sem burocracias.</p></div>
+        </div>
+        <div class="steps3" id="steps3">
+          <div class="pcur" id="rcur2" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#fff" stroke="#021A1B" stroke-width="1.4" stroke-linejoin="round"/></svg><b>aluno</b></div>
+          <div><b>PASSO 01:</b><span>Clique neste card e vá para uma página 100% segura.</span></div>
+          <div><b>PASSO 02:</b><span>Preencha seus dados e a informação de pagamento.</span></div>
+          <div><b>PASSO 03:</b><span>Inscrição confirmada, acesso enviado por e-mail.</span><em class="mail" style="font-style:normal">✉ enviado</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">a jornada.</p>
+        <h3 class="h3">Rolar a página<br><em>é decidir.</em></h3>
+        <p class="lead">Simulei a leitura de quem chega pelo anúncio. A cada parada, uma objeção a menos, até o FAQ responder às últimas dúvidas antes do clique.</p>
+      </div>
+      <div class="walk fade" id="walk">
+        <div class="wmap" id="wmap"><img src="img/d-full.webp" alt="" width="1100" height="3313"><div class="wdot" id="wdot"><b>leitor</b></div></div>
+        <div>
+          <ol class="wlist" id="wlist"></ol>
+          <div class="wcount"><b id="wnum">0</b><span>de 6 dúvidas respondidas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · DESENHAR ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 620C440 660 300 560 340 440S560 360 460 230 160 140 -20 90" fill="none" stroke="#2AFBFC" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · desenhar</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>Mercado</span></span><span class="ln"><span>financeiro,</span></span><span class="ln"><span><em>em neon</em></span></span></h2>
+    <p class="quote fade">"Uma página de investimento precisa parecer tão precisa quanto um gráfico."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Referências e visual">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">referências.</p>
+        <h3 class="h3">Da pesquisa<br><em>à direção.</em></h3>
+        <p class="lead">Pesquisei referências de produtos financeiros e tecnológicos. Das muitas ideias, ficaram as que passavam precisão e confiança: fundo escuro, ciano como destaque, vidro e uma linha de gráfico. O resto saiu da mesa.</p>
+      </div>
+      <div class="refs fade" id="refs" aria-label="Referências pesquisadas: as escolhidas vão para a direção visual">
+        <span class="lg">pesquisa de referências · ilustrativo</span>
+        <div class="zone"><span>direção visual</span></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">cores.</p>
+        <h3 class="h3">Escuro, ciano<br><em>e vidro.</em></h3>
+        <p class="lead">A direção virou uma paleta curta: verde-petróleo de fundo, ciano como cor de destaque e um teal para os cards. Etiquetas "CEA" em vidro flutuam como num painel de dados. Passe o mouse no palco ao lado para ver as camadas se moverem.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="stage fade" id="stage" aria-hidden="true">
+          <svg class="gl" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+            <use href="#ecg" class="cline glow" transform="translate(0 120)"/><use href="#ecg" class="cline" id="stLine" transform="translate(0 120)"/>
+          </svg>
+          <span class="gtag" style="left:6%;top:12%;--dz:-18px">CEA</span>
+          <span class="gtag" style="right:8%;top:20%;--dz:24px;font-size:20px">CEA</span>
+          <span class="gtag" style="left:14%;bottom:14%;--dz:30px">CEA</span>
+          <span class="float-tok" style="right:12%;bottom:18%">+92%<small>de taxa de<br>aprovação</small></span>
+          <small class="cap">vidro, ciano e a linha de gráfico</small>
+        </div>
+        <div class="pal" id="pal" aria-label="Paleta da página">
+          <div class="big2" style="background:#021A1B"><b>Petróleo</b>#021A1B · fundo</div>
+          <div style="background:#2AFBFC;color:#021A1B"><b>Ciano</b>#2AFBFC · destaque e CTA</div>
+          <div style="background:#072F36"><b>Verde-petróleo</b>#072F36</div>
+          <div style="background:#0E8C8A"><b>Teal</b>#0E8C8A · cards</div>
+          <div style="background:linear-gradient(135deg,rgba(150,230,232,.9),rgba(80,160,165,.8));color:#021A1B"><b>Vidro</b>selos e etiquetas</div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">prova social.</p>
+        <h3 class="h3">A fala real<br><em>dos alunos.</em></h3>
+        <p class="lead">Os depoimentos aparecem em telas de conversa inclinadas, em carrossel, com a borda em ciano. A prova vem na voz de quem já fez a prova, logo depois da promessa de carreira.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="chats" id="chats" aria-hidden="true"></div>
+        <figure class="shot fade" style="--rot:-1deg"><img src="img/depo.webp" alt="Carrossel de depoimentos em telas de conversa inclinadas, com bordas em ciano" width="1000" height="184" loading="lazy"><figcaption>"o que nossos alunos estão dizendo" na página</figcaption></figure>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">os componentes.</p>
+        <h3 class="h3">Cada recurso<br><em>com uma função.</em></h3>
+        <p class="lead">Fiz o design da página com componentes pensados para dar prova, tirar o risco e encurtar o caminho até o clique.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <table class="dtable fade" id="dtable">
+          <thead><tr><th scope="col">Recurso</th><th scope="col">Para quê</th></tr></thead>
+          <tbody>
+            <tr><td>Selos de vidro com números</td><td>Destacar +92% de aprovação e +80 mil alunos sobre a foto dos professores</td></tr>
+            <tr><td>Linha de gráfico</td><td>Ligar as seções ao universo do mercado financeiro</td></tr>
+            <tr><td>Cards de benefícios com ícones</td><td>Mostrar o conteúdo do curso em quatro blocos</td></tr>
+            <tr><td>Depoimentos em conversa</td><td>Trazer a fala real dos alunos</td></tr>
+            <tr><td>Selo de 7 dias</td><td>Tirar o risco da compra</td></tr>
+            <tr><td>Três passos e FAQ</td><td>Responder às últimas dúvidas antes do clique</td></tr>
+          </tbody>
+        </table>
+        <figure class="shot fade" style="--rot:1deg"><img src="img/benef.webp" alt="Quatro benefícios com ícones: mais de 280 aulas curtas, simulados atualizados, suporte técnico e certificado digital" width="900" height="422" loading="lazy"><figcaption>"o que você encontra no curso" na página</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · ENTREGAR ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 320 200 260 300S80 420 200 520 460 600 620 560" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · entregar</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>Do Figma</span></span><span class="ln"><span><em>para a venda</em></span></span></h2>
+    <p class="quote fade">"Uma linha de gráfico costura a página, do hero ao FAQ."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="A página completa e a entrega">
+  <div class="wrap">
+    <p class="kicker">a página inteira.</p>
+    <h3 class="h3 reveal" style="max-width:900px"><span class="ln"><span>A linha</span></span><span class="ln"><span><em>costura a página.</em></span></span></h3>
+    <p class="lead fade" style="margin-top:24px">A página completa, do card de preço ao rodapé, com a linha de gráfico ligando as seções.</p>
+    <div class="fullp fade" id="fullp" style="margin-top:48px">
+      <svg class="cl" viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true"><use href="#ecg" class="cline glow"/><use href="#ecg" class="cline" id="fpLine"/></svg>
+      <span class="gtag" style="left:3%;top:10%">CEA</span><span class="gtag" style="right:3%;bottom:16%">CEA</span>
+      <div class="bwin" style="max-width:860px;margin:0 auto"><div class="bbar dk"><i></i><i></i><i></i><span>melver.com.br · certificação CEA</span></div><div class="bview"><img src="img/d-full.webp" alt="A landing page Certificação CEA completa rolando do hero ao rodapé" width="1100" height="3313" loading="lazy"></div></div>
+    </div>
+
+    <p class="kicker" style="margin-top:112px">a entrega.</p>
+    <h3 class="h3 reveal" style="max-width:900px"><span class="ln"><span>Apresentada, aprovada,</span></span><span class="ln"><span><em>validada, desenvolvida.</em></span></span></h3>
+    <p class="lead fade" style="margin-top:24px">Apresentei a página à Melver, ajustei o que foi pedido, conduzi a aprovação e entreguei os arquivos para a F.Design, que fez a validação final e o desenvolvimento.</p>
+    <div class="ship" id="ship" style="margin-top:48px">
+      <div class="scur" id="scur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <div class="sst"><span class="who">tati</span><h4>Apresentação</h4><p>A página completa apresentada à Melver.</p><span class="sm" style="background:var(--royal);color:#fff">✓</span></div>
+      <div class="sst"><span class="who">melver</span><h4>Aprovação</h4><p>Os ajustes pedidos e o sinal verde.</p><span class="sm" style="background:var(--rosa);color:#8A2846">✓</span></div>
+      <div class="sst"><span class="who">f.design</span><h4>Validação final</h4><p>A última revisão do layout antes do código.</p><span class="sm" style="background:#D2FBFB;color:#05595A">✓</span></div>
+      <div class="sst"><span class="who">f.design</span><h4>Desenvolvimento</h4><p>A página em código, pronta para vender.</p><span class="sm" style="background:rgba(3,58,255,.12);color:var(--royal);font-family:var(--mono);font-size:11px">&lt;/&gt;</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2 reveal"><span class="ln"><span>Uma página que vende</span></span><span class="ln"><span><em>o resultado.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>A certificação como carreira</h3><p>A página vende o resultado, não só as aulas.</p></article>
+      <article style="--rot:1deg"><h3>Cada objeção, uma resposta</h3><p>Prova, preço, garantia e acesso aparecem na ordem da decisão.</p></article>
+      <article style="--rot:-.8deg"><h3>Oferta transparente</h3><p>O preço está na primeira dobra, com a comparação logo depois.</p></article>
+      <article style="--rot:1.6deg"><h3>Uma identidade tecnológica</h3><p>O visual escuro e ciano diferencia a Melver de outras escolas.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Entender o trabalho muda a página.</b><p>A lente do Jobs to Be Done mostrou que o aluno compra a aprovação, não o curso.</p></li>
+      <li><span>02</span><b>Objeção é estrutura.</b><p>Mapear o que segura a compra definiu a ordem das seções.</p></li>
+      <li><span>03</span><b>Design também é conduzir.</b><p>Liderar do briefing à aprovação manteve a página fiel à estratégia até o desenvolvimento.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <dl class="cred stg">
+      <div><dt>Briefing, planejamento, referências, UX/UI, apresentação e aprovação</dt><dd>Tati Ferreira</dd></div>
+      <div><dt>Copy</dt><dd>Equipe Melver</dd></div>
+      <div><dt>Validação final e desenvolvimento</dt><dd>F.Design</dd></div>
+      <div><dt>Cliente</dt><dd>Melver Educação · com a XP</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap">
+    <div class="endmark">
+      <h2 id="t-fim" class="big reveal"><span class="ln"><span>Da prova</span></span><span class="ln"><span><em>mais longe</em></span></span></h2>
+      <div class="cta fade">
+        <a class="p" href="/projetos/the-boards-club/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <p class="quote fade" style="font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,32px);color:var(--claro2);margin:40px 0 0;max-width:760px">Uma página feita para quem quer passar na prova e chegar mais longe.</p>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div><p class="pf-note">Telas do projeto publicado no Behance. O card de preço, o selo de garantia, os passos e as conversas do ato 3 são recriações em código, com os textos da página; o quadro de referências é ilustrativo. Melver Educação · XP.</p></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pad2 = n => String(n).padStart(2, '0');
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('.reveal,.fade,.stg,.pal,.where').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+const once = (el, fn, t = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold: t }); o.observe(el); };
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count;
+  if (RM) return; const t0 = performance.now(), d = 1300;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- dados da página (montagem 1800 × 5421) ---------- */
+const SEC = ['Hero com preço', 'Profissional requisitado', 'Depoimentos', 'O que você encontra', 'Garantia de 7 dias', 'Custo-benefício', 'Três passos', 'FAQ', 'Rodapé'];
+const DY = [[0, 938], [938, 1378], [1378, 1822], [1822, 2879], [2879, 3459], [3459, 4122], [4122, 4785], [4785, 5265], [5265, 5421]];
+const DH = 5421, DW = 1800;
+const COL = ['#0B3D40', '#072F36', '#0A2A2C', '#041A1B', '#06292B', '#0A3A3E', '#041A1B', '#072F36', '#020F14'];
+
+/* ---------- linhas de gráfico que se desenham ---------- */
+const drawOn = (el, k) => el && el.style.setProperty('--draw', 1 - k);
+const heroLine = $('#heroLine'), stLine = $('#stLine'), fpLine = $('#fpLine');
+const lineK = sec => { const r = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9))); };
+
+/* ---------- pinceladas + processo + linhas ---------- */
+const loops = $$('.act svg.loop path'), stage = $('#stage'), fullp = $('#fullp'), risk = $('#risk');
+const onScroll = () => {
+  loops.forEach(p => { const r = p.closest('section').getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4))); p.style.setProperty('--draw', 1 - k); });
+  if (!RM) { drawOn(stLine, lineK(stage)); drawOn(fpLine, lineK(fullp)); }
+  const rr = risk.getBoundingClientRect(); risk.style.setProperty('--gk', Math.min(1, Math.max(0, (innerHeight - rr.top) / (innerHeight + rr.height))).toFixed(3));
+  processo();
+};
+addEventListener('scroll', onScroll, { passive: true });
+if (RM) [heroLine, stLine, fpLine].forEach(l => drawOn(l, 1));
+else { heroLine.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.65,0,.25,1) .3s'; }
+
+/* ---------- metodologia: diamante duplo ---------- */
+const MET = [
+  ['Entender', 'descobrir', 'O briefing com a Melver e a lente do Jobs to Be Done: que trabalho o aluno contrata quando compra o curso.', 'Quem compra o curso e por quê?', ['Briefing', 'o trabalho', 'público']],
+  ['Organizar', 'definir', 'As forças que empurram e seguram a compra, e a ordem das seções que desarma cada objeção.', 'Em que ordem a página desarma cada objeção?', ['Forças', 'planejamento', 'CTAs']],
+  ['Desenhar', 'desenvolver', 'A pesquisa de referências, a copy da Melver organizada em hierarquia e o layout escuro, tecnológico e confiável.', 'Como a página transmite tecnologia e confiança?', ['Referências', 'hierarquia', 'UI']],
+  ['Entregar', 'entregar', 'A apresentação e a aprovação com a Melver, a validação final e o desenvolvimento na F.Design.', 'Está pronta para vender?', ['Aprovação', 'validação', 'handoff']]
+];
+const ddsvg = $('#ddsvg'), dd = watch($('#dd')), ddot = $('#ddot');
+const FY = [80, 128, 175, 222, 270];
+const fanD = q => FY.map(y => q === 0 ? `M60 175C140 175 180 ${y} 260 ${y}` : q === 1 ? `M260 ${y}C340 ${y} 380 175 460 175` : q === 2 ? `M540 175C620 175 660 ${y} 740 ${y}` : `M740 ${y}C820 ${y} 860 175 940 175`);
+$('#fans').innerHTML = [0, 1, 2, 3].map(q => fanD(q).map((d, j) => `<path class="fan" data-q="${q}" pathLength="1" d="${d}" style="transition-delay:${j * 90}ms"/>`).join('')).join('');
+const QX = [193, 327, 673, 807];
+$('#qlabels').innerHTML = MET.map((m, q) => `<text class="qn" x="${QX[q]}" y="150" text-anchor="middle">${pad2(q + 1)}</text><text class="qt" x="${QX[q]}" y="186" text-anchor="middle">${m[0]}</text><text class="qs" x="${QX[q]}" y="212" text-anchor="middle">${m[1]}</text>`).join('');
+$('#mcards').innerHTML = MET.map((m, q) => `<button type="button" class="mcard" aria-pressed="false"><span class="k"><span>${pad2(q + 1)}</span><span>${m[1]}</span></span><b>${m[0]}</b><p>${m[2]}</p><q>${m[3]}</q><span class="ch">${m[4].map(c => `<span>${c}</span>`).join('')}</span></button>`).join('');
+const mcs = $$('.mcard'), qs = $$('.q', ddsvg), fans = $$('.fan', ddsvg), endA = $('#endA'), endB = $('#endB');
+const DOT = { '-1': [20, 175], 0: [160, 175], 1: [360, 175], 2: [640, 175], 3: [840, 175], 4: [980, 175] };
+ddot.style.transition = 'transform 1s cubic-bezier(.65,0,.25,1)';
+let mk = -1, mUser = 0;
+function setMet(k) {
+  mk = k; const [x, y] = DOT[k];
+  ddot.style.transform = `translate(${x - 60}px,${y - 175}px)`;
+  qs.forEach((p, j) => p.classList.toggle('on', j === k));
+  fans.forEach(f => { const q = +f.dataset.q; f.classList.toggle('on', q === k); f.classList.toggle('done', (q < k && k >= 0 && k < 4) || k === 4); });
+  mcs.forEach((c, j) => c.setAttribute('aria-pressed', j === k));
+  endA.classList.toggle('on', k === -1); endB.classList.toggle('on', k === 4);
+}
+mcs.forEach((c, j) => c.addEventListener('click', () => { mUser = Date.now(); setMet(j); }));
+setMet(-1);
+(async function metLoop() {
+  for (;;) {
+    await wait(mk === -1 || mk === 4 ? 1900 : 3200);
+    if (!isVis(dd) || Date.now() - mUser < 12000) continue;
+    setMet(mk >= 4 ? -1 : mk + 1);
+  }
+})();
+/* lente JTBD: a frase do trabalho se escreve */
+const lens = watch($('#lens')), jbs = $$('.jtbd b');
+(async function jLoop() {
+  if (RM) { jbs.forEach(b => { b.firstElementChild.textContent = b.dataset.t; b.firstElementChild.classList.add('done'); }); return; }
+  for (;;) {
+    await wait(800); if (!isVis(lens)) continue;
+    jbs.forEach(b => { b.firstElementChild.textContent = ''; b.firstElementChild.classList.remove('done'); });
+    for (const b of jbs) { const i = b.firstElementChild, t = b.dataset.t; for (let n = 1; n <= t.length; n++) { i.textContent = t.slice(0, n); await wait(34); } i.classList.add('done'); await wait(300); }
+    await wait(6000);
+  }
+})();
+
+/* ---------- como trabalhei: cursor percorre as funções ---------- */
+const roles = $$('.role'), rcur = $('#rcur'), rprog = $('#rprog'), rolesEl = watch($('#roles'));
+(async function papel() {
+  let i = 0;
+  for (;;) {
+    await wait(i ? 2300 : 600);
+    if (!isVis(rolesEl)) { await wait(400); continue; }
+    const r = roles[i], box = rolesEl.getBoundingClientRect(), rb = r.getBoundingClientRect();
+    rcur.style.transform = `translate(${rb.left - box.left + rb.width - 64}px,${rb.top - box.top + 24}px)`;
+    await wait(950);
+    rcur.classList.add('click'); setTimeout(() => rcur.classList.remove('click'), 180);
+    roles.forEach((x, k) => x.classList.toggle('on', k === i));
+    rprog.style.setProperty('--p', (i + 1) / roles.length);
+    i = (i + 1) % roles.length;
+  }
+})();
+
+/* quem fez o quê */
+const TG = { fz: 'fez', cd: 'conduziu', pt: 'participou', vl: 'validou', ap: 'aprovou', dv: 'desenvolveu' };
+const MTX = [['Briefing', 'fz', '', 'pt'], ['Planejamento', 'fz', '', ''], ['Referências', 'fz', '', ''], ['Copy', '', '', 'fz'], ['UX/UI', 'fz', '', ''], ['Apresentação e aprovação', 'cd', '', 'ap'], ['Validação final', '', 'vl', ''], ['Desenvolvimento', '', 'dv', '']];
+const cell = (k, d) => k ? `<span class="tag ${k === 'ap' ? 'pt' : k}" style="--d:${d}s">${TG[k]}</span>` : '<span class="dash" aria-label="não participou">–</span>';
+$('#mtable tbody').innerHTML = MTX.map(([n, t, f, m], i) => `<tr><th scope="row">${n}</th><td class="c t">${cell(t, .1 + i * .12)}</td><td class="c f">${cell(f, .25 + i * .12)}</td><td class="c f">${cell(m, .4 + i * .12)}</td></tr>`).join('');
+const mtx = $('#mtx'); once(mtx, () => mtx.classList.add('go'), .3);
+$$('#mseg button').forEach(b => b.addEventListener('click', () => { mtx.dataset.m = b.dataset.m; $$('#mseg button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+
+/* ---------- processo: o mesmo material muda de forma a cada etapa ---------- */
+const STEPS = [
+  ['Briefing', 'entender', 'Briefing com a Melver, público e oferta.', 'Quem compra o curso e por quê?'],
+  ['Forças', 'entender', 'Mapa de motivações e objeções.', 'O que faz a pessoa comprar, e o que a faz desistir?'],
+  ['Planejamento', 'organizar', 'Estrutura das seções e posição dos CTAs.', 'Em que ordem a página desarma cada objeção?'],
+  ['Referências', 'desenhar', 'Pesquisa de referências, direção visual e wireframe com a copy da Melver.', 'Como uma página de investimento parece moderna e confiável?'],
+  ['Design', 'desenhar', 'Layout completo.', 'Como a página transmite tecnologia e confiança?'],
+  ['Aprovação', 'entregar', 'Apresentação, aprovação com a Melver e entrega para a F.Design.', 'Está pronta para vender?']
+];
+const NS_ = STEPS.length;
+$('#psteps').innerHTML = STEPS.map((s, k) => `<li><span class="n">${pad2(k + 1)}</span><b>${s[0]}<small>${s[1]}</small></b><p>${s[2]}</p><q>${s[3]}</q></li>`).join('');
+const morph = $('#morph'), procSec = $('#processo'), psteps = $$('#psteps li'), pd2 = $$('#pdots2 i');
+const NODES = ['passar na CEA', 'carreira', 'bancos', 'corretoras', 'salário', 'especialista', 'recomendar', 'assessorar', 'ANBIMA', 'requisitado'];
+const FORCE = ['inscrição', 'carreira', 'salário', 'mercado exige', 'funciona?', 'o que tem dentro?', 'é caro?', 'e se eu me arrepender?', 'como começo?', ''];
+const ANG = [null, -160, -125, -90, -55, -20, 30, 75, 120, 160];
+const NPOS = ANG.map(a => a == null ? [50, 50] : [50 + 34 * Math.cos(a * Math.PI / 180), 50 + 33 * Math.sin(a * Math.PI / 180)]);
+const N = 10, NS = SEC.length;
+const prop = (y0, span, gap) => DY.map(([a, b]) => ({ y: y0 + a / DH * span, h: Math.max(.5, (b - a) / DH * span - gap) }));
+const WP = prop(3.5, 93, .3);
+const BAR = i => 4 + i * 10.2;
+const FPOS = [[38, 45, 24, 10], [3, 24, 26, 7], [3, 45, 26, 7], [3, 66, 26, 7], [69, 12, 28, 7], [69, 28, 28, 7], [69, 44, 28, 7], [69, 60, 28, 7], [69, 76, 28, 7], [45, 96, 10, 1]];
+function wireframe() {
+  const S = '#8C96A3', F = '#E4E7EB', T = '#C3C9D1';
+  const img = (x, y, w, h, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${F}" stroke="${S}"/><path d="M${x} ${y}L${x + w} ${y + h}M${x + w} ${y}L${x} ${y + h}" stroke="${T}"/>`;
+  const bar = (x, y, w, h = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${T}"/>`;
+  const head = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="9" rx="2" fill="${S}"/>`;
+  const lines = (x, y, w, n, g = 9) => Array.from({ length: n }, (_, k) => bar(x, y + k * g, k === n - 1 ? w * .6 : w)).join('');
+  const btn = (x, y, w, h = 12) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${S}" stroke-width="1.5"/>`;
+  const sec = i => { const p = WP[i]; return [p.y * 10 - 35, p.h * 10]; };
+  let o = '';
+  DY.forEach((_, i) => { const [y, h] = sec(i); o += `<rect x="0" y="${y}" width="400" height="${h}" fill="${i % 2 ? '#F7F8FA' : '#fff'}"/>`; if (i) o += `<path d="M0 ${y}H400" stroke="${T}" stroke-dasharray="4 4"/>`; });
+  let [y, h] = sec(0); o += bar(60, y + 14, 70, 7) + bar(60, y + 34, 90) + head(60, y + 46, 130) + head(60, y + 59, 120) + head(60, y + 72, 110) + `<rect x="60" y="${y + 94}" width="90" height="44" rx="4" fill="none" stroke="${S}"/>` + bar(72, y + 104, 50, 7) + btn(70, y + 132, 72) + img(220, y + 12, 140, h - 24, 6) + `<rect x="250" y="${y + h - 46}" width="34" height="22" rx="3" fill="#fff" stroke="${S}"/><rect x="300" y="${y + h - 62}" width="34" height="22" rx="3" fill="#fff" stroke="${S}"/>`;
+  [y, h] = sec(1); o += img(60, y + 12, 90, h - 24) + head(180, y + 18, 150) + lines(180, y + 36, 170, 3);
+  [y, h] = sec(2); o += head(220, y + 10, 130) + [0, 1, 2].map(k => `<rect x="${40 + k * 116}" y="${y + 34}" width="96" height="${h - 48}" rx="5" fill="#fff" stroke="${S}"/>` + lines(48 + k * 116, y + 44, 60, 3, 8)).join('');
+  [y, h] = sec(3); o += head(130, y + 14, 140) + head(150, y + 27, 100) + [0, 1, 2, 3].map(k => { const cx = 90 + (k % 2) * 130, cy = y + 52 + Math.floor(k / 2) * 46; return `<rect x="${cx}" y="${cy}" width="16" height="16" rx="3" fill="${F}" stroke="${S}"/>` + bar(cx, cy + 22, 90, 5) + bar(cx, cy + 31, 80, 3); }).join('') + btn(160, y + h - 24, 80, 14);
+  [y, h] = sec(4); o += bar(20, y + 8, 360, 22) + `<rect x="100" y="${y + 20}" width="60" height="${h - 30}" fill="#fff" stroke="${S}"/><text x="118" y="${y + 62}" font-size="34" font-family="sans-serif" fill="${S}">7</text>` + head(200, y + 34, 120) + lines(200, y + 50, 130, 3);
+  [y, h] = sec(5); o += head(60, y + 14, 150) + head(60, y + 27, 170) + lines(60, y + 46, 170, 4) + img(270, y + 10, 80, h - 20, 5);
+  [y, h] = sec(6); o += head(130, y + 12, 140) + [0, 1, 2].map(k => `<rect x="${60 + k * 98}" y="${y + 32}" width="86" height="${h - 44}" rx="5" fill="#fff" stroke="${S}"/>` + bar(78 + k * 98, y + 42, 50, 6) + lines(70 + k * 98, y + 54, 66, 2, 7)).join('');
+  [y, h] = sec(7); o += bar(60, y + 12, 24) + head(60, y + 22, 70) + head(60, y + 34, 76) + [0, 1, 2, 3].map(k => `<rect x="170" y="${y + 10 + k * 11}" width="180" height="8" rx="2" fill="#fff" stroke="${S}"/>`).join('');
+  [y, h] = sec(8); o += `<rect x="0" y="${y}" width="400" height="${h}" fill="#D3D7DC"/>` + bar(50, y + h / 2 - 2, 60, 5) + bar(200, y + h / 2 - 2, 120, 4);
+  return `<svg class="wfsvg" viewBox="0 0 400 930" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:30%;top:3.5%;width:40%;height:93%"><g stroke-width="1">${o}</g></svg>`;
+}
+const fArr = () => { let o = ''; for (let i = 1; i <= 3; i++) { const [x, y, w, h] = FPOS[i]; o += `<path stroke="#2AFBFC" d="M${x + w + 1} ${y + h / 2}C${x + w + 4} ${y + h / 2} 36 50 37.5 50"/>`; } for (let i = 4; i <= 8; i++) { const [x, y, w, h] = FPOS[i]; o += `<path stroke="#95D1F6" d="M62.5 50C64 50 ${x - 4} ${y + h / 2} ${x - 1} ${y + h / 2}"/>`; } return o; };
+morph.innerHTML =
+  `<svg class="fx s0 mlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${NPOS.slice(1).map(([x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('')}</svg>` +
+  `<svg class="fx s1 farr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${fArr()}</svg>` +
+  `<div class="mx page" id="mPage"></div>` +
+  Array.from({ length: N }, (_, i) => `<div class="mx bit c${i}"><span class="lb l0">${NODES[i] || ''}</span><span class="lb l1">${FORCE[i]}</span><span class="lb l2">${i < NS ? pad2(i + 1) + ' · ' + SEC[i] : ''}</span></div>`).join('') +
+  `<div class="dscr" style="left:30%;top:3.5%;width:40%;height:93%"><img src="img/d-full.webp" alt=""></div>` +
+  `<span class="fx s0 mchip ci" style="left:4%;top:4%">o trabalho · JTBD</span><span class="fx s0 mchip" style="right:4%;bottom:4%">briefing · Melver</span>` +
+  `<span class="fx s1 mchip dk" style="left:4%;top:4%">empurra</span><span class="fx s1 mchip ro" style="right:4%;top:4%">segura</span>` +
+  `<span class="fx s2 mchip ci" style="left:71%;top:${BAR(0) + 1}%">preço + CTA</span><span class="fx s2 mchip ro" style="left:71%;top:${BAR(2) + 1}%">funciona?</span><span class="fx s2 mchip ro" style="left:71%;top:${BAR(4) + 1}%">arrependimento</span><span class="fx s2 mchip ro" style="left:71%;top:${BAR(5) + 1}%">é caro?</span><span class="fx s2 mchip ci" style="left:71%;top:${BAR(6) + 1}%">CTA</span>` +
+  `<div class="fx s3" style="inset:0">` + wireframe() +
+  `<span class="mchip" style="position:absolute;left:3%;top:5%">wireframe + copy da Melver</span>` +
+  `<span class="mchip dk" style="position:absolute;left:3%;top:16%">escuro</span><span class="mchip dk" style="position:absolute;left:3%;top:25%">ciano</span><span class="mchip dk" style="position:absolute;left:3%;top:34%">vidro</span><span class="mchip dk" style="position:absolute;left:3%;top:43%">gráfico</span>` +
+  `<span class="wfnote" style="left:73%;top:8%">preço na 1ª dobra</span><span class="wfnote" style="left:73%;top:56%">garantia depois da prova</span><span class="wfnote" style="left:73%;top:82%">FAQ antes do rodapé</span></div>` +
+  [[0, 'selos de vidro'], [3, 'linha de gráfico'], [4, 'selo de 7 dias'], [6, '3 passos']].map(([k, t], j) => `<div class="fx s4 ann" style="left:72%;top:${WP[k].y + WP[k].h / 2 - 1.5}%"><b>${j + 1}</b>${t}</div>`).join('') +
+  `<span class="fx s4 mchip" style="left:3%;top:4%">layout · Figma</span>` +
+  `<div class="fx s5 stamp" style="left:4%;top:18%"><i style="background:var(--royal);color:#fff">✓</i><span>apresentado<small>Tati</small></span></div>` +
+  `<div class="fx s5 stamp b" style="left:4%;top:34%"><i style="background:var(--rosa);color:#8A2846">✓</i><span>aprovado<small>Melver</small></span></div>` +
+  `<div class="fx s5 stamp c" style="right:4%;top:52%"><i style="background:var(--ci);color:#021A1B">✓</i><span>validação final<small>F.Design</small></span></div>` +
+  `<div class="fx s5 stamp d" style="right:4%;top:68%"><i style="background:#fff;color:var(--royal);font-family:var(--mono);font-size:10px">&lt;/&gt;</i><span>desenvolvido<small>F.Design</small></span></div>`;
+const bits = $$('.bit', morph), mPage = $('#mPage');
+const put = (el, o) => {
+  const s = el.style;
+  if (o.x != null) { s.left = o.x + '%'; s.top = o.y + '%'; s.width = o.w + '%'; s.height = o.h + '%'; }
+  s.backgroundColor = o.bg || 'transparent'; s.borderRadius = o.r || '3px'; s.opacity = o.o ?? 1; s.boxShadow = o.sh || ''; s.zIndex = o.z || 1;
+};
+function layout(step) {
+  const B = [];
+  const hidePage = { x: 28, y: 2, w: 44, h: 96, o: 0, bg: '#fff', r: '8px' };
+  const showPage = { x: 28, y: 2, w: 44, h: 96, bg: '#fff', r: '8px', sh: '0 30px 50px -20px rgba(0,0,0,.7)' };
+  if (step === 0) {
+    put(mPage, hidePage);
+    for (let i = 0; i < N; i++) {
+      if (i === 0) B.push({ x: 36, y: 44, w: 28, h: 12, bg: '#2AFBFC', r: '99px', z: 3, sh: '0 0 0 6px rgba(42,251,252,.25)' });
+      else { const [cx, cy] = NPOS[i]; B.push({ x: cx - 12.5, y: cy - 3.75, w: 25, h: 7.5, bg: i < 5 ? '#fff' : '#D2FBFB', r: '99px', z: 2 }); }
+    }
+  } else if (step === 1) {
+    put(mPage, hidePage);
+    for (let i = 0; i < N; i++) { const [x, y, w, h] = FPOS[i]; B.push(i === 0 ? { x, y, w, h, bg: '#2AFBFC', r: '99px', z: 3, sh: '0 0 0 6px rgba(42,251,252,.25)' } : i < 4 ? { x, y, w, h, bg: '#D2FBFB', r: '99px', z: 2 } : i < 9 ? { x, y, w, h, bg: '#95D1F6', r: '99px', z: 2 } : { x, y, w, h, o: 0 }); }
+  } else if (step === 2) {
+    put(mPage, hidePage);
+    for (let i = 0; i < N; i++) B.push(i < NS ? { x: 18, y: BAR(i), w: 50, h: 8.4, bg: 'rgba(255,255,255,.07)', r: '8px', z: 2, sh: `inset 0 0 0 1px ${[0, 6].includes(i) ? 'rgba(42,251,252,.9)' : [2, 4, 5].includes(i) ? 'rgba(254,246,240,.85)' : 'rgba(255,255,255,.22)'}` } : { x: 40, y: 98, w: 20, h: 1, o: 0 });
+  } else if (step === 3) {
+    put(mPage, showPage);
+    for (let i = 0; i < N; i++) { const p = WP[i]; B.push(i < NS ? { x: 30, y: p.y, w: 40, h: p.h, bg: '#fff', r: '2px', z: 2 } : { x: 30, y: 96, w: 40, h: 0, o: 0 }); }
+  } else {
+    put(mPage, { ...showPage, bg: '#021A1B' });
+    for (let i = 0; i < N; i++) { const p = WP[i]; B.push(i < NS ? { x: 30, y: p.y, w: 40, h: p.h, bg: COL[i], r: '2px', z: 2 } : { x: 30, y: 96, w: 40, h: 0, o: 0 }); }
+  }
+  bits.forEach((b, i) => { b.style.transitionDelay = RM ? '0s' : `${i * 32}ms`; put(b, B[i] || { o: 0 }); });
+}
+/* mapa do trabalho: os nós seguem o mouse */
+const mlines = $$('.mlines line', morph);
+const DEP = NPOS.map((_, i) => i === 0 ? 8 : 14 + (i % 3) * 7);
+let mTx = 0, mTy = 0, mX = 0, mY = 0, mRaf = 0;
+const mTick = () => {
+  mX += (mTx - mX) * .12; mY += (mTy - mY) * .12;
+  const W = morph.clientWidth, H = morph.clientHeight;
+  const off = i => [mX * DEP[i], mY * DEP[i]];
+  for (let i = 0; i < N; i++) { const [ox, oy] = off(i); bits[i].style.translate = `${ox.toFixed(2)}px ${oy.toFixed(2)}px`; }
+  const [cx, cy] = off(0);
+  mlines.forEach((l, k) => { const [ox, oy] = off(k + 1), [x, y] = NPOS[k + 1];
+    l.setAttribute('x1', 50 + cx / W * 100); l.setAttribute('y1', 50 + cy / H * 100);
+    l.setAttribute('x2', x + ox / W * 100); l.setAttribute('y2', y + oy / H * 100); });
+  if (Math.abs(mTx - mX) + Math.abs(mTy - mY) > .002) mRaf = requestAnimationFrame(mTick); else mRaf = 0;
+};
+const mKick = () => { if (!mRaf) mRaf = requestAnimationFrame(mTick); };
+let pStep = -1;
+if (!RM) {
+  morph.addEventListener('pointermove', e => { if (pStep !== 0) return; const r = morph.getBoundingClientRect(); mTx = ((e.clientX - r.left) / r.width - .5) * 2; mTy = ((e.clientY - r.top) / r.height - .5) * 2; mKick(); });
+  morph.addEventListener('pointerleave', () => { mTx = 0; mTy = 0; mKick(); });
+}
+const mReset = () => { mTx = mTy = mX = mY = 0; bits.forEach(b => b.style.translate = ''); mlines.forEach((l, k) => { l.setAttribute('x1', 50); l.setAttribute('y1', 50); l.setAttribute('x2', NPOS[k + 1][0]); l.setAttribute('y2', NPOS[k + 1][1]); }); };
+function processo() {
+  const r = procSec.getBoundingClientRect(), tot = r.height - innerHeight;
+  const p = Math.min(.9999, Math.max(0, -r.top / tot)), s = Math.floor(p * NS_), f = p * NS_ - s;
+  psteps.forEach((li, k) => li.style.setProperty('--f', k < s ? 1 : k === s ? f : 0));
+  pd2.forEach((d, k) => d.style.setProperty('--f', k < s ? 1 : k === s ? f : 0));
+  if (s === pStep) return; pStep = s;
+  if (s !== 0) mReset();
+  morph.dataset.step = s; layout(s);
+  psteps.forEach((li, k) => li.classList.toggle('on', k === s));
+  $('#pmN').textContent = pad2(s + 1); $('#pmT').textContent = STEPS[s][0]; $('#pmP').textContent = STEPS[s][2];
+}
+
+/* ---------- ato 1: o briefing se organiza ---------- */
+const brief = watch($('#brief')), bLis = $$('#brief li'), bcount = $('#bcount'), bprog = $('#bprog');
+const BORD = [0, 3, 6, 1, 4, 7, 2, 5, 8];
+(async function bLoop() {
+  if (RM) { bLis.forEach(l => l.classList.add('on')); bcount.textContent = '9 de 9 pontos'; bprog.style.setProperty('--p', 1); return; }
+  for (;;) {
+    await wait(900); if (!isVis(brief)) continue;
+    bLis.forEach(l => l.classList.remove('on', 'hot')); bcount.textContent = '0 de 9 pontos'; bprog.style.setProperty('--p', 0);
+    await wait(500);
+    for (let n = 0; n < BORD.length; n++) {
+      const l = bLis[BORD[n]]; bLis.forEach(x => x.classList.remove('hot'));
+      l.classList.add('on', 'hot'); bcount.textContent = `${n + 1} de 9 pontos`; bprog.style.setProperty('--p', (n + 1) / 9);
+      await wait(650);
+    }
+    bLis.forEach(x => x.classList.remove('hot'));
+    await wait(5200);
+  }
+})();
+/* produto x trabalho */
+const swap = watch($('#swap')), sseg = $$('#sseg button'); let sk = 1, sUser = 0;
+const setS = k => { sk = k; swap.classList.toggle('id', k === 1); sseg.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); };
+sseg.forEach((b, j) => b.addEventListener('click', () => { sUser = Date.now(); setS(j); }));
+(async function sLoop() { for (;;) { await wait(sk ? 4200 : 2200); if (!isVis(swap) || Date.now() - sUser < 12000 || RM) continue; setS(1 - sk); } })();
+
+/* ---------- ato 2: forças ---------- */
+const PUSH = ['carreira', 'salário', 'o mercado exige'];
+const PULL = [['será que aprova?', 2], ['o que tem dentro?', 3], ['e se eu me arrepender?', 4], ['é caro?', 5], ['como começo?', 6]];
+const fsvg = $('#fsvg');
+fsvg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2AFBFC"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#95D1F6"/></marker></defs>` +
+  PUSH.map((t, i) => { const y = 70 + i * 80; return `<text x="0" y="${y - 10}">${t}</text><path class="ar push" marker-end="url(#ah)" d="M0 ${y}C120 ${y} 180 150 250 150"/>`; }).join('') +
+  PULL.map(([t], i) => { const y = 34 + i * 58; return `<text x="600" y="${y - 10}" text-anchor="end" data-i="${i}">${t}</text><path class="ar pull" data-i="${i}" marker-end="url(#ah2)" d="M350 150C420 150 480 ${y} 600 ${y}"/>`; }).join('') +
+  `<g class="knob" id="knob"><circle class="core" cx="300" cy="150" r="46"/><text x="300" y="146" text-anchor="middle" style="font-weight:600">inscrição</text><text x="300" y="166" text-anchor="middle" class="lbl2" id="kstate">em dúvida</text></g>`;
+const forces = watch($('#forces')), fPulls = $$('.ar.pull', fsvg), fTexts = $$('text[data-i]', fsvg), knob = $('#knob'), fmeter = $('#fmeter'), fpct = $('#fpct'), kstate = $('#kstate');
+function setForce(n) {
+  fPulls.forEach((p, i) => p.classList.toggle('off', i < n)); fTexts.forEach((t, i) => t.classList.toggle('off', i < n));
+  const p = .2 + .8 * n / PULL.length; fmeter.style.setProperty('--p', p); fpct.textContent = Math.round(p * 100) + '%';
+  knob.style.transform = `translateX(${-n * 10}px)`; kstate.textContent = n >= PULL.length ? 'decidida' : 'em dúvida';
+}
+setForce(0);
+(async function fLoop() {
+  if (RM) { setForce(PULL.length); return; }
+  for (;;) { await wait(1200); if (!isVis(forces)) continue; for (let n = 1; n <= PULL.length; n++) { setForce(n); await wait(1300); } await wait(3200); setForce(0); }
+})();
+
+/* força → seção */
+const QA = [['Quero avançar na carreira', 'Hero e "Seja um profissional requisitado"', 'push', [0, 1]], ['Será que esse curso aprova?', '+92% de aprovação, +80 mil alunos e depoimentos', 'pull', [2, 2]], ['O que tem dentro?', '+280 aulas, simulados, suporte e certificado', 'pull', [3, 3]], ['E se eu me arrepender?', 'Garantia de 7 dias', 'pull', [4, 4]], ['É caro?', '"O melhor custo-benefício do mercado" e o parcelamento', 'pull', [5, 5]], ['Como começo?', 'Três passos e FAQ', 'pull', [6, 7]]];
+const secsEl = $('#secs');
+secsEl.innerHTML = QA.map((q, k) => `<li><button type="button"><span class="k">${pad2(k + 1)}</span><b>${q[0]}</b><span class="pil ${q[2]}">${q[2] === 'push' ? 'empurra' : 'segura'}</span><small>${q[1]}</small></button></li>`).join('');
+const bscroll = $('#bscroll'), bview = $('#bview'), band = $('#band'), bwin = watch($('#bwin')), sLis = $$('li', secsEl);
+let si = 0, iaUser = 0;
+function setSec(k) {
+  si = k; const a = DY[QA[k][3][0]][0], b = DY[QA[k][3][1]][1], W = bscroll.clientWidth, H = W * DH / DW, vh = bview.clientHeight;
+  const top = a / DH * H, h = (b - a) / DH * H;
+  band.style.top = top + 'px'; band.style.height = h + 'px';
+  $('#bandT').textContent = `${pad2(k + 1)} · ${QA[k][0]}`;
+  bscroll.style.transform = `translateY(${-Math.max(0, Math.min(H - vh, top + h / 2 - vh / 2))}px)`;
+  sLis.forEach((li, j) => li.classList.toggle('on', j === k));
+}
+sLis.forEach((li, k) => $('button', li).addEventListener('click', () => { iaUser = Date.now(); setSec(k); }));
+$('img', bscroll).addEventListener('load', () => setSec(si));
+setSec(0);
+(async function iaLoop() { for (;;) { await wait(2900); if (!isVis(bwin) || Date.now() - iaUser < 12000) continue; setSec((si + 1) % QA.length); } })();
+
+/* oferta: o preço conta e as barras crescem */
+const offer = $('#offer'), pval = $('#pval');
+once(offer, () => { offer.classList.add('in'); if (RM) return; const t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / 1200); pval.textContent = Math.round(79 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, .4);
+
+/* garantia: o 7 se desenha; o aluno passa pelos 3 passos */
+once(risk, () => risk.classList.add('go'), .35);
+watch(risk);
+const s3 = $('#steps3'), s3d = $$('#steps3 > div:not(.pcur)'), rcur2 = $('#rcur2');
+(async function s3Loop() {
+  if (RM) { s3d.forEach(d => d.classList.add('done')); return; }
+  for (;;) {
+    await wait(1400); if (!isVis(risk)) continue;
+    s3d.forEach(d => d.classList.remove('on', 'done'));
+    for (let i = 0; i < s3d.length; i++) {
+      const box = s3.getBoundingClientRect(), b = s3d[i].getBoundingClientRect();
+      rcur2.style.transform = `translate(${b.left - box.left + b.width * .5}px,${b.top - box.top + b.height * .55}px)`;
+      await wait(950); rcur2.classList.add('click'); setTimeout(() => rcur2.classList.remove('click'), 180);
+      s3d.forEach((d, j) => d.classList.toggle('on', j === i)); if (i) s3d[i - 1].classList.add('done');
+      await wait(1300);
+    }
+    s3d[s3d.length - 1].classList.add('done'); s3d.forEach(d => d.classList.remove('on'));
+    await wait(3600);
+  }
+})();
+
+/* jornada: o leitor desce e as dúvidas caem */
+const WK = [['Quanto custa?', 'card de preço', 640, 'O preço e o CTA já estão no hero.'], ['Vale para a minha carreira?', 'profissional', 1150, 'Bancos, corretoras e o papel de especialista.'], ['Será que aprova?', 'depoimentos', 1600, 'A fala de quem já fez a prova.'], ['O que tem dentro?', '4 benefícios', 2300, 'Aulas, simulados, suporte e certificado.'], ['E se eu me arrepender?', '7 dias', 3150, 'Garantia de 100% do dinheiro de volta.'], ['Como começo?', '3 passos', 4450, 'Clicar, preencher e receber o acesso.']];
+const wmap = $('#wmap'), wdot = $('#wdot'), wlist = $('#wlist'), walk = watch($('#walk'));
+wlist.innerHTML = WK.map((w, k) => `<li><span>${pad2(k + 1)} · ${w[1]}</span><b>${w[0]}</b><p>${w[3]}</p></li>`).join('');
+wmap.insertAdjacentHTML('beforeend', WK.map(w => `<span class="wflag" style="top:${w[2] / DH * 100}%">${w[1]}</span>`).join(''));
+const wLis = $$('li', wlist), wfl = $$('.wflag', wmap);
+let wk = -1;
+(async function wLoop() {
+  for (;;) {
+    await wait(wk === WK.length - 1 ? 3600 : 1900); if (!isVis(walk)) continue;
+    wk = (wk + 1) % WK.length;
+    if (wk === 0) { wLis.forEach(l => l.classList.remove('on')); wfl.forEach(f => f.classList.remove('hit')); }
+    wdot.style.top = (WK[wk][2] / DH * 100) + '%';
+    await wait(RM ? 0 : 900);
+    wLis.forEach((l, j) => l.classList.toggle('on', j === wk)); wfl[wk].classList.add('hit');
+    $('#wnum').textContent = wk + 1;
+  }
+})();
+
+/* ---------- ato 3 ---------- */
+/* referências: as escolhidas vão para a direção */
+const REFS = [['fundo escuro', 1, '#021A1B'], ['ciano neon', 1, '#2AFBFC'], ['vidro', 1, '#9FE3E4'], ['linha de gráfico', 1, '#0E8C8A'], ['gradiente roxo', 0, '#8E5BFF'], ['ilustração 3D', 0, '#FFB86B'], ['fundo branco', 0, '#F1F1F3'], ['ícones coloridos', 0, '#FF6B8A'], ['tabela de cotações', 0, '#95D1F6']];
+const refs = watch($('#refs'));
+refs.insertAdjacentHTML('beforeend', REFS.map(([t, k, c], i) => `<span class="rc ${k ? 'keep' : 'drop'}" style="--sw:${c};--r:${(i % 2 ? 1 : -1) * (4 + i)}deg"><i></i>${t}</span>`).join(''));
+const rcs = $$('.rc', refs);
+const SCAT = [[8, 22], [30, 14], [12, 48], [36, 40], [6, 76], [28, 66], [44, 82], [50, 24], [58, 58]];
+const scatter = () => { refs.classList.remove('go'); rcs.forEach((c, i) => { c.style.left = SCAT[i][0] + '%'; c.style.top = SCAT[i][1] + '%'; c.style.transform = `rotate(${(i % 2 ? 1 : -1) * (3 + i)}deg)`; }); };
+const gather = () => { refs.classList.add('go'); let kk = 0, dd2 = 0; rcs.forEach((c, i) => { if (REFS[i][1]) { c.style.left = '58%'; c.style.top = (26 + kk++ * 15) + '%'; c.style.transform = ''; } else { c.style.left = (4 + (dd2 % 2) * 22) + '%'; c.style.top = (16 + Math.floor(dd2++ / 2) * 18) + '%'; c.style.transform = ''; } }); };
+scatter();
+(async function rLoop() { if (RM) { gather(); return; } for (;;) { await wait(1400); if (!isVis(refs)) continue; gather(); await wait(5200); scatter(); await wait(1600); } })();
+
+/* palco de vidro: camadas no mouse */
+if (!RM) {
+  let sHover = 0;
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); sHover = Date.now(); stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3)); stage.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3)); });
+  stage.addEventListener('pointerleave', () => { stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0); });
+}
+
+/* depoimentos em conversa: carrossel inclinado */
+const CHM = ['Oi, Giulia. Tudo bem!', 'Minha prova está marcada para amanhã', 'Os materiais da Melver foram de suma importância para a minha jornada', 'Estou acompanhando o Raony nas redes sociais e ele tem sido uma grande fonte de motivação, assim como o professor Dellamura', 'Os simulados de vocês são realmente um nível acima dos outros que fiz.'];
+const CH = [CHM, CHM, CHM, CHM];
+const chats = watch($('#chats'));
+chats.innerHTML = CH.map((m, i) => `<div class="chat" data-p="${[0, 1, 2, -1][i]}"><div class="tb"></div>${m.map((t, j) => `<p class="${j === 0 ? 'sm' : ''}">${t}</p>`).join('')}</div>`).join('');
+const chEls = $$('.chat', chats);
+let cpos = [0, 1, 2, -1];
+(async function chLoop() { for (;;) { await wait(2600); if (!isVis(chats) || RM) continue; cpos = cpos.map(p => p === -1 ? 2 : p - 1); chEls.forEach((c, i) => c.dataset.p = cpos[i]); } })();
+
+/* componentes: uma linha por vez */
+const dtr = $$('#dtable tbody tr'), dtable = watch($('#dtable')); let dk = -1;
+(async function dLoop() { for (;;) { await wait(1500); if (!isVis(dtable) || RM) continue; dk = (dk + 1) % dtr.length; dtr.forEach((r, j) => r.classList.toggle('on', j === dk)); } })();
+
+/* ---------- ato 4: a entrega, carimbo por carimbo ---------- */
+const ship = watch($('#ship')), ssts = $$('.sst', ship), scur = $('#scur');
+(async function shLoop() {
+  for (;;) {
+    await wait(900); if (!isVis(ship)) continue;
+    ssts.forEach(s => s.classList.remove('on', 'done'));
+    for (let i = 0; i < ssts.length; i++) {
+      const box = ship.getBoundingClientRect(), sm = $('.sm', ssts[i]).getBoundingClientRect();
+      if (i === 0) { scur.style.opacity = 1; scur.style.transform = `translate(${sm.left - box.left + 12}px,${sm.top - box.top + 14}px)`; await wait(1000); scur.classList.add('click'); setTimeout(() => scur.classList.remove('click'), 180); }
+      else if (i === 1) scur.style.opacity = 0;
+      ssts.forEach((s, j) => s.classList.toggle('on', j === i)); ssts[i].classList.add('done');
+      await wait(1500);
+    }
+    ssts.forEach(s => s.classList.remove('on'));
+    await wait(3000);
+  }
+})();
+
+/* ---------- capa: linha desenha, etiquetas entram, camadas seguem o mouse ---------- */
+const cover = $('#cover'); once(cover, () => { cover.classList.add('in'); drawOn(heroLine, 1); }, .2);
+watch(cover); let cHover = 0;
+if (!RM) {
+  cover.addEventListener('pointermove', e => { const r = cover.getBoundingClientRect(); cHover = Date.now(); cover.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3)); cover.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3)); });
+  cover.addEventListener('pointerleave', () => { cHover = 0; });
+  (async function drift() { let t = 0; for (;;) { await wait(700); if (!isVis(cover) || Date.now() - cHover < 1500) continue; t += .7; cover.style.setProperty('--mx', (Math.sin(t * .6) * .6).toFixed(3)); cover.style.setProperty('--my', (Math.cos(t * .45) * .5).toFixed(3)); } })();
+}
+addEventListener('resize', () => { pStep = -1; processo(); setSec(si); });
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

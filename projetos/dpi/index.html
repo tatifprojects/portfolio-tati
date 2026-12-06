@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case DPI · Tati Ferreira</title>
+<meta name="description" content="Case DPI Indústria Mecânica: campanha de endomarketing para o Dia Internacional da Mulher, do Método A.R.T.E. ao lettering em metal e à semana de conteúdo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a campanha entra em cena como campanha.
+   IDEA: metal e mosaico. O "MULHER" cai como uma peça de aço sobre o mosaico vermelho e solta faíscas, como no chão de fábrica da DPI.
+   PICTURE: a abertura É o key visual, vivo; o processo é uma linha de montagem; o conceito é uma engrenagem que só gira com a peça central.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, névoa) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   LAYOUT: o vermelho, o metal e a Montserrat da campanha só dentro das peças e das demonstrações da campanha. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --dv:#B3231C;--dv2:#8B1712;--dv3:#4A0A08;--dvl:#E2433A;--aco:#C9CACC;--aco2:#8E9196;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --camp:'Montserrat',system-ui,sans-serif;--pesada:'Anton',Impact,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.7,.5,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,#abertura button:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+.tbd{display:inline-block;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}.stg.in>*:nth-child(8){transition-delay:.42s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura: o key visual, vivo ---------- */
+#abertura{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:radial-gradient(90% 80% at 50% 48%,#A8241D 0%,#7E1511 45%,#3A0705 100%)}
+.mos{position:absolute;inset:0}
+.mos img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.9);opacity:.6}
+.mos::after{content:"";position:absolute;inset:0;background:#B3231C;mix-blend-mode:multiply}
+.vig{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(150,30,24,.25),rgba(40,4,3,.85) 100%);pointer-events:none}
+.kvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity 1.2s ease}
+#abertura.go .kvimg{opacity:1}
+@media(max-aspect-ratio:4/3){.kvimg{object-fit:contain;-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}}
+.hbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,20px) 32px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 16px 8px 8px;font-size:13px;font-weight:500;color:#fff;background:rgba(40,6,4,.55);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pill svg{width:28px;height:28px;flex:none}
+.hbar .gofade{opacity:0;transition:opacity .8s ease .6s}
+#abertura.go .hbar .gofade{opacity:1}
+.scrollhint{font:500 12px var(--mono);color:rgba(255,255,255,.8)}
+@media(max-width:640px){.scrollhint{display:none}.kv{padding-bottom:110px}}
+
+/* ---------- ficha + números ---------- */
+#ficha{background:var(--tinta);color:#fff;padding-top:120px}
+.intro{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:1040px;color:#fff;text-wrap:pretty}
+.intro b{color:var(--rosa);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 80px;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.08);color:var(--claro2)}
+.ficha{display:grid;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:80px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--rosa)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+.nums .tbd{margin-top:10px;color:var(--claro3)}
+
+/* ---------- 02 · contexto + 03 · método ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2),box-shadow .4s,background .4s}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--rosa)}.ccard.hl p{color:rgba(255,255,255,.92)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px;width:120px}
+#metodo{background:#fff}
+#metodo .ccard{background:var(--nevoa);box-shadow:none;min-height:360px}
+.ltr{display:block;margin-top:18px;font:400 clamp(72px,7vw,108px)/.9 var(--pesada);background:linear-gradient(180deg,#F4F4F5 0%,#B9BBBF 42%,#7C7F85 52%,#D6D7DA 70%,#9A9DA2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(22,29,37,.25);filter:drop-shadow(3px 4px 0 var(--dv));width:max-content}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+#metodo .ccard .q{margin:18px 0 10px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--tinta)}
+#metodo .ccard.on{background:var(--tinta);color:#fff}
+#metodo .ccard.on p,#metodo .ccard.on .q{color:#fff}#metodo .ccard.on .ph{color:var(--claro2)}#metodo .ccard.on .n{color:var(--ceu)}
+.gate{position:absolute;right:18px;top:18px;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:#fff;color:var(--texto3);transition:background .3s,color .3s}
+.gate svg{width:12px;height:12px}
+.ccard.ok .gate{background:var(--rosa);color:var(--tinta)}
+.arte-rail{position:relative;height:6px;border-radius:6px;background:var(--linha);margin:28px 0 0;overflow:hidden}
+.arte-rail i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--ease)}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+
+/* ---------- 04 · processo: linha de montagem ---------- */
+#processo{background:var(--nevoa)}
+.line{margin-top:56px;border-radius:24px;background:var(--tinta);color:#fff;padding:28px clamp(16px,3vw,36px) 30px;overflow:hidden}
+.lhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.lhead b{color:#fff;font-weight:500}
+.track{position:relative;margin:48px 0 0}
+.tl{position:absolute;left:calc(100% / 12);right:calc(100% / 12);top:28px;height:2px;background:#3A4552}
+.tl i{position:absolute;inset:0;background:var(--rosa);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tl b{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 6px rgba(254,246,240,.16),0 0 26px rgba(254,246,240,.7)}
+.nodes{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.nodes li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.nodes .c{width:56px;height:56px;margin-bottom:8px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);box-shadow:inset 0 0 0 1.5px #3A4552;color:var(--claro3);transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--pop)}
+.nodes .c svg{width:24px;height:24px;overflow:visible}
+.nodes small{font:500 11px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.nodes b{font-size:14px;font-weight:500;color:var(--claro3);transition:color .3s}
+.nodes li.past .c{background:#fff;color:var(--tinta);box-shadow:none}
+.nodes li.cur .c{background:var(--rosa);color:var(--tinta);box-shadow:0 0 0 8px rgba(254,246,240,.14);transform:scale(1.14)}
+.nodes li.past b,.nodes li.cur b{color:#fff}
+.ldet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--escuro2)}
+.ln2{font-weight:500;font-size:clamp(64px,8vw,112px);letter-spacing:-.06em;line-height:.85;color:var(--rosa);font-variant-numeric:tabular-nums}
+.lm{margin:0;font:500 12px var(--mono);color:var(--ceu);letter-spacing:.04em}
+.lq{margin:8px 0 6px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,36px);line-height:1.1;color:#fff;text-wrap:balance}
+.le{margin:0;color:var(--claro2);font-size:16px}
+.ldet.sw>*{animation:sw .55s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:640px){.nodes .c{width:40px;height:40px}.nodes .c svg{width:18px;height:18px}.tl{top:20px}.nodes b{display:none}.ldet{gap:18px}}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--linha);transition:background .4s}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 170px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3,.drow.cur h3{transform:translateX(12px);color:var(--royal)}
+.drow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.15;grid-column:2}
+.drow .e{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:900px){.drow .q,.drow .e,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- 05 · como trabalhei: matriz + passagem ---------- */
+#equipe{background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mx{margin-top:56px;border-radius:24px;background:var(--nevoa);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mx .seg{background:#fff}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:640px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx th small{display:block;font:500 11px var(--mono);color:var(--texto3);font-weight:400}
+.mx td{padding:14px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s;font-size:13px;color:var(--texto3)}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--tinta)}
+.mx td:first-child small{font:500 11.5px var(--mono);color:var(--texto3)}
+.mx tr:last-child td{border-bottom:0}
+.mx td span.c{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.35,.3,1)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.05);color:var(--tinta)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine td:not(.me):not(:first-child),.mx.mine th:not(.me):not(:first-child){opacity:.2}
+.mx tr.scan td{background:rgba(149,209,246,.2)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+.flow{margin-top:20px;border-radius:24px;background:var(--tinta);color:#fff;padding:24px clamp(16px,3vw,32px) 26px}
+.ttl{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.fnodes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fn{position:relative;border-radius:18px;background:var(--escuro2);padding:18px 16px 20px;display:flex;flex-direction:column;gap:4px;transition:background .4s,box-shadow .4s}
+.fn i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--sans);font-style:normal;background:#3A4552;margin-bottom:10px;transition:background .4s,color .4s}
+.fn b{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.fn span{font-size:14px;color:var(--claro2);line-height:1.4}
+.fn.on{background:#2F3B49;box-shadow:inset 0 0 0 1px rgba(149,209,246,.4)}
+.fn.on i{background:var(--royal)}
+.stamp{position:absolute;right:12px;top:12px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rosa);border:2px solid currentColor;border-radius:8px;padding:3px 7px;opacity:0;transform:scale(1.8) rotate(-14deg);transition:opacity .2s,transform .4s var(--pop)}
+.fn.done .stamp{opacity:1;transform:rotate(-8deg)}
+.fdoc{position:absolute;top:30px;left:0;width:30px;height:38px;border-radius:5px;background:#fff;box-shadow:0 10px 20px -8px rgba(0,0,0,.6);z-index:2;transition:left .8s var(--ease),opacity .3s;opacity:0}
+.fdoc::before{content:"";position:absolute;left:6px;right:6px;top:8px;height:4px;border-radius:2px;background:var(--dv);box-shadow:0 8px 0 #C5C8CD,0 15px 0 #C5C8CD}
+.flog{margin:16px 0 0;min-height:1.5em;font-size:15px;color:var(--claro2)}
+@media(max-width:700px){.fnodes{grid-template-columns:minmax(0,1fr)}.fdoc{display:none}}
+
+/* ---------- divisores de ato: linhas de velocidade dos quadrinhos ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act.nt{background:var(--tinta)}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.4vw,132px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.3;pointer-events:none}
+.act.nt svg.loop{opacity:.4}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.sig{position:relative;display:inline-block}.sig svg{position:absolute;left:-6px;right:-10px;bottom:-14px;width:calc(100% + 16px);height:22px;overflow:visible}.sig svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .3s}footer.in .sig svg path{stroke-dashoffset:0}
+.aicon{position:absolute;right:9%;top:50%;width:clamp(90px,13vw,190px);aspect-ratio:1;margin-top:calc(clamp(90px,13vw,190px)/-2);pointer-events:none;animation:bob 5s ease-in-out infinite}
+.aicon svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg) scale(1.04)}}
+@media(max-width:899px){.aicon{right:6%;top:auto;bottom:40px;margin-top:0;width:84px;opacity:.9}}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+.shint{margin:12px 0 0;font-size:14px;color:var(--texto3)}
+.note{margin:16px 0 0;font-size:13px;color:var(--texto3)}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--tinta);display:grid;place-items:center;transition:background .2s,color .2s}
+.rbtn:hover{background:var(--tinta);color:#fff}
+.mini{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:#fff;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.mini:hover{background:var(--tinta);color:#fff}
+
+/* ato 1 · o quadro do briefing */
+.board{position:relative;border-radius:22px;background:#fff;padding:26px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.bq{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.bq b{color:var(--tinta);font-weight:500}
+.bask{margin:14px 0 22px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.bcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bcol h4{margin:0 0 12px;font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.bcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.w{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--nevoa);font-size:16px;font-weight:500;transition:opacity .5s,transform .5s var(--ease),background .4s,color .4s}
+.w svg.x{position:absolute;left:8px;right:8px;top:50%;width:calc(100% - 16px);height:14px;margin-top:-7px;overflow:visible}
+.w svg.x path{stroke:var(--dv);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease}
+.w.cut svg.x path{stroke-dashoffset:0}
+.w.cut{opacity:.45}
+.w.yes{opacity:0;transform:translateY(10px) scale(.9)}
+.w.yes.lit{opacity:1;transform:none;background:var(--tinta);color:#fff}
+.w.yes.lit::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rosa)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.bfoot p{margin:0;font-size:15px;color:var(--texto2);max-width:380px}
+
+/* ato 2 · a engrenagem */
+.gears{position:relative;border-radius:22px;background:var(--tinta);color:#fff;padding:18px;overflow:hidden}
+.gears svg{display:block;width:100%;height:auto}
+.gears .g{transform-box:fill-box;transform-origin:center}
+.gears text{font:600 15px var(--sans);fill:#fff}
+.gears .gc text{font:400 26px var(--pesada);letter-spacing:.02em;fill:#fff}
+.gears .gc{transition:opacity .5s,transform .6s var(--pop)}
+.gears.off .gc{opacity:0;transform:translateY(-40px)}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.gbar p{margin:0;font-size:15px;color:var(--claro2)}
+.gbar p b{color:#fff;font-weight:500}
+.gbtn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--tinta);font-size:14px;font-weight:500}
+.gbtn:hover{background:var(--rosa)}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.cast{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero-c{position:relative;border-radius:18px;padding:16px 14px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;background:var(--tinta);color:#fff;overflow:hidden;transform:skewX(-4deg)}
+.hero-c>*{transform:skewX(4deg)}
+.hero-c::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.1) 1.2px,transparent 1.6px) 0 0/9px 9px;opacity:.7}
+.hero-c .ar{position:relative;font:500 11px var(--mono);color:var(--ceu);letter-spacing:.04em}
+.hero-c b{position:relative;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.hero-c .d{position:relative;font:500 11px var(--mono);color:var(--claro3)}
+.hero-c.lit{background:var(--royal)}
+.hero-c.you{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.hero-c.you::before{background:linear-gradient(110deg,transparent 30%,rgba(149,209,246,.55) 50%,transparent 70%) 0 0/250% 100%;animation:mirror 3.2s ease-in-out infinite;opacity:1}
+@keyframes mirror{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.hero-c.you .ar{color:var(--royal)}.hero-c.you .d{color:var(--texto3)}
+
+/* ato 3 · quadrinhos */
+.comic{position:relative;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;height:clamp(260px,30vw,380px)}
+.pn{position:relative;border:4px solid var(--tinta);border-radius:6px;overflow:hidden;display:grid;place-items:center;opacity:0;transform:scale(.8) rotate(var(--r,0deg))}
+.comic.go .pn{animation:panel .55s var(--pop) forwards;animation-delay:var(--dl)}
+@keyframes panel{to{opacity:1;transform:rotate(var(--r,0deg))}}
+.pn.p1{background:var(--dv);--r:-1.5deg;--dl:0s}
+.pn.p1::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 1.8px,transparent 2.2px) 0 0/10px 10px}
+.pn.p2{background:#fff;--r:1deg;--dl:.25s;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);border:0}
+.pn.p2::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#F1F1F3 0 4deg,#fff 4deg 9deg)}
+.pn.p2::after{content:"";position:absolute;inset:12px 18px;border:10px solid var(--tinta);clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);opacity:.12}
+.pn.p3{background:var(--tinta);--r:2deg;--dl:.5s}
+.pn>span{position:relative;display:block;text-align:center;padding:8px}.pn span span{display:block}
+.pn .k1{font:400 clamp(30px,4vw,54px)/.9 var(--pesada);color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 var(--dv3)}
+.pn .k2{font:400 clamp(44px,6vw,84px)/.85 var(--pesada);color:var(--tinta);text-transform:uppercase;letter-spacing:.01em;text-shadow:4px 4px 0 var(--dv)}
+.pn .k3{font:400 clamp(22px,2.6vw,34px)/1 var(--pesada);color:#fff;text-transform:uppercase}
+.pn small{display:block;margin-top:8px;font:500 11px var(--mono);letter-spacing:.04em;opacity:.85}
+.pn.p2 small{color:var(--texto3)}
+.pn.p3 .fr{width:64%;aspect-ratio:3/4;margin:0 auto 10px;border:6px solid #fff;transform:skewX(-10deg) rotate(-4deg);background:linear-gradient(160deg,#3A4552,#161D25)}
+.comic .pow{position:absolute;z-index:3;left:50%;top:-18px;translate:-50% 0;font:400 24px var(--pesada);color:var(--tinta);background:var(--rosa);padding:4px 14px;border:3px solid var(--tinta);border-radius:6px;transform:rotate(-6deg) scale(0);transition:transform .5s var(--pop) .9s}
+.comic.go .pow{transform:rotate(-6deg) scale(1)}
+@media(max-width:640px){.comic{grid-template-columns:1fr;height:auto}.pn{min-height:150px}}
+
+/* ato 3 · o lettering, camada por camada */
+.forge{position:relative;border-radius:22px;background:radial-gradient(80% 90% at 50% 50%,#A8241D,#5A0C09);overflow:hidden;aspect-ratio:16/8;display:grid;place-items:center}
+.forge .word{position:absolute;inset:0;display:grid;place-items:center}
+.forge .flat{font:400 clamp(70px,11vw,170px)/1 var(--pesada);letter-spacing:.01em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9);transform:skewX(-6deg);transition:opacity .5s,color .5s,text-shadow .6s}
+.forge[data-s="1"] .flat,.forge[data-s="2"] .flat{opacity:1}
+.forge[data-s="2"] .flat{color:#D7D8DA;-webkit-text-stroke:2px #E2433A;text-shadow:1px 1px 0 #E2433A,2px 2px 0 #C92D24,3px 3px 0 #B3231C,4px 4px 0 #9E1B15,5px 5px 0 #8B1712,6px 6px 0 #761410,7px 7px 0 #5E0F0C,10px 14px 18px rgba(0,0,0,.5)}
+.forge[data-s="3"] .flat,.forge[data-s="4"] .flat{opacity:0}
+.forge .real{width:86%;opacity:0;transform:scale(.96);transition:opacity .6s,transform .8s var(--ease)}
+.forge[data-s="3"] .real,.forge[data-s="4"] .real{opacity:1;transform:none}
+.forge .real img{width:100%}
+.forge .real .shine{opacity:0}
+.forge[data-s="4"] .real .shine{animation:shine 1.4s ease forwards}
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;padding:0;list-style:none}
+.fsteps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;min-height:56px;padding:10px 12px;border-radius:14px;background:var(--nevoa);transition:background .3s,color .3s}
+.white .fsteps button{background:#fff}
+.fsteps button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.fsteps i{font:500 11px var(--mono);font-style:normal;color:var(--texto3)}
+.fsteps b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fsteps button[aria-pressed="true"]{background:var(--tinta)!important;color:#fff}
+.fsteps button[aria-pressed="true"] i{color:var(--ceu)}
+@media(max-width:560px){.fsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ato 3 · mosaico, de perto e de longe */
+.zoom{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#2a0504}
+.zoom .zi{position:absolute;inset:0;transform-origin:72% 30%;transform:scale(calc(2.4 - 1.4 * var(--v,1)))}
+.zoom .zi img{width:100%;height:100%;object-fit:cover}
+.zoom .zg{filter:grayscale(1) contrast(1.05)}
+.zoom .zr{position:absolute;inset:0;background:#B3231C;mix-blend-mode:multiply;opacity:var(--v,1)}
+.zoom .zk{position:absolute;inset:0;opacity:calc((var(--v,1) - .7) * 3.4)}
+.zoom .zk img{width:100%;height:100%;object-fit:cover}
+.zoom .zl{position:absolute;left:14px;top:14px;font:500 12px var(--mono);color:#fff;background:rgba(22,29,37,.6);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
+.zctl{display:flex;align-items:center;gap:14px;margin-top:16px;font:500 12px var(--mono);color:var(--texto3)}
+.range{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:transparent;margin:0;cursor:ew-resize}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--dv) var(--p,100%),var(--linha) var(--p,100%))}
+.range::-moz-range-track{height:6px;border-radius:6px;background:var(--linha)}
+.range::-moz-range-progress{height:6px;border-radius:6px;background:var(--dv)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--tinta),0 6px 14px rgba(0,0,0,.2)}
+.range::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--tinta),0 6px 14px rgba(0,0,0,.2)}
+
+/* ato 4 · a semana */
+.week{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.week{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
+.phone{position:relative;width:min(100%,330px);margin:0 auto;aspect-ratio:276/347;border-radius:22px;background:#0b0b0c;padding:10px;box-shadow:0 40px 80px -40px rgba(22,29,37,.7)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#000}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s,transform 1.2s var(--ease)}
+.phone img.on{opacity:1;transform:none}
+.phone .pbar{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:4px;z-index:2}
+.phone .pbar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.phone .pbar i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0;transform:scaleX(var(--f,0))}
+.days{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.days button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 6px;border-bottom:1px solid var(--linha);transition:background .3s}
+.days button:focus-visible{outline:2px solid var(--royal);outline-offset:-2px}
+.days i{font:500 12px var(--mono);font-style:normal;color:var(--texto3)}
+.days b{font-size:17px;font-weight:500;letter-spacing:-.02em;transition:transform .4s var(--ease2),color .3s}
+.days span{font:500 11px var(--mono);color:var(--texto3)}
+.days button[aria-pressed="true"]{background:#fff}
+.days button[aria-pressed="true"] b{color:var(--royal);transform:translateX(8px)}
+.days .ev{margin-top:10px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--tinta);color:#fff;font-size:15px}
+.days .ev em{font:500 11px var(--mono);font-style:normal;color:var(--rosa)}
+.chips{margin-top:8px}
+.pecas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:28px}
+.peca{margin:0;animation:pin .6s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.peca button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;border-radius:18px}
+.peca button:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.peca .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#e7e8ea;box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.peca img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform .8s var(--ease2)}
+.peca button:hover img{transform:scale(1.05)}
+.peca figcaption{margin-top:12px;font-size:14px;color:var(--texto3);line-height:1.45}
+.peca figcaption b{color:var(--tinta);font-weight:600;margin-right:6px}
+.peca[hidden]{display:none}
+dialog.lb{border:0;padding:0;background:transparent;color:#fff;width:min(1240px,94vw);max-width:none;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(14,19,25,.88);backdrop-filter:blur(6px)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.lb img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px;object-fit:contain;background:#fff}
+.lb figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--claro2)}
+.lb figcaption b{color:#fff;font-weight:600;margin-right:6px}
+.lbnav{display:flex;gap:8px}
+.lb .rbtn{border-color:rgba(255,255,255,.3);background:transparent;color:#fff}
+.lb .rbtn:hover{background:#fff;color:var(--tinta)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.dtable{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+#cvFim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.endmark{position:relative;display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.ltf{position:relative;margin:0;width:clamp(260px,46vw,660px)}
+.ltf img{width:100%}
+.ltf .shine{opacity:0}
+.ltf.in .shine{animation:shine 1.6s ease .4s forwards}
+.endmark .close{color:#fff;margin-top:40px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{position:relative;margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm .sig{color:#fff}footer .nm .sig>span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .fnote{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  .pn{opacity:1!important;transform:none!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#equipe">como trabalhei.<span>04</span></a></li>
+      <li><a href="#ato1">alma.<span>05</span></a></li>
+      <li><a href="#ato2">razão.<span>06</span></a></li>
+      <li><a href="#ato3">transformação.<span>07</span></a></li>
+      <li><a href="#ato4">expressão.<span>08</span></a></li>
+    </ul>
+    <p>case · DPI Indústria Mecânica · campanha de endomarketing</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" aria-labelledby="t-hero">
+  <div class="mos" aria-hidden="true"><img src="img/mosaico.webp" alt="" width="1118" height="629"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <h1 id="t-hero" class="sr-only">Ser fundamental é ser mulher · 8 de março, Dia Internacional da Mulher</h1>
+  <img class="kvimg" src="img/kv.webp" alt="Key visual da campanha: o lettering MULHER em metal sobre o mosaico vermelho de mulheres, com Ser fundamental é ser e 8 de março, Dia Internacional da Mulher" width="1384" height="774">
+  <div class="hbar">
+    <span class="pill gofade"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#B3231C"/><path d="M14 6.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff"/></svg>case · campanha de endomarketing · Dia Internacional da Mulher</span>
+    <span class="scrollhint gofade" aria-hidden="true">role para ver o case ↓</span>
+  </div>
+</section>
+
+<section id="ficha" class="sec round on-dark" aria-label="Sobre o case e ficha técnica">
+  <div class="wrap">
+    <p class="lbl">DPI Indústria Mecânica.</p>
+    <p class="intro fade">Para o Dia Internacional da Mulher, a DPI Indústria Mecânica quis homenagear as mulheres da empresa. Partindo do Método A.R.T.E., criei uma campanha que trata as mulheres que mudaram o mundo como verdadeiras super-heroínas: um lettering metálico, que conversa com a indústria, um mosaico de mulheres inspiradoras e uma semana inteira de conteúdo, do feed à camiseta. <b>Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação, na agência 2P.</b></p>
+    <ul class="tags stg" aria-label="Tags">
+      <li>Endomarketing</li><li>Campanha</li><li>Conceito</li><li>Key visual</li><li>Lettering 3D</li><li>Redes sociais</li><li>Peças impressas</li><li>Método A.R.T.E.</li>
+    </ul>
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>DPI Indústria Mecânica</dd></div>
+      <div><dt>agência.</dt><dd>2P</dd></div>
+      <div><dt>meu papel.</dt><dd>Briefing, planejamento, copy, design, referências e apresentação</dd></div>
+      <div><dt>aprovação final.</dt><dd>2P</dd></div>
+      <div><dt>parceria.</dt><dd>Kapitän Klaus <span class="tbd">papel na ação a confirmar</span></dd></div>
+      <div><dt>entregas.</dt><dd>Key visual, telas, banner em lona, semana de posts, stories, convite para o evento e camiseta</dd></div>
+      <div><dt>ano.</dt><dd>2022 <span class="tbd">ano e prazo a confirmar</span></dd></div>
+    </dl>
+    <ul class="nums" aria-label="A campanha em números">
+      <li><b data-count="1">1</b><span>conceito: mulheres reais como super-heroínas</span></li>
+      <li><b data-count="7">7</b><span>mulheres homenageadas nos posts da semana</span></li>
+      <li><b data-count="1">1</b><span>semana de conteúdo, do "Vem aí!" ao 8 de março</span></li>
+      <li><b data-count="60" data-pre="+">+60</b><span>mulheres no mosaico do key visual</span><span class="tbd">contagem a confirmar</span></li>
+      <li><b data-count="6">6</b><span>formatos: telas, lona, feed, stories, convite e camiseta</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big" style="color:var(--tinta)"><span class="ln"><span>Uma homenagem</span></span><span class="ln"><span><em>que inspira</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Uma indústria mecânica</h3><p>A DPI é uma indústria mecânica, um ambiente historicamente masculino, que quis celebrar o Dia Internacional da Mulher com as próprias colaboradoras.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#161D25" stroke-width="1.5"><circle cx="34" cy="38" r="18"/><circle cx="34" cy="38" r="6"/><circle cx="78" cy="30" r="12"/></g><g stroke="#161D25" stroke-width="5" stroke-linecap="square"><path d="M34 14v-4M34 66v-4M10 38H6M62 38h-4M17 21l-3-3M54 58l-3-3M51 21l3-3"/></g><circle cx="78" cy="30" r="4" fill="#B3231C"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Fugir das flores</h3><p>Fugir das flores e dos clichês do 8 de março e criar uma homenagem que falasse de força, capacidade e inspiração, com a cara de uma indústria.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><g fill="#95D1F6"><circle cx="30" cy="26" r="9"/><circle cx="42" cy="34" r="9"/><circle cx="30" cy="42" r="9"/><circle cx="18" cy="34" r="9"/></g><circle cx="30" cy="34" r="5" fill="#161D25"/><path d="M8 62 54 6" stroke="#B3231C" stroke-width="3" stroke-linecap="round"/><path d="M74 52l14-30 14 30z" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M88 34v8" stroke="#161D25" stroke-width="2"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Super-heroínas reais</h3><p>Mostrar que as mulheres que inventaram, reinventaram e abriram caminhos são super-heroínas reais, e que toda colaboradora pode se ver nelas.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M30 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L7 25l16-2z" fill="#95D1F6"/><path d="M70 60c0-12 8-20 20-20s20 8 20 20" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="90" cy="26" r="10" fill="none" stroke="#fff" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Uma semana inteira</h3><p>Uma campanha completa de uma semana, com peças digitais, impressas e um evento de celebração.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="10" width="76" height="54" rx="6" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M2 24h76" stroke="#161D25" stroke-width="1.5"/><g fill="#C5C8CD"><rect x="10" y="32" width="10" height="10" rx="2"/><rect x="26" y="32" width="10" height="10" rx="2"/><rect x="42" y="32" width="10" height="10" rx="2"/><rect x="10" y="48" width="10" height="10" rx="2"/><rect x="26" y="48" width="10" height="10" rx="2"/></g><rect x="58" y="32" width="12" height="12" rx="2" fill="#B3231C"/><path d="M86 40l10 10 20-26" fill="none" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a campanha seguiu o Método A.R.T.E.: quatro etapas que partem da essência da homenagem e terminam nas peças. A forma veio depois da estratégia, nunca antes.</p>
+    <div class="ctx stg" id="arte">
+      <article class="ccard" style="--rot:-1.5deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">alma · imersão</span><b class="ltr" aria-hidden="true">A</b><p class="q">O que a DPI quer dizer às suas mulheres?</p><p>O briefing com a DPI: o que a empresa queria dizer às suas colaboradoras e o que essa data significa dentro de uma indústria.</p><span class="ph">briefing · público</span></article>
+      <article class="ccard" style="--rot:1deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">razão · estratégia</span><b class="ltr" aria-hidden="true">R</b><p class="q">Qual mensagem foge do clichê?</p><p>O conceito "Ser fundamental é ser mulher" e a ideia de referenciar grandes mulheres, conhecidas ou não, como exemplos de inspiração.</p><span class="ph">conceito · mensagem</span></article>
+      <article class="ccard" style="--rot:-1deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">transformação · direção</span><b class="ltr" aria-hidden="true">T</b><p class="q">Como mostrar força com a cara da indústria?</p><p>Traduzir a força em imagem: a referência das super-heroínas das histórias em quadrinhos, o vermelho intenso e o lettering em metal.</p><span class="ph">referências · direção visual</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">expressão · sistema</span><b class="ltr" aria-hidden="true">E</b><p class="q">Como cada peça carrega o conceito?</p><p>O key visual e o desdobramento em todas as peças da semana.</p><span class="ph">key visual · peças</span></article>
+    </div>
+    <div class="arte-rail" id="arteRail" aria-hidden="true"><i></i></div>
+    <p class="checkp fade"><b>checkpoint</b> Cada etapa passou pela aprovação da 2P antes de seguir. A seguinte só começava com a anterior aprovada.</p>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="sec round light" aria-labelledby="t-pro">
+  <div class="wrap">
+    <p class="lbl">processo.</p>
+    <h2 id="t-pro" class="h2"><span class="ln"><span>Do briefing</span></span><span class="ln"><span><em>ao 8 de março.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Cada etapa partiu de uma pergunta central, e cada resposta virou parte da campanha. A campanha só avançava quando a etapa anterior estava pronta.</p>
+    <div class="line fade" id="line">
+      <div class="lhead"><span>o caminho da campanha · role a página</span><span>etapa <b id="lIdx">01</b> / 06</span></div>
+      <div class="track" aria-hidden="true"><div class="tl" id="tl"><i></i><b></b></div><ol class="nodes" id="nodes"></ol></div>
+      <div class="ldet" id="ldet" aria-live="polite"><span class="ln2" id="lnum">01</span><div><p class="lm" id="lm"></p><p class="lq" id="lq"></p><p class="le" id="le"></p></div></div>
+    </div>
+    <ol class="dlist stg" id="dlist">
+      <li class="drow"><span class="k">01</span><h3>Briefing</h3><p class="q">O que a DPI quer dizer às suas mulheres?</p><p class="e">Briefing e objetivos da homenagem</p><span class="selo">A · alma</span></li>
+      <li class="drow"><span class="k">02</span><h3>Conceito</h3><p class="q">Qual mensagem foge do clichê?</p><p class="e">"Ser fundamental é ser mulher" e a ideia das mulheres inspiradoras</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">03</span><h3>Planejamento</h3><p class="q">Como a homenagem dura mais do que um dia?</p><p class="e">Uma semana de conteúdo, peças e evento</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">04</span><h3>Referências</h3><p class="q">Como mostrar força com a cara da indústria?</p><p class="e">Referência das super-heroínas e direção visual</p><span class="selo">T · transformação</span></li>
+      <li class="drow"><span class="k">05</span><h3>Design e copy</h3><p class="q">Como cada peça carrega o conceito?</p><p class="e">Key visual, posts com frases, stories, convite, lona e camiseta</p><span class="selo">E · expressão</span></li>
+      <li class="drow"><span class="k">06</span><h3>Apresentação</h3><p class="q">A campanha está pronta?</p><p class="e">Apresentação e aprovação final da 2P</p><span class="selo">E · expressão</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="equipe" class="sec round white" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-eq" class="h2"><span class="ln"><span>Da ideia</span></span><span class="ln"><span><em>à camiseta.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação. A 2P foi a agência responsável e fez a aprovação final. A matriz mostra quem fez o quê.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="mine" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none;--c:var(--royal)"></i>Tati Ferreira</span><span><i class="dot f" style="transform:none"></i>fez</span><span><i class="dot h" style="transform:none"></i>participou</span></div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira<small>criação · 2P</small></th><th scope="col">2P<small>agência</small></th><th scope="col">DPI<small>cliente</small></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+    <div class="flow fade" id="flow">
+      <div class="ttl"><span>da criação à aprovação</span><span id="fidx">1/3</span></div>
+      <div class="fnodes" id="fnodes">
+        <span class="fdoc" id="fdoc" aria-hidden="true"></span>
+        <div class="fn"><i>TF</i><b>Tati</b><span>planejamento, copy, design e apresentação</span><em class="stamp">apresentado</em></div>
+        <div class="fn"><i>2P</i><b>2P</b><span>agência responsável</span><em class="stamp">aprovado</em></div>
+        <div class="fn"><i>DPI</i><b>DPI</b><span>as colaboradoras recebem a semana</span><em class="stamp">8 de março</em></div>
+      </div>
+      <p class="flog" id="flog" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><circle r="46" fill="#B3231C"/><circle r="46" fill="none" stroke="#fff" stroke-width="6"/><path d="M-18 -30a34 34 0 0 1 36 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle r="14" cy="4" fill="#fff"/><path d="M-26 34c4-16 14-22 26-22s22 6 26 22" fill="#fff"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma · primeiro, entender o que celebrar</span>
+    <h2 id="t-a1" class="big"><span class="ln"><span>Por que essa</span></span><span class="ln"><span><em>homenagem</em></span></span></h2>
+    <p class="quote fade">"Quando falamos de mulheres, falamos de inspiração."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Alma">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">briefing.</p>
+        <h3 class="h3">Um reflexo <em>e um modelo</em></h3>
+        <p class="lead">No briefing, a DPI queria mais do que uma mensagem de parabéns. A campanha precisava mostrar às colaboradoras o poder e a capacidade que elas têm. Daí veio a ideia de ter um reflexo, um modelo: mulheres que inventaram, reinventaram e mostraram do que são capazes, para que outras saibam que são incríveis, dentro das suas peculiaridades, e que podem ter tudo aquilo que desejam.</p>
+      </div>
+      <div class="board fade" id="board">
+        <div class="bq"><b>A · alma</b> · quadro do briefing</div>
+        <p class="bask">O que a DPI quer dizer às suas mulheres?</p>
+        <div class="bcols">
+          <div class="bcol"><h4>o clichê do 8 de março</h4><ul>
+            <li><span class="w no">flores<svg class="x" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C30 4 60 11 98 5"/></svg></span></li>
+            <li><span class="w no">parabéns genérico<svg class="x" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C30 11 60 3 98 8"/></svg></span></li>
+            <li><span class="w no">tons pastel<svg class="x" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C30 5 60 10 98 6"/></svg></span></li>
+          </ul></div>
+          <div class="bcol"><h4>o que a campanha diz</h4><ul>
+            <li><span class="w yes">força</span></li>
+            <li><span class="w yes">capacidade</span></li>
+            <li><span class="w yes">inspiração</span></li>
+          </ul></div>
+        </div>
+        <div class="bfoot"><p>Os clichês saem do quadro e ficam as três palavras que guiaram a campanha.</p><button type="button" class="mini" id="boardR"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>refazer</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · RAZÃO ====================== -->
+<section id="ato2" class="sec act nt round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 420 160 360 300S80 420 200 540 520 560 640 660" fill="none" stroke="#95D1F6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><g id="gIc"></g></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão · o conceito</span>
+    <h2 id="t-a2" class="big"><span class="ln"><span>Ser</span></span><span class="ln"><span><em>fundamental</em></span></span></h2>
+    <p class="quote fade">"Todas as mulheres que lutaram por um mundo mais justo são super-heroínas."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Razão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">conceito.</p>
+        <h3 class="h3">A peça <em>essencial</em></h3>
+        <p class="lead">O conceito "Ser fundamental é ser mulher" coloca a mulher como peça essencial, uma linguagem que também conversa com o dia a dia de uma indústria mecânica. Numa engrenagem, a peça central é a que faz todas as outras girarem.</p>
+      </div>
+      <div>
+        <div class="gears fade" id="gears">
+          <svg viewBox="0 0 560 400" role="img" aria-label="Uma engrenagem central escrita mulher move quatro engrenagens menores: ciência, esporte, música e política"><g id="gearsG"></g></svg>
+          <div class="gbar"><p id="gtxt" aria-live="polite">Com a peça central, <b>tudo gira</b>.</p><button type="button" class="gbtn" id="gbtn" aria-pressed="false">tirar a peça central</button></div>
+        </div>
+        <p class="shint">Role a página para girar. Tire a peça central e veja o que acontece.</p>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">as homenageadas.</p>
+        <h3 class="h3">Super-heroínas <em>de verdade</em></h3>
+        <p class="lead">Para sustentar o conceito, reuni mulheres de áreas e épocas diferentes, da ciência ao esporte, da música à política, muitas delas pouco conhecidas, que enfrentaram dificuldades para que suas vozes fossem ouvidas. Sete delas ganharam um post na semana. A última carta é de quem a campanha queria alcançar.</p>
+      </div>
+      <div class="cast stg" id="cast">
+        <div class="hero-c"><span class="ar">negócios</span><b>Luiza Trajano</b><span class="d">post 1</span></div>
+        <div class="hero-c"><span class="ar">música</span><b>Carmen Miranda</b><span class="d">post 2</span></div>
+        <div class="hero-c"><span class="ar">música</span><b>Beyoncé</b><span class="d">post 3</span></div>
+        <div class="hero-c"><span class="ar">causas humanitárias</span><b>Madre Teresa de Calcutá</b><span class="d">post 4</span></div>
+        <div class="hero-c"><span class="ar">política</span><b>Michelle Obama</b><span class="d">post 5</span></div>
+        <div class="hero-c"><span class="ar">esporte</span><b>Simone Biles</b><span class="d">post 6</span></div>
+        <div class="hero-c"><span class="ar">jornalismo</span><b>Glória Maria</b><span class="d">post 7</span></div>
+        <div class="hero-c you"><span class="ar">o reflexo</span><b>Você, colaboradora DPI</b><span class="d">todos os dias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M640 40C380 120 160 60 200 220S520 300 420 440 120 480 160 700" fill="none" stroke="#FEF6F0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><path d="M10-52-34 6h28l-10 46 46-62H2z" fill="#B3231C" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · transformação · a direção visual</span>
+    <h2 id="t-a3" class="big"><span class="ln"><span>Força em</span></span><span class="ln"><span><em>forma de aço</em></span></span></h2>
+    <p class="quote fade">"Uma indústria fala a língua do metal. A homenagem também."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Transformação">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">referência.</p>
+        <h3 class="h3">O universo <em>dos quadrinhos</em></h3>
+        <p class="lead">A referência de identidade veio das personagens femininas da Marvel, a maior produtora de filmes de super-heróis e editora de histórias em quadrinhos do mundo. O vermelho intenso, a tipografia pesada e a moldura em perspectiva trouxeram a energia de capa de filme para a campanha.</p>
+      </div>
+      <div>
+        <div class="comic" id="comic" role="img" aria-label="Três quadros de quadrinhos: vermelho intenso, tipografia pesada e moldura em perspectiva">
+          <span class="pow" aria-hidden="true">referência!</span>
+          <div class="pn p1"><span><span class="k1">vermelho<br>intenso</span><small>a cor</small></span></div>
+          <div class="pn p2"><span><span class="k2">força</span><small>tipografia pesada</small></span></div>
+          <div class="pn p3"><span><span class="fr"></span><span class="k3">moldura</span><small>em perspectiva</small></span></div>
+        </div>
+        <p class="note">Os três ingredientes que vieram da referência, recriados aqui. As personagens e a marca da Marvel não aparecem aqui por direitos de imagem.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">lettering.</p>
+        <h3 class="h3">Mulher <em>em metal</em></h3>
+        <p class="lead">O "MULHER" ganhou um lettering 3D com textura de metal envelhecido e borda vermelha. Ele lembra um título de filme de heróis e, ao mesmo tempo, o aço do chão de fábrica da DPI.</p>
+      </div>
+      <div class="fade">
+        <div class="forge" id="forge" data-s="1" role="img" aria-label="O lettering MULHER construído em camadas: forma, borda vermelha, metal e luz">
+          <div class="word"><span class="flat">Mulher</span></div>
+          <div class="word"><div class="real" style="position:relative"><img src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></div></div>
+        </div>
+        <ul class="fsteps" id="fsteps" role="group" aria-label="Camadas do lettering">
+          <li><button type="button" data-s="1" aria-pressed="true"><i>01</i><b>forma</b></button></li>
+          <li><button type="button" data-s="2" aria-pressed="false"><i>02</i><b>borda vermelha</b></button></li>
+          <li><button type="button" data-s="3" aria-pressed="false"><i>03</i><b>metal</b></button></li>
+          <li><button type="button" data-s="4" aria-pressed="false"><i>04</i><b>luz</b></button></li>
+        </ul>
+        <p class="note">As etapas 01 e 02 são uma reconstrução para mostrar o raciocínio; a 03 e a 04 usam o lettering final.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">mosaico.</p>
+        <h3 class="h3">Muitos rostos, <em>uma mensagem</em></h3>
+        <p class="lead">O fundo do key visual é um mosaico de mulheres inspiradoras, tingido de vermelho. De longe, é uma textura; de perto, cada rosto conta uma história.</p>
+      </div>
+      <div class="fade">
+        <div class="zoom" id="zoom" role="img" aria-label="O mosaico de mulheres, primeiro de perto em preto e branco, depois de longe tingido de vermelho, até virar o key visual">
+          <div class="zi"><img class="zg" src="img/mosaico.webp" alt="" width="1118" height="629" loading="lazy"></div>
+          <div class="zr"></div>
+          <div class="zk"><img src="img/kv.webp" alt="" width="1384" height="774" loading="lazy"></div>
+          <span class="zl" id="zl">de longe · key visual</span>
+        </div>
+        <div class="zctl"><span>de perto</span><input type="range" class="range" id="zR" min="0" max="100" value="100" aria-label="Distância: de perto, o mosaico em preto e branco; de longe, o key visual em vermelho"><span>de longe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act nt round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><rect x="-44" y="-36" width="88" height="80" rx="12" fill="#B3231C" stroke="#fff" stroke-width="6"/><path d="M-44-12h88M-22-50v24M22-50v24" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text y="32" text-anchor="middle" fill="#fff" style="font:400 40px Anton,Impact,sans-serif">8</text></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · expressão · uma semana inteira de homenagem</span>
+    <h2 id="t-a4" class="big"><span class="ln"><span>Do feed</span></span><span class="ln"><span><em>ao evento</em></span></span></h2>
+    <p class="quote fade">"Uma data vira uma semana quando cada dia traz uma nova história."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Expressão">
+  <div class="wrap">
+    <div class="blk" style="display:block">
+      <div class="fade" style="max-width:760px">
+        <p class="kicker">a semana da mulher.</p>
+        <h3 class="h3">Uma história <em>por dia</em></h3>
+        <p class="lead">Desdobrei o key visual em todas as peças da campanha. A semana começou com um "Vem aí!" e seguiu com um post por dia, cada um com uma mulher inspiradora e uma frase dela em destaque. O convite chamou as colaboradoras para um momento de celebração, e a camiseta levou a campanha para fora da tela.</p>
+      </div>
+      <div class="week fade" id="week" style="margin-top:48px">
+        <div class="phone" aria-hidden="true"><div class="scr" id="pscr"><div class="pbar" id="pbar"></div></div></div>
+        <div>
+          <ol class="days" id="days" aria-label="Posts da semana"></ol>
+          <div class="days"><div class="ev"><em>8 de março</em> evento de celebração com as colaboradoras, a partir do convite</div></div>
+          <p class="shint">A semana passa sozinha; toque em um dia para ver o post.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" style="display:block">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap" class="fade">
+        <div><p class="kicker">as peças.</p><h3 class="h3" style="margin:0">Do digital <em>ao presencial</em></h3></div>
+        <div class="seg chips" role="group" aria-label="Filtrar peças" id="chips">
+          <button type="button" data-f="all" aria-pressed="true">todas</button><button type="button" data-f="dig" aria-pressed="false">digital</button><button type="button" data-f="imp" aria-pressed="false">impressas</button>
+        </div>
+      </div>
+      <div class="pecas" id="pecas"></div>
+    </div>
+  </div>
+</section>
+
+<dialog class="lb" id="lb" aria-label="Peça ampliada">
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span>
+      <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2"><span class="ln"><span>No lugar de flores,</span></span><span class="ln"><span><em>força e inspiração.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma homenagem sem clichê</h3><p>No lugar de flores, força e inspiração.</p></article>
+      <article style="--rot:1deg"><h3>Com a cara da indústria</h3><p>O metal liga a homenagem ao universo da DPI.</p></article>
+      <article style="--rot:-1deg"><h3>Uma data que virou semana</h3><p>Um conteúdo novo por dia até o 8 de março.</p></article>
+      <article style="--rot:1.5deg"><h3>Do digital ao presencial</h3><p>Telas, redes, lona, evento e camiseta.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez a mensagem de inspiração guiar cada escolha visual.</p></li>
+      <li><span>02</span><b>Referência é ponto de partida.</b><p>O universo dos quadrinhos deu energia, e o metal deu identidade própria.</p></li>
+      <li><span>03</span><b>Endomarketing também emociona.</b><p>Uma campanha interna funciona quando as pessoas se reconhecem nela.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="dtable fade">
+      <thead><tr><th>Função</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Briefing, planejamento, copy, design, referências e apresentação</td><td>Tati Ferreira</td></tr>
+        <tr><td>Agência responsável e aprovação final</td><td>2P</td></tr>
+        <tr><td>Cliente</td><td>DPI Indústria Mecânica</td></tr>
+        <tr><td>Parceria</td><td>Kapitän Klaus</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <canvas id="cvFim" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="endmark">
+      <div>
+        <h2 id="t-fim" class="ltf fade" aria-label="Ser fundamental é ser mulher"><img src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></h2>
+        <p class="close fade">Toda mulher que abre caminho é fundamental. E toda colaboradora da DPI também.</p>
+      </div>
+      <div class="cta fade">
+        <a class="p" href="/projetos/certificacao-cea/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('main h2,.fade,.stg,footer').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, pre = el.dataset.pre || ''; if (RM) return;
+  const t0 = performance.now(), d = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = pre + Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = pre + '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- faíscas de metal ---------- */
+function Sparks(cv) {
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, ps = [];
+  const size = () => { D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; };
+  const emit = (x, y, n, spread = 1) => { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.6 * spread, v = 3 + Math.random() * 9; ps.push({ x: x + (Math.random() - .5) * 40, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .008 + Math.random() * .018, w: .8 + Math.random() * 1.8 }); } };
+  const step = dt => {
+    const k = dt / 16; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    ps = ps.filter(p => p.l > 0 && p.y < H + 20);
+    ps.forEach(p => {
+      const ox = p.x, oy = p.y; p.vy += .22 * k; p.vx *= .99; p.x += p.vx * k; p.y += p.vy * k; p.l -= p.d * k;
+      ctx.strokeStyle = `rgba(255,${180 + 60 * p.l | 0},${90 * p.l | 0},${p.l})`; ctx.lineWidth = p.w;
+      ctx.beginPath(); ctx.moveTo(ox - p.vx * 1.6, oy - p.vy * 1.6); ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  };
+  return { size, emit, step, get n() { return ps.length; } };
+}
+
+/* ---------- 01 · abertura: o key visual, parado ---------- */
+const hero = $('#abertura');
+requestAnimationFrame(() => hero.classList.add('go'));
+
+/* ---------- pincelada dos atos (moodboard: uma por tela, desenha conforme rola) ---------- */
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const loops = $$('.act svg.loop');
+
+/* ---------- 03 · A.R.T.E.: uma etapa só abre com a anterior aprovada ---------- */
+const arte = watch($('#arte')), acards = $$('.ccard', arte), arail = $('#arteRail');
+(async function arteLoop() {
+  for (;;) {
+    await wait(300); if (!isVis(arte)) continue;
+    if (RM) { acards.forEach(c => c.classList.add('ok')); arail.style.setProperty('--p', 1); return; }
+    for (let i = 0; i < 4; i++) {
+      acards.forEach((c, k) => { c.classList.toggle('on', k === i); });
+      arail.style.setProperty('--p', (i + .5) / 4); await wait(1300);
+      acards[i].classList.add('ok'); arail.style.setProperty('--p', (i + 1) / 4); await wait(500);
+    }
+    acards.forEach(c => c.classList.remove('on')); await wait(2600);
+    acards.forEach(c => c.classList.remove('ok')); arail.style.setProperty('--p', 0); await wait(600);
+  }
+})();
+
+/* ---------- 04 · trilho do processo ---------- */
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICO = {
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  quote: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M14 14h3v3h-3z"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/>',
+  poster: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 9h6M9 12h6M9 16h3"/>',
+  ok: '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.4"/>'
+};
+const ST = [['briefing', 'doc'], ['conceito', 'quote'], ['planejamento', 'cal'], ['referências', 'star'], ['design e copy', 'poster'], ['apresentação', 'ok']];
+const drows = $$('#dlist .drow'), line = $('#line'), tl = $('#tl'), nodes = $('#nodes'), ldet = $('#ldet'), lIdx = $('#lIdx');
+nodes.innerHTML = ST.map(([n, ic], i) => `<li><span class="c">${ico(ICO[ic])}</span><small>${String(i + 1).padStart(2, '0')}</small><b>${n}</b></li>`).join('');
+const nls = $$('li', nodes); let curSt = -1;
+function lineStep() {
+  const r = line.getBoundingClientRect();
+  const p = RM ? 1 : clamp((innerHeight * .78 - r.top) / (r.height + innerHeight * .2));
+  const i = Math.min(5, Math.floor(p * 5.999));
+  tl.style.setProperty('--p', p.toFixed(4));
+  nls.forEach((li, k) => { li.classList.toggle('past', k < i); li.classList.toggle('cur', k === i); });
+  if (i !== curSt) {
+    curSt = i; const row = drows[i], num = String(i + 1).padStart(2, '0');
+    $('#lnum').textContent = num; lIdx.textContent = num;
+    $('#lm').textContent = row.querySelector('.selo').textContent + ' · ' + ST[i][0];
+    $('#lq').textContent = row.querySelector('.q').textContent;
+    $('#le').textContent = row.querySelector('.e').textContent;
+    drows.forEach((d, k) => d.classList.toggle('cur', k === i));
+    if (!RM) { ldet.classList.remove('sw'); void ldet.offsetWidth; ldet.classList.add('sw'); }
+  }
+}
+
+/* ---------- 05 · matriz ---------- */
+const MX = [
+  ['Briefing', 'A · alma', ['participou', '', 'participou']],
+  ['Planejamento', 'R · razão', ['fez', '', '']],
+  ['Conceito e copy', 'R · razão', ['fez', '', '']],
+  ['Referências', 'T · transformação', ['fez', '', '']],
+  ['Design das peças', 'E · expressão', ['fez', '', '']],
+  ['Apresentação', 'E · expressão', ['fez', '', '']],
+  ['Aprovação final', 'checkpoint', ['', 'fez', '']]
+];
+const cell = v => v ? `<span class="c"><i class="dot ${v === 'fez' ? 'f' : 'h'}"></i>${v}</span>` : '<span class="sr-only">não participou</span>';
+$('#mxBody').innerHTML = MX.map(([n, m, c]) => `<tr><td><b>${n}</b><small>${m}</small></td><td class="me">${cell(c[0])}</td><td>${cell(c[1])}</td><td>${cell(c[2])}</td></tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.seg button', mx), mxRows = $$('#mxBody tr');
+io.observe(mx);
+mxBtns.forEach(b => b.addEventListener('click', () => { mx.classList.toggle('mine', b.dataset.m === 'mine'); mxBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+(async function scan() { let i = 0; for (;;) { await wait(1300); if (RM || !isVis(mx)) continue; mxRows.forEach((r, k) => r.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; } })();
+
+/* passagem: Tati → 2P → DPI */
+const flow = watch($('#flow')), fns = $$('.fn', flow), fdoc = $('#fdoc'), flog = $('#flog'), fidx = $('#fidx');
+const FLOG = ['Tati planeja, escreve, desenha e apresenta a campanha.', 'A 2P, agência responsável, aprova o que foi apresentado.', 'A DPI leva a semana para as colaboradoras, até o 8 de março.'];
+(async function fLoop() {
+  for (;;) {
+    await wait(300); if (!isVis(flow)) continue;
+    if (RM) { fns.forEach(f => f.classList.add('done')); flog.textContent = FLOG.join(' '); return; }
+    fns.forEach(f => f.classList.remove('on', 'done'));
+    for (let i = 0; i < 3; i++) {
+      const fr = flow.querySelector('.fnodes').getBoundingClientRect(), r = fns[i].getBoundingClientRect();
+      fdoc.style.opacity = 1; fdoc.style.left = (r.left - fr.left + r.width / 2 - 15) + 'px';
+      fns.forEach((f, k) => f.classList.toggle('on', k === i)); fidx.textContent = `${i + 1}/3`; flog.textContent = FLOG[i];
+      await wait(900); fns[i].classList.add('done'); await wait(1300);
+    }
+    fdoc.style.opacity = 0; await wait(2400);
+  }
+})();
+
+/* ---------- ato 1 · quadro do briefing ---------- */
+const board = watch($('#board')), wNo = $$('.w.no', board), wYes = $$('.w.yes', board);
+let bRun = false, bDone = false;
+async function playBoard() {
+  if (bRun) return; bRun = true;
+  wNo.forEach(w => w.classList.remove('cut')); wYes.forEach(w => w.classList.remove('lit'));
+  if (RM) { wNo.forEach(w => w.classList.add('cut')); wYes.forEach(w => w.classList.add('lit')); bRun = false; return; }
+  await wait(500);
+  for (const w of wNo) { w.classList.add('cut'); await wait(520); }
+  await wait(300);
+  for (const w of wYes) { w.classList.add('lit'); await wait(420); }
+  bRun = false;
+}
+$('#boardR').addEventListener('click', playBoard);
+(async function bLoop() { for (;;) { await wait(250); if (!bDone && isVis(board)) { bDone = true; playBoard(); } } })();
+
+/* ---------- ato 2 · engrenagem ---------- */
+const gearPath = (R, n, h = .18) => {
+  const ri = R * (1 - h), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, s = Math.PI * 2 / n;
+    [[a - s * .25, ri], [a - s * .16, R], [a + s * .16, R], [a + s * .25, ri]].forEach(([b, r]) => pts.push(`${(Math.cos(b) * r).toFixed(1)} ${(Math.sin(b) * r).toFixed(1)}`));
+  }
+  return 'M' + pts.join('L') + 'Z';
+};
+const GS = [
+  { x: 280, y: 176, R: 96, n: 16, k: 1, t: 'MULHER', c: true },
+  { x: 118, y: 82, R: 64, n: 11, t: 'ciência' }, { x: 442, y: 82, R: 64, n: 11, t: 'esporte' },
+  { x: 118, y: 270, R: 64, n: 11, t: 'música' }, { x: 442, y: 270, R: 64, n: 11, t: 'política' }
+];
+GS.forEach(g => { if (!g.c) g.k = -GS[0].n / g.n; });
+$('#gearsG').innerHTML = `<defs><linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F5"/><stop offset=".45" stop-color="#B9BBBF"/><stop offset=".55" stop-color="#7C7F85"/><stop offset=".75" stop-color="#D6D7DA"/><stop offset="1" stop-color="#9A9DA2"/></linearGradient></defs>` +
+  GS.map((g, i) => `<g class="${g.c ? 'gc' : ''}" transform="translate(${g.x} ${g.y})"><g class="g" data-i="${i}"><path d="${gearPath(g.R, g.n)}" fill="${g.c ? 'url(#met)' : '#2A3440'}" stroke="${g.c ? '#B3231C' : '#4A5664'}" stroke-width="${g.c ? 5 : 2}"/><circle r="${g.R * (g.c ? .56 : .34)}" fill="#161D25" stroke="${g.c ? '#B3231C' : '#4A5664'}" stroke-width="${g.c ? 4 : 2}"/></g><text text-anchor="middle" y="${g.c ? 9 : g.R + 26}">${g.t}</text></g>`).join('');
+$('#gIc').innerHTML = `<path d="${gearPath(50, 12, .22)}" fill="#B3231C" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle r="16" fill="#fff"/>`;
+const gears = watch($('#gears')), gEls = $$('.g', gears), gbtn = $('#gbtn'), gtxt = $('#gtxt');
+let gOff = false, gAng = 0, gVel = 0;
+gbtn.addEventListener('click', () => {
+  gOff = !gOff; gears.classList.toggle('off', gOff); gbtn.setAttribute('aria-pressed', gOff);
+  gbtn.textContent = gOff ? 'devolver a peça central' : 'tirar a peça central';
+  gtxt.innerHTML = gOff ? 'Sem a peça central, <b>nada gira</b>.' : 'Com a peça central, <b>tudo gira</b>.';
+});
+let lastY = scrollY, lg = performance.now();
+(function gLoop(now) {
+  const dt = Math.min(48, now - lg); lg = now;
+  const dy = scrollY - lastY; lastY = scrollY;
+  if (isVis(gears) && !RM) {
+    const target = gOff ? 0 : .02 + Math.abs(dy) * .012;
+    gVel += (target - gVel) * (gOff ? .12 : .08); gAng += gVel * dt;
+    gEls.forEach(el => { const g = GS[+el.dataset.i]; el.style.transform = `rotate(${(gAng * g.k + (g.c ? 0 : 180 / g.n)).toFixed(2)}deg)`; });
+  }
+  requestAnimationFrame(gLoop);
+})(lg);
+const cast = watch($('#cast')), cards = $$('.hero-c:not(.you)', cast);
+(async function cLoop() { let i = 0; for (;;) { await wait(900); if (RM || !isVis(cast)) continue; cards.forEach((c, k) => c.classList.toggle('lit', k === i)); i = (i + 1) % cards.length; } })();
+
+/* ---------- ato 3 · quadrinhos ---------- */
+const comic = $('#comic');
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { comic.classList.add('go'); o.disconnect(); } }), { threshold: .4 }).observe(comic);
+
+/* ---------- ato 3 · lettering em camadas ---------- */
+const forge = watch($('#forge')), fbs = $$('#fsteps button'); let fUser = 0;
+const setF = s => { forge.dataset.s = s; fbs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === s)); if (s === 4) { const sh = $('.shine', forge); sh.style.animation = 'none'; void sh.offsetWidth; sh.style.animation = ''; } };
+fbs.forEach(b => b.addEventListener('click', () => { fUser = Date.now(); setF(+b.dataset.s); }));
+(async function fgLoop() { let s = 1; for (;;) { await wait(1700); if (RM || !isVis(forge) || Date.now() - fUser < 9000) continue; s = s % 4 + 1; setF(s); if (s === 4) await wait(1400); } })();
+
+/* ---------- ato 3 · de perto e de longe ---------- */
+const zoom = watch($('#zoom')), zR = $('#zR'), zl = $('#zl');
+const setZ = v => { zoom.style.setProperty('--v', (v / 100).toFixed(3)); zR.value = v; zR.style.setProperty('--p', v + '%'); zl.textContent = v < 35 ? 'de perto · cada rosto, uma história' : v < 75 ? 'tingindo o mosaico de vermelho' : 'de longe · key visual'; };
+let zUser = false, zDone = false;
+zR.addEventListener('input', () => { zUser = true; setZ(+zR.value); });
+setZ(100);
+(async function zLoop() {
+  for (;;) {
+    await wait(200); if (zUser || zDone || RM || !isVis(zoom)) continue;
+    zDone = true; setZ(0); await wait(1400);
+    for (let v = 0; v <= 100 && !zUser; v += 1) { setZ(v); await wait(26); }
+  }
+})();
+
+/* ---------- ato 4 · a semana ---------- */
+const WEEK = [['Vem aí!', 'abertura da semana'], ['Luiza Trajano', 'negócios'], ['Carmen Miranda', 'música'], ['Beyoncé', 'música'], ['Madre Teresa de Calcutá', 'causas humanitárias'], ['Michelle Obama', 'política'], ['Simone Biles', 'esporte'], ['Glória Maria', 'jornalismo']];
+const pscr = $('#pscr'), pbar = $('#pbar'), days = $('#days');
+pscr.insertAdjacentHTML('beforeend', WEEK.map(([n], i) => `<img src="img/post${i}.webp" alt="" width="276" height="347" loading="lazy">`).join(''));
+pbar.innerHTML = WEEK.map(() => '<i></i>').join('');
+days.innerHTML = WEEK.map(([n, a], i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><i>${i ? 'post ' + i : 'teaser'}</i><b>${n}</b><span>${a}</span></button></li>`).join('');
+const week = watch($('#week')), pimgs = $$('img', pscr), pbs = $$('i', pbar), dbs = $$('button', days);
+let wI = 0, wT = 0, wUser = 0; const WD = 2600;
+const setW = i => { wI = i; wT = 0; pimgs.forEach((im, k) => im.classList.toggle('on', k === i)); dbs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); pbs.forEach((b, k) => b.style.setProperty('--f', k < i ? 1 : 0)); };
+setW(0);
+dbs.forEach(b => b.addEventListener('click', () => { wUser = performance.now(); setW(+b.dataset.i); }));
+let lw = performance.now();
+(function wLoop(now) {
+  const dt = Math.min(48, now - lw); lw = now;
+  if (isVis(week) && !RM && now - wUser > 6000) { wT += dt; pbs[wI].style.setProperty('--f', clamp(wT / WD)); if (wT >= WD) setW((wI + 1) % WEEK.length); }
+  requestAnimationFrame(wLoop);
+})(lw);
+
+/* ---------- peças + lightbox ---------- */
+const PECAS = [
+  ['kv', 'dig', 'Key visual', 'o "MULHER" em metal sobre o mosaico vermelho', 'Key visual: o lettering MULHER em metal sobre um mosaico de rostos de mulheres tingido de vermelho, com Ser fundamental é ser e 8 de março, Dia Internacional da Mulher', 1384, 774, '50% 50%'],
+  ['telas', 'dig', 'Telas', 'computadores, tablets e celulares da empresa', 'O key visual aplicado em monitor, notebook, tablet e celular', 1115, 626, '50% 50%'],
+  ['insta', 'dig', 'Feed', 'a semana no perfil da DPI', 'Dois celulares com o perfil da DPI no Instagram, mostrando a grade de posts da campanha e um post da semana', 800, 600, '50% 50%'],
+  ['stories', 'dig', 'Stories e convite', 'versões verticais das homenagens e o convite para o evento', 'Vários celulares com stories da campanha: homenagens, key visual e o convite para o evento de celebração', 1115, 810, '50% 50%'],
+  ['lona', 'imp', 'Banner em lona', 'a campanha no espaço físico da DPI', 'Banner em lona com o key visual da campanha preso a uma estrutura metálica', 800, 536, '50% 50%'],
+  ['camiseta', 'imp', 'Camiseta', 'o lettering da campanha fora da tela', 'Camiseta preta com o lettering Ser fundamental é ser Mulher em metal', 688, 900, '50% 40%']
+];
+const pecas = $('#pecas');
+pecas.innerHTML = PECAS.map(([f, c, t, d, alt, w, h, op], i) => `<figure class="peca" data-c="${c}" style="--op:${op}"><button type="button" data-i="${i}" aria-label="Ampliar: ${t}"><div class="im"><img src="img/${f}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy"></div></button><figcaption><b>${t}</b>${d}${f === 'camiseta' ? ' <span class="tbd">presente? a confirmar</span>' : ''}</figcaption></figure>`).join('');
+const figs = $$('.peca', pecas), chips = $$('#chips button');
+chips.forEach(b => b.addEventListener('click', () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === b));
+  figs.forEach(f => { const show = b.dataset.f === 'all' || f.dataset.c === b.dataset.f; f.hidden = !show; if (show) { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; } });
+}));
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'); let lbI = 0;
+const shown = () => figs.filter(f => !f.hidden).map(f => +$('button', f).dataset.i);
+const openLb = i => { lbI = i; const [f, , t, d, alt, w, h] = PECAS[i]; lbImg.src = `img/${f}.webp`; lbImg.alt = alt; lbImg.width = w; lbImg.height = h; lbCap.innerHTML = `<b>${t}</b>${d}`; if (!lb.open) lb.showModal(); };
+const moveLb = dir => { const s = shown(), k = s.indexOf(lbI); openLb(s[(k + dir + s.length) % s.length]); };
+pecas.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });
+$('#lbN').addEventListener('click', () => moveLb(1));
+$('#lbP').addEventListener('click', () => moveLb(-1));
+$('#lbX').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') moveLb(1); if (e.key === 'ArrowLeft') moveLb(-1); });
+
+/* ---------- fim: faíscas que caem devagar ---------- */
+const fim = watch($('#fim')), FS = Sparks($('#cvFim'));
+FS.size(); new ResizeObserver(() => FS.size()).observe(fim);
+let lf = performance.now();
+(function fimLoop(now) {
+  const dt = Math.min(48, now - lf); lf = now;
+  if (isVis(fim) && !RM) { if (FS.n < 70 && Math.random() < .35) FS.emit(fim.clientWidth * (.1 + Math.random() * .5), fim.clientHeight * .18, 2, .5); FS.step(dt); }
+  requestAnimationFrame(fimLoop);
+})(lf);
+
+/* ---------- rolagem ---------- */
+function onScroll() {
+  loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height * .4)); s.style.setProperty('--draw', RM ? 0 : (1 - ease(clamp(q * 1.25))).toFixed(4)); });
+  lineStep();
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { onScroll(); });
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

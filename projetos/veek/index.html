@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Veek · Tati Ferreira</title>
+<meta name="description" content="Case Veek: redesign de identidade visual de uma operadora digital de telefonia, da estratégia ao brandbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio (home e case Dash): confiante, editorial; aqui com pegada de campanha.
+   IDEA: uma marca colada na rua. A hero é um muro de lambe-lambe; o processo vira um brandbook que se monta.
+   COLOUR/TYPE: tokens do portfólio na moldura (tinta, royal, rosa, céu, azul-noite) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   Dentro das peças da Veek, só a identidade da Veek: azul #4555E5, laranja #FD6A42, azul-noite #0B121F, areia, creme · Author + Inter. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --vk:#4555E5;--vkl:#FD6A42;--vkn:#0B121F;--areia:#E8E0D5;--creme:#FFFCF7;--bb:#4C479D;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --author:'Author','Plus Jakarta Sans',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.2,1.35,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,.on-dark input:focus-visible{outline-color:var(--ceu)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0 0 28px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1.08;word-spacing:.1em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;word-spacing:0;font-size:1.25em;line-height:.9;color:var(--royal)}
+.on-dark .h3 em{color:var(--rosa)}
+.lead{font-size:18px;line-height:1.65;color:var(--texto2);max-width:620px;margin:0}
+.on-dark .lead{color:var(--claro2)}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.on-dark .kicker{color:var(--claro3)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:64px 0 0;max-width:860px;text-wrap:balance}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- cursores multiplayer (Tati e Rael) ---------- */
+.mcur{position:absolute;left:0;top:0;z-index:20;pointer-events:none;transition:transform 1.05s cubic-bezier(.65,0,.25,1),opacity .4s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.mcur svg{display:block;transition:transform .15s;transform-origin:3px 3px}
+.mcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--c,var(--royal));color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.mcur.click svg{transform:scale(.82)}
+.mcur path{fill:var(--c,var(--royal))}
+
+/* ---------- logo Veek (vetor do Figma) ---------- */
+.lg{display:block;width:100%;height:auto;overflow:visible}
+.lg .ink{fill:var(--ink,#0B121F)}
+.lg .chp{fill:var(--chip,#4555E5)}
+.lg .let{transform-box:fill-box;transform-origin:50% 100%}
+.lg .slot{fill:none;stroke:var(--chip,#4555E5);stroke-width:3;stroke-dasharray:9 7;opacity:0}
+.asm .let{opacity:0;transform:translateY(40%)}
+.asm .chp{opacity:0;transform:translateY(-120px)}
+.asm .reg{opacity:0}
+.asm.go .let{opacity:1;transform:none;transition:opacity .5s ease,transform .9s var(--ease)}
+.asm.go .let:nth-of-type(2){transition-delay:.08s}.asm.go .let:nth-of-type(3){transition-delay:.16s}.asm.go .let:nth-of-type(4){transition-delay:.24s}
+.asm.go .slot{animation:slot 1.6s ease .6s both}
+@keyframes slot{0%{opacity:0;stroke-dashoffset:60}30%,70%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
+.asm.go .chp{opacity:1;transform:none;transition:opacity .2s ease 1.35s,transform .75s var(--pop) 1.35s}
+.asm.go .reg{opacity:1;transition:opacity .6s ease 2s}
+
+/* ---------- 01 · abertura (campanha / lambe-lambe) ---------- */
+#abertura{background:var(--vkn);color:#fff;padding-top:140px;padding-bottom:0;overflow:hidden}
+#abertura .grain{position:absolute;inset:0;opacity:.09;pointer-events:none;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:220px}
+.hero{position:relative;display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:40px}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0;font-size:clamp(46px,6.1vw,100px)}
+.hero h1 .ln:last-child em{display:inline-block}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:var(--claro2);max-width:580px}
+.hero .intro b{color:#fff;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+/* muro */
+.wall{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center}
+.post{position:absolute;opacity:0;transform:translate(var(--dx,0),-26px) rotate(calc(var(--r) - 9deg)) scale(1.14);transition:opacity .25s ease,transform .8s var(--pop);will-change:transform}
+.post.on{opacity:1;transform:rotate(var(--r))}
+.post .pp{border-radius:10px;overflow:hidden;box-shadow:0 30px 50px -22px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.06)}
+.post img{width:100%}
+.post::before,.post::after{content:"";position:absolute;z-index:2;width:64px;height:20px;background:rgba(232,224,213,.55);backdrop-filter:blur(1px);box-shadow:0 1px 2px rgba(0,0,0,.15);opacity:0;transition:opacity .3s .5s}
+.post::before{left:-14px;top:-6px;transform:rotate(-32deg)}
+.post::after{right:-14px;top:-6px;transform:rotate(32deg)}
+.post.on::before,.post.on::after{opacity:1}
+.post.nt::before,.post.nt::after{display:none}
+.w1{left:0;top:5%;width:76%;--r:-3deg}
+.w2{right:0;top:0;width:38%;--r:5deg}
+.w3{left:6%;top:51%;width:58%;--r:2.5deg}
+.w3 .pp{background:var(--areia);aspect-ratio:16/9;display:grid;place-items:center;padding:0 14%}
+.w4{right:0;top:57%;width:45%;--r:-6deg}
+.w4 .pp{border-radius:16px}
+.w5{left:59%;top:41%;width:20%;--r:-12deg;z-index:3}
+.w5 .stk{aspect-ratio:1;border-radius:50%;background:var(--vkn);box-shadow:0 0 0 6px var(--creme),0 20px 30px -10px rgba(0,0,0,.6);display:grid;place-items:center;padding:20%;transition:transform .5s var(--pop)}
+.w5:hover .stk,.w5.wig .stk{transform:rotate(-14deg) scale(1.08)}
+.wall .mcur{--c:var(--royal)}
+.wall .mcur.rael{--c:var(--vkl)}
+/* faixa de campanha */
+.tape{position:relative;margin:96px calc(-1 * max(5vw,20px)) 0;transform:rotate(-2.2deg);background:var(--vkl);color:var(--vkn);padding:16px 0;z-index:3;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.tape div{display:flex;width:max-content;animation:mq 38s linear infinite;font:700 clamp(22px,2.6vw,36px)/1 var(--author);letter-spacing:-.02em;white-space:nowrap}
+.tape span{padding-right:.8em}
+.tape i{font-style:normal;color:#fff;padding-right:.8em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ficha{display:grid;gap:0;margin:96px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:72px 0 0;padding:0 0 150px;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--ceu)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+
+/* ---------- motion da logo ---------- */
+#motion{background:var(--areia);padding-top:96px;padding-bottom:140px}
+.mstage{position:relative;border-radius:28px;background:var(--creme);aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;box-shadow:0 40px 80px -50px rgba(11,18,31,.5)}
+.mstage .lg{width:min(56%,620px)}
+.mstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mstage .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(11,18,31,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,18,31,.05) 1px,transparent 1px);background-size:48px 48px;opacity:0;transition:opacity 1s}
+.mstage.on .grid{opacity:1}
+.replay{position:absolute;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--vkn);color:#fff;font-size:14px;font-weight:500}
+.replay:hover{background:var(--vk)}
+.mcap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:15px;color:var(--texto2)}
+.mcap span:last-child{font:500 12px var(--mono);color:var(--texto3)}
+
+/* ---------- contexto ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--vk);color:#fff}.ccard.hl .n{color:var(--areia)}.ccard.hl p{color:rgba(255,255,255,.9)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px}
+
+/* ---------- processo (o brandbook se monta) ---------- */
+#processo{background:#fff;height:300vh;padding:0;position:relative}
+.pstage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto auto;align-content:center;gap:clamp(24px,4vh,44px);padding:96px max(5vw,20px) 28px;overflow:hidden}
+.phead{display:grid;gap:12px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.phead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.phead .h3{margin:0}
+.phead .lead{font-size:16px}
+.pbody{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);min-height:0}
+@media(min-width:1024px){.pbody{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:48px;align-items:center}}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.steps li{flex:1;min-width:0}
+.steps button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:10px 0 0;border-top:2px solid var(--linha);font:500 12px var(--mono);color:var(--texto3);transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.steps li.done button{border-color:var(--royal);color:var(--tinta)}
+.steps li.on button{color:var(--royal)}
+.pinfo{position:relative;min-height:300px;margin-top:22px}
+@media(max-width:700px){.pinfo{min-height:250px}.pi .q{font-size:26px;margin-bottom:14px}.pi dd{font-size:15.5px}.phead .lead{display:none}}
+.pi{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease);pointer-events:none}
+.pi.on{opacity:1;transform:none;pointer-events:auto}
+.pi .q{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance}
+.pi dl{margin:0;display:grid;gap:14px}
+.pi dt{font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em;margin-bottom:4px}
+.pi dd{margin:0;font-size:17px;line-height:1.45}
+.pi .mine{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--nevoa)}
+.pi .mine i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;font:600 12px/26px var(--sans);text-align:center;font-style:normal}
+.book{position:relative;width:100%;max-width:760px;justify-self:center;aspect-ratio:16/10.4}
+.pg{position:absolute;left:0;top:6%;width:92%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 40px 70px -36px rgba(11,18,31,.55),0 0 0 1px rgba(11,18,31,.06);transform:translate(110%,8%) rotate(9deg);opacity:0;transition:transform 1s var(--ease),opacity .5s,filter .6s;font-family:var(--inter);color:var(--vkn)}
+.pg.on{opacity:1}
+.pg .tab{position:absolute;left:5%;top:7%;font:600 clamp(9px,1vw,12px)/1 var(--inter);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.pg .pn{position:absolute;right:5%;bottom:7%;font:500 clamp(9px,1vw,12px)/1 var(--inter);opacity:.55}
+.pg .t{position:absolute;left:5%;top:20%;width:52%;font:600 clamp(20px,2.6vw,36px)/1.02 var(--author);letter-spacing:-.02em}
+.pg.p1{background:var(--creme)}
+.pg.p1 .notes{position:absolute;right:5%;top:14%;width:36%;height:72%}
+.pg.p1 .notes span{position:absolute;padding:8% 9%;width:62%;font:600 clamp(8px,.95vw,12px)/1.15 var(--inter);box-shadow:0 8px 14px -8px rgba(0,0,0,.35)}
+.pg.p2{background:var(--vkn);color:var(--creme)}
+.pg.p2 svg{position:absolute;right:3%;top:16%;width:44%}
+.pg.p3{background:var(--areia)}
+.pg.p3 .lg{position:absolute;left:30%;top:36%;width:40%}
+.pg.p4{background:#fff}
+.pg.p4 .bars{position:absolute;right:5%;top:14%;bottom:14%;width:42%;display:flex;gap:4%}
+.pg.p4 .bars i{flex:1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(11,18,31,.08)}
+.pg.p4 .aa{position:absolute;left:5%;bottom:12%;font:600 clamp(40px,6vw,84px)/.9 var(--author);letter-spacing:-.03em}
+.pg.p5 img{width:100%;height:100%;object-fit:cover}
+.pg.p5 .tab{color:#fff;z-index:2}
+.pg .cm{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px 999px 999px 4px;background:#fff;color:var(--tinta);font:500 clamp(10px,1.05vw,13px)/1.2 var(--sans);box-shadow:0 14px 26px -12px rgba(0,0,0,.5);opacity:0;transform:scale(.6) translateY(10px);transform-origin:0 100%;transition:opacity .3s,transform .6s var(--pop)}
+.pg .cm i{width:22px;height:22px;flex:none;border-radius:50%;background:var(--royal);color:#fff;font:600 11px/22px var(--sans);text-align:center;font-style:normal}
+.pg.cur .cm{opacity:1;transform:none;transition-delay:.7s}
+.pg.p5 .cm{left:6%;bottom:12%}
+.pfill{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--linha)}
+.pfill i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ---------- brandbook: +90 páginas ---------- */
+#bbwall{background:#05080f;color:#fff;padding:0;overflow:hidden}
+.brows{position:absolute;inset:-8% -12%;display:flex;flex-direction:column;justify-content:center;gap:16px;transform:rotate(-4deg)}
+.brow{width:max-content;will-change:transform}
+.brow .bt{display:flex;gap:16px;width:max-content;animation:mq var(--d,70s) linear infinite}
+.brow.rv .bt{animation-direction:reverse}
+.brow img{flex:none;height:clamp(140px,23vh,250px);width:auto;max-width:none;border-radius:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.bcount p{margin:26px auto 0;max-width:580px;color:var(--claro2);font-size:17px;line-height:1.6}
+.bstage{position:relative;min-height:max(100svh,640px);overflow:hidden;display:grid;place-items:center;padding:120px 0}
+
+.bcount{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:900px}
+.bcount b{display:block;font-weight:500;font-size:clamp(96px,16vw,240px);letter-spacing:-.07em;line-height:.8;color:#fff;text-shadow:0 20px 60px rgba(0,0,0,.6)}
+.bcount span{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;background:var(--vkn);font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,32px)}
+.bscrim{position:absolute;inset:0;background:radial-gradient(75% 65% at 50% 50%,rgba(5,8,15,.9),rgba(5,8,15,.62))}
+
+/* ---------- meu papel: quem fez o quê ---------- */
+#papel{background:var(--nevoa)}
+.mx{margin-top:56px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:38px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:640px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx td{padding:13px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.mx td:first-child small{font:500 11.5px var(--mono);color:var(--texto3)}
+.mx tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;transform:scale(0);transition:transform .6s var(--pop)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.04)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine tr:not(.t) td{opacity:.22}
+.mx tr.scan td{background:rgba(149,209,246,.18)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(48px,9vw,140px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+
+/* ato 1 · do briefing aos valores */
+.aff{position:relative;border-radius:22px;background:var(--creme);aspect-ratio:4/3.1;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.aff .col{position:absolute;top:7%;bottom:7%;width:28%;border-radius:14px;border:1.5px dashed rgba(11,18,31,.16);opacity:0;transition:opacity .6s}
+.aff.grp .col{opacity:1}
+.aff .col b{position:absolute;left:0;right:0;bottom:calc(100% - 26px);text-align:center;font:600 11px var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--vkn);opacity:.7}
+.aff .col{padding-top:26px}
+.note{position:absolute;left:0;top:0;width:24%;padding:2.2% 2.4%;font:600 clamp(10px,1.05vw,13.5px)/1.18 var(--inter);color:var(--vkn);box-shadow:0 10px 16px -10px rgba(0,0,0,.4);transition:transform 1.1s var(--ease),opacity .5s}
+.aff .out{position:absolute;left:4%;right:4%;bottom:5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .7s var(--ease)}
+.aff.sum .out{opacity:1;transform:none}
+.aff .out span{background:var(--vkn);color:var(--creme);border-radius:10px;padding:8px 10px;font:600 clamp(10px,1vw,13px)/1.2 var(--inter);text-align:center}
+.vals{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--linha)}
+.vals li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.vals li span{font:500 12px var(--mono);color:var(--texto3);padding-top:4px}
+.vals li b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+
+/* ato 2 · arquitetura */
+.arch{position:relative}
+.arch svg.tree{display:block;width:100%;height:70px}
+.arch svg.tree path{stroke:var(--tinta);stroke-width:1.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease) .2s}
+.arch.in svg.tree path{stroke-dashoffset:0}
+.root{display:flex;justify-content:center}
+.root span{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--vkn);color:var(--creme);font:600 15px var(--inter)}
+.root .lg{width:64px}
+.fronts{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.front{border-radius:18px;padding:20px;font-family:var(--inter);transition:transform .6s var(--ease2)}
+.front:hover{transform:translateY(-6px)}
+.front.c{background:var(--vk);color:#fff}
+.front.b{background:var(--bb);color:#fff}
+.front h4{margin:0 0 4px;font:600 22px/1.1 var(--author);letter-spacing:-.01em}
+.front>small{font:500 11px var(--mono);opacity:.8}
+.front dl{margin:16px 0 0;display:grid;gap:10px}
+.front dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.front dd{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+@media(max-width:600px){.fronts{grid-template-columns:minmax(0,1fr)}}
+/* atributos */
+.attr{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.attr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.alist2{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.alist2 button{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--linha);cursor:pointer;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.04em;color:var(--claro3);transition:color .3s,padding .4s var(--ease)}
+.alist2 button span{font:500 12px var(--mono);letter-spacing:0;color:var(--claro3)}
+.alist2 button[aria-pressed="true"]{color:var(--tinta);padding-left:10px}
+.alist2 button[aria-pressed="true"] span{color:var(--royal)}
+.alist2 button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.ademo{position:relative;border-radius:18px;background:var(--creme);min-height:280px;overflow:hidden;font-family:var(--inter);color:var(--vkn)}
+.ad{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:scale(.97);transition:opacity .4s,transform .6s var(--ease)}
+.ad.on{opacity:1;transform:none}
+.ad p{margin:0;font-size:15px;line-height:1.45;max-width:300px}
+.ad .vis{flex:1;display:grid;place-items:center}
+.sw{position:relative;width:84px;height:46px;border-radius:999px;background:#d8d2c8;transition:background .4s}
+.sw::after{content:"";position:absolute;left:5px;top:5px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2);transition:transform .45s var(--pop)}
+.sw.on{background:var(--vk)}.sw.on::after{transform:translateX(38px)}
+.status{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;font-size:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 0 rgba(31,191,117,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,191,117,0)}100%{box-shadow:0 0 0 0 rgba(31,191,117,0)}}
+.icons3{display:flex;gap:18px}
+.icons3 span{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:0 10px 20px -14px rgba(0,0,0,.4)}
+.icons3 svg{width:30px;height:30px}
+.adapt{width:110px;aspect-ratio:1;border-radius:22px;display:grid;place-items:center;padding:16px;transition:background .5s}
+.adapt .lg{--ink:var(--creme)}
+/* linguagem */
+.say{border-radius:22px;background:var(--vkn);color:var(--creme);padding:28px 30px;font-family:var(--inter);min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.say .row .txt{min-height:2.5em}
+.say .row{display:flex;gap:12px;align-items:flex-start}
+.say .tag{flex:none;font:600 11px/1 var(--inter);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px}
+.say .no .tag{background:rgba(255,255,255,.1);color:var(--claro2)}
+.say .yes .tag{background:var(--vk);color:#fff}
+.say .txt{position:relative;font:600 clamp(18px,1.8vw,24px)/1.25 var(--author);letter-spacing:-.01em}
+.say .no .txt{color:rgba(255,252,247,.55)}
+.say .no .txt s{text-decoration:none;background:linear-gradient(var(--vkl),var(--vkl)) 0 58%/var(--st,0%) 2px no-repeat;transition:background-size .8s var(--ease)}
+.say .caret{display:inline-block;width:2px;height:1em;background:var(--vkl);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.saylist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--texto2)}
+.saylist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.saylist li span:first-child{text-decoration:line-through;text-decoration-color:var(--vkl);color:var(--texto3)}
+.pers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;margin-top:22px}
+.pers article{border-radius:16px;background:#fff;padding:16px 18px;box-shadow:0 20px 40px -30px rgba(22,29,37,.4)}
+.pers b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.pers small{display:block;font:500 12px var(--mono);color:var(--texto3)}
+.pers p{margin:8px 0 0;font-size:14.5px;color:var(--texto2)}
+.pers .arr{font:500 12px var(--mono);color:var(--texto3);text-align:center}
+.pers .arr i{display:block;width:60px;height:2px;margin:6px auto;background:linear-gradient(90deg,var(--royal),var(--vkl))}
+
+/* ato 3 · assinatura */
+.ba{position:relative;border-radius:22px;overflow:hidden;background:var(--creme);aspect-ratio:16/8;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.ba .lay{position:absolute;inset:0;display:grid;place-items:center;padding:0 14%}
+.ba .lay.nw{clip-path:inset(0 0 0 var(--p,50%));background:var(--creme)}
+.ba .lay.ol{background:#F4EFE7}
+.ba .cap{position:absolute;top:16px;padding:5px 10px;border-radius:999px;font:600 12px var(--sans);z-index:2;pointer-events:none}
+.ba .cap.a{left:16px;background:#fff;color:var(--tinta);box-shadow:0 0 0 1px var(--linha)}
+.ba .cap.b{right:16px;background:var(--vkn);color:#fff}
+.ba .hand{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--vk);pointer-events:none}
+.ba .hand::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--vk);box-shadow:0 6px 16px rgba(0,0,0,.3);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M16 14l-6 6 6 6M24 14l6 6-6 6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.kz{position:relative;border-radius:22px;background:var(--vkn);padding:24px;overflow:hidden}
+.kz svg{display:block;width:100%;height:auto;max-height:440px}
+.kz .gl{stroke:rgba(149,209,246,.16);stroke-width:1}
+.kz .kbody{fill:var(--creme)}
+.kz .kchip{fill:var(--vk);transition:fill-opacity .6s}
+.kz .kout{fill:none;stroke:var(--ceu);stroke-width:2;stroke-dasharray:8 6;opacity:0;transition:opacity .5s}
+.kz .cut{fill:none;stroke:var(--vkl);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease)}
+.kz .lab{font:500 13px var(--mono);fill:var(--claro2);opacity:0;transition:opacity .5s}
+.kz .lab.o{fill:var(--vkl)}
+.kz.s1 .kout{opacity:1}.kz.s1 .kchip{fill-opacity:.18}
+.kz.s2 .cut{stroke-dashoffset:0}.kz.s2 .lab{opacity:1}
+.vers{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px}
+@media(min-width:1000px){.vers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ver{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ver:hover{transform:rotate(0) translateY(-6px)}
+.ver .v{aspect-ratio:4/3;display:grid;place-items:center;padding:16%}
+.ver .v .lg{max-height:100%}
+.ver .d{padding:14px 18px 18px}
+.ver b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.ver span{font-size:14.5px;color:var(--texto2)}
+.subm{font:600 clamp(13px,1.4vw,18px)/1 var(--inter);color:var(--creme);letter-spacing:-.01em;margin-top:8%;text-align:right}
+.ba2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:14px}
+@media(max-width:700px){.ba2{grid-template-columns:minmax(0,1fr)}}
+.ba2 figure{margin:0;border-radius:18px;overflow:hidden;background:var(--creme)}
+.ba2 figcaption{font-size:13.5px;color:var(--texto3);padding:10px 14px;background:#fff}
+
+/* ato 4 · sistema */
+.pal{display:flex;gap:8px;height:320px}
+.sw2{position:relative;flex:1;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--fg,#fff);font-family:var(--inter);transition:flex 1s var(--ease),background .6s;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(11,18,31,.06);cursor:pointer;border:0;text-align:left}
+.sw2.on{flex:3.2}
+.sw2 b{font:600 clamp(15px,1.4vw,19px)/1.1 var(--author);white-space:nowrap}
+.sw2 code{font:500 12px var(--mono);opacity:.8;margin-top:4px;white-space:nowrap}
+.sw2 em{font-style:normal;font-size:13.5px;line-height:1.35;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s,margin .4s}
+.sw2.on em{max-height:80px;opacity:.9;margin-top:8px}
+@media(max-width:600px){.pal{flex-direction:column;height:auto}.sw2{min-height:64px}.sw2.on{min-height:150px}}
+.palbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.palbar small{font-size:14px;color:var(--texto3)}
+.h3 .ff{font-size:1em;line-height:inherit;text-transform:uppercase;color:var(--royal);letter-spacing:-.03em}
+.h3 .fa{font-family:var(--author);font-weight:600}
+.h3 .fi{font-family:var(--inter);font-weight:600;letter-spacing:-.03em}
+.type{border-radius:22px;background:var(--creme);padding:28px;color:var(--vkn);font-family:var(--inter);overflow:hidden}
+.type .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(11,18,31,.1)}
+.type .row:last-child{border-bottom:0}
+.type .row>span:first-child{font:500 12px var(--mono);color:#6b6660}
+.type .au{font:600 clamp(30px,3.6vw,54px)/1 var(--author);letter-spacing:-.02em}
+.type .it{font:400 17px/1.5 var(--inter)}
+.type .it b{font-weight:600}
+.res{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.res figure{margin:0;border-radius:18px;overflow:hidden;background:var(--creme);position:relative}
+.res figure.w{grid-column:1/-1}
+.res figcaption{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:#fff;font:600 12px var(--sans);color:var(--tinta);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.res img{width:100%;transition:transform 1.2s var(--ease2)}
+.res figure:hover img{transform:scale(1.04)}
+.chipflip{perspective:1200px;padding:8%;background:var(--areia)}
+.chipflip .fl{position:relative;aspect-ratio:647/404;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.chipflip.flip .fl{transform:rotateY(180deg)}
+.chipflip img{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px}
+.chipflip img+img{transform:rotateY(180deg)}
+.photo{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.photo figure{margin:0;border-radius:18px;overflow:hidden}
+.checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--texto2)}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--royal) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/20px no-repeat}
+.credit{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--texto3)}
+.credit i{width:8px;height:8px;border-radius:50%;background:var(--vkl)}
+
+/* método A.R.T.E. */
+.ccard .ltr{display:block;margin-top:18px;font:800 clamp(64px,6vw,96px)/.8 var(--sans);letter-spacing:-.06em;color:var(--royal)}
+.ccard.hl .ltr{color:#fff}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+.ccard.hl .ph{color:var(--areia)}
+#metodo .ccard{background:var(--nevoa);box-shadow:none}
+#metodo .ccard.hl{background:var(--vk)}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:40px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+.vals.wide{margin-top:0}
+.vals.wide li{grid-template-columns:110px minmax(0,1fr);padding:18px 0}
+.vals.wide li b{font-size:16.5px;line-height:1.55;font-weight:400;color:var(--texto2)}
+.vals.wide li b strong{display:block;font-size:20px;font-weight:500;color:var(--tinta);letter-spacing:-.02em;margin-bottom:4px}
+.posit{margin-top:32px;padding:22px 24px;border-radius:18px;background:var(--vkn);color:var(--creme)}
+.posit small{display:block;font:500 12px var(--mono);color:var(--ceu);margin-bottom:8px}
+.posit b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+/* tom de voz: é / mas não é */
+.tone{border-radius:22px;background:var(--nevoa);padding:8px 24px}
+.tone>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
+.tone>div:last-child{border-bottom:0}
+.tone>div.h{font:500 12px var(--mono);color:var(--texto3);padding-bottom:10px}
+.tone>div span:first-child{font-weight:500;color:var(--tinta)}
+.tone>div span:last-child{color:var(--texto3)}
+.tone>div:not(.h) span:last-child::before{content:"✕";color:var(--vkl);margin-right:8px;font-size:12px}
+/* ícones ilustrados, gigacoin e stickers */
+.icwrap{display:flex;flex-direction:column;gap:12px}
+.icstrip{border-radius:18px;background:var(--nevoa);padding:18px}
+.icgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.icgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.icgrid figure{margin:0;border-radius:16px;background:var(--nevoa);aspect-ratio:1;display:grid;place-items:center;transition:transform .6s var(--pop)}
+.icgrid figure:hover{transform:translateY(-6px) rotate(-3deg)}
+.icgrid img{width:86%;mix-blend-mode:multiply}
+.icstrip img{mix-blend-mode:multiply}
+.gcrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcrow figure{margin:0;border-radius:16px;background:var(--creme);display:grid;place-items:center;padding:22px;min-height:200px;transition:transform .6s var(--pop);box-shadow:inset 0 0 0 1px var(--linha)}
+.gcrow figure:hover{transform:translateY(-6px)}
+.gcrow img{max-height:150px;width:auto}
+@media(max-width:600px){.gcrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stwall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 30px;padding:48px 28px;border-radius:22px;background:var(--areia)}
+.stwall img{height:var(--h,84px);width:auto;transform:rotate(var(--r,0deg));filter:drop-shadow(0 14px 18px rgba(11,18,31,.25));transition:transform .6s var(--pop)}
+.stwall img:hover{transform:rotate(0) scale(1.08)}
+.slang{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.slang li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--nevoa);color:var(--tinta)}
+.checks.no li::before{background:var(--vkl) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M7 7l6 6M13 7l-6 6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>") center/20px no-repeat}
+
+.phblk{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+.phhead{display:grid;gap:12px 64px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.phhead{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end}}
+.phhead .h3{margin:0}
+.phrules{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.phrules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule{border-radius:22px;padding:24px 26px 26px;background:var(--nevoa)}
+.rule.no{background:#FFF1EC}
+.rule small{font:500 12px var(--mono);color:var(--royal)}
+.rule.no small{color:#C2410C}
+.rule h4{margin:6px 0 4px;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.rule .checks{margin-top:14px}
+.phhero{position:relative;margin:0;border-radius:22px;overflow:hidden}
+.phhero figcaption{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:#fff;font:600 12.5px var(--sans);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.pgrid.wide{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,230px);grid-auto-flow:dense;gap:10px}
+.pgrid.wide figure{margin:0}
+.pgrid.wide figure.v{grid-row:span 2}
+.pgrid.wide img{height:100%;object-fit:cover}
+@media(max-width:600px){.pgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+.pgrid{columns:3;column-gap:10px}
+@media(max-width:600px){.pgrid{columns:2}}
+.pgrid figure{margin:0 0 10px;break-inside:avoid;border-radius:14px;overflow:hidden}
+.pgrid img{width:100%;transition:transform 1.2s var(--ease2)}
+.pgrid figure:hover img{transform:scale(1.05)}
+/* ato 5 · aplicação (trilho horizontal) */
+#aplicacao{background:var(--vkn);color:#fff;padding:0 0 72px;height:var(--h,500vh);box-sizing:content-box}
+.astage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:22px;padding:104px 0 32px}
+.ahead{display:grid;gap:16px 40px;padding:0 max(5vw,20px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.ahead{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.ahead .h3{margin:0}
+.cats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.cats li{font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:var(--claro2);transition:background .3s,color .3s,box-shadow .3s}
+.cats li.on{background:var(--vkl);color:var(--vkn);box-shadow:none}
+.cats li{padding:0!important}
+.cats button{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:9px 14px;min-height:38px;border-radius:999px}
+.cats li:not(.on):hover{background:rgba(255,255,255,.1);color:#fff}
+.cats button:focus-visible{outline:2px solid var(--ceu);outline-offset:3px}
+.track{display:flex;gap:10px;padding:0 max(5vw,20px);align-items:center;will-change:transform;min-height:0}
+.tile{--th:min(48svh,460px);flex:0 0 auto;position:relative;height:var(--th);width:calc(var(--th) * 16 / 9);margin:0}
+@media(max-width:700px){.tile{--th:min(44svh,380px,calc(86vw * 9 / 16))}.tile.duo .im{padding:0 20px}.tile.duo .im img{width:220px}.cats li{padding:6px 10px;font-size:12px}}
+.tile .im{height:100%;border-radius:14px;overflow:hidden;background:#1a2230;box-shadow:0 40px 70px -40px rgba(0,0,0,.9);transform:none;transition:transform .8s var(--ease2)}
+.tile:hover .im{transform:rotate(0) translateY(-6px)}
+.tile .im{width:100%}
+.tile img{display:block;height:100%;width:100%;max-width:none;object-fit:cover}
+.tile figcaption{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:rgba(11,18,31,.78);backdrop-filter:blur(8px);font-size:13px;line-height:1.3}
+.tile figcaption small{font:500 11px var(--mono);color:var(--ceu)}
+
+.tile.duo .im{display:flex;gap:0;background:var(--areia);align-items:center;padding:0 40px;aspect-ratio:auto}
+.tile.duo .im img{height:auto;width:360px;border-radius:14px}
+.afoot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 max(5vw,20px)}
+.afoot p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,28px);color:var(--claro2)}
+.abar{flex:0 0 min(320px,40%);height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.abar i{display:block;height:100%;background:var(--vkl);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.alist3{list-style:none;padding:0;margin:0}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.cred{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--linha)}
+@media(min-width:760px){.cred{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+.cred li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
+.cred li span{color:var(--texto3)}
+.cred li b{font-weight:500;text-align:right}
+#fim{background:var(--vk);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:flex;justify-content:flex-start}
+.endmark .big em{color:var(--areia)}
+.endlogo{width:min(360px,70vw);margin-top:48px;--ink:var(--creme);--chip:var(--vkn)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s,color .2s}
+.cta .p{background:var(--vkn)}.cta .p:hover{background:#000}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff;background:rgba(255,255,255,.08)}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid rgba(255,255,255,.25);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--areia)}
+footer p{margin:0;color:rgba(255,255,255,.75)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--areia)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  .post{opacity:1!important;transform:rotate(var(--r))!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<!-- vetores da logo, exportados do Figma (brandbook Veek) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="pv" d="M154.314 54.9419V61.9439C154.314 63.9299 152.7 65.5439 150.714 65.5439H150.096C146.202 65.5439 142.746 68.0519 141.54 71.7539L104.658 184.968C103.452 188.67 99.996 191.178 96.102 191.178H57.69C53.778 191.178 50.316 188.652 49.122 184.926L12.816 71.7959C11.622 68.0699 8.16 65.5439 4.248 65.5439H3.6C1.614 65.5439 0 63.9299 0 61.9439V54.9419C0 52.9559 1.614 51.3419 3.6 51.3419H44.244C48.252 51.3419 51.774 53.9879 52.89 57.8339L84.456 166.752C84.96 168.492 87.426 168.48 87.918 166.74L115.302 70.1219C115.956 67.8239 114.228 65.5379 111.84 65.5379H106.572C104.586 65.5379 102.972 63.9239 102.972 61.9379V54.9359C102.972 52.9499 104.586 51.3359 106.572 51.3359H150.72C152.706 51.3359 154.32 52.9499 154.32 54.9359L154.314 54.9419Z"/>
+    <path id="pe1" d="M218.466 48.8867C170.946 48.8867 150.186 80.5667 150.186 123.995C150.186 124.193 143.874 193.913 222.834 193.913C251.262 193.913 269.016 183.839 275.238 178.967C276.696 177.821 277.038 175.757 276.036 174.197L272.634 167.405C271.578 165.761 269.412 165.257 267.744 166.277C262.968 169.187 252.306 174.251 235.944 174.251C199.422 174.251 194.736 146.381 194.484 133.823C194.454 132.191 194.448 129.977 194.46 128.123C194.46 126.143 196.074 124.541 198.06 124.541H277.47C280.782 124.541 283.47 121.853 283.47 118.541V115.529C283.47 68.8247 259.98 48.8867 218.466 48.8867ZM235.434 107.333H198.21C196.17 107.333 194.538 105.641 194.616 103.607C194.79 98.8967 195.108 91.0847 195.396 88.4507C197.076 73.1867 203.796 64.4567 216.828 64.4567C229.86 64.4567 236.58 73.1867 238.26 88.4507C238.524 90.8327 238.848 98.8127 239.028 103.601C239.106 105.641 237.474 107.333 235.434 107.333Z"/>
+    <path id="pe2" d="M364.938 48.8867C317.418 48.8867 296.658 80.5667 296.658 123.995C296.658 124.193 290.346 193.913 369.306 193.913C397.734 193.913 415.488 183.839 421.71 178.967C423.168 177.821 423.51 175.757 422.508 174.197L419.106 167.405C418.05 165.761 415.884 165.257 414.216 166.277C409.44 169.187 398.778 174.251 382.416 174.251C345.894 174.251 341.208 146.381 340.956 133.823C340.926 132.191 340.92 129.977 340.932 128.123C340.932 126.143 342.546 124.541 344.532 124.541H423.942C427.254 124.541 429.942 121.853 429.942 118.541V115.529C429.942 68.8247 406.452 48.8867 364.938 48.8867ZM381.906 107.333H344.682C342.642 107.333 341.01 105.641 341.088 103.607C341.262 98.8967 341.58 91.0847 341.868 88.4507C343.548 73.1867 350.268 64.4567 363.3 64.4567C376.332 64.4567 383.052 73.1867 384.732 88.4507C384.996 90.8327 385.32 98.8127 385.5 103.601C385.578 105.641 383.946 107.333 381.906 107.333Z"/>
+    <path id="pk" d="M590.976 191.184H546.33C545.094 191.184 543.942 190.548 543.282 189.504L501.492 123.084C500.832 122.034 499.68 121.404 498.444 121.404H497.94C495.954 121.404 494.34 123.018 494.34 125.004V167.988C494.34 172.956 498.372 176.988 503.34 176.988H506.304C508.29 176.988 509.904 178.602 509.904 180.588V187.59C509.904 189.576 508.29 191.19 506.304 191.19H436.212C434.226 191.19 432.612 189.576 432.612 187.59V180.588C432.612 178.602 434.226 176.988 436.212 176.988H443.004C447.972 176.988 452.004 172.956 452.004 167.988V131.016C452.004 129.522 452.928 128.184 454.326 127.65L506.652 107.766C507.924 107.28 509.07 106.518 510.006 105.528L543.894 69.5937C545.34 68.0637 544.254 65.5497 542.148 65.5497H536.448C534.462 65.5497 532.848 63.9357 532.848 61.9497V54.9477C532.848 52.9617 534.462 51.3477 536.448 51.3477H587.7C589.686 51.3477 591.3 52.9617 591.3 54.9477V61.9497C591.3 63.9357 589.686 65.5497 587.7 65.5497H580.878C578.37 65.5497 575.97 66.5997 574.266 68.4417L540.42 105.078C539.304 106.29 539.148 108.102 540.042 109.482L581.196 172.884C582.858 175.44 585.696 176.982 588.744 176.982H590.97C592.956 176.982 594.57 178.596 594.57 180.582V187.584C594.57 189.57 592.956 191.184 590.97 191.184H590.976Z"/>
+    <path id="pc" d="M494.347 3.6V99.99C494.347 101.976 492.733 103.59 490.747 103.59H473.737C471.349 103.59 469.057 102.642 467.371 100.95L454.645 88.218C452.959 86.532 452.011 84.24 452.011 81.858V20.202C452.011 16.89 449.323 14.202 446.011 14.202H436.219C434.233 14.202 432.619 12.588 432.619 10.602V3.6C432.619 1.614 434.233 0 436.219 0H490.747C492.733 0 494.347 1.614 494.347 3.6Z"/>
+    <path id="pr" d="M591.219 10.986C591.219 13.0883 590.745 14.9701 589.795 16.6316C588.88 18.293 587.608 19.5985 585.981 20.5479C584.353 21.4973 582.471 21.972 580.335 21.972C578.233 21.972 576.351 21.4973 574.69 20.5479C573.028 19.5985 571.723 18.293 570.773 16.6316C569.858 14.9701 569.4 13.0883 569.4 10.986C569.4 8.84983 569.858 6.96797 570.773 5.34042C571.723 3.67895 573.028 2.37352 574.69 1.42411C576.351 0.474704 578.233 0 580.335 0C582.471 0 584.353 0.474704 585.981 1.42411C587.608 2.37352 588.88 3.67895 589.795 5.34042C590.745 6.96797 591.219 8.84983 591.219 10.986ZM588.778 10.986C588.778 9.25672 588.405 7.74784 587.659 6.45936C586.947 5.17088 585.964 4.17061 584.709 3.45856C583.455 2.7465 581.997 2.39047 580.335 2.39047C578.674 2.39047 577.199 2.7465 575.91 3.45856C574.656 4.17061 573.672 5.17088 572.96 6.45936C572.248 7.74784 571.892 9.25672 571.892 10.986C571.892 12.6814 572.248 14.1733 572.96 15.4618C573.672 16.7503 574.656 17.7675 575.91 18.5134C577.199 19.2255 578.674 19.5815 580.335 19.5815C581.997 19.5815 583.455 19.2255 584.709 18.5134C585.964 17.7675 586.947 16.7503 587.659 15.4618C588.405 14.1733 588.778 12.6814 588.778 10.986ZM585.116 9.25672C585.116 9.93487 584.93 10.5283 584.557 11.0369C584.184 11.5116 583.675 11.9015 583.031 12.2067L585.523 16.3773H582.268L580.233 12.817H579.013V16.3773H576.114V5.59472H580.386C581.912 5.59472 583.082 5.91684 583.895 6.56108C584.709 7.17142 585.116 8.06996 585.116 9.25672ZM582.166 9.35845C582.166 8.88374 582.014 8.52771 581.708 8.29036C581.437 8.05301 581.013 7.93433 580.437 7.93433H579.013V10.8334H580.437C581.013 10.8334 581.437 10.6978 581.708 10.4265C582.014 10.1553 582.166 9.79924 582.166 9.35845Z"/>
+    <g id="oldlogo">
+      <path d="M405.846 30.8666C404.749 26.791 402.896 24.1502 400.279 22.9524C397.662 21.7547 394.255 21.1517 390.071 21.1517C388.493 17.4174 387.669 13.4077 387.645 9.35314C387.645 5.31911 389.116 2.75728 392.07 1.6552C395.019 0.548962 404.629 0 420.906 0C430.993 0 437.869 0.407562 441.533 1.22269C445.197 2.03781 447.312 3.55162 447.889 5.75578C448.454 7.95994 448.741 11.079 448.741 15.1089V62.7397H448.749V84.0369H448.741V122.473C441.757 126.382 424.936 135.71 408.538 142.593C408.497 140.296 408.479 137.999 408.484 135.702C408.484 114.7 408.443 97.5031 408.368 84.0369L408.172 62.7438C408.118 59.0342 408.056 55.9858 407.986 53.6776C407.653 42.5487 406.939 34.9464 405.846 30.8666ZM154.75 81.7371C153.13 83.2758 150.271 84.0369 146.183 84.0369H145.323C142.091 91.2316 134.813 111.306 123.483 144.265C112.158 177.219 104.522 196.067 100.571 200.816C96.6205 205.569 89.7449 207.94 79.9403 207.94C64.5272 207.94 56.2474 207.171 55.1049 205.636C53.9624 204.097 48.869 188.394 39.8289 158.508C30.7846 128.623 25.1013 110.3 22.7665 103.537C20.44 96.7711 18.5788 91.7847 17.1995 88.5741C15.8202 85.3552 14.1792 83.3424 12.2765 82.5272C10.3737 81.7121 7.13738 81.3045 2.56746 81.3045C0.855821 76.8921 0 72.8622 0 69.2149C0 65.6674 1.73657 63.2678 5.2097 62.0202C8.68284 60.7725 19.6049 60.1487 37.976 60.1487C45.0137 60.1487 49.9866 60.731 52.8906 61.8788C55.7945 63.0308 57.8884 65.1143 59.1721 68.1378C60.46 71.1612 62.0013 78.2354 63.8126 89.3643C65.6198 100.489 69.5915 117.665 75.7318 140.879C81.868 164.098 85.5821 175.705 86.8658 175.705C88.1495 175.705 92.412 162.563 99.645 136.276C106.874 109.992 111.066 92.5749 112.208 84.041H104.497C102.888 80.7223 102.059 77.0793 102.071 73.3903C102.071 69.6474 102.782 66.94 104.211 65.2599C105.64 63.5797 108.02 62.7397 111.348 62.7397H154.604C156.316 66.0002 157.176 69.4561 157.176 73.1034C157.176 77.3246 156.366 80.2025 154.75 81.7371Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M188.803 170.887C193.884 177.699 202.816 181.106 215.604 181.106C228.125 181.106 241.008 177.446 254.253 170.13C258.964 174.792 261.328 179.825 261.328 185.214C261.328 192.534 255.998 197.628 245.333 200.51C234.677 203.393 222.184 204.836 207.847 204.836C183.174 204.836 165.26 199.804 154.101 189.748C142.942 179.683 137.363 163.09 137.363 139.954C137.363 115.904 143.648 97.0853 156.207 83.5151C168.779 69.9325 185.625 63.1453 206.767 63.1453C225.628 63.1453 239.326 67.4622 247.855 76.1042C256.38 84.7461 260.646 98.3953 260.646 117.048C260.646 126.288 258.831 132.868 255.204 136.798C251.577 140.732 243.638 142.699 231.391 142.699H180.773C181.047 154.676 183.722 164.075 188.803 170.887ZM185.941 95.1016C189.48 89.6119 194.607 86.8671 201.321 86.8671C207.669 86.8671 212.613 89.1337 216.152 93.6585C219.688 98.1916 221.453 104.563 221.453 112.797C221.453 116.091 221.005 118.441 220.099 119.859C219.185 121.273 216.081 122.283 210.776 122.882C205.467 123.473 197.781 123.764 187.711 123.764H180.503C180.586 110.144 182.401 100.591 185.941 95.1016ZM548.244 185.348C543.105 185.348 538.655 183.817 534.895 180.744C531.136 177.675 525.236 171.054 517.197 160.885C509.154 150.717 499.612 137.047 488.569 119.871L526.827 84.0433H533.254C537.251 84.0433 540.059 83.2739 541.676 81.7393C543.296 80.2006 544.102 77.3268 544.102 73.1057C544.102 69.4584 543.296 66.0066 541.676 62.7461H466.006V84.0392H491.141C486.288 89.7991 479.699 96.6112 471.369 104.475C463.056 112.323 455.533 118.744 448.782 123.731V123.706C433.655 136.96 399.813 157.995 399.813 157.995L399.705 157.92L396.365 160.332L380.171 169.96L380.087 170.16C366.855 177.454 353.985 181.106 341.484 181.106C328.697 181.106 319.765 177.699 314.684 170.887C309.599 164.071 306.923 154.672 306.653 142.699H306.911L306.902 142.545C306.896 142.479 306.892 142.412 306.89 142.346H357.508C369.759 142.346 377.699 140.378 381.321 136.44C381.737 135.999 382.119 135.504 382.485 134.989C385.173 130.971 386.527 124.999 386.527 117.048C386.527 103.328 384.2 92.3443 379.589 84.0433H380.004C378.395 81.0075 376.364 78.2155 373.972 75.7507C365.447 67.1087 351.746 62.7918 332.884 62.7918C330.633 62.7918 328.439 62.8833 326.283 63.0414C325.693 63.1661 325.12 63.2992 324.609 63.503C307.201 65.0376 293.018 71.6958 282.088 83.5151C279.81 85.9829 277.733 88.6294 275.877 91.4293C267.46 104.097 263.247 120.266 263.247 139.954C263.247 163.09 268.822 179.683 279.981 189.748C291.14 199.804 309.054 204.831 333.728 204.831C348.061 204.831 360.557 203.393 371.218 200.51C372.443 200.178 373.582 199.812 374.666 199.421C374.699 199.417 374.728 199.421 374.753 199.425L374.799 199.433L374.857 199.429C377.088 199.005 381.741 196.664 387.674 193.241C387.67 193.31 387.665 193.38 387.657 193.449C387.647 193.532 387.642 193.615 387.64 193.698C387.64 197.246 388.45 201.035 390.071 205.064H454.594C458.686 205.064 461.399 204.395 462.732 203.052C464.066 201.704 464.731 199.354 464.731 195.998C464.731 192.064 463.925 188.512 462.304 185.352H449.455C449.016 174.755 448.778 164.151 448.74 153.545L463.019 139.875C473.488 156.186 480.842 168.392 485.071 176.498C489.308 184.607 492.57 190.596 494.85 194.489C497.135 198.373 499.707 201.109 502.561 202.69C505.415 204.27 512.457 205.064 523.691 205.064C537.201 205.064 545.128 203.434 547.459 200.174C549.789 196.909 550.051 191.968 548.244 185.348ZM311.917 94.9685L311.821 95.1016C308.29 100.591 306.47 110.144 306.379 123.764H313.591C323.657 123.764 331.347 123.473 336.657 122.882C341.962 122.283 345.069 121.277 345.975 119.859C346.008 119.805 346.029 119.734 346.058 119.684L346.133 119.601C346.164 119.572 346.192 119.54 346.216 119.505C347.126 118.091 347.579 115.738 347.579 112.448C347.579 104.213 345.809 97.8339 342.269 93.305C338.734 88.7802 333.79 86.522 327.438 86.522C320.728 86.522 315.598 89.2626 312.062 94.7522L312.033 94.8063L312.008 94.8479L311.917 94.9726V94.9685Z"/>
+    </g>
+  </defs>
+</svg>
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#papel">meu papel.<span>04</span></a></li>
+      <li><a href="#ato1">imersão.<span>05</span></a></li>
+      <li><a href="#ato2">estratégia.<span>06</span></a></li>
+      <li><a href="#ato3">assinatura.<span>07</span></a></li>
+      <li><a href="#ato4">sistema.<span>08</span></a></li>
+      <li><a href="#aplicacao">aplicação.<span>09</span></a></li>
+    </ul>
+    <p>case · identidade visual Veek</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div>
+        <span class="pill fade">case · identidade visual · redesign de marca</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>A operadora</span></span><span class="ln"><span><em>pra chamar de nossa</em></span></span></h1>
+        <p class="intro fade">A Veek quer democratizar o acesso à comunicação: uma linha de celular que pode ser usada sem mensalidade. No redesign, a marca ganhou uma estratégia clara, uma logo mais marcante e um sistema visual completo, organizado num brandbook com mais de 90 páginas. <b>Dividi a direção e a estratégia do projeto com Rael Gouvêa.</b></p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Identidade visual</li><li>Redesign</li><li>Estratégia de marca</li><li>Tom de voz</li><li>Brandbook</li><li>Direção de arte</li><li>Aplicações</li>
+        </ul>
+      </div>
+      <div class="wall" id="wall" role="img" aria-label="Peças da nova marca Veek coladas num muro: um painel de metrô, o app, a logo, o cartão do chip e um adesivo vk">
+        <figure class="post w1" data-who="tati" style="margin:0"><div class="pp"><img src="img/metro.webp" alt="" width="1400" height="788"></div></figure>
+        <figure class="post w2" data-who="rael" style="margin:0"><div class="pp"><img src="img/app.webp" alt="" width="1000" height="1000"></div></figure>
+        <figure class="post w3" data-who="tati" style="margin:0"><div class="pp"><svg class="lg asm" id="heroLogo" viewBox="0 0 595 194" aria-hidden="true"><use class="let ink" href="#pv"/><use class="let ink" href="#pe1"/><use class="let ink" href="#pe2"/><use class="let ink" href="#pk"/><use class="slot" href="#pc"/><use class="chp" href="#pc"/><use class="reg ink" href="#pr"/></svg></div></figure>
+        <figure class="post w4 nt" data-who="rael" style="margin:0"><div class="pp"><img src="img/chip.webp" alt="" width="647" height="404"></div></figure>
+        <figure class="post w5 nt" data-who="tati" style="margin:0"><div class="stk"><svg class="lg" viewBox="0 0 317 192" style="--ink:#FFFCF7" aria-hidden="true"><use class="ink" href="#pv"/><g transform="translate(-278.412 0)"><use class="ink" href="#pk"/><use class="chp" href="#pc"/></g></svg></div></figure>
+        <div class="mcur" id="curT" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+        <div class="mcur rael" id="curR" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Rael</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"><div><span>Se tá funcionando e é de graça, é Veek</span><i>●</i><span>Sem mensalidade</span><i>●</i><span>Sem letrinha miúda</span><i>●</i><span>Deu check-in, deu bom</span><i>●</i><span>Se tá funcionando e é de graça, é Veek</span><i>●</i><span>Sem mensalidade</span><i>●</i><span>Sem letrinha miúda</span><i>●</i><span>Deu check-in, deu bom</span><i>●</i></div></div>
+  <div class="wrap" style="position:relative">
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Veek · telefonia móvel digital</dd></div>
+      <div><dt>meu papel.</dt><dd>Codireção, estratégia e design, com Rael Gouvêa. Ideia da intervenção na logo, textos e conceitos, moodboard, peças e mockups, padrões de design e direção das ilustrações</dd></div>
+      <div><dt>entregas.</dt><dd>Nova assinatura visual, arquitetura de marca B2C e B2B, tom de voz, paleta, tipografia, recursos gráficos, direção fotográfica, brandbook e aplicações</dd></div>
+      <div><dt>ferramentas.</dt><dd>Figma</dd></div>
+      <div><dt>ano.</dt><dd>2026 · 2 meses</dd></div>
+    </dl>
+    <ul class="nums" aria-label="A marca em números">
+      <li><b data-count="90" data-pre="+">+90</b><span>páginas de brandbook</span></li>
+      <li><b data-count="2">2</b><span>frentes de marca: Veek (B2C) e Veek Brands (B2B)</span></li>
+      <li><b data-count="3">3</b><span>planos: Freemium, Ultra e Premium</span></li>
+      <li><b data-count="5">5</b><span>atributos de marca</span></li>
+      <li><b data-count="5">5</b><span>cores principais</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== MOTION DA LOGO ====================== -->
+<section id="motion" class="sec round" aria-labelledby="t-motion">
+  <div class="wrap">
+    <p class="lbl" id="t-motion">a marca, viva.</p>
+    <div class="mstage fade" id="mstage">
+      <div class="grid" aria-hidden="true"></div>
+      <svg class="lg asm" id="motionLogo" viewBox="0 -10 595 214" role="img" aria-label="A logo Veek se monta: as letras sobem e o chip entra no k"><use class="let ink" href="#pv"/><use class="let ink" href="#pe1"/><use class="let ink" href="#pe2"/><use class="let ink" href="#pk"/><use class="slot" href="#pc"/><use class="chp" href="#pc"/><use class="reg ink" href="#pr"/></svg>
+      <button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ver de novo</button>
+    </div>
+    <p class="mcap fade"><span id="mcapT">O chip entra no "k": a assinatura se monta.</span><span id="mcapS">motion</span></p>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="h2 reveal"><span class="ln"><span>Um modelo novo pede</span></span><span class="ln"><span>uma marca <em>sem exagero.</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Linha sem mensalidade</h3><p>A Veek oferece linhas de celular sem mensalidade. No Freemium, a pessoa assiste anúncios e faz check-ins; no Ultra e no Premium, paga menos e ganha mais dados.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="6" width="38" height="60" rx="7" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="10" y="18" width="22" height="14" rx="3" fill="#4555E5"/><path d="M52 36h20" stroke="#161D25" stroke-width="1.5"/><circle cx="92" cy="36" r="20" fill="#95D1F6"/><text x="92" y="41" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#161D25">R$0</text></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Duas conversas</h3><p>Explicar um modelo novo sem parecer bom demais para ser verdade, e falar ao mesmo tempo com consumidores (Veek) e com empresas, prefeituras e instituições (Veek Brands).</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><circle cx="40" cy="36" r="26" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="78" cy="36" r="26" fill="none" stroke="#033AFF" stroke-width="1.5"/><text x="30" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#161D25">B2C</text><text x="90" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#033AFF">B2B</text></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · nossa proposta</span><h3>Mostrar sem inflar</h3><p>Uma marca acessível, verdadeira, provocadora e humana, que mostra o que entrega sem inflar o básico.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="16" width="70" height="40" rx="8" fill="#FFFCF7"/><text x="37" y="41" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#0B121F">VAI DE VEEK</text><circle cx="98" cy="36" r="16" fill="#FD6A42"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Do app ao outdoor</h3><p>Uma identidade com estratégia, linguagem e sistema visual documentados num brandbook, aplicada do app ao outdoor.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="8" width="24" height="44" rx="5" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="36" y="20" width="80" height="40" rx="3" fill="#E8E0D5"/><rect x="44" y="28" width="30" height="24" rx="2" fill="#FD6A42"/><rect x="78" y="28" width="30" height="24" rx="2" fill="#4555E5"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== MÉTODO A.R.T.E. ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="h2 reveal"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a construção da marca seguiu o Método A.R.T.E.: quatro etapas que partem da essência da Veek e terminam na expressão visual. A forma veio depois da estratégia, nunca antes.</p>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · imersão</span><span class="ltr">A</span><h3>Alma</h3><p>Imersão na essência da marca: encontros de briefing sobre história, propósito, valores e promessa. A Veek nasceu de uma urgência, a de conectar quem sempre ficou de fora.</p><span class="ph">briefing · valores · moodboard</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · estratégia</span><span class="ltr">R</span><h3>Razão</h3><p>Estratégia de marca: círculo dourado, arquitetura B2C e B2B, públicos, atributos, tom de voz, manifesto e posicionamento.</p><span class="ph">círculo dourado · públicos · tom de voz</span></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · direção</span><span class="ltr">T</span><h3>Transformação</h3><p>Tradução da intuição em direção visual: definir o que permanece e o que muda. O objetivo não era mudar quem a Veek é, mas mostrar com mais força por que ela faz o que faz.</p><span class="ph">reposicionamento · intervenção na logo</span></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · sistema</span><span class="ltr">E</span><h3>Expressão</h3><p>Sistema visual completo: assinatura, cores, tipografia, recursos gráficos, ilustração, fotografia e aplicações, documentado no brandbook.</p><span class="ph">identidade · brandbook · aplicações</span></article>
+    </div>
+    <div class="checkp fade"><b>checkpoint</b><span>Cada etapa terminou com uma validação junto à Veek. A seguinte só começava com a anterior aprovada.</span></div>
+  </div>
+</section>
+
+<!-- ====================== 03 · PROCESSO (o brandbook se monta com a rolagem) ====================== -->
+<section id="processo" class="round" aria-labelledby="t-proc">
+  <div class="pstage" id="pstage">
+    <div class="phead">
+      <h2 id="t-proc" class="h3">Da estratégia <em>ao brandbook</em></h2>
+      <p class="lead">Cada etapa partiu de uma pergunta central. O brandbook consolida as respostas em um único documento de referência para a marca.</p>
+    </div>
+    <div class="pbody">
+      <div>
+        <ol class="steps" id="steps" aria-label="Etapas">
+          <li><button type="button" data-i="0">01 imersão</button></li>
+          <li><button type="button" data-i="1">02 estratégia</button></li>
+          <li><button type="button" data-i="2">03 assinatura</button></li>
+          <li><button type="button" data-i="3">04 sistema</button></li>
+          <li><button type="button" data-i="4">05 aplicação</button></li>
+        </ol>
+        <div class="pinfo" aria-live="polite">
+          <div class="pi on"><p class="q">Quem é a Veek e o que ela promete?</p><dl><div><dt>ENTREGAS DA ETAPA</dt><dd>Reuniões de briefing, definição de valores e moodboard</dd></div></dl></div>
+          <div class="pi"><p class="q">Como a Veek fala e com quem?</p><dl><div><dt>ENTREGAS DA ETAPA</dt><dd>Arquitetura de marca, círculo dourado, atributos, públicos, linguagem, manifesto e posicionamento</dd></div></dl></div>
+          <div class="pi"><p class="q">Como a marca fica mais marcante sem perder o reconhecimento?</p><dl><div><dt>ENTREGAS DA ETAPA</dt><dd>Redesign da assinatura visual</dd></div></dl></div>
+          <div class="pi"><p class="q">Como manter tudo coerente em qualquer peça?</p><dl><div><dt>ENTREGAS DA ETAPA</dt><dd>Paleta, tipografia, recursos gráficos, ilustrações e fotografia</dd></div></dl></div>
+          <div class="pi"><p class="q">A marca funciona no mundo real?</p><dl><div><dt>ENTREGAS DA ETAPA</dt><dd>Peças, mockups e brandbook</dd></div></dl></div>
+        </div>
+      </div>
+      <div class="book" id="book" aria-hidden="true">
+        <div class="pg p1"><span class="tab">01 · Imersão</span><div class="t">Quem é a Veek e o que ela promete?</div>
+          <div class="notes"><span style="left:0;top:0;background:#95D1F6;transform:rotate(-4deg)">sem mensalidade</span><span style="right:0;top:24%;background:#95D1F6;transform:rotate(3deg)">gente real</span><span style="left:6%;top:52%;background:#FFE29A;transform:rotate(-2deg)">conectar para incluir</span></div>
+          <span class="cm" style="left:44%;bottom:12%"><i>T</i>valores e moodboard</span><span class="pn">05</span></div>
+        <div class="pg p2"><span class="tab">02 · Estratégia</span><div class="t">Como a Veek fala e com quem?</div>
+          <svg viewBox="0 0 200 120"><circle cx="70" cy="60" r="46" fill="none" stroke="#4555E5" stroke-width="2"/><circle cx="130" cy="60" r="46" fill="none" stroke="#E8E0D5" stroke-width="2"/><text x="52" y="64" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="#FFFCF7">Veek</text><text x="148" y="58" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="#FFFCF7">Veek</text><text x="148" y="72" text-anchor="middle" font-family="Inter" font-size="9" fill="#E8E0D5">Brands</text></svg>
+          <span class="cm" style="left:6%;bottom:12%"><i>T</i>textos e conceitos</span><span class="pn">25</span></div>
+        <div class="pg p3"><span class="tab">03 · Assinatura</span><svg class="lg" viewBox="0 0 595 194"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/><use class="ink" href="#pr"/></svg>
+          <span class="cm" style="left:58%;top:16%"><i>T</i>ideia: um chip no "k"</span><span class="pn">46</span></div>
+        <div class="pg p4"><span class="tab">04 · Sistema</span><span class="aa">Aa</span><div class="bars"><i style="background:#4555E5"></i><i style="background:#FD6A42"></i><i style="background:#0B121F"></i><i style="background:#E8E0D5"></i><i style="background:#FFFCF7"></i></div>
+          <span class="cm" style="left:6%;top:18%"><i>T</i>padrões e ilustrações</span><span class="pn">58</span></div>
+        <div class="pg p5"><span class="tab">05 · Aplicação</span><img src="img/metro-vagao.webp" alt="" width="1920" height="1080" loading="lazy"><span class="cm"><i>T</i>peças e mockups</span></div>
+      </div>
+    </div>
+    <div class="pfill" aria-hidden="true"><i id="pfill"></i></div>
+  </div>
+</section>
+
+<!-- ====================== BRANDBOOK: +90 PÁGINAS ====================== -->
+<section id="bbwall" class="on-dark" aria-label="O brandbook completo">
+  <div class="bstage" id="bstage">
+    <div class="brows" id="brows" aria-hidden="true"></div>
+    <div class="bscrim" aria-hidden="true"></div>
+    <div class="bcount fade"><b data-count="90" data-pre="+">+90</b><span>páginas, um só brandbook</span><p>Estratégia, assinatura, cores, tipografia, recursos gráficos, fotografia e aplicações reunidos em um único documento de referência.</p></div>
+  </div>
+</section>
+
+<!-- ====================== MEU PAPEL ====================== -->
+<section id="papel" class="sec round light" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="h2 reveal"><span class="ln"><span>Projeto em dupla,</span></span><span class="ln"><span><em>cada parte com nome.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">A direção, a estratégia e o design foram divididos com Rael Gouvêa. Ilustração e motion vieram de outros profissionais. A matriz mostra quem fez o quê, etapa por etapa.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro"><button type="button" data-m="0" aria-pressed="true">time inteiro</button><button type="button" data-m="1" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none"></i>fez</span><span><i class="dot h" style="transform:none"></i>direção ou ideia</span></div>
+      </div>
+      <table>
+        <caption class="sr">Quem fez cada parte do projeto Veek</caption>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira</th><th scope="col">Rael Gouvêa</th><th scope="col">Emillyn Alves</th><th scope="col">Lucas Cardoso</th></tr></thead>
+        <tbody id="mxb"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · IMERSÃO ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · imersão</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Imersão</span></span><span class="ln"><span><em>antes do desenho</em></span></span></h2>
+    <p class="quote fade">"A marca começou nas reuniões, não no Figma."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Imersão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">do briefing aos valores.</p>
+        <h3 class="h3">Ouvir, <em>agrupar,</em> decidir</h3>
+        <p class="lead">A etapa Alma começou nos encontros de briefing com a Veek. O que ouvimos foi organizado em propósito, personalidade e critério de decisão, e virou a base da estratégia e do moodboard: referências de uma marca tecnológica, mas próxima, brasileira e sem exagero.</p>
+        <ul class="vals stg">
+          <li><span>propósito</span><b>Democratizar o acesso à comunicação.</b></li>
+          <li><span>personalidade</span><b>Acessível, verdadeira, provocadora e humana.</b></li>
+          <li><span>critério</span><b>Conectar para incluir.</b></li>
+        </ul>
+      </div>
+      <div class="aff fade" id="aff" aria-hidden="true">
+        <div class="col" style="left:4%"><b>Propósito</b></div><div class="col" style="left:36%"><b>Personalidade</b></div><div class="col" style="left:68%"><b>Critério</b></div>
+        <div class="out"><span>democratizar a comunicação</span><span>acessível, verdadeira, provocadora, humana</span><span>conectar para incluir</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · ESTRATÉGIA ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 60 360 200 300 320S80 420 180 540 480 600 640 520" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · estratégia</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Estratégia</span></span><span class="ln"><span><em>uma marca, duas frentes</em></span></span></h2>
+    <p class="quote fade">"Antes de decidir como a Veek parece, decidimos como ela fala."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Estratégia">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">círculo dourado.</p>
+        <h3 class="h3">Do <em>porquê</em> ao o quê</h3>
+        <p class="lead">Na etapa Razão, o círculo dourado organizou a narrativa da marca de dentro para fora: primeiro o propósito, depois o jeito de fazer e, por último, o produto.</p>
+        <div class="posit"><small>posicionamento</small><b>A operadora digital que a gente chama de nossa.</b></div>
+      </div>
+      <ul class="vals wide stg">
+        <li><span>por quê</span><b><strong>Comunicação é direito, não privilégio.</strong>A Veek existe para quebrar o ciclo de desigualdade no acesso digital. Enquanto houver alguém desconectado, a missão não terminou.</b></li>
+        <li><span>como</span><b><strong>Simples, direto e humano.</strong>Um app para ativar o chip, acompanhar o consumo, resgatar benefícios e até usar de graça com check-ins diários. As marcas participam viabilizando o acesso, sem interromper a experiência.</b></li>
+        <li><span>o quê</span><b><strong>Conectividade com e sem mensalidade.</strong>Planos com internet, chamadas ilimitadas e Gigacoins, suporte totalmente digital, chips com ativação pelo app e uma plataforma white-label para empresas.</b></li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">arquitetura de marca.</p>
+        <h3 class="h3">Uma marca, <em>duas frentes</em></h3>
+        <p class="lead">A estratégia mostrou que a Veek é, ao mesmo tempo, ferramenta de autonomia e de inclusão em escala. Por isso a marca foi organizada em duas frentes: a Veek, para o acesso individual, e a Veek Brands, que leva o mesmo acesso a empresas, prefeituras e instituições, com tom mais institucional.</p>
+      </div>
+      <div class="arch fade" id="arch">
+        <div class="root"><span><svg class="lg" viewBox="0 0 595 194" style="--ink:#FFFCF7" aria-hidden="true"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/></svg>marca-mãe</span></div>
+        <svg class="tree" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M200 0V30H100V70"/><path pathLength="1" d="M200 30H300V70"/></svg>
+        <div class="fronts">
+          <article class="front c"><h4>Veek</h4><small>B2C</small><dl><div><dt>Para quem</dt><dd>Consumidores finais</dd></div><div><dt>Modelos</dt><dd>Freemium, Ultra e Premium</dd></div><div><dt>Tom de voz</dt><dd>Acessível, direto e provocador</dd></div><div><dt>Objetivo</dt><dd>Dar acesso individual à conectividade</dd></div></dl></article>
+          <article class="front b"><h4>Veek Brands</h4><small>B2B</small><dl><div><dt>Para quem</dt><dd>Empresas, prefeituras e instituições</dd></div><div><dt>Modelos</dt><dd>Plataforma white-label e contratos personalizados</dd></div><div><dt>Tom de voz</dt><dd>Institucional, respeitoso e focado em impacto social</dd></div><div><dt>Objetivo</dt><dd>Levar acesso em escala, com marca própria ou adaptada</dd></div></dl></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">atributos.</p>
+        <h3 class="h3">Cinco atributos, <em>cinco escolhas</em> visuais</h3>
+        <p class="lead">Cada atributo virou uma regra que aparece na tela. Passe pelos atributos para ver como cada um se traduz.</p>
+      </div>
+      <div class="attr fade" id="attr">
+        <ul class="alist2" id="alist"></ul>
+        <div class="ademo" id="ademo" aria-live="polite">
+          <div class="ad"><div class="vis"><div><div class="sw" id="sw"></div><div class="status"><i></i>Linha ativa</div></div></div><p>Estética limpa, contrastes funcionais e microinterações.</p></div>
+          <div class="ad" style="padding:0;background:#E8E0D5"><img src="img/social-personagens.webp" alt="" width="1280" height="1080" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%"><p style="position:absolute;left:16px;right:16px;bottom:16px;background:var(--creme);padding:10px 12px;border-radius:10px;max-width:none">Fotografia representativa e ilustrações humanizadas.</p></div>
+          <div class="ad"><div class="vis"><div class="icons3"><span><svg viewBox="0 0 24 24" fill="none" stroke="#0B121F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#4555E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#FD6A42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></div><p>Hierarquia clara, ícones funcionais e cores com propósito.</p></div>
+          <div class="ad"><div class="vis"><div class="adapt" id="adapt"><svg class="lg" viewBox="0 0 317 192" aria-hidden="true"><use class="ink" href="#pv"/><g transform="translate(-278.412 0)"><use class="ink" href="#pk"/><use class="chp" href="#pc"/></g></svg></div></div><p>Sistema responsivo e elementos que funcionam em qualquer fundo.</p></div>
+          <div class="ad"><div class="vis"><svg class="lg" viewBox="0 0 595 194" style="width:70%;--chip:#FD6A42" aria-hidden="true"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/></svg></div><p>Design sólido, com pontos de ousadia: um destaque, um contraste, uma logo marcante.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">linguagem.</p>
+        <h3 class="h3">Tom de voz <em>também é design</em></h3>
+        <p class="lead">Ajudei a escrever os textos e conceitos que definem como a Veek fala: confiante e consciente, inteligente e direta, brasileira e realista. A marca evita prometer demais, não infla o básico com adjetivos e assina como gente real.</p>
+        <p class="kicker" style="margin:32px 0 0">públicos.</p>
+        <div class="pers">
+          <article><b>Lucas</b><small>designer · 29 anos</small><p>Quer economia inteligente.</p></article>
+          <div class="arr">de<i></i>a</div>
+          <article><b>Francisco</b><small>aposentado · 66 anos</small><p>Quer algo simples e direto.</p></article>
+        </div>
+      </div>
+      <div class="fade">
+        <div class="say" id="say" aria-hidden="true">
+          <div class="row no"><span class="tag">não diz</span><span class="txt"><s id="sayNo"></s></span></div>
+          <div class="row yes"><span class="tag">diz</span><span class="txt"><span id="sayYes"></span><i class="caret"></i></span></div>
+        </div>
+        <ul class="saylist" aria-label="O que a Veek não diz e o que diz">
+          <li><span>"Nunca mais tenha problemas com internet."</span><span>"Use sua linha do seu jeito, com controle e praticidade."</span></li>
+          <li><span>"Experimente nossa conexão incrível e revolucionária."</span><span>"A operadora que resolve o que precisa ser resolvido."</span></li>
+          <li><span>"Aguarde a liberação do IMSI para habilitação da linha."</span><span>"Estamos ativando sua linha. Isso leva só alguns minutos."</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">personalidade.</p>
+        <h3 class="h3">O que a Veek é, <em>e o que não é</em></h3>
+        <p class="lead">Cada traço de personalidade foi definido junto do seu limite. Assim, quem escreve pela marca sabe até onde ir: provocar sem agredir, ser próximo sem infantilizar, ser brasileiro sem estereotipar.</p>
+        <p class="close" style="margin-top:32px;font-size:clamp(22px,2.2vw,30px)">"A Veek não quer ser perfeita, quer ser necessária."</p>
+      </div>
+      <div class="tone fade" role="table" aria-label="Tom de voz da Veek">
+        <div class="h" role="row"><span role="columnheader">nosso tom é</span><span role="columnheader">mas não é</span></div>
+        <div role="row"><span role="cell">Provocador e instigante</span><span role="cell">Agressivo ou arrogante</span></div>
+        <div role="row"><span role="cell">Próximo e acessível</span><span role="cell">Bobo ou bonitinho demais</span></div>
+        <div role="row"><span role="cell">Confiante e consciente</span><span role="cell">Prometedor demais ou ilusório</span></div>
+        <div role="row"><span role="cell">Inteligente e direto</span><span role="cell">Técnico ou formal demais</span></div>
+        <div role="row"><span role="cell">Brasileiro e realista</span><span role="cell">Estereotipado ou forçadamente popular</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · ASSINATURA ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · assinatura</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>Assinatura</span></span><span class="ln"><span><em>uma intervenção, não uma ruptura</em></span></span></h2>
+    <p class="quote fade">"Mudar o suficiente para marcar, sem perder quem a Veek já era."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Assinatura">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">antes e depois.</p>
+        <h3 class="h3">O chip <em>mora</em> na letra</h3>
+        <p class="lead">A intervenção na assinatura parte de um gesto preciso: um corte no formato de chip de celular aplicado à letra "k". Com isso, o produto da Veek passa a integrar a própria logo. A marca comunica o que oferece sem recorrer a um símbolo adicional, e o "k" se torna o elemento de reconhecimento da identidade.</p>
+      </div>
+      <div class="fade">
+        <div class="ba" id="ba">
+          <div class="lay ol"><svg class="lg" viewBox="0 0 550 208" role="img" aria-label="Logo antiga da Veek, em preto"><use href="#oldlogo" fill="#000"/></svg></div>
+          <div class="lay nw"><svg class="lg" viewBox="0 0 595 194" role="img" aria-label="Logo nova da Veek, azul-noite com o chip azul no k"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/><use class="ink" href="#pr"/></svg></div>
+          <span class="cap a">antes</span><span class="cap b">depois</span>
+          <div class="hand" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="50" id="baR" aria-label="Comparar logo antiga e nova">
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">a construção.</p>
+        <h3 class="h3">Um corte <em>com função</em></h3>
+        <p class="lead">A haste do "k" virou o próprio chip: o canto chanfrado, o mesmo do cartão SIM, é o detalhe que carrega a ideia. Sem símbolo extra, sem ruptura com o desenho que o público já conhecia.</p>
+      </div>
+      <div class="kz fade" id="kz" aria-hidden="true">
+        <svg viewBox="320 -30 310 250">
+          <g class="gl"><path d="M320 0H630M320 51.3H630M320 103.6H630M320 191.2H630M432.6 -30V220M452 -30V220M494.3 -30V220M594.6 -30V220"/></g>
+          <use class="kbody" href="#pk"/>
+          <use class="kchip" href="#pc"/>
+          <use class="kout" href="#pc"/>
+          <path class="cut" pathLength="1" d="M452.5 82 L470 101"/>
+          <text class="lab o" x="444" y="112" text-anchor="end">corte de chip</text>
+          <text class="lab" x="498" y="20">chip = haste</text>
+          <text class="lab" x="540" y="214">k</text>
+        </svg>
+      </div>
+    </div>
+
+    <p class="lead fade">A assinatura ganhou versões preferencial, reduzida e restrita, além do símbolo "vk" para avatares e ícones, com regras de área de respiro, tamanho mínimo e usos incorretos.</p>
+    <div class="vers stg">
+      <article class="ver" style="--rot:-1.5deg"><div class="v" style="background:var(--creme)"><svg class="lg" viewBox="0 0 595 194" aria-hidden="true"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/><use class="ink" href="#pr"/></svg></div><div class="d"><b>Preferencial</b><span>Aplicações em geral</span></div></article>
+      <article class="ver" style="--rot:1deg"><div class="v" style="background:var(--vk)"><svg class="lg" viewBox="0 0 317 192" style="--ink:#FFFCF7;--chip:#E8E0D5;width:62%" aria-hidden="true"><use class="ink" href="#pv"/><g transform="translate(-278.412 0)"><use class="ink" href="#pk"/><use class="chp" href="#pc"/></g></svg></div><div class="d"><b>Reduzida ("vk")</b><span>Avatares, ícones e espaços pequenos</span></div></article>
+      <article class="ver" style="--rot:-.5deg"><div class="v" style="background:var(--vkn)"><svg class="lg" viewBox="-6 40 320 360" style="--ink:#FFFCF7;width:44%" aria-hidden="true"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><g transform="translate(-290.3 200)"><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/></g></svg></div><div class="d"><b>Restrita ("ve / ek")</b><span>Formatos verticais e composições especiais</span></div></article>
+      <article class="ver" style="--rot:1.5deg"><div class="v" style="background:var(--bb);display:flex;flex-direction:column;align-items:stretch;justify-content:center"><svg class="lg" viewBox="0 0 595 194" style="--ink:#FFFCF7;--chip:#D36E16" aria-hidden="true"><use class="ink" href="#pv"/><use class="ink" href="#pe1"/><use class="ink" href="#pe2"/><use class="ink" href="#pk"/><use class="chp" href="#pc"/></svg><span class="subm">brands</span></div><div class="d"><b>Submarcas</b><span>Veek Brands e planos, com tagline</span></div></article>
+    </div>
+    <div class="ba2 stg">
+      <figure><img src="img/app-icon.webp" alt="Ícone do app: duas versões antigas com a letra v e a nova com o símbolo vk" width="800" height="450" loading="lazy"><figcaption>Ícone do app: antes e depois</figcaption></figure>
+      <figure><img src="img/gigacoin.webp" alt="Ícone do Gigacoin antes, arredondado, e depois, com cantos retos" width="800" height="450" loading="lazy"><figcaption>Gigacoin, a moeda do app, ajustado ao novo desenho</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · SISTEMA ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 60 360 200 300 320S80 420 180 540 480 600 640 520" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · sistema visual</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>Sistema</span></span><span class="ln"><span><em>cores com propósito</em></span></span></h2>
+    <p class="quote fade">"Cada recurso visual tem uma função."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Sistema visual">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">paleta.</p>
+        <h3 class="h3">Cinco cores, <em>cinco papéis</em></h3>
+        <p class="lead">A paleta partiu de um mapeamento das cores de operadoras, bancos digitais e marcas de varejo, para encontrar um território próprio e memorável. Cada cor recebeu um papel e uma proporção de uso.</p>
+        <ul class="checks" style="margin-top:22px"><li>Preto e branco são base neutra, não identidade: dão contraste e estrutura.</li><li>Dark mode é opção de acessibilidade, não a cara da marca: a identidade funciona nos dois modos.</li></ul>
+        <p class="lead" style="margin-top:22px">A Veek Brands tem paleta própria, com roxo #4C479D, preto #0A0712 e laranja queimado #D36E16, para soar mais institucional.</p>
+      </div>
+      <div class="fade">
+        <div class="palbar"><small id="palNote">Veek · B2C</small><div class="seg" role="group" aria-label="Frente"><button type="button" data-p="0" aria-pressed="true">Veek</button><button type="button" data-p="1" aria-pressed="false">Veek Brands</button></div></div>
+        <div class="pal" id="pal"></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">tipografia.</p>
+        <h3 class="h3"><span class="ff fa">Author</span> nos títulos, <span class="ff fi">Inter</span> no resto</h3>
+        <p class="lead">A tipografia é o elemento mais aplicado nos pontos de contato. Author SemiBold dá personalidade aos títulos; Inter garante leitura confortável em textos, subtítulos e na interface do aplicativo.</p>
+      </div>
+      <div class="type fade">
+        <div class="row"><span>Author · 600</span><span class="au" id="typeAu">Se é de graça e funciona, por que não?</span></div>
+        <div class="row"><span>Inter · 400</span><span class="it">Sem mensalidade, sem letrinha miúda e sem precisar ficar explicando pra atendente. Na Veek, você tem Gigacoins, ligações ilimitadas e <b>autonomia de verdade.</b></span></div>
+        <div class="row"><span>Inter · 600</span><span class="it"><b>Você faz o check-in e a gente ativa sua linha</b></span></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">recursos gráficos e ilustração.</p>
+        <h3 class="h3">Peças <em>que se reconhecem</em> de longe</h3>
+        <p class="lead">O sistema ganhou recursos próprios para ser reconhecido mesmo sem a logo: o chip, o Gigacoin, stickers, blocos de cor, caixas de destaque e máscaras de imagem com o canto chanfrado do chip.</p>
+        <p class="lead" style="margin-top:16px">Personagens e ícones foram criados por Emillyn Alves, com direção nossa, para mostrar o Brasil real com leveza.</p>
+        <span class="credit"><i></i>ilustração · Emillyn Alves · direção com Tati</span>
+      </div>
+      <div class="res stg">
+        <figure class="w"><img src="img/vk-grid.webp" alt="Símbolo vk em oito variações: fundos azul-noite, creme, azul e laranja, e como sticker segurado por uma mão" width="1400" height="788" loading="lazy"><figcaption>stickers e símbolo</figcaption></figure>
+        <figure class="chipflip" id="chipflip"><div class="fl"><img src="img/chip.webp" alt="Cartão do chip Veek, frente" width="647" height="404" loading="lazy"><img src="img/chip-back.webp" alt="Cartão do chip Veek, verso com códigos PIN e PUK" width="647" height="404" loading="lazy"></div><figcaption>chip · frente e verso</figcaption></figure>
+        <figure><img src="img/personagens.webp" alt="Três personagens ilustrados da Veek sobre um bloco azul-noite" width="1400" height="788" loading="lazy" style="height:100%;object-fit:cover"><figcaption>personagens</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">ícones ilustrados.</p>
+        <h3 class="h3">Explicar <em>sem jargão</em></h3>
+        <p class="lead">Os ícones ilustrados, com traço manual e textura, traduzem as etapas do serviço (ativação, sinal, pagamento, alertas e benefícios) em imagens simples. Eles substituem o vocabulário técnico de telefonia por gestos que qualquer pessoa reconhece.</p>
+        <span class="credit"><i></i>ilustração · Emillyn Alves</span>
+      </div>
+      <div class="icwrap stg">
+        <figure class="icstrip" style="margin:0"><img src="img/il-faixa.webp" alt="Cinco ícones ilustrados: cadastro aprovado, presente no celular, cartão na mão, escudo com cadeado e chip sendo tocado" width="1220" height="286" loading="lazy"></figure>
+        <div class="icgrid">
+          <figure><img src="img/il-4g.webp" alt="Celular sem sinal 4G" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-tomada.webp" alt="Mãos conectando uma tomada" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-alerta.webp" alt="Mão segurando placa de alerta" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-highfive.webp" alt="Duas mãos batendo um toca aqui" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-dinheiro.webp" alt="Mão com nota e moedas" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-sacola.webp" alt="Mão segurando sacola de compras" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-erro.webp" alt="Mão segurando placa de erro" width="283" height="286" loading="lazy"></figure>
+          <figure><img src="img/il-formas.webp" alt="Formas empilhadas em equilíbrio com sinal de atenção" width="283" height="286" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">gigacoin.</p>
+        <h3 class="h3">A moeda <em>da marca</em></h3>
+        <p class="lead">O Gigacoin, a unidade de dados do app, ganhou símbolo próprio. O desenho se desdobra em moeda, selo e grafismo linear, e acompanha a marca do aplicativo aos brindes.</p>
+      </div>
+      <div class="gcrow stg">
+        <figure><img src="img/gc-simbolo.webp" alt="Símbolo do Gigacoin" width="177" height="248" loading="lazy"></figure>
+        <figure><img src="img/gc-moeda.webp" alt="Gigacoin em versão moeda" width="200" height="200" loading="lazy"></figure>
+        <figure><img src="img/st-religiao.webp" alt="Selo Gigacoin é minha religião" width="221" height="221" loading="lazy"></figure>
+        <figure><img src="img/gc-linha.webp" alt="Grafismo linear do Gigacoin" width="64" height="495" loading="lazy" style="max-height:170px"></figure>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">stickers e bordões.</p>
+        <h3 class="h3">Um vocabulário <em>próprio</em></h3>
+        <p class="lead">Falas e gírias criadas para a marca viraram stickers, pins e selos. Eles levam o tom de voz para fora do texto corrido e dão à Veek expressões que o público pode repetir.</p>
+        <ul class="slang stg" aria-label="Bordões da marca">
+          <li>Tá resolvido, tá Veek</li><li>Freemium raiz</li><li>Check-in lover</li><li>Sem burocracia, por favor!</li><li>Conexão sem blá blá blá</li><li>Brasileiro e conectado</li><li>Gigacoin é minha religião</li><li>Deu check-in, deu bom</li>
+        </ul>
+      </div>
+      <div class="stwall fade" aria-label="Stickers da Veek">
+        <img src="img/st-resolvido.webp" alt="Sticker Tá resolvido, tá Veek" width="224" height="118" loading="lazy" style="--r:-5deg;--h:96px">
+        <img src="img/st-checkin.webp" alt="Sticker Check-in lover em forma de coração" width="206" height="183" loading="lazy" style="--r:6deg;--h:120px">
+        <img src="img/st-burocracia.webp" alt="Sticker Sem burocracia, por favor!" width="316" height="120" loading="lazy" style="--r:3deg;--h:80px">
+        <img src="img/st-raiz.webp" alt="Sticker freemium raiz" width="196" height="110" loading="lazy" style="--r:-7deg;--h:84px">
+        <img src="img/st-blabla.webp" alt="Sticker Conexão sem blá blá blá" width="277" height="115" loading="lazy" style="--r:4deg;--h:90px">
+        <img src="img/st-brasileiro.webp" alt="Sticker Brasileiro e conectado" width="292" height="120" loading="lazy" style="--r:-3deg;--h:80px">
+        <img src="img/st-religiao.webp" alt="Selo Gigacoin é minha religião" width="221" height="221" loading="lazy" style="--r:8deg;--h:110px">
+      </div>
+    </div>
+
+    <div class="blk phblk">
+      <div class="phhead fade">
+        <div>
+          <p class="kicker">fotografia.</p>
+          <h3 class="h3">Brasileiros <em>reais</em></h3>
+        </div>
+        <p class="lead">A direção fotográfica coloca a brasileiridade no centro da marca: gente comum, em cenários do dia a dia, com a luz e as cores do Brasil. Os critérios abaixo orientam a escolha e a produção de qualquer imagem da Veek: a foto precisa parecer vivida, não produzida.</p>
+      </div>
+      <div class="phrules stg">
+        <article class="rule yes"><small>direção</small><h4>Foto Veek</h4>
+          <ul class="checks">
+            <li>Diversidade de gênero, idade, tom de pele e corpo.</li>
+            <li>Pessoas usando o celular de verdade, em momentos espontâneos.</li>
+            <li>Cenários brasileiros reconhecíveis: casa, rua, transporte, cores fortes.</li>
+            <li>Ângulos fora do óbvio e zero pose forçada.</li>
+          </ul></article>
+        <article class="rule no"><small>restrição</small><h4>O que evitar</h4>
+          <ul class="checks no">
+            <li>Foto mal produzida, com iluminação mal distribuída.</li>
+            <li>Visual publicitário genérico: fundo de estúdio liso e cor saturada.</li>
+            <li>Cenas estereotipadas ou forçadamente populares.</li>
+          </ul></article>
+      </div>
+      <figure class="phhero fade"><img src="img/ponto-onibus.webp" alt="Ponto de ônibus com três cartazes da Veek: Camila com as amigas, Thiago falando com a vó e José falando com a família" width="1920" height="1080" loading="lazy"><figcaption>a direção aplicada: campanha em ponto de ônibus</figcaption></figure>
+      <p class="kicker" style="margin:12px 0 -6px">imagens criadas para a marca.</p>
+      <div class="pgrid wide stg" aria-label="Imagens criadas para a marca">
+          <figure class="v"><img src="img/foto-01.webp" alt="Jovem sorrindo segurando o chip Veek diante do rosto, sobre fundo azul" width="900" height="1353" loading="lazy"></figure>
+          <figure><img src="img/foto-14.webp" alt="Mulher sorrindo ao telefone, sentada no sofá de casa" width="1100" height="733" loading="lazy"></figure>
+          <figure><img src="img/foto-22.webp" alt="Três amigas rindo juntas com os celulares, diante de um muro azul" width="1100" height="733" loading="lazy"></figure>
+          <figure class="v"><img src="img/foto-02.webp" alt="Rapaz de boné relaxado com os pés sobre a mesa, olhando o celular" width="900" height="1353" loading="lazy"></figure>
+          <figure><img src="img/foto-19.webp" alt="Senhor de óculos rindo no sofá com o celular na mão" width="1100" height="733" loading="lazy"></figure>
+          <figure><img src="img/foto-20.webp" alt="Jovem sorrindo para o celular ao ar livre" width="1100" height="733" loading="lazy"></figure>
+          <figure class="v"><img src="img/foto-03.webp" alt="Senhor de chapéu sorrindo para o celular diante de uma parede azul" width="900" height="1353" loading="lazy"></figure>
+          <figure><img src="img/foto-12.webp" alt="Rapaz de cabelo cacheado com fones de ouvido olhando o celular" width="1100" height="733" loading="lazy"></figure>
+          <figure><img src="img/foto-25.webp" alt="Jovem de tranças sorrindo para o celular numa estação" width="1100" height="733" loading="lazy"></figure>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 5 · APLICAÇÃO (trilho horizontal) ====================== -->
+<section id="aplicacao" class="round on-dark" aria-labelledby="t-a5">
+  <div class="astage" id="astage">
+    <div class="ahead">
+      <div>
+        <span class="num" style="font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)">ato 5 · aplicação</span>
+        <h2 id="t-a5" class="h3" style="margin-top:14px">A marca <em>no mundo</em></h2>
+        <p class="lead" style="font-size:16px">Desenvolvi peças e mockups para mostrar a marca em uso, do digital ao físico.</p>
+      </div>
+      <ul class="cats" id="cats" aria-label="Onde a marca aparece">
+        <li data-c="midia"><button type="button">Mídia</button></li><li data-c="digital"><button type="button">Digital</button></li><li data-c="produto"><button type="button">Produto</button></li><li data-c="uso"><button type="button">Marca em uso</button></li><li data-c="b2b"><button type="button">B2B</button></li>
+      </ul>
+    </div>
+    <div class="track" id="track">
+      <figure class="tile" data-c="midia" style="--r:-.6deg"><div class="im"><img src="img/ap-mupi.webp" alt="Mupi noturno com o anúncio Dá dois minutos do seu dia e ganha uma linha" width="1600" height="900"></div><figcaption><small>mídia · mobiliário urbano</small>"Dá dois minutos do seu dia"</figcaption></figure>
+      <figure class="tile" data-c="midia" style="--r:.6deg"><div class="im"><img src="img/ap-freemium.webp" alt="Painel no metrô com as palavras freemium para todos intercaladas com fotos" width="1600" height="900"></div><figcaption><small>mídia · metrô</small>Freemium para todos</figcaption></figure>
+      <figure class="tile" data-c="midia" style="--r:-.6deg"><div class="im"><img src="img/ap-panfleto.webp" alt="Panfleto da Veek no para-brisa de um carro e tela do app num celular" width="1600" height="900"></div><figcaption><small>mídia · panfleto</small>Panfleto e app</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:.6deg"><div class="im"><img src="img/ap-email.webp" alt="E-mail de ativação da Veek com código e foto de mulher segurando o chip" width="1600" height="900"></div><figcaption><small>digital · e-mail de ativação</small>"Seu código chegou, bora ativar?"</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:-.6deg"><div class="im"><img src="img/ap-banner.webp" alt="Banner do site Veek com mulher ao telefone e o selo Check-in lover" width="1600" height="900"></div><figcaption><small>digital · site</small>Banner "Check-in lover"</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:.6deg"><div class="im"><img src="img/ap-social-1.webp" alt="Três posts da Veek: ilustração Veek é grátis de verdade, app na mão e Deu check-in, deu bom" width="1600" height="900"></div><figcaption><small>digital · redes sociais</small>Posts "Deu check-in, deu bom"</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:-.6deg"><div class="im"><img src="img/ap-social-2.webp" alt="Três posts da Veek: Gigacoin, foto Só 2 minutos por dia e ilustração Pra chamar de nossa" width="1600" height="900"></div><figcaption><small>digital · redes sociais</small>Posts "Gigacoin" e "Pra chamar de nossa"</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:.6deg"><div class="im"><img src="img/ap-notificacao.webp" alt="Notificação push dos Gigacoins, aba do navegador e ícone do app na tela do celular" width="1600" height="900"></div><figcaption><small>digital · app</small>Notificação, ícone e navegador</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:-.6deg"><div class="im"><img src="img/ap-app.webp" alt="Celular com a tela de entrada do app Veek" width="1600" height="900"></div><figcaption><small>digital · app</small>Entrada do aplicativo</figcaption></figure>
+      <figure class="tile" data-c="digital" style="--r:.6deg"><div class="im"><img src="img/ap-cadastro.webp" alt="Mulher sorrindo com o celular na tela de atualização de cadastro" width="1600" height="900"></div><figcaption><small>digital · app</small>Atualização de cadastro</figcaption></figure>
+      <figure class="tile" data-c="produto" style="--r:-.6deg"><div class="im"><img src="img/ap-embalagens.webp" alt="Embalagens do chip Veek em azul e laranja, com picote e encarte" width="1600" height="900"></div><figcaption><small>produto · embalagem</small>Embalagens do chip</figcaption></figure>
+      <figure class="tile" data-c="uso" style="--r:.6deg"><div class="im"><img src="img/ap-cartoes.webp" alt="Cartões de visita da Veek e da Veek Brands empilhados" width="1600" height="900"></div><figcaption><small>marca em uso · papelaria</small>Cartões de visita</figcaption></figure>
+      <figure class="tile" data-c="uso" style="--r:-.6deg"><div class="im"><img src="img/ap-pins.webp" alt="Pins da Veek num gorro azul: vk, Tá resolvido tá Veek, freemium raiz" width="1600" height="900"></div><figcaption><small>marca em uso · brindes</small>Pins</figcaption></figure>
+      <figure class="tile" data-c="uso" style="--r:.6deg"><div class="im"><img src="img/ap-gorro.webp" alt="Gorro preto bordado com a logo e fone com adesivos da marca" width="1600" height="900"></div><figcaption><small>marca em uso · brindes</small>Gorro e adesivos</figcaption></figure>
+      <figure class="tile" data-c="b2b" style="--r:.6deg"><div class="im"><img src="img/ap-b2b-cartao.webp" alt="Cartão de visita escuro da Veek Brands passando de uma mão para outra" width="1600" height="900"></div><figcaption><small>b2b · papelaria</small>Cartão Veek Brands</figcaption></figure>
+      <figure class="tile" data-c="b2b" style="--r:-.6deg"><div class="im"><img src="img/ap-b2b-resultados.webp" alt="Palestrante apresentando slide de resultados da Veek Brands" width="1600" height="900"></div><figcaption><small>b2b · apresentação</small>Resultados Veek Brands</figcaption></figure>
+      <figure class="tile" data-c="b2b" style="--r:.6deg"><div class="im"><img src="img/ap-b2b-palco.webp" alt="Palco com telão da Veek Brands: Sua marca conectando quem mais precisa" width="1600" height="900"></div><figcaption><small>b2b · evento</small>"Prazer, Veek Brands"</figcaption></figure>
+    </div>
+    <div class="afoot"><p>"Se tá funcionando e é de graça, é Veek."</p><div class="abar" aria-hidden="true"><i id="abar"></i></div></div>
+  </div>
+  <ul class="sr">
+    <li>Digital: app, redes sociais, site, landing pages e e-mails de ativação</li>
+    <li>Mídia: outdoor, ponto de ônibus, metrô e fachada</li>
+    <li>Produto: chip, embalagem e cartão</li>
+    <li>Marca em uso: boné, camiseta, crachá e brindes</li>
+    <li>B2B: apresentações e materiais da Veek Brands</li>
+  </ul>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-fe">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-fe" class="h2 reveal"><span class="ln"><span>Uma marca que explica</span></span><span class="ln"><span><em>sem enrolação.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Para quem usa</h3><p>Uma marca que explica o modelo sem enrolação e passa confiança.</p></article>
+      <article style="--rot:1deg"><h3>Para a Veek</h3><p>Uma identidade marcante, com uma frente para pessoas e outra para empresas.</p></article>
+      <article style="--rot:-.5deg"><h3>Para quem cria</h3><p>Um brandbook com regras claras de logo, cor, texto, ilustração e foto.</p></article>
+      <article style="--rot:1.5deg"><h3>Para o negócio</h3><p>Uma base pronta para crescer em novos produtos e parcerias.</p></article>
+    </div>
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Uma boa intervenção vale mais que uma ruptura.</b><p>Um corte de chip numa letra disse mais sobre a Veek do que uma logo nova inteira.</p></li>
+      <li><span>02</span><b>Tom de voz também é design.</b><p>Saber o que a marca não diz foi tão importante quanto o visual.</p></li>
+      <li><span>03</span><b>Projeto grande se faz em time.</b><p>Dividir direção e estratégia deixou cada decisão mais sólida.</p></li>
+    </ol>
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <ul class="cred stg">
+      <li><span>Direção do projeto</span><b>Rael Gouvêa e Tati Ferreira</b></li>
+      <li><span>Estratégia</span><b>Rael Gouvêa e Tati Ferreira</b></li>
+      <li><span>Design</span><b>Rael Gouvêa e Tati Ferreira</b></li>
+      <li><span>Execução da logo</span><b>Rael Gouvêa</b></li>
+      <li><span>Ilustração</span><b>Emillyn Alves</b></li>
+      <li><span>Motion</span><b>Lucas Cardoso</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-label="Fim do case">
+  <div class="wrap">
+    <div class="endmark">
+      <div class="cta">
+        <a class="p" href="/projetos/dash-ux-research/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+/* espaço para o vídeo do motion (Lucas Cardoso): coloque o arquivo em img/ e o caminho aqui */
+const MOTION_VIDEO = 'video/motion-logo.mp4';
+
+/* entradas */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
+$$('.reveal,.fade,.stg,.mx,.arch').forEach(el => io.observe(el));
+const visSet = new Set();
+const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visSet.add(e.target) : visSet.delete(e.target)), { threshold: .2 });
+const watch = el => (vio.observe(el), el);
+const isVis = el => visSet.has(el) && !document.hidden;
+
+/* menu */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = o => { document.body.classList.toggle('menu-open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); o ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* contadores */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, n = +el.dataset.count, pre = el.dataset.pre || ''; if (RM) return;
+  const t0 = performance.now(); const tick = t => { const p = clamp((t - t0) / 1400); el.textContent = pre + Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* logo que se monta (letras sobem, o recorte aparece, o chip entra) */
+const assemble = async el => { el.classList.remove('go'); void el.getBoundingClientRect(); el.classList.add('go'); };
+
+/* ---------- hero: muro de lambe-lambe com dois cursores ---------- */
+const wall = $('#wall'), posts = $$('.post', wall), curT = $('#curT'), curR = $('#curR');
+const place = (cur, el, fx = .5, fy = .5) => { const w = wall.getBoundingClientRect(), b = el.getBoundingClientRect(); cur.style.transform = `translate(${b.left - w.left + b.width * fx}px,${b.top - w.top + b.height * fy}px)`; };
+const click = async cur => { cur.classList.add('click'); await wait(160); cur.classList.remove('click'); };
+curT.style.transform = 'translate(-30px,40%)'; curR.style.transform = 'translate(105%,104%)';
+(async function heroRun() {
+  if (RM) { posts.forEach(p => p.classList.add('on')); $('#heroLogo').classList.add('go'); return; }
+  await wait(700);
+  for (const p of posts) {
+    const cur = p.dataset.who === 'rael' ? curR : curT;
+    place(cur, p, .45, .55); await wait(750);
+    p.classList.add('on'); click(cur);
+    if (p.classList.contains('w3')) assemble($('#heroLogo'));
+    await wait(320);
+  }
+  await wait(900);
+  place(curT, posts[4], .7, .7); place(curR, posts[1], .3, .8);
+  for (;;) {
+    await wait(4200); if (!isVis(wall)) continue;
+    place(curT, posts[2], .82, .25); await wait(1100); click(curT); assemble($('#heroLogo'));
+    await wait(2600);
+    place(curR, posts[4], .5, .4); await wait(1000); click(curR); posts[4].classList.add('wig'); await wait(700); posts[4].classList.remove('wig');
+    place(curT, posts[0], .3, .7); await wait(1600);
+    place(curR, posts[3], .6, .6);
+  }
+})();
+watch(wall);
+
+/* parallax leve no muro */
+wall.addEventListener('pointermove', e => { if (RM) return; const b = wall.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; posts.forEach((p, k) => { const d = (k % 2 ? 1 : -1) * (6 + k * 2); p.style.translate = `${x * d}px ${y * d}px`; }); });
+wall.addEventListener('pointerleave', () => posts.forEach(p => p.style.translate = ''));
+
+/* ---------- motion da logo ---------- */
+const mstage = watch($('#mstage')), mlogo = $('#motionLogo');
+if (MOTION_VIDEO) {
+  const v = document.createElement('video'); Object.assign(v, { src: MOTION_VIDEO, muted: true, loop: true, autoplay: true, playsInline: true, poster: 'video/poster.jpg', preload: 'auto' }); ['muted', 'playsinline', 'autoplay', 'loop'].forEach(a => v.setAttribute(a, '')); v.setAttribute('aria-label', 'Motion da logo Veek: a assinatura se monta e alterna entre Veek e Veek Brands'); mstage.style.background = '#0A0712';
+  const vio2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .2 }); vio2.observe(v);
+  mstage.appendChild(v); mlogo.style.display = 'none'; $('#replay').style.display = 'none';
+  $('#mcapT').textContent = 'A logo em movimento, animada por Lucas Cardoso.'; $('.grid', mstage).style.display = 'none';
+} else {
+  const mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mstage.classList.add('on'); assemble(mlogo); mio.unobserve(e.target); } }), { threshold: .5 });
+  mio.observe(mstage);
+  $('#replay').addEventListener('click', () => assemble(mlogo));
+}
+const eio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { assemble($('#endLogo')); eio.unobserve(e.target); } }), { threshold: .5 });
+if ($('#endLogo')) eio.observe($('#endLogo'));
+
+/* ---------- processo: brandbook se monta pela rolagem ---------- */
+const proc = $('#processo'), pgs = $$('.pg', $('#book')), pis = $$('.pi'), stepLis = $$('#steps li'), pfill = $('#pfill');
+let pIdx = -1;
+function setStage(i) {
+  if (i === pIdx) return; pIdx = i;
+  pis.forEach((el, k) => el.classList.toggle('on', k === i));
+  stepLis.forEach((li, k) => { li.classList.toggle('done', k <= i); li.classList.toggle('on', k === i); });
+  pgs.forEach((pg, k) => {
+    pg.classList.toggle('cur', k === i);
+    if (k > i) { pg.classList.remove('on'); pg.style.transform = ''; pg.style.filter = ''; return; }
+    const d = i - k; pg.classList.add('on');
+    pg.style.transform = `translate(${d * 3}%, ${-d * 5.5}%) rotate(${d ? (k % 2 ? 1.6 : -1.6) : 0}deg) scale(${1 - d * .035})`;
+    pg.style.filter = d ? `brightness(${1 - d * .06})` : '';
+    pg.style.zIndex = k + 1;
+  });
+}
+$$('#steps button').forEach(b => b.addEventListener('click', () => {
+  const r = proc.getBoundingClientRect(), tot = proc.offsetHeight - innerHeight, i = +b.dataset.i;
+  scrollTo({ top: scrollY + r.top + tot * ((i + .5) / 5), behavior: RM ? 'auto' : 'smooth' });
+}));
+
+/* ---------- brandbook +90 ---------- */
+const bb = $('#bbwall'), BBR = [
+  [['metro', 1400, 788], ['app', 1000, 1000], ['stories', 1400, 787], ['cartao', 1400, 788]],
+  [['outdoor-ilustra', 1600, 900], ['vk-grid', 1400, 788], ['metro-vagao', 1920, 1080], ['personagens', 1400, 788]],
+  [['chip', 647, 404], ['app-icon', 800, 450], ['gigacoin', 800, 450], ['chip-back', 647, 404], ['app', 1000, 1000]]
+];
+$('#brows').innerHTML = BBR.map((r, k) => { const set = r.map(([n, w, h]) => `<img src="img/${n}.webp" alt="" width="${w}" height="${h}" loading="lazy">`).join(''); return `<div class="brow${k % 2 ? ' rv' : ''}"><div class="bt" style="--d:${60 + k * 14}s">${set + set + set + set}</div></div>`; }).join('');
+const brows = $$('.brow', bb);
+
+/* ---------- trilho de aplicação ---------- */
+const ap = $('#aplicacao'), track = $('#track'), abar = $('#abar'), tiles = $$('.tile', track), cats = $$('#cats li');
+let apMax = 0;
+const sizeAp = () => { apMax = Math.max(0, track.scrollWidth - innerWidth); ap.style.setProperty('--h', `${(apMax * .5 + innerHeight * 1.15) / innerHeight * 100}vh`); };
+addEventListener('load', sizeAp); addEventListener('resize', sizeAp); sizeAp();
+$$('img', track).forEach(im => im.complete || im.addEventListener('load', sizeAp));
+cats.forEach(li => $('button', li).addEventListener('click', () => {
+  const t = tiles.find(x => x.dataset.c === li.dataset.c); if (!t) return;
+  sizeAp();
+  const want = clamp(t.offsetLeft + t.offsetWidth / 2 - innerWidth / 2, 0, apMax), p = apMax ? want / apMax : 0;
+  const top = ap.getBoundingClientRect().top + scrollY + (ap.offsetHeight - innerHeight) * p;
+  scrollTo({ top, behavior: RM ? 'auto' : 'smooth' });
+}));
+
+/* ---------- divisores: pincelada que se desenha ---------- */
+const loops = $$('.act svg.loop path');
+
+function onScroll() {
+  const vh = innerHeight;
+  /* processo */
+  { const r = proc.getBoundingClientRect(), tot = proc.offsetHeight - vh, p = clamp(-r.top / tot); pfill.style.setProperty('--p', p); setStage(Math.min(4, Math.floor(p * 5 + .02))); }
+  /* brandbook */
+  { const r = bb.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height));
+    if (!RM) brows.forEach((row, k) => row.style.transform = `translateX(${(k % 2 ? -1 : 1) * (p - .5) * 260}px)`); }
+  /* aplicação */
+  { const r = ap.getBoundingClientRect(), tot = ap.offsetHeight - vh, p = clamp(-r.top / tot);
+    track.style.transform = `translateX(${-apMax * p}px)`; abar.style.setProperty('--p', p);
+    const mid = innerWidth / 2; let best = null, bd = 1e9; tiles.forEach(t => { const b = t.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = t; } });
+    if (best) cats.forEach(c => c.classList.toggle('on', c.dataset.c === best.dataset.c)); }
+  /* pinceladas */
+  loops.forEach(pa => { const r = pa.closest('section').getBoundingClientRect(); pa.style.setProperty('--draw', (1 - clamp((vh - r.top) / (vh + r.height * .6))).toFixed(3)); });
+}
+let tk = false;
+addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { onScroll(); tk = false; }); } }, { passive: true });
+addEventListener('resize', onScroll);
+
+/* ---------- meu papel: matriz ---------- */
+const ROWS = [
+  ['Briefing e valores', 'imersão', [2, 2, 0, 0]],
+  ['Moodboard', 'imersão', [2, 2, 0, 0]],
+  ['Textos e conceitos', 'estratégia', [2, 2, 0, 0]],
+  ['Ideia do corte de chip no "k"', 'assinatura', [1, 0, 0, 0]],
+  ['Execução da logo', 'assinatura', [0, 2, 0, 0]],
+  ['Padrões de design', 'sistema', [2, 2, 0, 0]],
+  ['Personagens e ícones', 'sistema', [1, 0, 2, 0]],
+  ['Peças e mockups', 'aplicação', [2, 0, 0, 0]],
+  ['Motion da logo', 'aplicação', [0, 0, 0, 2]]
+];
+const LBL = ['', 'direção ou ideia', 'fez'];
+$('#mxb').innerHTML = ROWS.map(([n, s, v], r) => `<tr class="${v[0] ? 't' : ''}"><td><b>${n}</b><small>${s}</small></td>${v.map((x, k) => `<td class="${k === 0 ? 'me' : ''}">${x ? `<span class="dot ${x === 2 ? 'f' : 'h'}" style="transition-delay:${r * 70 + k * 40}ms"><span class="sr">${LBL[x]}</span></span>` : ''}</td>`).join('')}</tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.mxbar button', mx), mxRows = $$('#mxb tr');
+let mxUser = false;
+const setMx = m => { mx.classList.toggle('mine', !!m); mxBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m == m)); };
+mxBtns.forEach(b => b.addEventListener('click', () => { mxUser = true; setMx(+b.dataset.m); }));
+(async function mxLoop() { let i = 0, m = 0; for (;;) { await wait(1100); if (!isVis(mx)) continue; mxRows.forEach((tr, k) => tr.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; if (i === 0 && !mxUser && !RM) { m ^= 1; setMx(m); } } })();
+
+/* ---------- ato 1: notas viram valores ---------- */
+const aff = watch($('#aff'));
+const NOTES = [
+  ['sem mensalidade', 0, '#95D1F6'], ['acesso para todos', 0, '#95D1F6'], ['internet é direito', 0, '#95D1F6'],
+  ['sem letrinha miúda', 1, '#95D1F6'], ['jeito brasileiro', 1, '#95D1F6'], ['provocar sem exagerar', 1, '#95D1F6'], ['gente real', 1, '#95D1F6'],
+  ['check-in vira dado', 2, '#FFE29A'], ['quem fica de fora?', 2, '#FFE29A'], ['incluir, não só vender', 2, '#FFE29A']
+];
+aff.insertAdjacentHTML('beforeend', NOTES.map(([t, g, c]) => `<span class="note" style="background:${c}">${t}</span>`).join(''));
+const notes = $$('.note', aff);
+const scatter = () => notes.forEach((n, k) => { const x = 4 + ((k * 37) % 70), y = 6 + ((k * 53) % 62), r = ((k * 17) % 14) - 7; n.style.transform = `translate(${x / 100 * aff.clientWidth}px,${y / 100 * aff.clientHeight}px) rotate(${r}deg)`; });
+const group = () => { const cnt = [0, 0, 0]; notes.forEach((n, k) => { const g = NOTES[k][1], i = cnt[g]++; const x = (4 + g * 32 + 2) / 100 * aff.clientWidth, y = aff.clientHeight * .14 + i * aff.clientHeight * .12; n.style.transform = `translate(${x}px,${y}px) rotate(${(k % 2 ? 1 : -1) * 1.5}deg)`; }); };
+scatter();
+(async function affLoop() { for (;;) { await wait(1200); if (!isVis(aff)) continue; aff.classList.add('grp'); group(); await wait(1500); aff.classList.add('sum'); await wait(4200); aff.classList.remove('sum', 'grp'); scatter(); await wait(1800); } })();
+addEventListener('resize', () => aff.classList.contains('grp') ? group() : scatter());
+
+/* ---------- ato 2: atributos ---------- */
+const ATTR = ['Tecnológica', 'Social', 'Descomplicada', 'Adaptável', 'Contemporânea'];
+$('#alist').innerHTML = ATTR.map((a, k) => `<li><button type="button" aria-pressed="${k === 0}"><span>0${k + 1}</span>${a}</button></li>`).join('');
+const aBtns = $$('#alist button'), ads = $$('#ademo .ad'), attr = watch($('#attr'));
+let ai = 0, aUser = 0;
+const setA = k => { ai = k; aBtns.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); ads.forEach((d, j) => d.classList.toggle('on', j === k)); };
+aBtns.forEach((b, k) => { b.addEventListener('click', () => { aUser = Date.now(); setA(k); }); b.addEventListener('mouseenter', () => { aUser = Date.now(); setA(k); }); });
+setA(0);
+(async function aLoop() { for (;;) { await wait(3000); if (!isVis(attr) || Date.now() - aUser < 9000) continue; setA((ai + 1) % ATTR.length); } })();
+const sw = $('#sw'); (async function swLoop() { for (;;) { await wait(1300); sw.classList.toggle('on'); } })();
+const adapt = $('#adapt'), ADB = ['#0B121F', '#4555E5', '#FD6A42', '#4C479D'], ADI = ['#FFFCF7', '#FFFCF7', '#FFFCF7', '#FFFCF7'], ADC = ['#4555E5', '#E8E0D5', '#0B121F', '#D36E16'];
+(async function adLoop() { let i = 0; for (;;) { adapt.style.background = ADB[i]; adapt.style.setProperty('--ink', ADI[i]); adapt.style.setProperty('--chip', ADC[i]); await wait(1200); i = (i + 1) % ADB.length; } })();
+
+/* linguagem: risca e reescreve */
+const SAY = [
+  ['Nunca mais tenha problemas com internet.', 'Use sua linha do seu jeito, com controle e praticidade.'],
+  ['Experimente nossa conexão incrível e revolucionária.', 'A operadora que resolve o que precisa ser resolvido.'],
+  ['Aguarde a liberação do IMSI para habilitação da linha.', 'Estamos ativando sua linha. Isso leva só alguns minutos.']
+];
+const say = watch($('#say')), sNo = $('#sayNo'), sYes = $('#sayYes');
+(async function sayLoop() {
+  let i = 0;
+  for (;;) {
+    if (!isVis(say)) { await wait(500); continue; }
+    const [no, yes] = SAY[i];
+    sNo.textContent = no; sNo.style.setProperty('--st', '0%'); sYes.textContent = '';
+    await wait(900); sNo.style.setProperty('--st', '100%'); await wait(900);
+    if (RM) sYes.textContent = yes; else for (let c = 1; c <= yes.length; c++) { sYes.textContent = yes.slice(0, c); await wait(32); }
+    await wait(2600); i = (i + 1) % SAY.length;
+  }
+})();
+
+/* ---------- ato 3: antes × depois e construção do k ---------- */
+const ba = watch($('#ba')), baR = $('#baR'); let baUser = false;
+const setBa = v => ba.style.setProperty('--p', v + '%');
+baR.addEventListener('input', () => { baUser = true; setBa(baR.value); });
+(async function baSweep() { let t = 0; for (;;) { await wait(40); if (baUser || RM || !isVis(ba)) continue; t += .018; const v = 50 + Math.sin(t) * 38; setBa(v.toFixed(1)); baR.value = v; } })();
+const kz = watch($('#kz'));
+(async function kzLoop() { for (;;) { await wait(900); if (!isVis(kz)) continue; kz.classList.add('s1'); await wait(1300); kz.classList.add('s2'); await wait(3400); kz.classList.remove('s1'); await wait(1600); kz.classList.remove('s2'); await wait(900); } })();
+
+/* ---------- ato 4: paleta ---------- */
+const PAL = [
+  [['Azul Veek', '#4555E5', 'Cor principal da marca', '#fff'], ['Laranja', '#FD6A42', 'Destaque e ousadia', '#0B121F'], ['Azul-noite', '#0B121F', 'Fundos escuros e contraste', '#fff'], ['Areia', '#E8E0D5', 'Fundo quente de apoio', '#0B121F'], ['Creme', '#FFFCF7', 'Fundo claro', '#0B121F']],
+  [['Roxo', '#4C479D', 'Cor de identificação da Veek Brands', '#fff'], ['Preto', '#0A0712', 'Contraste e fundos escuros', '#fff'], ['Laranja queimado', '#D36E16', 'Destaque institucional', '#fff'], ['Areia', '#E8E0D5', 'Fundo quente de apoio', '#0B121F'], ['Creme', '#FFFCF7', 'Fundo claro', '#0B121F']]
+];
+const pal = watch($('#pal')), palBtns = $$('.palbar button');
+let pf = 0, pi2 = 0, palUser = 0;
+pal.innerHTML = PAL[0].map(() => `<button type="button" class="sw2"><b></b><code></code><em></em></button>`).join('');
+const sws = $$('.sw2', pal);
+const paintPal = () => { PAL[pf].forEach(([n, h, r, fg], k) => { const s = sws[k]; s.style.background = h; s.style.setProperty('--fg', fg); $('b', s).textContent = n; $('code', s).textContent = h; $('em', s).textContent = r; s.setAttribute('aria-label', `${n}, ${h}: ${r}`); }); $('#palNote').textContent = pf ? 'Veek Brands · B2B' : 'Veek · B2C'; palBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.p == pf)); };
+const setSw = k => { pi2 = k; sws.forEach((s, j) => s.classList.toggle('on', j === k)); };
+paintPal(); setSw(0);
+sws.forEach((s, k) => { s.addEventListener('click', () => { palUser = Date.now(); setSw(k); }); s.addEventListener('mouseenter', () => { palUser = Date.now(); setSw(k); }); });
+palBtns.forEach(b => b.addEventListener('click', () => { palUser = Date.now(); pf = +b.dataset.p; paintPal(); }));
+(async function palLoop() { let n = 0; for (;;) { await wait(1800); if (!isVis(pal) || Date.now() - palUser < 9000) continue; setSw((pi2 + 1) % 5); if (++n % 10 === 0) { pf ^= 1; paintPal(); } } })();
+
+/* chip vira */
+const cf = watch($('#chipflip')); (async function cfLoop() { for (;;) { await wait(2600); if (isVis(cf) && !RM) cf.classList.toggle('flip'); } })();
+
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

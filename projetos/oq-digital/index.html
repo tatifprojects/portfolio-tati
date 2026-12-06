@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case OQ Digital · Tati Ferreira</title>
+<meta name="description" content="Case OQ Digital: planejamento, copy, design e direção de motion de três landing pages para o mercado imobiliário, do briefing à apresentação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,800;1,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio e do case Dash — confiante, editorial, azul royal + rosa + céu.
+   IDEA: o quadro de planejamento de uma campanha: método, etapas, quem fez o quê, até a página no ar.
+   PICTURE: um processo que anda com a rolagem (seis etapas → matriz → gestos) e as três páginas navegáveis no fim.
+   COLOUR/TYPE: tokens da home · Plus Jakarta / Instrument Serif / JetBrains Mono; azul OQ, lima e lavanda só dentro do produto.
+   LAYOUT: faixas com cantos arredondados que se sobrepõem; cenas fixas guiadas pela rolagem nos momentos de processo. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --oq:#4172CD;--lima:#CDEB6A;--lavanda:#E6EFFF;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(46px,8.4vw,124px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0 0 28px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;word-spacing:.1em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;word-spacing:0;font-size:1.25em;line-height:.9;color:var(--royal)}
+.lead{font-size:18px;line-height:1.65;color:var(--texto2);max-width:620px;margin:0}
+.on-dark .lead{color:var(--claro2)}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:860px;text-wrap:balance}
+.tbc{display:inline-block;font:500 12px/1.4 var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}.stg.in>*:nth-child(8){transition-delay:.42s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura ---------- */
+#abertura{background:var(--noite);color:#fff;padding-top:150px;padding-bottom:140px;overflow:hidden}
+#tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes tln{0%{stroke-dashoffset:1;opacity:1}10%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#tex .ln2{stroke-dasharray:1;stroke-dashoffset:1;animation:tln 14s cubic-bezier(.65,0,.35,1) infinite both}
+@keyframes tpop{0%,8%{opacity:0;transform:scale(0)}12%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#tex .an{transform-box:fill-box;transform-origin:center;animation:tpop 14s var(--ease2) infinite both}
+.hero{position:relative;display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:640px}
+.hero .intro b{color:#fff;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cover{position:relative;aspect-ratio:1/1;max-width:580px;width:100%;justify-self:center}
+.cover .capa{position:absolute;left:0;right:10%;top:4%;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(-3deg);background:#fff}
+.cover .capa .bar{height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#EEF0F4}
+.cover .capa .bar i{width:7px;height:7px;border-radius:50%;background:#C9CBD0}
+.cover .capa .v{height:min(42vw,360px);overflow:hidden}
+.cover .capa img{width:100%}
+@keyframes hscroll{0%,12%{transform:none}88%,100%{transform:translateY(calc(-100% + min(42vw,360px)))}}
+.cover .tab{position:absolute;right:0;bottom:2%;width:56%;transform:rotate(4deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.55))}
+.float-tok{position:absolute;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:14px;background:#fff;color:var(--tinta);font-size:13px;font-weight:500;line-height:1.2;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);white-space:nowrap}
+.float-tok b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--lima);font:700 13px var(--sans);color:var(--tinta)}
+.float-tok.b b{background:var(--oq);color:#fff}.float-tok.c b{background:var(--rosa)}
+.ft1{left:0;bottom:30%}.ft2{left:6%;bottom:6%}.ft3{right:2%;top:-2%}
+@media(max-width:600px){.float-tok{font-size:11.5px;padding:7px 10px 7px 7px}.float-tok b{min-width:28px;height:28px;font-size:11.5px}.ft1{bottom:34%}}
+@keyframes bob{50%{translate:0 -8px}}
+.float-tok{animation:bob 5s ease-in-out infinite}.ft2{animation-delay:-1.6s}.ft3{animation-delay:-3.1s}
+.ficha{display:grid;margin:96px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.ficha a{color:var(--ceu)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0;margin:72px 0 0;padding:0;list-style:none}
+.nums li{padding:4px 20px 4px 0}
+.nums li:nth-child(2n){padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+@media(min-width:900px){.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.nums li,.nums li:nth-child(2n){padding:4px clamp(16px,2vw,32px);border-left:1px solid rgba(255,255,255,.14)}.nums li:first-child{padding-left:0;border-left:0}}
+.nums b{display:block;font-weight:500;font-size:clamp(44px,4.6vw,76px);letter-spacing:-.06em;line-height:.9;color:var(--ceu);white-space:nowrap}
+.nums b small{font-size:.42em;letter-spacing:-.02em;margin:0 .12em;vertical-align:.12em}
+.nums span{display:block;margin-top:14px;font-size:15px;color:var(--claro2);max-width:210px}
+
+/* ---------- 02 · contexto ---------- */
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--ceu)}.ccard.hl p{color:rgba(255,255,255,.88)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:64px;width:120px}
+
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes tin{from{opacity:0;translate:0 10px}}
+/* ---------- 04 · processo (trilho horizontal) ---------- */
+#processo{background:var(--grafite);color:#fff;height:560vh;padding:0}
+.pstage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:96px 0 32px;overflow:hidden}
+.phead{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:0 max(5vw,20px);max-width:1440px}
+@media(min-width:1024px){.phead{grid-template-columns:minmax(0,1fr) 420px;align-items:end}}
+.phead .big{font-size:clamp(40px,6.4vw,100px)}
+.prail{position:relative;height:min(52vh,430px)}
+.ptrack{position:absolute;left:0;top:0;height:100%;display:flex;gap:22px;padding:0 max(5vw,20px);will-change:transform}
+.pline{position:absolute;left:0;right:0;top:46px;height:2px;background:rgba(255,255,255,.12)}
+.pline i{position:absolute;left:0;top:0;height:100%;width:var(--w,0px);background:var(--ceu)}
+.pcur{position:absolute;top:31px;left:0;z-index:4;transition:transform .2s linear;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.pcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.ps{position:relative;flex:none;width:min(74vw,330px);height:100%;padding-top:80px}
+.ps .dot{position:absolute;left:24px;top:38px;width:18px;height:18px;border-radius:50%;background:var(--grafite);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);transition:box-shadow .4s,background .4s}
+.ps.on .dot{background:var(--ceu);box-shadow:0 0 0 6px rgba(149,209,246,.2)}
+.ps .card{height:100%;border-radius:22px;background:#1B222C;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .5s,transform .7s var(--ease2),box-shadow .5s;opacity:.55}
+.ps.on .card{opacity:1;background:#232C38;transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(149,209,246,.45),0 40px 60px -30px rgba(0,0,0,.8)}
+.ps .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps .k{font:500 12px var(--mono);color:var(--claro3)}
+.mt{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.mt.a{background:var(--rosa);color:var(--tinta)}.mt.r{background:var(--ceu);color:var(--tinta)}.mt.t{background:var(--royal);color:var(--lima)}.mt.e{background:var(--lima);color:var(--tinta)}
+.ps h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.ps .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(21px,1.9vw,27px);line-height:1.12;color:#fff}
+.ps .out{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:var(--claro2)}
+.ps .out small{display:block;font:500 11px var(--mono);color:var(--claro3);margin-bottom:4px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(5vw,20px);font:500 13px var(--mono);color:var(--claro3)}
+.pfoot b{font:500 36px/1 var(--sans);letter-spacing:-.05em;color:var(--ceu)}
+@media(max-width:760px){
+  #processo{height:auto}.pstage{position:static;height:auto;padding:110px 0 80px}
+  .prail{height:auto}.ptrack{position:static;flex-direction:column;transform:none!important;padding:0 20px}.ps{width:100%;height:auto;padding:0 0 0 34px}
+  .ps .card{opacity:1;min-height:0}.pline,.pcur{display:none}.ps .dot{left:0;top:24px}.ps::before{content:"";position:absolute;left:8px;top:0;bottom:-22px;width:2px;background:rgba(255,255,255,.12)}.pfoot{display:none}
+}
+
+/* ---------- 05 · como trabalhei ---------- */
+#papel{background:var(--nevoa)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 0;padding:0;list-style:none}
+.roles li{display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:999px;background:#fff;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 1px var(--linha)}
+.roles li i{width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font:600 11px var(--mono);font-style:normal}
+.mx{position:relative;margin-top:44px;border-radius:24px;background:#fff;padding:22px clamp(16px,2.4vw,32px) 28px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.mxbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.mxbar span{font-size:14px;color:var(--texto3)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mxt{width:100%;border-collapse:collapse;font-size:16px}
+.mxt th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:12px 0;border-bottom:1px solid var(--linha)}
+.mxt th:not(:first-child),.mxt td:not(:first-child){text-align:center;width:26%}
+.mxt td{padding:13px 0;border-bottom:1px solid var(--linha);transition:opacity .5s}
+.mxt td:first-child{font-weight:500}
+.mxt tr:last-child td{border-bottom:0}
+.cell{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--nevoa);color:var(--texto3);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.3,1),opacity .3s,background .4s,color .4s}
+.cell.me{background:var(--royal);color:#fff}
+.cell.me.part{background:var(--ceu);color:var(--tinta)}
+.cell svg{width:14px;height:14px}
+tr.lit .cell{transform:none;opacity:1}
+.mx.mine tr.other td{opacity:.18}
+.cell.fd{background:var(--tinta);color:#fff}
+.mx.mine .cell.fd{opacity:0!important}
+.mxcur{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:transform .7s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mxcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.mxcur.click svg{transform:scale(.85);transform-origin:3px 3px}
+@media(max-width:600px){.mxt{font-size:14px}.cell{padding:5px 8px;font-size:12px}.cell span{display:none}}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act.nt{background:var(--noite)}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.6vw,136px)}
+.act .big em{color:var(--rosa)}
+.act.nt .big em{color:var(--lima)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.light{background:var(--nevoa)}.white{background:#fff}
+
+/* ---------- ato 1 · quadro de briefing ---------- */
+.board{position:relative;border-radius:22px;background:#E9EAEE;background-image:radial-gradient(#C5C8CD 1px,transparent 1.2px);background-size:16px 16px;aspect-ratio:1.15/1;min-height:420px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linha)}
+.board svg.lk{position:absolute;inset:0;width:100%;height:100%}
+.board svg.lk path{fill:none;stroke:var(--oq);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .6s}
+.board.in svg.lk path{opacity:1;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.node{position:absolute;translate:-50% -50%;border:0;border-radius:14px;background:#fff;padding:10px 14px;font-weight:600;font-size:14px;color:var(--tinta);box-shadow:0 14px 24px -14px rgba(22,29,37,.45);white-space:nowrap;transform:scale(.5);opacity:0;transition:transform .6s cubic-bezier(.2,1.4,.3,1),opacity .3s,background .3s,color .3s;min-height:44px}
+.board.in .node{transform:none;opacity:1}
+.node.core{display:grid;place-items:center;width:88px;height:88px;border-radius:24px;background:var(--oq);color:#fff;font:800 30px/1 var(--sans);letter-spacing:-.06em;padding:0}
+.node:not(.core):hover,.node:not(.core):focus-visible,.node.sel{background:var(--oq);color:#fff}
+.note{position:absolute;padding:10px 14px;font-size:13px;line-height:1.25;color:var(--tinta);box-shadow:0 12px 20px -12px rgba(22,29,37,.5);opacity:0;transform:translateY(-30px) rotate(var(--r));transition:opacity .4s,transform .8s cubic-bezier(.2,1.3,.3,1)}
+.note b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1}
+.board.in .note{opacity:1;transform:rotate(var(--r))}
+.nt1{background:var(--rosa)}.nt2{background:var(--ceu)}.nt3{background:#fff}.nt4{background:var(--lima)}
+.bdesc{margin:16px 0 0;min-height:52px;font-size:16px;color:var(--texto2)}
+.bdesc b{color:var(--tinta)}
+.prods{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--linha)}
+.prods li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:1200px){.prods li{grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px}}
+.prods b{font-weight:600}.prods span{color:var(--texto2)}
+
+/* ---------- ato 2 · estrutura ---------- */
+.plan{border-radius:22px;background:#fff;padding:22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.pmoms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.pmoms button{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500;background:var(--nevoa);color:var(--texto2);transition:background .3s,color .3s}
+.pmoms button[aria-pressed="true"]{background:var(--royal);color:#fff}
+.pcols{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.pcol{border-radius:14px;background:var(--nevoa);padding:10px;display:flex;flex-direction:column;gap:6px}
+.pcol>b{font-size:12.5px;font-weight:600;padding:2px 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb{height:clamp(26px,4.2vw,46px);border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E4E5E8;display:flex;align-items:center;padding:0 10px;gap:6px;font-size:11.5px;color:var(--texto3);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease),background .4s,color .4s,box-shadow .4s}
+.wb i{display:block;height:5px;border-radius:3px;background:#E4E5E8;flex:1;transition:background .4s}
+.wb span{white-space:nowrap}
+.plan.in .wb{transform:none}
+.wb.on{background:var(--oq);color:#fff;box-shadow:none}.wb.on i{background:rgba(255,255,255,.35)}
+.wb.hero{height:clamp(40px,6.6vw,74px)}
+.pout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:700px){.pout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pout div{border-radius:14px;padding:14px 16px;background:var(--lavanda);animation:tin .5s var(--ease)}
+.pout small{display:block;font:500 11.5px var(--mono);color:var(--oq);margin-bottom:4px}
+.pout p{margin:0;font-size:15.5px;line-height:1.4}
+/* copy */
+.cdeck{border-radius:22px;background:var(--tinta);color:#fff;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -40px rgba(22,29,37,.6)}
+.cdeck .ttl{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--claro3);margin-bottom:22px}
+.typed{min-height:2.3em;font-weight:800;font-size:clamp(28px,3.4vw,48px);line-height:1.02;letter-spacing:-.045em}
+.typed em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--lima)}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--ceu);vertical-align:-.08em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wc{display:flex;gap:16px;margin-top:14px;font:500 12px var(--mono);color:var(--claro3)}
+.wc b{color:var(--ceu);font-weight:500}
+.cnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.cnums div{border-radius:14px;background:rgba(255,255,255,.06);padding:14px}
+.cnums b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lima);white-space:nowrap}
+.cnums span{display:block;margin-top:8px;font-size:12.5px;line-height:1.3;color:var(--claro2)}
+
+/* ---------- ato 3 · mapa de movimento (cena fixa) ---------- */
+#movimento{background:var(--nevoa);height:760vh;padding:0}
+.vstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:16px;padding:92px max(5vw,20px) 24px;max-width:1440px;margin:0 auto}
+@media(min-width:960px){.vstage{grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(28px,4vw,64px);padding-top:104px;padding-bottom:40px}}
+.vtop{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.vtop .t{font-size:15px;font-weight:500}
+.vsegs{display:flex;gap:6px;flex:1;max-width:520px}
+.vsegs i{flex:1;height:3px;border-radius:3px;background:var(--linha);position:relative;overflow:hidden}
+.vsegs i::after{content:"";position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.vinfo{display:flex;flex-direction:column;gap:12px;min-height:0}
+.vinfo .vk{font:500 13px var(--mono);color:var(--royal)}
+.vinfo h3{margin:0;font-size:clamp(26px,2.8vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.vinfo p{margin:0;font-size:16px;line-height:1.55;color:var(--texto2)}
+.vinfo .anim{animation:tin .55s var(--ease)}
+.vwhere{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vwhere li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.35;padding:9px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha)}
+.vwhere li b{flex:none;font:500 11px var(--mono);color:#fff;background:var(--oq);border-radius:999px;padding:3px 8px}
+.vwhere li b.i{background:var(--tinta)}.vwhere li b.c{background:#8B5CF6}
+.vscr{position:relative;min-height:0;border-radius:24px;overflow:hidden;background:#fff;container-type:size;box-shadow:0 40px 70px -40px rgba(22,29,37,.45),0 0 0 1px rgba(22,29,37,.06);font-family:var(--sans)}
+.vd{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.vd.on{opacity:1;visibility:visible;transition:opacity .5s}
+.vlbl{position:absolute;left:3cqw;top:2.6cqh;z-index:6;font:500 max(10px,1.4cqw) var(--mono);color:var(--texto3);background:rgba(255,255,255,.8);padding:.4cqw 1cqw;border-radius:999px}
+.oqh{margin:0;font-weight:700;letter-spacing:-.04em;line-height:1;color:#111}
+.oqh em{font-style:italic;color:var(--oq)}
+/* 1 · dobra que troca */
+.v1{background:var(--lavanda);transition:background .7s ease}
+.v1.b{background:#F6FFD9}
+.v1 .hd{position:absolute;left:5cqw;right:5cqw;top:9cqh;display:flex;justify-content:space-between;gap:3cqw}
+.v1 .hd .oqh{font-size:4.2cqw}.v1 .hd .r{color:var(--oq);text-align:right}
+.v1 .side{position:absolute;left:5cqw;top:36cqh;width:42cqw}
+.v1 .sw2{position:absolute;inset:0;transition:opacity .45s,transform .6s var(--ease)}
+.v1 .sw2.y{opacity:0;transform:translateY(3cqh)}
+.v1.b .sw2.x{opacity:0;transform:translateY(-3cqh)}.v1.b .sw2.y{opacity:1;transform:none}
+.v1 .nm{display:flex;align-items:center;gap:1.4cqw;font-weight:700;font-size:3.6cqw;letter-spacing:-.04em;color:#111}
+.v1 .nm small{font:italic 400 1.15cqw var(--sans);letter-spacing:0;background:#F3FDCB;padding:.4cqw 1.2cqw;border-radius:999px;color:#333}
+.v1 .sw2.y .nm small{background:#DCE7FB}
+.v1 .ds{margin:1.4cqh 0 0;font-size:1.35cqw;color:#333}
+.v1 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin-top:3cqh}
+.v1 .st div{border-radius:1cqw;padding:1.4cqw;min-height:13cqh;font-size:1.05cqw;line-height:1.25;color:#333;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px #c5e48a;display:flex;flex-direction:column;justify-content:flex-end}
+.v1 .sw2.y .st div{box-shadow:inset 0 0 0 1px #9db6e6}
+.v1 .st b{display:block;font-size:2.6cqw;font-weight:700;letter-spacing:-.04em;color:#111}
+.v1 .tabs{position:absolute;right:4cqw;top:30cqh;width:44cqw;height:56cqh}
+.v1 .tabs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2cqw 2cqw rgba(22,29,37,.3));transition:opacity .5s,transform .8s var(--ease)}
+.v1 .tabs img+img{opacity:0;transform:translateX(6cqw) rotate(3deg)}
+.v1.b .tabs img:first-child{opacity:0;transform:translateX(-6cqw) rotate(-3deg)}.v1.b .tabs img+img{opacity:1;transform:none}
+/* 2 · cards de lado */
+.v2{background:#fff;display:flex}
+.v2 .pan{position:relative;z-index:2;flex:none;width:40cqw;height:100%;background:var(--oq);color:#fff;padding:9cqh 3.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.v2 .pan .oqh{color:#fff;font-size:4.4cqw}.v2 .pan .oqh em{color:var(--lima)}
+.v2 .pan p{margin:0;font-size:1.3cqw;line-height:1.4;text-align:right;opacity:.92}
+.v2 .trk{display:flex;height:100%;will-change:transform}
+.v2 .cd{flex:none;width:27cqw;height:100%;padding:8cqh 3cqw;display:flex;flex-direction:column;background:#fff}
+.v2 .cd:nth-child(even){background:#61F957}
+.v2 .cd b{font-weight:700;font-style:italic;font-size:15cqw;line-height:.85;color:#2CB9FB;letter-spacing:-.04em}
+.v2 .cd span{margin-top:auto;margin-bottom:12cqh;font-weight:700;font-size:1.5cqw;line-height:1.2;color:#111;max-width:18cqw}
+/* 3 · carrossel de funções */
+.v3{background:#F6FFD9}
+.v3 .oqh{position:absolute;left:5cqw;top:9cqh;font-size:4.3cqw;width:44cqw}
+.v3 .fl{position:absolute;left:6cqw;top:47cqh;width:36cqw;display:flex;flex-direction:column;gap:3.4cqh}
+.v3 .fn{display:flex;gap:1.2cqw;transition:filter .5s,opacity .5s,transform .6s var(--ease)}
+.v3 .fn i{flex:none;width:2.6cqw;height:2.6cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 1.3cqw var(--sans);font-style:normal}
+.v3 .fn b{display:block;font-size:1.6cqw;font-weight:600;color:#333}
+.v3 .fn small{display:block;margin-top:.5cqh;font-size:1.1cqw;line-height:1.35;color:#555}
+.v3 .fn:not(.on){filter:blur(.35cqw);opacity:.45;transform:translateX(-1cqw)}
+.v3 .brw2{position:absolute;right:4cqw;top:30cqh;width:46cqw;aspect-ratio:578/382;border-radius:1.4cqw;overflow:hidden;background:#fff;box-shadow:0 2cqw 4cqw -1cqw rgba(22,29,37,.35)}
+.v3 .brw2>*{position:absolute;inset:0;transition:opacity .5s,transform .6s var(--ease)}
+.v3 .brw2 img{width:100%;height:100%;object-fit:cover}
+.v3 .sk{background:#fff;display:flex;flex-direction:column}
+.v3 .sk .bar{height:16%;background:#C6D9F5;flex:none}
+.v3 .sk .bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh;padding:0 4cqw}
+.v3 .sk .bd b{font-size:1.5cqw;font-weight:600;color:#222}
+.v3 .sk .bd u{display:block;height:.6cqw;border-radius:.3cqw;background:#E8EAEE;width:70%;text-decoration:none}
+.v3 .sk .bd .row{display:flex;gap:2cqw;margin-top:1cqh}.v3 .sk .bd .row i{width:7cqw;height:7cqw;border-radius:50%;background:#EEF2F8}
+.v3 .sk .bd em{margin-top:1cqh;width:9cqw;height:2.4cqh;border-radius:.4cqw;background:#2BB34A}
+.v3 .brw2>*:not(.on){opacity:0;transform:translateY(2cqh)}
+/* 4 · números */
+.v4{background:#fff}
+.v4 .oqh{position:absolute;left:5cqw;top:9cqh;font-size:4.3cqw}
+.v4 .nb{position:absolute;left:5cqw;right:5cqw;top:40cqh;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
+.v4 .nb div{transition:opacity .6s,transform .8s var(--ease)}
+.v4 .nb div:not(.on){opacity:0;transform:translateY(5cqh)}
+.v4 .nb b{display:block;font-weight:700;font-size:6cqw;letter-spacing:-.05em;line-height:1;color:#111;white-space:nowrap}
+.v4 .nb span{display:block;margin-top:1.2cqh;font-size:1.3cqw;font-weight:600;color:#333}
+.v4 .pl{display:inline-block;margin-top:1.4cqh;font-size:1.05cqw;padding:.5cqw 1.2cqw;border-radius:999px;background:var(--lima);color:#111}
+/* 5 · universo */
+.v5{background:#fff}
+.v5 .oqh{position:absolute;left:5cqw;top:8cqh;font-size:4cqw;z-index:3}
+.v5 .lg{position:absolute;left:50%;top:56%;width:15cqw;translate:-50% -50%}
+.v5 .tm{position:absolute;width:var(--w,17cqw);border-radius:.8cqw;box-shadow:0 1.6cqw 2.6cqw -1.4cqw rgba(22,29,37,.35);animation:fl2 var(--d,6s) ease-in-out var(--dl,0s) infinite;opacity:var(--o,1);will-change:transform}
+@keyframes fl2{50%{translate:0 -1.6cqh}}
+/* 6 · funcionalidades */
+.v6{transition:background .7s ease}
+.v6 .tx{position:absolute;left:6cqw;top:0;bottom:0;width:38cqw;display:flex;flex-direction:column;justify-content:center;gap:2cqh}
+.v6 .tx .oqh{font-size:4cqw}
+.v6 .tx p{margin:0;font-size:1.3cqw;line-height:1.5;color:#333}
+.v6 .tx .bt{align-self:flex-start;font-size:1.05cqw;font-weight:600;background:var(--lima);padding:1cqw 2.4cqw;border-radius:.6cqw;color:#111}
+.v6 .tx>*{animation:tin .5s var(--ease) both}
+.v6 .ph{position:absolute;right:5cqw;top:7cqh;bottom:7cqh;width:44cqw}
+.v6 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(6cqh);transition:opacity .5s,transform .8s var(--ease);clip-path:inset(0 var(--cl,100%) 0 0)}
+.v6 .ph img.on{opacity:1;transform:none}
+.v6 .ph img.card{background:#fff;border-radius:1.4cqw;object-fit:contain;padding:1cqw}
+/* 7 · telas que surgem */
+.v7{background:var(--lavanda)}
+.v7 .oqh{position:absolute;left:5cqw;top:30cqh;font-size:5cqw;width:34cqw}
+.v7 .oqh em{display:block}
+.v7 .rings{position:absolute;right:8cqw;top:50%;width:52cqw;aspect-ratio:1;translate:0 -50%;border-radius:50%;background:radial-gradient(circle,#dfe7f6 0 35%,#d4def2 35% 50%,#dbe4f5 50% 65%,transparent 65%);transform:scale(var(--rs,.6));opacity:var(--ro,0);transition:transform .2s linear}
+.v7 .pp{position:absolute;right:4cqw;top:50%;width:58cqw;translate:0 -50%}
+.v7 .pp img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .5s,transform .8s cubic-bezier(.2,1.3,.3,1)}
+.v7 .pp .a{clip-path:inset(0 46% 0 0)}.v7 .pp .b{clip-path:inset(0 0 0 52%)}
+.v7 .pp img:not(.on){opacity:0;transform:translateY(8cqh) scale(.92)}
+.v7 .pp .sz{position:relative;visibility:hidden}
+@media(max-width:959px){
+  .vstage{padding-top:84px;gap:12px}
+  .vinfo p{font-size:14.5px}.vinfo h3{font-size:24px}
+  .vwhere{display:none}
+  .vinfo .vk{font-size:12px}
+}
+@media(max-width:600px){.vtop .t{display:none}.vsegs{max-width:none}}
+@media(max-width:959px){.vscr{align-self:start;height:auto;aspect-ratio:16/10}}
+
+.v1 .nm{white-space:nowrap}.v1 .nm small{white-space:normal;max-width:20cqw}
+.v2 .pan .oqh{text-align:left;line-height:1.05}
+.v4 .nb{grid-template-columns:1.45fr 1fr .8fr;top:44cqh}.v4 .nb b{font-size:4.6cqw}
+.v5 .tm{--w:21cqw}.v5 .lg{width:17cqw}
+.v6 .tx .oqh{line-height:1.05}
+/* ---------- ato 4 · expressão ---------- */
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw{border-radius:16px;aspect-ratio:1/1.25;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11.5px var(--mono);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transform:translateY(30px);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.sw b{font:600 14px var(--sans);margin-bottom:2px}
+.in .sw{transform:none;opacity:1}.in .sw:nth-child(2){transition-delay:.08s}.in .sw:nth-child(3){transition-delay:.16s}.in .sw:nth-child(4){transition-delay:.24s}
+.spec{margin-top:16px;border-radius:22px;background:#fff;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.spec .ln3{font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.05em;color:#111}
+.spec .ln3 em{font-style:italic;font-weight:700;color:var(--oq);display:inline-block;transition:opacity .3s,transform .5s var(--ease)}
+.spec .ln3 em.out{opacity:0;transform:translateY(10px)}
+.spec small{display:block;margin-top:14px;font:500 12px var(--mono);color:var(--texto3)}
+/* tour de telas */
+.tour{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.tour{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tstage{position:relative;border-radius:24px;background:#fff;aspect-ratio:1/1.05;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.tstage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(65,114,205,.15) 1px,transparent 1.2px);background-size:18px 18px}
+.tstage img{position:absolute;max-height:84%;max-width:84%;width:auto;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .5s,transform .8s var(--ease)}
+.tstage img.on{opacity:1;transform:none}
+.tnote{position:absolute;z-index:2;padding:8px 13px;background:var(--lima);font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.05;color:var(--tinta);box-shadow:0 12px 20px -10px rgba(22,29,37,.45);transform:rotate(-4deg);max-width:200px;transition:left .7s var(--ease),top .7s var(--ease),opacity .3s}
+.flist{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flist li{position:relative;border-radius:12px;overflow:hidden;transition:background .3s,box-shadow .3s}
+.flist button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;min-height:50px;padding:12px 16px;cursor:pointer;font-size:16px;color:var(--texto3)}
+.flist button:focus-visible{outline:2px solid var(--royal);outline-offset:2px;border-radius:12px}
+.flist span{font:500 12px var(--mono);color:var(--claro3)}
+.flist li.on{background:#fff;box-shadow:0 14px 30px -20px rgba(22,29,37,.45)}
+.flist li.on button{color:var(--tinta);font-weight:600}.flist li.on span{color:var(--royal)}
+.flist li::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--royal);transform:scaleX(0);transform-origin:0 50%}
+.flist li.on::after{animation:fill 4s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.tinfo p.d{margin:16px 0 0;font-size:16.5px;color:var(--texto2);min-height:3em}
+/* score */
+.score{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.score{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sc{position:relative;border-radius:18px;background:#fff;padding:22px;display:flex;align-items:center;gap:14px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.sc b{font-weight:800;font-size:clamp(52px,5vw,72px);line-height:.9;letter-spacing:-.06em;color:var(--oq);white-space:nowrap}
+.sc span{font-size:15px;font-weight:600;line-height:1.2;color:var(--oq)}
+.sc svg{position:absolute;right:12px;top:-14px;width:38px;height:38px;transform:scale(0) rotate(-40deg);transition:transform .7s cubic-bezier(.2,1.6,.3,1) .6s}
+.in .sc svg{transform:none}
+.logos{margin-top:22px;border-radius:18px;background:#fff;padding:18px 22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.logos img{width:100%;filter:grayscale(1);opacity:.8}
+.vgv{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:22px}
+.vgv b{font-weight:500;font-size:clamp(56px,7vw,104px);letter-spacing:-.06em;line-height:.9;color:var(--royal);white-space:nowrap}
+.vgv span{font-size:16px;color:var(--texto2);max-width:280px}
+/* três páginas */
+.pages3{display:grid;gap:clamp(12px,2vw,28px);grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.pages3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.pg{margin:0;transform:rotate(var(--rot,0deg)) translateY(var(--ty,0));transition:transform .8s var(--ease2)}
+.pg:hover{transform:rotate(0) translateY(-8px)}
+.brw{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.brw .bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#EEF0F4}
+.brw .bar i{width:7px;height:7px;border-radius:50%;background:#C9CBD0}
+.brw .bar u{margin-left:8px;height:12px;flex:1;max-width:60%;border-radius:6px;background:#fff;font:10px/12px var(--mono);color:var(--texto3);text-decoration:none;padding-left:8px}
+.brw .v{aspect-ratio:3/4;overflow:hidden}
+.brw img{width:100%;transform:translateY(0);transition:transform 9s cubic-bezier(.45,0,.55,1)}
+.pg:hover .brw img,.pg.auto .brw img{transform:translateY(calc(-100% + var(--vh,400px)))}
+.pg figcaption{margin-top:14px;font-size:15px;color:var(--texto2)}
+.pg figcaption b{display:block;color:var(--tinta);font-size:18px;font-weight:600;letter-spacing:-.02em}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+#fechamento.fech-w{background:#fff}
+.mud article{background:var(--nevoa)}
+.mud article:hover{background:var(--ceu)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.cred{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+.cred th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.cred td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha)}
+.cred td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.endmark .big em{color:var(--ceu)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade,.sw,.wb,.node,.note{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  tr .cell{transform:none!important;opacity:1!important}
+}
+
+/* ---------- revisão: legibilidade e quebras ---------- */
+.endmark .big{font-size:clamp(40px,6.4vw,104px)}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
+.sc{flex-direction:column;align-items:flex-start;gap:10px}
+.sc b{font-size:clamp(48px,4.6vw,68px)}
+.sc span{font-size:14.5px}
+.pal .sw{font-size:11px}.pal .sw b{font-size:clamp(12px,1.2vw,14px);overflow-wrap:anywhere}
+.cred td{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .board{aspect-ratio:auto;min-height:0;height:440px}
+  .node{font-size:12.5px;padding:8px 10px;min-height:38px}
+  .node.core{width:64px;height:64px;font-size:22px;border-radius:18px}
+  .note{padding:7px 10px;font-size:11.5px}.note b{font-size:22px}
+  .nt2{top:auto!important;bottom:4%}.nt3{top:auto!important;bottom:22%;left:3%!important}
+  .wb span{display:none}.pcol>b{font-size:11px;padding:2px 2px 6px}
+  .cnums{grid-template-columns:minmax(0,1fr)}
+  .cnums div{display:flex;align-items:baseline;gap:12px}.cnums span{margin:0}
+  .act .big{font-size:clamp(40px,12vw,64px)}
+  .big{overflow-wrap:anywhere}
+}
+/* telas do produto em fila */
+.phrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.phrow figure{margin:0}
+.phrow figure>div{border-radius:18px;background:#fff;aspect-ratio:3/4;display:grid;place-items:center;padding:10px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35),inset 0 0 0 1px var(--linha);transition:transform .6s var(--ease2)}
+.phrow figure:hover>div{transform:translateY(-6px)}
+.phrow figure>div{overflow:hidden;min-height:0}.phrow img{width:100%;height:100%;object-fit:contain}
+.phrow figcaption{margin-top:10px;font-size:14px;font-weight:500}
+/* como ficou */
+#entrega{background:var(--noite);color:#fff;overflow:hidden}
+#entrega .big em{color:var(--lima)}
+.ent{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);margin-top:48px;align-items:start}
+@media(min-width:960px){.ent{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px}}
+.etabs{display:flex;flex-direction:column;gap:8px}
+@media(max-width:959px){.etabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.etabs button{flex:0 0 auto;scroll-snap-align:start}}
+.etabs button{border:0;text-align:left;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .3s,box-shadow .3s;min-height:44px}
+.etabs button b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.etabs button span{display:block;font-size:13.5px;color:var(--claro2);margin-top:2px}
+.etabs button[aria-selected="true"]{background:#fff;color:var(--tinta)}.etabs button[aria-selected="true"] span{color:var(--texto3)}
+.etabs button:hover{box-shadow:inset 0 0 0 1px var(--ceu)}
+.esh{margin:22px 0 8px;font-size:13px;color:var(--claro3)}
+.esecs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:min(46vh,420px);overflow-y:auto;scrollbar-width:thin}
+@media(max-width:959px){.esh,.esecs{display:none}}
+.esecs button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:baseline;width:100%;padding:9px 10px;border-radius:10px;font-size:14.5px;line-height:1.3;color:var(--claro2);cursor:pointer;transition:background .25s,color .25s}
+.esecs button span{font:500 11px var(--mono);color:var(--claro3)}
+.esecs button:hover{background:rgba(255,255,255,.06);color:#fff}
+.esecs button[aria-current="true"]{background:rgba(149,209,246,.14);color:#fff}.esecs button[aria-current="true"] span{color:var(--ceu)}
+.esecs button:focus-visible{outline:2px solid var(--ceu);outline-offset:-2px}
+.ebrw{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.ebrw .bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#EEF0F4;color:var(--texto3)}
+.ebrw .bar i{width:9px;height:9px;border-radius:50%;background:#C9CBD0}
+.ebrw .bar u{margin-left:12px;flex:1;max-width:340px;height:22px;border-radius:11px;background:#fff;font:12px/22px var(--sans);text-decoration:none;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ebrw .bar span{margin-left:auto;font:500 12px var(--mono)}
+.ev{height:min(72vh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ev:focus-visible{outline:2px solid var(--ceu);outline-offset:-2px}
+.ev img{width:100%}
+@media(max-width:600px){.ev{height:62vh}}
+/* ---------- como ficou: landing pages recriadas ---------- */
+.ev{position:relative}
+.lpw{position:relative}
+.lpi{display:block;width:100%;height:auto}
+.fxw{position:relative}
+.fxs{position:sticky;top:0;height:var(--evh,600px);overflow:hidden;container-type:size;font-family:var(--sans)}
+.fxs .vlbl{display:none}
+.fxs .vd{opacity:1;visibility:visible}
+.ebrw .bar button{margin-left:10px;width:28px;height:28px;border:0;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;flex:none}
+.ebrw .bar button svg{width:11px;height:11px}
+.ebrw .bar button:hover{background:var(--royal)}
+.esecs button i{margin-left:auto;font:500 10px var(--mono);font-style:normal;color:var(--tinta);background:var(--lima);border-radius:999px;padding:2px 7px;align-self:center}
+/* outras soluções */
+.vo{background:var(--oq);color:#fff}
+.vo .oqh{position:absolute;left:5cqw;top:8cqh;font-size:5cqw;color:#fff}.vo .oqh em{display:block;color:var(--lima)}
+.vo .r{position:absolute;right:5cqw;top:10cqh;width:30cqw;margin:0;text-align:right;font-size:1.5cqw;line-height:1.35}
+.vo .trk{position:absolute;left:24cqw;top:34cqh;display:flex;gap:1.6cqw;will-change:transform}
+.vo .oc{flex:none;width:24cqw;height:46cqh;border-radius:1.2cqw;background:var(--lima);padding:2cqw;color:#111}
+.vo .oc:nth-child(even){background:var(--lavanda)}
+.vo .oc small{display:block;font-size:.95cqw;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.vo .oc b{display:block;margin-top:3cqh;font-size:2.4cqw;font-weight:700;letter-spacing:-.03em}
+/* integração (indicar) */
+.v2.vi .cd b{color:#0B2A45;font-style:italic}
+.v2.vi .pan .oqh{font-size:3.8cqw}
+/* impacto em números */
+.vn{background:#fff}
+.vn .oqh{position:absolute;left:5cqw;top:8cqh;font-size:4.6cqw}
+.vn .r{position:absolute;right:5cqw;top:14cqh;width:28cqw;margin:0;text-align:right;font-size:1.5cqw;line-height:1.35;color:#222}
+.vn .nt{position:absolute;left:0;top:44cqh;display:flex;transition:transform .7s var(--ease);will-change:transform}
+.vn .ni{flex:none;width:34cqw;text-align:center;opacity:.1;transform:scale(.8);transition:opacity .5s,transform .7s var(--ease)}
+.vn .ni.on{opacity:1;transform:none}
+.vn .ni:only-child{width:90cqw}
+.vn .ni b{display:block;font-weight:700;font-size:8.5cqw;line-height:.95;letter-spacing:-.05em;color:#111;white-space:nowrap}
+.vn .ni span:not(.pl){display:block;margin-top:1cqh;font-weight:700;font-size:3cqw;letter-spacing:-.03em;line-height:1;color:#111}
+.vn .pl{display:inline-block;margin-bottom:2cqh;font-size:1.2cqw;font-style:italic;padding:.6cqw 1.6cqw;border-radius:999px;background:var(--lima);color:#111}
+
+/* dobra 1: tablet fixo, só a tela muda */
+.v1 .tabs{aspect-ratio:531/409;height:auto;top:50%;translate:0 -42%}
+.v1 .tabs img.frm{position:absolute;inset:0;width:100%;height:100%;opacity:1!important;transform:none!important}
+.v1 .scrn{position:absolute;left:3.58%;top:4.4%;width:92.84%;height:91.2%;overflow:hidden;border-radius:.4cqw;background:#111}
+.v1 .scs{height:200%;display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.v1 .scs img{position:static;display:block;width:100%;height:50%;object-fit:cover;opacity:1!important;transform:none!important;filter:none}
+.v1.b .scs{transform:translateY(-50%)}
+.v1 .st div{min-height:9cqh}
+@media(min-width:960px){.vscr{align-self:start;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 190px)}}
+/* sem faixa vazia: o conjunto fica centrado na altura e a tela cresce no desktop */
+.vstage{grid-template-rows:auto auto auto;align-content:center;padding-top:72px;padding-bottom:24px}
+@media(min-width:960px){.vstage{grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-rows:auto auto;max-width:1600px;padding-left:max(3vw,24px);padding-right:max(3vw,24px);padding-top:88px}.vscr{max-height:calc(100svh - 150px)}}
+
+/* painéis simulados: Analytics e Tag Manager */
+.v3 .gp{background:#fff;display:flex;flex-direction:column;font-family:Inter,var(--sans);color:#202124}
+.v3 .gtop{flex:none;height:13%;display:flex;align-items:center;gap:1cqw;padding:0 1.6cqw;border-bottom:1px solid #E8EAED;font-size:1.15cqw}
+.v3 .gtop i{width:1.8cqw;height:1.8cqw;border-radius:.4cqw;background:linear-gradient(135deg,#F9AB00,#E37400)}
+.v3 .gtm .gtop i{background:linear-gradient(135deg,#8AB4F8,#246FDB);transform:rotate(45deg);border-radius:.3cqw;width:1.5cqw;height:1.5cqw}
+.v3 .gtop b{font-weight:500;font-size:1.3cqw}.v3 .gtop span{color:#5F6368;font-size:1cqw;margin-left:.6cqw;padding-left:1cqw;border-left:1px solid #E8EAED}
+.v3 .gtop em{margin-left:auto;font-style:normal;background:#1A73E8;color:#fff;font-size:1cqw;padding:.5cqw 1.4cqw;border-radius:.4cqw}
+.v3 .gbody{flex:1;display:flex;min-height:0}
+.v3 .grail{flex:none;width:4.2cqw;border-right:1px solid #E8EAED;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding-top:1.6cqw}
+.v3 .grail i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#E8EAED}.v3 .grail i.on{background:#E8F0FE;box-shadow:inset 0 0 0 .35cqw #1A73E8}
+.v3 .gmain{flex:1;padding:1.6cqw 2cqw;min-width:0;display:flex;flex-direction:column;gap:1.4cqw}
+.v3 .gt{margin:0;font-size:1.5cqw;font-weight:500}
+.v3 .gk{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
+.v3 .gk div{border:1px solid #E8EAED;border-radius:.6cqw;padding:1cqw}
+.v3 .gk small{display:block;font-size:.95cqw;color:#5F6368}.v3 .gk b{display:block;font-size:2cqw;font-weight:500;margin:.4cqw 0}.v3 .gk em{font-style:normal;font-size:.9cqw;color:#137333}
+.v3 .gch{flex:1;width:100%;min-height:0}
+.v3 .gl{display:flex;flex-direction:column;font-size:1cqw}
+.v3 .gl div{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:1cqw;padding:1cqw .6cqw;border-bottom:1px solid #F1F3F4;align-items:center}
+.v3 .gl div span:first-child{color:#1A73E8;font-weight:500}
+.v3 .gl .h{color:#5F6368;font-size:.9cqw}.v3 .gl .h span:first-child{color:#5F6368;font-weight:400}
+.v3 .gl i{display:inline-block;width:.8cqw;height:.8cqw;border-radius:50%;background:#34A853;margin-right:.6cqw;vertical-align:middle}.v3 .gl i.o{background:#F9AB00}
+.v3 .fn b{transition:color .4s}
+.lpp{overflow:hidden;background:#fff}.lpp .lpi{will-change:transform}
+
+/* dobra de funcionalidades: celular fixo, tela que troca, setas e notas */
+.v6 .pf{position:absolute;right:15cqw;top:8cqh;height:84cqh;aspect-ratio:252/542;border-radius:3.4cqh;background:#0B0E13;padding:1.3cqh;box-shadow:0 3cqh 5cqh -2cqh rgba(22,29,37,.45)}
+.v6 .pscr{width:100%;height:100%;border-radius:2.4cqh;overflow:hidden;background:#fff}
+.v6 .pst{height:400%;display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.v6 .pst img{display:block;width:100%;height:25%;object-fit:cover;object-position:top}
+.v6 .an{position:absolute;display:flex;align-items:flex-start;gap:.4cqw;width:16cqw;pointer-events:none}
+.v6 .an.r{right:0;margin-right:.5cqw;flex-direction:column;align-items:flex-end;right:1cqw}
+.v6 .an.l{right:37.5cqw;width:13cqw;flex-direction:column;align-items:flex-start}
+.v6 .an svg{width:7cqw;height:3.5cqw;overflow:visible;fill:none;stroke:#2F6FD6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v6 .an path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease .15s}
+.v6 .an path+path{transition-delay:.8s;transition-duration:.25s}
+.v6 .an.on path{stroke-dashoffset:0}
+.v6 .an span{display:block;background:#fff;border:1.5px solid #CDEB6A;border-radius:.8cqw;padding:.6cqw 1cqw;font-family:var(--serif);font-style:italic;font-size:1.45cqw;line-height:1.1;color:#222;box-shadow:0 1cqw 1.6cqw -1cqw rgba(22,29,37,.4);opacity:0;transform:translateY(1.5cqh) rotate(-4deg) scale(.85);transition:opacity .3s .5s,transform .6s cubic-bezier(.2,1.5,.3,1) .5s}
+.v6 .an.r span{transform:translateY(1.5cqh) rotate(4deg) scale(.85)}
+.v6 .an.on span{opacity:1;transform:rotate(-4deg)}.v6 .an.r.on span{transform:rotate(4deg)}
+.v6 .an:not(.on) span{transition-delay:0s}.v6 .an:not(.on) path{transition-delay:0s;transition-duration:.2s}
+.v6 .tx{width:35cqw}
+
+/* praticidade: círculos em zoom contínuo, celulares nascem de dentro para fora */
+.v7 .rings{background:none;transform:scale(var(--rs,.6));opacity:var(--ro,0);transition:transform .6s var(--ease),opacity .6s}
+.v7 .rings::before{content:"";position:absolute;inset:18%;border-radius:50%;background:#D9E3F4}
+.v7 .rings i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 54%,rgba(186,203,235,.85) 56%,rgba(206,219,243,.5) 64%,transparent 66%);animation:rz 6s cubic-bezier(.25,.1,.25,1) infinite;opacity:0}
+.v7 .rings i:nth-child(2){animation-delay:-1.5s}.v7 .rings i:nth-child(3){animation-delay:-3s}.v7 .rings i:nth-child(4){animation-delay:-4.5s}
+@keyframes rz{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.v7 .pp img{transform-origin:50% 55%;transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+.v7 .pp img:not(.on){opacity:0;transform:scale(.3);filter:blur(10px)}
+.v7 .pp img.on{filter:none}
+.v7 .pp .a{transform-origin:62% 55%}.v7 .pp .b{transform-origin:38% 55%}
+@media(prefers-reduced-motion:reduce){.v7 .rings i{animation:none;opacity:.6}}
+
+/* o painel na vitrine: quatro telas no mesmo palco */
+.vit{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:8px;padding:clamp(40px,5vw,72px) clamp(20px,5vw,72px) clamp(32px,4vw,56px);border-radius:32px;background:linear-gradient(160deg,#E6EFFF 0%,#EEF3FB 55%,#F6FFD9 100%);overflow:hidden}
+.vit::before{content:"";position:absolute;left:50%;top:44%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(65,114,205,.10),transparent 62%);pointer-events:none}
+.vit figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vit figure:nth-child(even){margin-top:clamp(24px,3vw,48px)}
+.vph{width:100%;max-width:230px;aspect-ratio:252/542;border-radius:28px;background:#0B0E13;padding:7px;box-shadow:0 40px 60px -30px rgba(22,29,37,.55),0 0 0 1px rgba(255,255,255,.4) inset;transition:transform .7s var(--ease2)}
+.vph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:22px;background:#fff}
+.vit figure:hover .vph{transform:translateY(-10px) rotate(-1deg)}
+.vit figcaption{margin-top:18px;font-size:14px;line-height:1.4;color:var(--texto2);max-width:220px}
+.vit figcaption span{display:block;font:500 12px var(--mono);color:var(--royal)}
+.vit figcaption b{display:block;margin:4px 0 2px;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--tinta)}
+@media(max-width:900px){.vit{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(62vw,240px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 24px 28px}.vit figure{scroll-snap-align:center}.vit figure:nth-child(even){margin-top:0}}
+
+/* números: carrossel lateral, centro em cor, laterais foscas */
+.vn .nt{transition:none}
+.vn .ni{opacity:.18;transition:none;will-change:transform,opacity,filter}
+.vn .ni b{transition:color .4s}
+.vn .ni.on b{color:var(--oq)}
+.vn .ni .pl{visibility:hidden}.vn .ni.on .pl{visibility:visible}
+.vnm .oqh{font-size:4.2cqw}
+.vn .ni{position:relative}.vn .ni .pl{position:absolute;left:50%;bottom:100%;translate:-50% -1.4cqh;margin:0;white-space:nowrap}
+
+/* praticidade: recorte seguindo a borda inclinada do celular escuro e fim suave */
+.v7 .pp .a{clip-path:polygon(0 0,51.5% 0,43.5% 100%,0 100%)}
+.v7 .pp .b{clip-path:polygon(51.5% 0,100% 0,100% 100%,43.5% 100%)}
+.v7 .pp{-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%);width:54cqw;right:5cqw}
+.v1 .st div{justify-content:flex-start;gap:.3cqh}.v1 .st .ic{width:1.8cqw;height:1.8cqw;margin-bottom:auto;padding-bottom:.6cqh;box-sizing:content-box}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#processo">processo.<span>02</span></a></li>
+      <li><a href="#papel">como trabalhei.<span>03</span></a></li>
+      <li><a href="#ato1">briefing.<span>04</span></a></li>
+      <li><a href="#ato2">planejamento e copy.<span>05</span></a></li>
+      <li><a href="#ato3">movimento.<span>06</span></a></li>
+      <li><a href="#ato4">design.<span>07</span></a></li>
+      <li><a href="#entrega">como ficou.<span>08</span></a></li>
+    </ul>
+    <p>case · OQ Digital · landing pages</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <svg id="tex" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="rgba(149,209,246,.08)">
+      <path class="ln2" pathLength="1" d="M100 -10V910"/><path class="ln2" pathLength="1" d="M480 -10V910" style="animation-delay:.1s"/><path class="ln2" pathLength="1" d="M960 -10V910" style="animation-delay:.2s"/><path class="ln2" pathLength="1" d="M1340 -10V910" style="animation-delay:.3s"/>
+      <path class="ln2" pathLength="1" d="M-10 160H1450" style="animation-delay:.15s"/><path class="ln2" pathLength="1" d="M-10 620H1450" style="animation-delay:.25s"/>
+    </g>
+    <g fill="none" stroke="rgba(149,209,246,.22)">
+      <path class="ln2" pathLength="1" d="M100 620 C 300 620, 300 160, 480 160 S 760 620, 960 620 S 1200 160, 1340 160" style="animation-delay:.8s"/>
+    </g>
+    <g fill="#161D25" stroke="rgba(149,209,246,.4)">
+      <circle class="an" cx="100" cy="620" r="5" style="animation-delay:1.2s"/><circle class="an" cx="480" cy="160" r="5" style="animation-delay:1.3s"/><circle class="an" cx="960" cy="620" r="5" style="animation-delay:1.4s"/><circle class="an" cx="1340" cy="160" r="5" style="animation-delay:1.5s"/>
+    </g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div>
+        <span class="pill fade">case · OQ Digital · 3 landing pages</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>Do lead ao</span></span><span class="ln"><span>contrato, <em>sem</em></span></span><span class="ln"><span><em>complicação</em></span></span></h1>
+        <p class="intro fade">A OQ Digital é uma empresa de tecnologia para o mercado imobiliário: ajuda incorporadoras a vender mais com programas de indicação, incentivo a corretores, pagamentos e captação. Planejei, escrevi e desenhei três páginas para ela, a home e as landing pages do OQ Indicar e do OQ Incentivar, com dados, produto em tela e uma direção de animação pensada seção por seção. <b>Fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação.</b></p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Landing page</li><li>Copywriting</li><li>UX/UI</li><li>Planejamento</li><li>Direção de motion</li><li>B2B</li><li>Mercado imobiliário</li>
+        </ul>
+      </div>
+      <div class="cover fade" aria-hidden="true">
+        <div class="capa"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/p-home.webp" alt="" width="1100" height="7500"></div></div>
+        <img class="tab" src="img/tab-indicar.webp" alt="" width="531" height="409">
+        <span class="float-tok ft1"><b>12,9%</b>de conversão · OQ Indicar</span>
+        <span class="float-tok ft2 b"><b>3</b>páginas · home + 2 produtos</span>
+        <span class="float-tok ft3 c"><b>R$ 3,7 bi</b>em VGV por ano</span>
+      </div>
+    </div>
+
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>OQ Digital</dd></div>
+      <div><dt>meu papel.</dt><dd>Briefing, planejamento, copy, design, referências e apresentação</dd></div>
+      <div><dt>equipe.</dt><dd>F.Design: validação e desenvolvimento</dd></div>
+      <div><dt>entregas.</dt><dd>Home, landing page OQ Indicar, landing page OQ Incentivar, copy, direção de animação e apresentação</dd></div>
+      <div><dt>ferramentas.</dt><dd>Figma</dd></div>
+    </dl>
+
+    <ul class="nums" aria-label="O projeto em números">
+      <li><b data-count="3">3</b><span>páginas: home, OQ Indicar e OQ Incentivar</span></li>
+      <li><b data-count="12.9" data-dec="1" data-suf="%">12,9%</b><span>de conversão do OQ Indicar, contra 2% de outros meios digitais</span></li>
+      <li><b data-count="3.7" data-dec="1" data-pre="+R$" data-suf="bi" data-sm><small>+R$</small>3,7<small>bi</small></b><span>em VGV por ano, destacado na home</span></li>
+      <li><b data-count="100" data-pre="+">+100</b><span>incorporadoras clientes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big reveal"><span class="ln"><span>Vender mais</span></span><span class="ln"><span><em>e melhor</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px;max-width:760px">Esse é o objetivo da OQ Digital, e era o que as páginas precisavam deixar claro. Incorporadoras usam a OQ para transformar clientes e parceiros em canal de vendas (OQ Indicar) e para engajar corretores com metas e prêmios (OQ Incentivar). O desafio era explicar isso rápido para quem decide.</p>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Cinco produtos, um mercado</h3><p>A OQ Digital ajuda incorporadoras a gerar leads mais qualificados e engajar equipes comerciais, com produtos como o OQ Indicar, o OQ Incentivar, o OQ Treinar, o OQ Pagar e o OQ Captar.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="44" y="18" width="30" height="30" rx="8" fill="#4172CD"/><g fill="none" stroke="#161D25" stroke-width="1.5"><circle cx="10" cy="12" r="7"/><circle cx="10" cy="52" r="7"/><circle cx="108" cy="12" r="7"/><circle cx="108" cy="52" r="7"/><circle cx="59" cy="5" r="4"/><path d="M17 15l27 10M17 49l27-10M101 15 74 25M101 49 74 39"/></g></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Provar e converter</h3><p>Explicar produtos B2B com muitas funcionalidades para diretores comerciais e de marketing de incorporadoras, provar resultado e levar o visitante a falar com um especialista.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 56 30 40l20 8 26-22 20 6 20-26" fill="none" stroke="#161D25" stroke-width="1.5"/><circle cx="116" cy="6" r="5" fill="#CDEB6A" stroke="#161D25"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Direto ao ponto</h3><p>Uma linguagem direta, "do lead ao contrato assinado", apoiada em números reais, produto em tela e animações que guiam a leitura.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="22" width="30" height="20" rx="6" fill="#95D1F6"/><path d="M36 32h44" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/><path d="m74 26 8 6-8 6" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="88" y="14" width="30" height="36" rx="6" fill="none" stroke="#fff" stroke-width="1.5"/><path d="m96 32 5 5 10-10" fill="none" stroke="#95D1F6" stroke-width="2"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Três páginas, uma estrutura</h3><p>Um sistema de três páginas com a mesma estrutura, que funciona para a marca e para cada produto.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#161D25" stroke-width="1.5"><rect x="2" y="6" width="34" height="52" rx="5"/><rect x="43" y="6" width="34" height="52" rx="5"/><rect x="84" y="6" width="34" height="52" rx="5"/></g><g fill="#95D1F6"><rect x="8" y="12" width="22" height="8" rx="2"/><rect x="49" y="12" width="22" height="8" rx="2"/><rect x="90" y="12" width="22" height="8" rx="2"/></g><g fill="#CDEB6A"><rect x="8" y="44" width="14" height="7" rx="2"/><rect x="49" y="44" width="14" height="7" rx="2"/><rect x="90" y="44" width="14" height="7" rx="2"/></g></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="round on-dark" aria-labelledby="t-proc">
+  <div class="pstage" id="pstage">
+    <div class="phead">
+      <h2 id="t-proc" class="big">Do briefing <em>à apresentação</em></h2>
+      <p class="lead">Cada etapa partiu de uma pergunta central, e cada resposta virou parte das páginas.</p>
+    </div>
+    <div class="prail" id="prail">
+      <div class="ptrack" id="ptrack">
+        <div class="pline" aria-hidden="true"><i id="pfill"></i></div>
+        <div class="pcur" id="pcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      </div>
+    </div>
+    <div class="pfoot" aria-hidden="true"><span>role para avançar</span><span><b id="pnum">01</b> / 06</span></div>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="papel" class="sec round light" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="big reveal"><span class="ln"><span>Da primeira palavra</span></span><span class="ln"><span><em>ao último pixel</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação. A matriz mostra quem fez o quê.</p>
+    <ul class="roles stg" aria-label="Minhas funções">
+      <li><i>01</i>Briefing</li><li><i>02</i>Planejamento</li><li><i>03</i>Copy</li><li><i>04</i>Referências de motion</li><li><i>05</i>Design</li><li><i>06</i>Apresentação</li>
+    </ul>
+    <div class="mx fade" id="mx">
+      <div class="mxcur" id="mxcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <div class="mxbar"><span>Quem fez o quê</span>
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-f="0" aria-pressed="true">time inteiro</button><button type="button" data-f="1" aria-pressed="false">só a minha parte</button></div></div>
+      <table class="mxt" id="mxt">
+        <thead><tr><th scope="col">Entrega</th><th scope="col">Tati Ferreira</th><th scope="col">F.Design</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PARTE 1 · BRIEFING ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">parte 1 · o briefing</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Primeiro,</span></span><span class="ln"><span><em>entender o que</em></span></span><span class="ln"><span><em>a OQ prova</em></span></span></h2>
+    <p class="quote fade">"No B2B, quem decide quer ver número antes de ver promessa."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Briefing">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">o briefing.</p>
+        <h3 class="h3">Uma empresa, <em>muitos produtos</em></h3>
+        <p class="lead">Participei do briefing para entender os produtos e, principalmente, as provas que a OQ Digital tinha. Os números eram fortes e precisavam aparecer cedo nas páginas.</p>
+        <ul class="prods">
+          <li><b>OQ Indicar</b><span>Transforma clientes, parceiros e microinfluenciadores em um canal de vendas por indicação</span></li>
+          <li><b>OQ Incentivar</b><span>Motiva corretores com metas, bonificação e acompanhamento em tempo real</span></li>
+          <li><b>OQ Treinar, Pagar e Captar</b><span>Completam a jornada, do treinamento ao pagamento e à captação</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="board" id="board">
+          <svg class="lk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 50 L22 26"/><path d="M50 50 L78 26"/><path d="M50 50 L18 72"/><path d="M50 50 L50 84"/><path d="M50 50 L82 72"/>
+          </svg>
+          <span class="node core" style="left:50%;top:50%;transition-delay:.05s" aria-hidden="true">oq</span>
+          <button type="button" class="node" data-p="0" style="left:22%;top:26%;transition-delay:.2s">OQ Indicar</button>
+          <button type="button" class="node" data-p="1" style="left:78%;top:26%;transition-delay:.3s">OQ Incentivar</button>
+          <button type="button" class="node" data-p="2" style="left:18%;top:72%;transition-delay:.4s">OQ Treinar</button>
+          <button type="button" class="node" data-p="3" style="left:50%;top:84%;transition-delay:.5s">OQ Pagar</button>
+          <button type="button" class="node" data-p="4" style="left:82%;top:72%;transition-delay:.6s">OQ Captar</button>
+          <div class="note nt1" style="--r:-5deg;left:4%;top:4%;transition-delay:.8s" aria-hidden="true"><b>12,9%</b>conversão</div>
+          <div class="note nt2" style="--r:4deg;right:4%;top:40%;transition-delay:.95s" aria-hidden="true"><b>R$ 3,7 bi</b>VGV por ano</div>
+          <div class="note nt3" style="--r:-3deg;left:5%;top:42%;transition-delay:1.1s" aria-hidden="true"><b>+100</b>incorporadoras</div>
+          <div class="note nt4" style="--r:3deg;right:6%;top:3%;transition-delay:1.25s" aria-hidden="true"><b>10x</b>menor que mídia paga</div>
+        </div>
+        <p class="bdesc" id="bdesc" aria-live="polite">Toque em um produto do mapa para ver o que ele faz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PARTE 2 · PLANEJAMENTO ====================== -->
+<section id="ato2" class="sec act nt round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 420 160 360 300S80 420 200 540 520 560 640 660" fill="none" stroke="#CDEB6A" stroke-width="30" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">parte 2 · planejamento e copy</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Uma ordem</span></span><span class="ln"><span><em>que convence</em></span></span></h2>
+    <p class="quote fade">"Cada seção responde à objeção seguinte de quem decide."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Planejamento e copy">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">planejamento.</p>
+        <h3 class="h3">Três páginas, <em>uma estrutura</em></h3>
+        <p class="lead">Planejei a home para apresentar a marca e os produtos, e as páginas do OQ Indicar e do OQ Incentivar para aprofundar cada solução. As três seguem a mesma lógica, o que facilita a leitura e a criação de novas páginas.</p>
+      </div>
+      <div class="plan fade" id="plan">
+        <div class="pmoms" role="group" aria-label="Momentos da página" id="pmoms"></div>
+        <div class="pcols" id="pcols"></div>
+        <div class="pout" id="pout" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">copy.</p>
+        <h3 class="h3">Poucas palavras, <em>muito resultado</em></h3>
+        <p class="lead">Escrevi a copy com frases curtas e diretas, como "Do lead ao contrato assinado, sem complicação" e "Pare de perder tempo com ações manuais". Os números fazem o trabalho pesado: R$ 3,7 bi em VGV por ano, 12,9% de conversão e custo até 10 vezes menor do que mídia paga.</p>
+      </div>
+      <div class="cdeck fade" id="cdeck">
+        <div class="ttl"><span>títulos · home e produtos</span><span id="cidx">1/2</span></div>
+        <div class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
+        <p class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Do lead ao contrato assinado, sem complicação. Pare de perder tempo com ações manuais.</p>
+        <div class="wc" aria-hidden="true"><span>palavras <b id="wcount">0</b></span><span>caracteres <b id="ccount">0</b></span></div>
+        <div class="cnums">
+          <div><b data-count="3.7" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,7 bi</b><span>em VGV por ano</span></div>
+          <div><b data-count="12.9" data-dec="1" data-suf="%">12,9%</b><span>de conversão</span></div>
+          <div><b data-count="10" data-suf="x">10x</b><span>menor custo que mídia paga</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PARTE 3 · MOVIMENTO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M640 40C380 120 160 60 200 220S520 300 420 440 120 480 160 700" fill="none" stroke="#FEF6F0" stroke-width="30" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">parte 3 · movimento</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>Uma página</span></span><span class="ln"><span><em>que se mexe</em></span></span></h2>
+    <p class="quote fade">"A animação não enfeita: ela conduz o olhar."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Movimento" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">movimento.</p>
+        <h3 class="h3">Cada seção, <em>um gesto</em></h3>
+      </div>
+      <div class="fade">
+        <p class="lead">Anotei no próprio Figma qual animação entra em cada seção das três páginas. São sete gestos, todos guiados pela rolagem: a página só avança quando a leitura avança.</p>
+        <p class="lead" style="margin-top:14px">Role a cena abaixo para ver cada um funcionando, recriado a partir do layout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="movimento" aria-labelledby="t-mov">
+  <div class="vstage">
+    <div class="vtop"><span class="t" id="t-mov">mapa de movimento.</span><div class="vsegs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="vinfo" aria-live="polite">
+      <span class="vk" id="vk">gesto 01 / 07</span>
+      <h3 id="vh"></h3>
+      <p id="vp"></p>
+      <ul class="vwhere" id="vw"></ul>
+    </div>
+    <div class="vscr" id="vscr" aria-hidden="true">
+      <!-- 1 · uma dobra, dois produtos -->
+      <div class="vd v1" data-v="0"><span class="vlbl">home · duas soluções</span>
+        <div class="hd"><p class="oqh">Duas soluções.<br>Um objetivo:</p><p class="oqh r">Vender mais<br>e melhor.</p></div>
+        <div class="side">
+          <div class="sw2 x"><div class="nm">OQ Indicar<small>Clientes, Parceiros e Microinfluenciadores</small></div><p class="ds">Transforme clientes, parceiros e microinfluenciadores em um canal ativo de vendas.</p>
+            <div class="st"><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="#222" stroke-width="1.4" fill="none"/><circle cx="7" cy="6" r="2" fill="#fff" stroke="#222" stroke-width="1.4"/><circle cx="13" cy="14" r="2" fill="#fff" stroke="#222" stroke-width="1.4"/></svg>Plataforma com a cara da sua incorporadora</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V7M8 17V4M13 17v-6M17 17H2" stroke="#222" stroke-width="1.4" fill="none"/><path d="M6 6 8 3.5 10 6" stroke="#222" stroke-width="1.4" fill="none"/></svg><b>12,9%</b>de conversão (até 12x mais que mídias pagas)</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12l-6 7z" fill="#E5484D"/></svg><b>10x</b>menos CAC em relação a Google/Facebook Ads</div></div></div>
+          <div class="sw2 y"><div class="nm">OQ Incentivar<small>Corretores</small></div><p class="ds">Corretores motivados vendem mais.</p>
+            <div class="st"><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="9" rx="2.5" fill="none" stroke="#222" stroke-width="1.4"/><path d="M6 9v3M4.5 10.5h3" stroke="#222" stroke-width="1.4"/><circle cx="13" cy="10" r=".9" fill="#222"/><circle cx="15" cy="11.5" r=".9" fill="#222"/></svg>Gamificação, ranking e prêmios automáticos</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13h12L10 6z" fill="#6E9F1B"/></svg><b>+27</b>no VGV por corretor</div><div><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12l-6 7z" fill="#E5484D"/></svg><b>-33</b>no tempo médio de venda (IVV)</div></div></div>
+        </div>
+        <div class="tabs"><img class="frm" src="img/tab-indicar.webp" alt=""><div class="scrn"><div class="scs"><img src="img/scr-indicar.webp" alt=""><img src="img/scr-incentivar.webp" alt=""></div></div></div>
+      </div>
+      <!-- 2 · cards que passam -->
+      <div class="vd v2" data-v="1"><span class="vlbl">home · o que nos torna únicos</span>
+        <div class="pan"><p class="oqh">O que nos<br>torna <em>únicos</em></p><p>No mercado imobiliário, cada detalhe faz a diferença. Sendo assim, descubra os diferenciais que tornam nossa plataforma única e capaz de gerar resultados reais para empresas de todos os portes.</p></div>
+        <div class="trk" id="v2t">
+          <div class="cd"><b>1</b><span>Atendimento a todos os portes de empresas</span></div>
+          <div class="cd"><b>2</b><span>Integração total com qualquer CRM</span></div>
+          <div class="cd"><b>3</b><span>Gestão completa de pagamentos</span></div>
+          <div class="cd"><b>4</b><span>Dashboards completos para gestores</span></div>
+          <div class="cd"><b>5</b><span>Plataformas rápidas, seguras e pensadas primeiro para o celular</span></div>
+          <div class="cd"><b>6</b><span>Suporte personalizado e rápido para cada cliente</span></div>
+          <div class="cd"><b>7</b><span>Painéis e páginas individuais para cada indicador</span></div>
+        </div>
+      </div>
+      <!-- 3 · carrossel de funções -->
+      <div class="vd v3" data-v="2"><span class="vlbl">home · pare de perder tempo</span>
+        <p class="oqh"><em>Pare de perder</em> tempo com ações manuais.</p>
+        <div class="fl">
+          <div class="fn"><i style="background:#1877F2">f</i><div><b>Facebook Pixel</b><small>Obtenha dados valiosos para suas campanhas do Meta Ads com integração direta nas páginas de cadastro.</small></div></div>
+          <div class="fn"><i style="background:#F9AB00">G</i><div><b>Google Analytics</b></div></div>
+          <div class="fn"><i style="background:#4285F4">◆</i><div><b>Google Tag Manager</b></div></div>
+        </div>
+        <div class="brw2"><img src="img/pixel.webp" alt="">
+          <div class="gp ga"><div class="gtop"><i></i><b>Analytics</b><span>OQ Digital · Landing pages</span></div><div class="gbody"><div class="grail"><i class="on"></i><i></i><i></i><i></i></div><div class="gmain"><p class="gt">Visão geral dos relatórios</p><div class="gk"><div><small>Usuários</small><b>12,4 mil</b><em>▲ 18%</em></div><div><small>Leads</small><b>1.602</b><em>▲ 24%</em></div><div><small>Conversão</small><b>12,9%</b><em>▲ 3,1 p.p.</em></div></div><svg class="gch" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64 C30 60 45 52 70 54 S110 40 140 42 190 26 220 30 260 14 300 10" fill="none" stroke="#E37400" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 64 C30 60 45 52 70 54 S110 40 140 42 190 26 220 30 260 14 300 10 V80 H0Z" fill="rgba(249,171,0,.14)"/><path d="M0 70 C40 68 80 62 120 63 S200 52 300 46" fill="none" stroke="#9AA0A6" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg></div></div></div>
+          <div class="gp gtm"><div class="gtop"><i></i><b>Tag Manager</b><span>Espaço de trabalho padrão</span><em>Enviar</em></div><div class="gbody"><div class="grail"><i></i><i class="on"></i><i></i><i></i></div><div class="gmain"><p class="gt">Tags</p><div class="gl"><div class="h"><span>Nome</span><span>Tipo</span><span>Acionador</span></div><div><span>Pixel do Facebook</span><span>HTML personalizado</span><span><i></i>Todas as páginas</span></div><div><span>GA4 · Configuração</span><span>Google Analytics</span><span><i></i>Todas as páginas</span></div><div><span>Conversão · Cadastro</span><span>Evento GA4</span><span><i class="o"></i>Envio do formulário</span></div><div><span>Clique · Especialista</span><span>Evento GA4</span><span><i class="o"></i>Clique no CTA</span></div></div></div></div></div>
+        </div>
+      </div>
+      <!-- 4 · números -->
+      <div class="vd vn vnm" data-v="3"><span class="vlbl">oq incentivar · o impacto em números</span><div class="vnin"></div></div>
+      <!-- 5 · universo OQ -->
+      <div class="vd v5" data-v="4"><span class="vlbl">home · resultados que geram confiança</span>
+        <p class="oqh">Resultados que<br>geram <em>confiança</em></p>
+        <img class="lg" src="img/oq-logo.webp" alt="">
+        <img class="tm" data-z="2" src="img/t-leandro.webp" alt="" style="left:15%;top:28%;--o:.45;--d:7s">
+        <img class="tm" data-z="6" src="img/t-renata.webp" alt="" style="left:10%;top:48%;--dl:-1s">
+        <img class="tm" data-z="4" src="img/t-bruno.webp" alt="" style="left:22%;top:72%;--d:5.5s;--dl:-2s">
+        <img class="tm" data-z="1" src="img/t-poonam.webp" alt="" style="left:62%;top:20%;--o:.45;--d:8s">
+        <img class="tm" data-z="7" src="img/t-julia.webp" alt="" style="left:68%;top:40%;--dl:-3s">
+        <img class="tm" data-z="2" src="img/t-tanuj.webp" alt="" style="left:60%;top:62%;--o:.45;--d:7.5s">
+        <img class="tm" data-z="5" src="img/t-camila.webp" alt="" style="left:50%;top:76%;--dl:-1.5s">
+      </div>
+      <!-- 6 · funcionalidades em uma dobra -->
+      <div class="vd v6" data-v="5"><span class="vlbl">oq indicar e oq incentivar · funcionalidades</span><div class="v6in"></div></div>
+      <!-- 7 · telas que surgem -->
+      <div class="vd v7" data-v="6"><span class="vlbl">oq indicar e oq incentivar · praticidade</span>
+        <p class="oqh"><em>Praticidade</em>na palma da mão</p>
+        <div class="rings"><i></i><i></i><i></i><i></i></div>
+        <div class="pp"><img class="sz" src="img/prat-t.webp" alt=""><img class="a" src="img/prat-t.webp" alt=""><img class="b" src="img/prat-t.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PARTE 4 · DESIGN ====================== -->
+<section id="ato4" class="sec act nt round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#4172CD" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">parte 4 · o design</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>O produto</span></span><span class="ln"><span><em>em primeiro plano</em></span></span></h2>
+    <p class="quote fade">"Mostrar o painel convence mais do que descrever o painel."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="O design">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">visual.</p>
+        <h3 class="h3">Azul, lima <em>e muito ar</em></h3>
+        <p class="lead">Usei azul royal, verde-lima e lavanda sobre fundos claros, com muito espaço em branco e títulos que misturam peso forte e itálico em azul para destacar a palavra principal. O visual é tecnológico, mas leve.</p>
+      </div>
+      <div class="fade" id="vis">
+        <div class="pal">
+          <div class="sw" style="background:#4172CD;color:#fff"><b>Azul</b>#4172CD</div>
+          <div class="sw" style="background:#CDEB6A"><b>Lima</b>#CDEB6A</div>
+          <div class="sw" style="background:#E6EFFF"><b>Lavanda</b>#E6EFFF</div>
+          <div class="sw" style="background:#fff"><b>Branco</b>#FFFFFF</div>
+        </div>
+        <div class="spec"><div class="ln3" aria-live="off"><span id="specA">Soluções inteligentes para o</span><br><em id="specE">Mercado imobiliário.</em></div><small>peso forte + itálico em azul na palavra principal · títulos reais das páginas</small></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">produto em tela.</p>
+        <h3 class="h3">O painel <em>na vitrine</em></h3>
+        <p class="lead">As funcionalidades aparecem em mockups de desktop e celular, com anotações à mão e setas que explicam cada tela: painel intuitivo, acompanhamento em tempo real, sistema de bonificação e gestão simplificada.</p>
+      </div>
+      <div class="vit stg" style="grid-column:1/-1">
+        <figure><div class="vph"><img src="img/lp/sc-i-painel.webp" alt="Tela inicial do app com o programa Renda Vivaz e o link para divulgar" width="236" height="522" loading="lazy"></div><figcaption><span>01</span><b>Painel intuitivo</b>Indicar, divulgar e resgatar em poucos toques.</figcaption></figure>
+        <figure><div class="vph"><img src="img/lp/sc-i-acomp.webp" alt="Tela de resultados com pageviews, leads e negócios" width="236" height="522" loading="lazy"></div><figcaption><span>02</span><b>Acompanhamento em tempo real</b>Cada lead, do cadastro ao contrato.</figcaption></figure>
+        <figure><div class="vph"><img src="img/lp/sc-i-bonif.webp" alt="Tela de premiações com pontos para resgatar" width="236" height="522" loading="lazy"></div><figcaption><span>03</span><b>Sistema de bonificação</b>Pontos e prêmios sem burocracia.</figcaption></figure>
+        <figure><div class="vph"><img src="img/lp/sc-i-gestao.webp" alt="Tela de origem dos pontos com o total acumulado" width="236" height="522" loading="lazy"></div><figcaption><span>04</span><b>Gestão simplificada</b>Relatórios e pagamentos num só lugar.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">prova.</p>
+        <h3 class="h3">Números <em>que falam</em></h3>
+        <p class="lead">Os resultados ganharam seções próprias: números grandes, o score de confiança (impacto 9, confiança 8,5 e facilidade de implantação 8) e os logos de incorporadoras como MRV e Plano&amp;Plano.</p>
+        <div class="vgv"><b data-count="3.7" data-dec="1" data-pre="+R$ " data-suf=" bi">+R$ 3,7 bi</b><span>em Valor Geral de Vendas por ano, o primeiro número da home</span></div>
+      </div>
+      <div class="fade" id="prova">
+        <div class="score">
+          <div class="sc"><b data-count="9">9</b><span>Impacto nas vendas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8Z" fill="#FFD23F" stroke="#E8A800"/></svg></div>
+          <div class="sc"><b data-count="8.5" data-dec="1">8,5</b><span>Confiança dos usuários</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8Z" fill="#FFD23F" stroke="#E8A800"/></svg></div>
+          <div class="sc"><b data-count="8">8</b><span>Facilidade de implantação</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8Z" fill="#FFD23F" stroke="#E8A800"/></svg></div>
+        </div>
+        <div class="logos"><img src="img/logos.webp" alt="Logos de incorporadoras clientes: MRV, Árbore, Plano&amp;Plano, Pride, Maskan e +100 incorporadoras" width="1170" height="90"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== COMO FICOU ====================== -->
+<section id="entrega" class="sec round on-dark" aria-labelledby="t-ent">
+  <div class="wrap">
+    <p class="lbl">como ficou.</p>
+    <h2 id="t-ent" class="big reveal"><span class="ln"><span>Três páginas,</span></span><span class="ln"><span><em>uma só língua</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px;max-width:720px">A home apresenta a OQ Digital e as duas soluções. As páginas do OQ Indicar e do OQ Incentivar aprofundam cada produto com a mesma ordem de seções. Aqui elas estão recriadas com as animações que planejei para cada seção, rolando sozinhas: dá para pausar, escolher a página ou pular direto para uma seção.</p>
+    <div class="ent fade" id="ent">
+      <div class="eside">
+        <div class="etabs" role="tablist" aria-label="Páginas">
+          <button type="button" role="tab" data-p="0" aria-selected="true"><b>Home</b><span>A marca e as duas soluções</span></button>
+          <button type="button" role="tab" data-p="1" aria-selected="false"><b>OQ Indicar</b><span>Indicação como canal de vendas</span></button>
+          <button type="button" role="tab" data-p="2" aria-selected="false"><b>OQ Incentivar</b><span>Corretores motivados vendem mais</span></button>
+        </div>
+        <p class="esh">seções da página</p>
+        <ol class="esecs" id="esecs"></ol>
+      </div>
+      <div class="ebrw">
+        <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><u id="eurl">OQ Digital · Home</u><span id="epos">01 / 09</span><button type="button" id="eplay" aria-pressed="true" aria-label="Pausar rolagem automática"></button></div>
+        <div class="ev" id="ev" tabindex="0" aria-label="Landing page recriada com as animações, role para navegar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round light fech-w" aria-labelledby="t-fech">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-fech" class="big reveal"><span class="ln"><span>Uma marca,</span></span><span class="ln"><span><em>três páginas</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma marca, três páginas.</h3><p>A home e as páginas de produto falam a mesma língua.</p></article>
+      <article style="--rot:1deg"><h3>Números em primeiro plano.</h3><p>As provas aparecem cedo e em destaque.</p></article>
+      <article style="--rot:-1deg"><h3>Produto que se explica.</h3><p>As telas mostram o que a OQ faz sem precisar de parágrafos longos.</p></article>
+      <article style="--rot:1.5deg"><h3>Movimento com propósito.</h3><p>As animações guiam a leitura até o CTA.</p></article>
+    </div>
+    <p class="lbl" style="margin:96px 0 0">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Começar pelo briefing e pelo planejamento fez a estratégia guiar cada tela.</p></li>
+      <li><span>02</span><b>Escrever e desenhar juntos acelera.</b><p>Fazer a copy e o design ao mesmo tempo deixou texto e layout no mesmo ritmo.</p></li>
+      <li><span>03</span><b>Referência é ponto de partida.</b><p>Estudar quem faz bem ajudou a definir um movimento próprio para a OQ.</p></li>
+    </ol>
+    <p class="lbl" style="margin:96px 0 0">créditos.</p>
+    <table class="cred fade">
+      <thead><tr><th scope="col">Função</th><th scope="col">Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Planejamento, copy, design, referências e apresentação</td><td>Tati Ferreira</td></tr>
+        <tr><td>Validação e desenvolvimento</td><td>F.Design</td></tr>
+        <tr><td>Cliente</td><td>OQ Digital</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap">
+    <div class="endmark">
+      <h2 id="t-fim" class="big reveal"><span class="ln"><span>Do briefing à</span></span><span class="ln"><span>apresentação,</span></span><span class="ln"><span><em>sem complicação.</em></span></span></h2>
+      <div class="cta fade">
+        <a class="p" href="/projetos/por-tras-do-balcao/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+/* menu */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+const setMenu = o => { document.body.classList.toggle('menu-open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); o ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* contadores */
+const count = el => {
+  const to = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  const sm = el.hasAttribute('data-sm');
+  const out = v => { if (sm) el.innerHTML = `<small>${pre}</small>${fmt(v, d)}<small>${suf}</small>`; else el.textContent = pre + fmt(v, d) + suf; };
+  if (RM) { out(to); return; }
+  const t0 = performance.now(), dur = 1600;
+  const step = t => { const p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3); out(to * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+/* entradas */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const t = e.target; t.classList.add('in');
+  $$('[data-count]', t).forEach(count); if (t.dataset.count) count(t);
+  io.unobserve(t);
+}), { threshold: .18 });
+$$('.reveal,.fade,.stg,.nums,.board,.plan,.cdeck,#vis,#prova,.vgv').forEach(el => io.observe(el));
+
+/* divisores: pincelada desenhada pela rolagem */
+const loops = $$('.act svg.loop');
+const drawLoops = () => loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); s.style.setProperty('--draw', 1 - p * 1.3); });
+
+/* ===== processo ===== */
+const STEPS = [
+  ['01', 'Briefing', 'O que a OQ vende e o que prova?', 'Briefing, mapa de produtos e de números'],
+  ['02', 'Planejamento', 'Em que ordem o cliente precisa ser convencido?', 'Estrutura da home e das páginas de produto'],
+  ['03', 'Copy', 'Como dizer isso em poucas palavras?', 'Títulos, textos e CTAs das três páginas'],
+  ['04', 'Referências', 'Como a página se move?', 'Mapa de animações por seção, anotado no Figma'],
+  ['05', 'Design', 'Como tudo vira tela?', 'Layout da home, do OQ Indicar e do OQ Incentivar'],
+  ['06', 'Apresentação', 'O cliente aprova?', 'Apresentação do projeto']
+];
+const ptrack = $('#ptrack');
+ptrack.insertAdjacentHTML('beforeend', STEPS.map(s => `<article class="ps"><span class="dot" aria-hidden="true"></span><div class="card"><div class="top"><span class="k">etapa ${s[0]} / 06</span></div><h3>${s[1]}</h3><p class="q">${s[2]}</p><div class="out"><small>entrega</small>${s[3]}</div></div></article>`).join(''));
+const processo = $('#processo'), pss = $$('.ps'), pfill = $('#pfill'), pcur = $('#pcur'), pnum = $('#pnum');
+const tickP = () => {
+  if (innerWidth <= 760) { pss.forEach(p => p.classList.add('on')); return; }
+  const r = processo.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  const over = Math.max(0, ptrack.scrollWidth - innerWidth);
+  ptrack.style.transform = `translateX(${-over * p}px)`;
+  const first = pss[0].offsetLeft + 33, last = pss[pss.length - 1].offsetLeft + 33;
+  const x = first + (last - first) * p;
+  pfill.parentElement.style.setProperty('--w', x + 'px'); pcur.style.transform = `translateX(${x - 3}px)`;
+  const i = Math.min(5, Math.round(p * 5)); pss.forEach((s, k) => s.classList.toggle('on', k === i)); pnum.textContent = STEPS[i][0];
+};
+
+/* ===== matriz ===== */
+const ROWS = [['Briefing', 'part', 'fdp'], ['Planejamento', 'me', ''], ['Copy', 'me', ''], ['Referências de motion', 'me', ''], ['Design das três páginas', 'me', ''], ['Apresentação', 'me', ''], ['Validação', '', 'fd'], ['Desenvolvimento', '', 'fd']];
+const ck = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const cellFor = v => v === 'me' ? `<span class="cell me">${ck}<span>fez</span></span>` : v === 'part' ? `<span class="cell me part">${ck}<span>participou</span></span>` : v === 'fd' ? `<span class="cell fd">${ck}<span>fez</span></span>` : v === 'fdp' ? `<span class="cell fd">${ck}<span>participou</span></span>` : '<span class="cell" style="background:none">—</span>';
+$('#mxt tbody').innerHTML = ROWS.map(r => `<tr class="${r[1] ? '' : 'other'}"><td>${r[0]}</td><td>${cellFor(r[1])}</td><td>${cellFor(r[2])}</td></tr>`).join('');
+const mx = $('#mx'), mxcur = $('#mxcur'), trs = $$('#mxt tbody tr');
+$$('#mx .seg button').forEach(b => b.addEventListener('click', () => { $$('#mx .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); mx.classList.toggle('mine', b.dataset.f === '1'); }));
+let mxRun = false;
+const runMx = () => {
+  if (mxRun) return; mxRun = true;
+  if (RM) { trs.forEach(t => t.classList.add('lit')); mxcur.style.display = 'none'; return; }
+  let k = 0;
+  const next = () => {
+    if (k >= trs.length) { setTimeout(() => { mxcur.style.opacity = 0; trs.forEach(t => t.classList.add('lit')); }, 500); return; }
+    const tr = trs[k], c = tr.cells[1], mr = mx.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    mxcur.style.transform = `translate(${cr.left - mr.left + cr.width / 2}px,${cr.top - mr.top + cr.height / 2}px)`;
+    setTimeout(() => { mxcur.classList.add('click'); tr.classList.add('lit'); setTimeout(() => mxcur.classList.remove('click'), 160); k++; setTimeout(next, 320); }, 620);
+  };
+  next();
+};
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { runMx(); o.disconnect(); } }), { threshold: .45 }).observe(mx);
+
+/* ===== quadro de briefing ===== */
+const PD = ['<b>OQ Indicar.</b> Transforma clientes, parceiros e microinfluenciadores em um canal de vendas por indicação.', '<b>OQ Incentivar.</b> Motiva corretores com metas, bonificação e acompanhamento em tempo real.', '<b>OQ Treinar.</b> Completa a jornada no treinamento das equipes.', '<b>OQ Pagar.</b> Completa a jornada no pagamento.', '<b>OQ Captar.</b> Completa a jornada na captação.'];
+const nodes = $$('.board .node[data-p]'), bdesc = $('#bdesc');
+const selN = i => { nodes.forEach((n, k) => n.classList.toggle('sel', k === i)); bdesc.innerHTML = PD[i]; };
+nodes.forEach((n, i) => { n.addEventListener('mouseenter', () => selN(i)); n.addEventListener('focus', () => selN(i)); n.addEventListener('click', () => selN(i)); });
+
+/* ===== estrutura das páginas ===== */
+const MOM = [
+  ['Promessa', '"Soluções inteligentes para o mercado imobiliário"', 'O que o produto faz'],
+  ['Solução', '"Duas soluções. Um objetivo: vender mais e melhor"', '"Nossa solução"'],
+  ['Funcionalidades', 'Outras soluções e automação', 'Painel, acompanhamento, bonificação e gestão'],
+  ['Prova', '"Nossos números falam por si só", score e clientes', '"O impacto em números"'],
+  ['Confiança', 'Integrações e o que torna a OQ única', 'Integração, dados e segurança'],
+  ['Conversão', 'Blog, contato e "Quero falar com um especialista"', 'Os mesmos CTAs']
+];
+$('#pmoms').innerHTML = MOM.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false">${m[0]}</button>`).join('');
+$('#pcols').innerHTML = ['Home', 'OQ Indicar', 'OQ Incentivar'].map(n => `<div class="pcol"><b>${n}</b>${MOM.map((m, i) => `<div class="wb${i === 0 ? ' hero' : ''}" style="transition-delay:${i * .08}s"><span>${m[0]}</span><i></i></div>`).join('')}</div>`).join('');
+const mbtns = $$('#pmoms button'), pout = $('#pout'), plan = $('#plan');
+let pmI = 0, pmT;
+const setPM = i => {
+  pmI = i; mbtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $$('.pcol').forEach(c => $$('.wb', c).forEach((w, k) => w.classList.toggle('on', k === i)));
+  pout.innerHTML = `<div><small>na home</small><p>${MOM[i][1]}</p></div><div><small>nas páginas de produto</small><p>${MOM[i][2]}</p></div>`;
+};
+const autoPM = () => { clearInterval(pmT); if (!RM) pmT = setInterval(() => setPM((pmI + 1) % MOM.length), 3200); };
+mbtns.forEach((b, i) => b.addEventListener('click', () => { setPM(i); clearInterval(pmT); }));
+setPM(0);
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? autoPM() : clearInterval(pmT)), { threshold: .3 }).observe(plan);
+
+/* ===== copy digitada ===== */
+const LINES = [['Do lead ao contrato assinado, ', 'sem complicação.'], ['Pare de perder tempo com ', 'ações manuais.']];
+const typed = $('#typed'), wcount = $('#wcount'), ccount = $('#ccount'), cidx = $('#cidx');
+let tyOn = false;
+const paint = (a, b) => { typed.innerHTML = ''; typed.append(a); if (b) { const em = document.createElement('em'); em.textContent = b; typed.append(em); } const s = a + (b || ''); ccount.textContent = s.length; wcount.textContent = s.trim() ? s.trim().split(/\s+/).length : 0; };
+const typeLoop = async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let li = 0;
+  while (tyOn) {
+    const [a, b] = LINES[li], full = a + b; cidx.textContent = (li + 1) + '/2';
+    for (let n = 0; n <= full.length; n++) { paint(full.slice(0, Math.min(n, a.length)), n > a.length ? full.slice(a.length, n) : ''); await wait(42); }
+    await wait(2400);
+    for (let n = full.length; n >= 0; n -= 2) { paint(full.slice(0, Math.min(n, a.length)), n > a.length ? full.slice(a.length, n) : ''); await wait(14); }
+    await wait(300); li = (li + 1) % LINES.length;
+  }
+};
+if (RM) paint(LINES[0][0], LINES[0][1]);
+else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !tyOn) { tyOn = true; typeLoop(); o.disconnect(); } }), { threshold: .3 }).observe($('#cdeck'));
+
+/* ===== mapa de movimento ===== */
+const MOV = [
+  ['Uma dobra, dois produtos', 'As duas dobras de produto são uma só. Com a rolagem, o texto muda, a cor de fundo muda e a tela dentro do tablet troca do OQ Indicar para o OQ Incentivar.', [['home', 'Duas soluções. Um objetivo']]],
+  ['Cards que passam de lado', 'A seção trava e os cards correm para o lado conforme a rolagem, até o último. Só então a página segue para a próxima seção.', [['home', 'Outras soluções'], ['home', 'O que nos torna únicos'], ['ambas', 'Integração, dados e segurança']]],
+  ['Carrossel de funções', 'Cada passo da rolagem revela a próxima integração (Facebook Pixel, Google Analytics e Google Tag Manager), e a tela do navegador muda junto com a função.', [['home', 'Pare de perder tempo com ações manuais']]],
+  ['Dados que se apresentam', 'Os números correm de lado num carrossel conforme a rolagem: o do centro ganha cor e conta até o valor final, e os das laterais ficam foscos.', [['home', 'Nossos números falam por si só'], ['ambas', 'O impacto em números']]],
+  ['Universo OQ', 'Os depoimentos ficam flutuando em volta da marca, em profundidades diferentes, como se fossem um universo OQ.', [['home', 'Resultados que geram confiança']]],
+  ['Funcionalidades em uma dobra', 'Painel, acompanhamento, bonificação e gestão são uma dobra só. Com a rolagem, o texto, a cor de fundo e a tela do celular mudam, e setas com anotações aparecem explicando cada tela.', [['ambas', 'Painel intuitivo, acompanhamento, bonificação e gestão']]],
+  ['Telas que surgem', 'Os celulares surgem um a um, com setas e blocos de texto explicando ou informando.', [['ambas', 'Praticidade na palma da mão']]]
+];
+const WTAG = { home: ['home', ''], ambas: ['indicar + incentivar', 'i'] };
+const movS = $('#movimento'), vds = $$('.vd'), vsegs = $$('.vsegs i'), vk = $('#vk'), vh = $('#vh'), vp = $('#vp'), vw = $('#vw');
+const v1 = $('.v1'), v2t = $('#v2t'), v3fn = $$('.v3 .fn'), v3br = $$('.v3 .brw2>*'), v4n = $$('.v4 .nb div'), v5t = $$('.v5 .tm'), v6 = $('.v6'), v6t = $('#v6t'), v6i = $$('.v6 .ph img'), v7 = $('.v7'), v7i = $$('.v7 .pp img:not(.sz)');
+const FEAT6 = [
+  ['Painel intuitivo', 'O OQ Indicar é mobile first e intuitivo. Navegação clara, botões objetivos e ações rápidas tornam o processo de indicar, acompanhar e resgatar fácil para qualquer pessoa.', '#FFFFFF'],
+  ['Acompanhamento em tempo real', 'Acompanhe o status de cada lead em tempo real, do cadastro até o contrato assinado, com linha do tempo transparente para todos os envolvidos.', '#E6EFFF'],
+  ['Sistema de bonificação integrado', 'O grande diferencial: recompensas automáticas que mantêm a rede engajada. Quem indica acompanha seus pontos e resgata prêmios sem precisar cobrar ou esperar.', '#F6FFD9'],
+  ['Gestão simplificada para a empresa', 'Você tem acesso a relatórios organizados, dashboards claros e controle total dos pagamentos, sem planilhas paralelas nem processos manuais.', '#EEF3FB']
+];
+let mvI = -1, f6 = -1;
+const setMov = i => {
+  if (i === mvI) return; mvI = i;
+  vds.forEach((d, k) => d.classList.toggle('on', k === i));
+  vk.textContent = `gesto 0${i + 1} / 07`;
+  vh.textContent = MOV[i][0]; vp.textContent = MOV[i][1];
+  vw.innerHTML = MOV[i][2].map(w => `<li><b class="${WTAG[w[0]][1]}">${WTAG[w[0]][0]}</b>${w[1]}</li>`).join('');
+  [vh, vp, vw].forEach(el => { el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); });
+};
+const ez = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const scene = (i, s) => {
+  if (i === 0) v1.classList.toggle('b', s > .5);
+  if (i === 1) { const over = v2t.scrollWidth - v2t.parentElement.clientWidth + v2t.offsetLeft; v2t.style.transform = `translateX(${-Math.max(0, over) * clamp(s * 1.12 - .04, 0, 1)}px)`; }
+  if (i === 2) { const k = Math.min(2, Math.floor(s * 3)); v3fn.forEach((f, j) => f.classList.toggle('on', j === k)); v3br.forEach((b, j) => b.classList.toggle('on', j === k)); }
+  if (i === 3) PLAY.num(vds[3], s);
+  if (i === 4) v5t.forEach(t => { const z = +t.dataset.z; t.style.transform = `translate(${(s - .5) * z * -6}px,${(s - .5) * z * -14}px)`; });
+  if (i === 5) PLAY.feat(v6, s, FD.i);
+  if (i === 6) { v7.style.setProperty('--rs', .6 + ez(s * 2) * .4); v7.style.setProperty('--ro', ez(s * 2)); v7i[0].classList.toggle('on', s > .15); v7i[1].classList.toggle('on', s > .45); }
+};
+const tickV = () => {
+  const r = movS.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, .9999);
+  const i = Math.floor(p * 7), s = p * 7 - i;
+  setMov(i); scene(i, RM ? 1 : s);
+  vsegs.forEach((g, k) => g.style.setProperty('--f', k < i ? 1 : k === i ? s : 0));
+};
+
+/* ===== título com palavra em destaque ===== */
+const SPEC = [['Soluções inteligentes para o', 'Mercado imobiliário.'], ['Duas soluções. Um objetivo:', 'Vender mais e melhor.'], ['Nossos números', 'falam por si só.'], ['Plataforma moderna,', 'nativa em nuvem.']];
+let spI = 0; const spA = $('#specA'), spE = $('#specE');
+if (!RM) setInterval(() => { spE.classList.add('out'); setTimeout(() => { spI = (spI + 1) % SPEC.length; spA.textContent = SPEC[spI][0]; spE.textContent = SPEC[spI][1]; spE.classList.remove('out'); }, 320); }, 3400);
+
+/* ===== como ficou: as três landing pages recriadas, com os efeitos, rolando sozinhas ===== */
+const FEATI = [['Painel intuitivo', 'O OQ Indicar é mobile first e intuitivo. Navegação clara, botões objetivos e ações rápidas tornam o processo de indicar, acompanhar e resgatar fácil para qualquer pessoa.', '#FFFFFF'], ['Acompanhamento em tempo real', 'Acompanhe o status de cada lead em tempo real, do cadastro até o contrato assinado, com linha do tempo transparente para todos os envolvidos.', '#E6EFFF'], ['Sistema de bonificação integrado', 'O grande diferencial: recompensas automáticas que mantêm a rede engajada. Quem indica acompanha seus pontos e resgata prêmios (Pix, vouchers, benefícios) sem precisar cobrar ou esperar.', '#F6FFD9'], ['Gestão simplificada para a empresa', 'Você tem acesso a relatórios organizados, dashboards claros e controle total dos pagamentos, sem planilhas paralelas nem processos manuais.', '#EEF3FB']];
+const LP = [
+  { n: 'Home', b: [
+    ['img', 'img/lp/h1.webp', 1092, 'Soluções inteligentes para o mercado imobiliário'],
+    ['fx', 'swap', 3, 'Duas soluções, um objetivo'],
+    ['fx', 'outras', 3, 'Outras soluções'],
+    ['fx', 'func', 3, 'Pare de perder tempo com ações manuais'],
+    ['fx', 'num', 2, 'Nossos números falam por si só', { t: 'Nossos <em>números</em><br><em>falam</em> por si só.', r: 'Veja os resultados médios obtidos pelas incorporadoras parceiras e compare.', it: [['3.7', 1, '+ de R$ ', ' Bi', 'em Valor Geral de Vendas por ano', '']] }],
+    ['fx', 'uni', 2, 'Resultados que geram confiança'],
+    ['img', 'img/lp/h2.webp', 1093, 'Score, clientes e integrações'],
+    ['fx', 'cards', 3, 'O que nos torna únicos'],
+    ['img', 'img/lp/h3.webp', 1162, 'Blog e contato']] },
+  { n: 'OQ Indicar', b: [
+    ['img', 'img/lp/i1.webp', 1071, 'OQ Indicar e nossa solução'],
+    ['fx', 'feat', 5, 'Funcionalidades em uma dobra', 'i'],
+    ['fx', 'prat', 2, 'Praticidade na palma da mão', { img: 'img/prat-t.webp' }],
+    ['fx', 'cardsi', 3, 'Integração, dados e segurança'],
+    ['fx', 'num', 3, 'O impacto em números', { t: 'O <em>impacto</em><br>em números', r: 'Resultados que falam mais alto que anúncios.', it: [['10', 0, '-', 'x', 'custo de aquisição', ''], ['12.9', 1, '', '%', 'de conversão', 'Contra 1 a 2% de outros meios digitais'], ['100', 0, '', '%', 'automatizados', '']] }],
+    ['img', 'img/lp/i2.webp', 1751, 'Plataforma, blog e contato']] },
+  { n: 'OQ Incentivar', b: [
+    ['img', 'img/lp/c1.webp', 1059, 'OQ Incentivar e nossa solução'],
+    ['fx', 'feat', 5, 'Funcionalidades em uma dobra', 'c'],
+    ['fx', 'prat', 2, 'Praticidade na palma da mão', { img: 'img/lp/prat-c-t.webp' }],
+    ['img', 'img/lp/c2.webp', 553, 'Integração, dados e segurança'],
+    ['img', 'img/lp/c3.webp', 569, 'Metas claras, resultados melhores'],
+    ['fx', 'num', 4, 'O impacto em números', { t: 'O <em>impacto</em><br>em números', r: 'Resultados que falam mais alto que anúncios.', it: [['10', 0, '', 'X', 'menos de CAC', ''], ['12.9', 1, '', '%', 'de conversão', ''], ['27', 0, '+', '', 'no VGV por corretor', 'Total de vendas por empreendimento'], ['100', 0, '', '%', 'automatizados', ''], ['40', 0, '', '%', 'das vendas', '']] }],
+    ['img', 'img/lp/c4.webp', 1712, 'Plataforma, blog e contato']] }
+];
+const ent = $('#ent'), ev = $('#ev'), esecs = $('#esecs'), eurl = $('#eurl'), epos = $('#epos'), etabs = $$('.etabs button'), eplay = $('#eplay');
+const clone = sel => { const n = $(sel).cloneNode(true); n.classList.add('on'); n.removeAttribute('data-v'); n.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); return n.outerHTML; };
+const FD = {
+  i: { sc: ['img/lp/sc-i-painel.webp', 'img/lp/sc-i-acomp.webp', 'img/lp/sc-i-bonif.webp', 'img/lp/sc-i-gestao.webp'], an: [[['r', 'Links exclusivos!', 62], ['l', 'Materiais de divulgação', 40]], [['r', 'Acompanhe seus resultados', 38]], [['r', 'Resgate seus prêmios de maneira rápida e sem burocracia!', 30]], [['l', 'Acabe com a papelada e tenha relatórios na palma da mão', 46]]] },
+  c: { sc: ['img/lp/sc-c-painel.webp', 'img/lp/sc-c-acomp.webp', 'img/lp/sc-c-bonif.webp', 'img/lp/sc-c-gestao.webp'], an: [[['l', 'Conteúdos educativos', 34], ['r', 'Links exclusivos!', 64]], [['r', 'Acompanhe seus resultados', 42]], [['r', 'Resgate seus prêmios de maneira rápida e sem burocracia!', 26], ['l', 'Defina os prêmios que estarão disponíveis', 66]], [['l', 'Acabe com a papelada e tenha relatórios na palma da mão', 40]]] }
+};
+const featInner = d => `<div class="tx"></div><div class="pf"><div class="pscr"><div class="pst">${d.sc.map(x => `<img src="${x}" alt="" loading="lazy">`).join('')}</div></div></div>${d.an.map((g, k) => g.map(a => `<div class="an ${a[0]}" data-k="${k}" style="top:${a[2]}%"><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="${a[0] === 'r' ? 'M112 50 C 96 12, 50 6, 10 24' : 'M8 50 C 24 12, 70 6, 110 24'}"/><path pathLength="1" d="${a[0] === 'r' ? 'M20 15 L 9 24 L 22 30' : 'M100 15 L 111 24 L 98 30'}"/></svg><span>${a[1]}</span></div>`).join('')).join('')}`;
+$('.vscr .v6in').outerHTML = featInner(FD.i);
+const numInner = d => `<p class="oqh">${d.t}</p><p class="r">${d.r}</p><div class="nt">${d.it.map(x => `<div class="ni">${x[5] ? `<span class="pl">${x[5]}</span>` : ''}<b data-count="${x[0]}" data-dec="${x[1]}" data-pre="${x[2]}" data-suf="${x[3]}">${x[2]}${fmt(+x[0], x[1])}${x[3]}</b><span>${x[4]}</span></div>`).join('')}</div>`;
+$('.vscr .vnin').outerHTML = numInner({ t: 'O <em>impacto</em><br>em números', r: 'Resultados que falam mais alto que anúncios.', it: [['10', 0, '', 'X', 'menos de CAC', ''], ['12.9', 1, '', '%', 'de conversão', ''], ['27', 0, '+', '', 'no VGV por corretor', 'Total de vendas por empreendimento'], ['100', 0, '', '%', 'automatizados', ''], ['40', 0, '', '%', 'das vendas', '']] });
+const TPL = {
+  swap: () => clone('.vscr .v1'),
+  func: () => clone('.vscr .v3'),
+  uni: () => clone('.vscr .v5'),
+  cards: () => clone('.vscr .v2'),
+  cardsi: () => `<div class="vd v2 on vi"><div class="pan"><p class="oqh">Integração, dados e segurança <em>sem complicação</em></p><p>Com o OQ Indicar, seus leads chegam organizados, seus dados ficam seguros e sua operação cresce com confiança.</p></div><div class="trk"><div class="cd"><b>1</b><span>Somos flexíveis</span></div><div class="cd"><b>2</b><span>Somos especialistas</span></div><div class="cd"><b>3</b><span>Somos exclusivos</span></div></div></div>`,
+  outras: () => `<div class="vd vo on"><p class="oqh">Outras <em>soluções</em></p><p class="r">Conheça todos os recursos para melhorar a performance de vendas da sua empresa.</p><div class="trk">${[['EAD imobiliário', 'OQ Treinar'], ['Carteira digital', 'OQ Pagar'], ['Automação de marketing', 'OQ Captar'], ['Performance', 'Campanha MGM']].map(c => `<div class="oc"><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div></div>`,
+  num: d => `<div class="vd vn on">${numInner(d)}</div>`,
+  feat: d => `<div class="vd v6 on">${featInner(d)}</div>`,
+  prat: d => `<div class="vd v7 on"><p class="oqh"><em>Praticidade</em>na palma da mão</p><div class="rings"><i></i><i></i><i></i><i></i></div><div class="pp"><img class="sz" src="${d.img}" alt="" loading="lazy"><img class="a" src="${d.img}" alt="" loading="lazy"><img class="b" src="${d.img}" alt="" loading="lazy"></div></div>`
+};
+const PLAY = {
+  swap: (el, s) => el.classList.toggle('b', s > .5),
+  cards: (el, s) => { const t = el.querySelector('.trk'), over = t.scrollWidth - (el.clientWidth - t.offsetLeft); t.style.transform = `translateX(${-Math.max(0, over) * clamp(s * 1.12 - .04, 0, 1)}px)`; },
+  outras: (el, s) => { const t = el.querySelector('.trk'), over = t.scrollWidth - el.clientWidth + t.offsetLeft * 2; t.style.transform = `translateX(${-Math.max(0, over) * clamp(s * 1.12 - .04, 0, 1)}px)`; },
+  func: (el, s) => { const k = Math.min(2, Math.floor(s * 3)); el.querySelectorAll('.fn').forEach((f, j) => f.classList.toggle('on', j === k)); el.querySelectorAll('.brw2>*').forEach((b, j) => b.classList.toggle('on', j === k)); },
+  uni: (el, s) => el.querySelectorAll('.tm').forEach(t => { const z = +t.dataset.z; t.style.transform = `translate(${(s - .5) * z * -6}px,${(s - .5) * z * -14}px)`; }),
+  num: (el, s) => {
+    const it = [...el.querySelectorAll('.ni')], n = it.length, pos = n > 1 ? clamp(s * 1.08 - .04, 0, 1) * (n - 1) : 0, k = Math.round(pos), t = el.querySelector('.nt');
+    const w = it[0].offsetWidth; t.style.transform = `translateX(${el.clientWidth / 2 - (pos + .5) * w}px)`;
+    it.forEach((x, j) => { const d = Math.min(1, Math.abs(j - pos)); x.style.opacity = 1 - d * .82; x.style.filter = `blur(${(d * 3.2).toFixed(2)}px)`; x.style.transform = `scale(${1 - d * .2})`; });
+    if (el._k !== k) { el._k = k; it.forEach((x, j) => x.classList.toggle('on', j === k)); count(it[k].querySelector('b')); }
+  },
+  feat: (el, s, d) => {
+    const k = Math.min(3, Math.floor(s * 4));
+    if (el._k === k) return; el._k = k;
+    el.style.background = FEATI[k][2];
+    el.querySelector('.tx').innerHTML = `<p class="oqh">${FEATI[k][0]}</p><p>${FEATI[k][1]}</p><span class="bt">Falar com a especialista</span>`;
+    el.querySelector('.pst').style.transform = `translateY(${-k * 25}%)`;
+    el.querySelectorAll('.an').forEach(a => a.classList.toggle('on', +a.dataset.k === k));
+  },
+  prat: (el, s) => { el.style.setProperty('--rs', .6 + ez(s * 2) * .4); el.style.setProperty('--ro', ez(s * 2)); const im = el.querySelectorAll('.pp img:not(.sz)'); im[0].classList.toggle('on', s > .12); im[1].classList.toggle('on', s > .4); }
+};
+PLAY.cardsi = PLAY.cards;
+let eHold = null, eP = 0, eS = -1, blocks = [], eAuto = !RM, eVis = false, eIdle = 0, eLast = 0, eWait = 0;
+const evh = () => ev.clientHeight;
+const build = i => {
+  eP = i; etabs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); eurl.textContent = 'OQ Digital · ' + LP[i].n;
+  ev.style.setProperty('--evh', evh() + 'px');
+  ev.innerHTML = '<div class="lpw">' + LP[i].b.map(b => b[0] === 'img'
+    ? `<div class="lpp"><img class="lpi" src="${b[1]}" alt="${b[3]}" width="1100" height="${b[2]}"></div>`
+    : `<div class="fxw" style="height:calc(var(--evh) * ${b[2]})"><div class="fxs">${TPL[b[1]](typeof b[4] === 'string' ? FD[b[4]] : (b[4] || {}))}</div></div>`).join('') + '</div>';
+  blocks = [...ev.querySelector('.lpw').children].map((el, k) => ({ el, b: LP[i].b[k], sc: el.querySelector('.vd') }));
+  esecs.innerHTML = LP[i].b.map((b, k) => `<li><button type="button"><span>${String(k + 1).padStart(2, '0')}</span>${b[3]}${b[0] === 'fx' ? '<i>efeito</i>' : ''}</button></li>`).join('');
+  $$('button', esecs).forEach((bt, k) => bt.addEventListener('click', () => { pause(); ev.scrollTo({ top: blocks[k].el.offsetTop, behavior: RM ? 'auto' : 'smooth' }); }));
+  ev.scrollTop = 0; eS = -1; tickE();
+};
+const tickE = () => {
+  const y = ev.scrollTop, H = evh();
+  blocks.forEach((o, j) => { if (o.sc || j === blocks.length - 1 || RM) return; const im = o.el.firstElementChild, d = y - o.el.offsetTop; if (d < -H || d > o.el.offsetHeight) return; const f = j === 0 ? .42 : .14; im.style.transform = `translate3d(0,${Math.max(0, d) * f}px,0)`; if (j === 0) im.style.opacity = 1 - clamp(d / o.el.offsetHeight, 0, 1) * .35; });
+  blocks.forEach(o => { if (!o.sc) return; const top = o.el.offsetTop, len = o.el.offsetHeight - H; if (y + H < top || y > top + o.el.offsetHeight || o === eHold) return; PLAY[o.b[1]](o.sc, RM ? 1 : clamp((y - top) / len, 0, 1), typeof o.b[4] === 'string' ? FD[o.b[4]] : o.b[4]); });
+  let k = 0; blocks.forEach((o, j) => { if (o.el.offsetTop <= y + H * .35) k = j; });
+  if (k !== eS) { eS = k; $$('button', esecs).forEach((b, j) => b.setAttribute('aria-current', j === k)); epos.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(blocks.length).padStart(2, '0'); }
+};
+ev.addEventListener('scroll', tickE, { passive: true });
+const setPlay = on => { eAuto = on; eplay.setAttribute('aria-pressed', on); eplay.setAttribute('aria-label', on ? 'Pausar rolagem automática' : 'Retomar rolagem automática'); eplay.innerHTML = on ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>'; };
+const pause = () => { eIdle = performance.now() + 3000; eHold = null; };
+eplay.addEventListener('click', () => setPlay(!eAuto));
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => ev.addEventListener(t, pause, { passive: true }));
+etabs.forEach((b, i) => b.addEventListener('click', () => { pause(); build(i); }));
+const loop = t => {
+  const dt = Math.min(64, t - (eLast || t)); eLast = t;
+  if (eAuto && eVis && t > eIdle && !RM && document.visibilityState === 'visible') {
+    const max = ev.scrollHeight - evh();
+    const y = ev.scrollTop, H = evh();
+    const pb = blocks.find(o => o.sc && y >= o.el.offsetTop - 2 && y < o.el.offsetTop + o.el.offsetHeight - H - 2);
+    if (pb) {
+      if (eHold !== pb) { eHold = pb; pb.t = 0; ev.scrollTop = pb.el.offsetTop; }
+      pb.t += dt; const s = Math.min(1, pb.t / (2000 * pb.b[2]));
+      PLAY[pb.b[1]](pb.sc, s, typeof pb.b[4] === 'string' ? FD[pb.b[4]] : pb.b[4]);
+      if (s >= 1) { eHold = null; ev.scrollTop = pb.el.offsetTop + pb.el.offsetHeight - H + 1; }
+    }
+    else if (y >= max - 1) { if (!eWait) eWait = t + 1400; else if (t > eWait) { eWait = 0; build((eP + 1) % LP.length); } }
+    else ev.scrollTop += H * .3 * dt / 1000;
+  }
+  requestAnimationFrame(loop);
+};
+new IntersectionObserver(es => es.forEach(e => { eVis = e.isIntersecting; }), { threshold: .12 }).observe(ev);
+addEventListener('resize', () => { const y = ev.scrollTop / Math.max(1, ev.scrollHeight); ev.style.setProperty('--evh', evh() + 'px'); ev.scrollTop = y * ev.scrollHeight; tickE(); });
+setPlay(!RM); build(0); requestAnimationFrame(loop);
+
+/* laço de rolagem */
+let raf = 0;
+const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; drawLoops(); tickP(); tickV(); }); };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+drawLoops(); tickP(); tickV();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

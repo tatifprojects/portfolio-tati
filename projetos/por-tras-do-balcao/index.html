@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Por Trás do Balcão · Tati Ferreira</title>
+<meta name="description" content="Case Por Trás do Balcão: identidade visual e construção do podcast da Rede Melhor Compra, do logotipo à divulgação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Oswald:wght@500;600&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio, agora em modo publicidade: um estúdio no ar.
+   IDEA: o case como uma transmissão: no ar, ticker, timecode, equalizador.
+   PICTURE: a marca se monta ao vivo (logo em motion) e reaparece em cada ponto de contato.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, azul-noite) · Plus Jakarta / Instrument Serif / JetBrains Mono;
+   verde-limão #A6F906, marinho #1B2B3F, Anton e Oswald só dentro das peças do projeto. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --lima:#A6F906;--marinho:#1B2B3F;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --anton:'Anton','Oswald',Impact,sans-serif;--oswald:'Oswald','Arial Narrow',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,.on-dark input:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0 0 28px;font-weight:800;text-transform:uppercase;line-height:1.08;letter-spacing:-.03em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal);font-size:1.25em;line-height:.9}
+.lead{font-size:18px;line-height:1.65;color:var(--texto2);max-width:620px;margin:0}
+.on-dark .lead{color:var(--claro2)}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:72px 0 0;max-width:820px;text-wrap:balance}
+.conf{display:inline-block;vertical-align:2px;margin-left:6px;font:500 11px/1 var(--mono);padding:4px 7px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- logo em motion (peça do projeto) ---------- */
+.lg{position:relative;width:100%;aspect-ratio:332/171;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.lg .base{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s}
+.lg .pc{position:absolute;background-image:url(img/logo.png);background-repeat:no-repeat;opacity:0;transform-origin:50% 100%;transition:opacity .5s,filter .5s}
+.lg .pc.mic{transform-origin:40% 90%}
+.lg.split .base{opacity:0}.lg.split .pc{opacity:1}
+.lg.focus .pc{opacity:.2}
+.lg.focus .pc.hl{opacity:1;filter:drop-shadow(0 0 8px rgba(166,249,6,.7))}
+.lg .waves{position:absolute;left:93%;top:12%;width:16%;overflow:visible;pointer-events:none}
+.lg .waves path{fill:none;stroke:var(--lima);stroke-width:4;stroke-linecap:round;opacity:0;transform-origin:0 0}
+
+/* ---------- 01 · abertura: no ar ---------- */
+#abertura{background:var(--noite);color:#fff;padding-top:150px;padding-bottom:140px;overflow:hidden}
+#abertura h1.big{font-size:clamp(48px,7.2vw,112px)}
+#tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes tln{0%{stroke-dashoffset:1;opacity:1}10%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#tex .ln2{stroke-dasharray:1;stroke-dashoffset:1;animation:tln 14s cubic-bezier(.65,0,.35,1) infinite both}
+@keyframes tpop{0%,8%{opacity:0;transform:scale(0)}12%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#tex .an2{transform-box:fill-box;transform-origin:center;animation:tpop 14s var(--ease2) infinite both}
+.hero{position:relative;display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:600px}
+.hero .intro b{color:#fff;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+/* o "telão": a marca se monta ao vivo */
+.onair{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#24405f 0%,var(--marinho) 55%,#121d2b 100%);padding:64px 36px 28px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 100px -40px rgba(0,0,0,.8);overflow:hidden;isolation:isolate}
+.onair::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:18px 18px;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.oa-top{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;align-items:center;font:500 12px var(--mono);letter-spacing:.06em;color:var(--claro2)}
+.rec{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.rec i{width:8px;height:8px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:recp 1.6s ease-out infinite}
+@keyframes recp{0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}70%,100%{box-shadow:0 0 0 10px rgba(255,77,77,0)}}
+.oa-logo{position:relative;max-width:520px;margin:0 auto;cursor:pointer}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:64px;margin-top:22px}
+.eq i{flex:1;max-width:9px;height:100%;border-radius:4px;background:var(--lima);transform-origin:50% 100%;transform:scaleY(.12);opacity:.85}
+.oa-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font:500 12px var(--mono);color:var(--claro3)}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--lima);color:var(--marinho);font:600 13px var(--sans);transition:transform .3s var(--ease2)}
+.replay:hover{transform:translateY(-2px)}
+.replay svg{width:14px;height:14px}
+/* ticker com as palavras das peças */
+.ticker{position:relative;margin:96px calc(-1 * max(5vw,20px)) 0;background:var(--lima);color:var(--marinho);overflow:hidden;transform:rotate(-1.6deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.ticker div{display:flex;width:max-content;animation:tick 32s linear infinite;font:400 clamp(28px,3.4vw,46px)/1 var(--anton);text-transform:uppercase;letter-spacing:.01em;padding:16px 0}
+.ticker span{padding-right:.6em;white-space:nowrap}
+.ticker span b{font-weight:400;-webkit-text-stroke:1.5px var(--marinho);color:transparent}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ficha{display:grid;gap:0;margin:112px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin:72px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.nums{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px}}
+.nums li{padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.nums b{display:block;font-weight:500;font-size:clamp(34px,3.8vw,64px);letter-spacing:-.05em;line-height:.95;color:var(--ceu);white-space:nowrap}
+.nums li>span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:200px}
+
+/* ---------- 02 · contexto ---------- */
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--ceu)}.ccard.hl p{color:rgba(255,255,255,.86)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:64px}
+
+/* ---------- 03 · método A.R.T.E. ---------- */
+#metodo{background:#fff}
+.arte{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:64px;position:relative}
+@media(min-width:760px){.arte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.arte{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.letter{position:relative;border-radius:22px;padding:26px 26px 28px;background:var(--nevoa);min-height:340px;display:flex;flex-direction:column;overflow:hidden;transition:background .5s,color .5s,transform .6s var(--ease2)}
+.letter .L{font-weight:800;font-size:120px;line-height:.8;letter-spacing:-.06em;color:var(--royal);transition:color .5s,transform .7s var(--ease2)}
+.letter .w{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:30px;line-height:1}
+.letter .s{font:500 12px var(--mono);color:var(--texto3);margin-top:6px;letter-spacing:.04em}
+.letter p{margin:16px 0 0;font-size:15.5px;line-height:1.5;color:var(--texto2);transition:color .5s}
+.letter .out{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.letter .out span{font-size:12px;padding:5px 10px;border-radius:999px;background:#fff;transition:background .5s,color .5s}
+.letter.on{background:var(--tinta);color:#fff;transform:translateY(-8px)}
+.letter.on .L{color:var(--ceu);transform:translateX(6px)}
+.letter.on p{color:var(--claro2)}.letter.on .s{color:var(--claro3)}
+.letter.on .out span{background:rgba(255,255,255,.1);color:#fff}
+.letter.t{background:var(--marinho);color:#fff}.letter.t .L{color:var(--lima)}.letter.t p{color:var(--claro2)}.letter.t .s{color:var(--claro3)}.letter.t .out span{background:rgba(166,249,6,.14);color:var(--lima)}
+.letter.t.on{background:#0f1a28}
+.atrack{position:relative;height:2px;background:var(--linha);margin-top:40px;border-radius:2px;overflow:hidden}
+.atrack i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .9s var(--ease)}
+.check{display:flex;gap:14px;align-items:flex-start;margin:36px 0 0;max-width:760px;font-size:16px;color:var(--texto2)}
+.check svg{flex:none;margin-top:2px}
+
+/* ---------- 04 · processo ---------- */
+.plist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:960px){.prow{grid-template-columns:60px 200px minmax(0,1fr) minmax(0,1fr) 150px;align-items:baseline;gap:24px}}
+.prow .k{color:var(--texto3);font-size:15px}
+.prow h3{margin:0;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15;transition:transform .5s var(--ease2),color .2s}
+.prow:hover h3{transform:translateX(12px);color:var(--royal)}
+.prow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;grid-column:2}
+.prow p{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.prow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:960px){.prow .q,.prow p,.prow .selo{grid-column:auto}.prow .selo{justify-self:end}}
+
+/* ---------- 05 · como trabalhei ---------- */
+#papel{background:#fff}
+.mx{margin-top:48px;border-radius:22px;background:var(--nevoa);padding:10px 24px 18px}
+.mxbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#fff}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:36px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mxt{width:100%;border-collapse:collapse;font-size:16px}
+.mxt th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 8px 10px 0;border-bottom:1px solid var(--linha)}
+.mxt th:not(:first-child),.mxt td:not(:first-child){text-align:center;width:22%}
+.mxt td{padding:15px 8px 15px 0;border-bottom:1px solid var(--linha);transition:opacity .5s}
+.mxt tr:last-child td{border-bottom:0}
+.mxt td:first-child{font-weight:500}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--tinta)}
+.mxt .conf{margin:0;color:var(--texto3)}
+.mx.mine tr.other td{opacity:.22}
+.dot.half{background:linear-gradient(90deg,var(--tinta) 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--tinta)}
+.dot.me{background:var(--royal)}
+.dot.half.me{background:linear-gradient(90deg,var(--royal) 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--royal)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--texto3)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .dot{width:10px;height:10px;box-shadow:none}
+.legend .dot.half{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(48px,9vw,140px)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1);transition:stroke-dashoffset .1s linear}
+
+/* blocos */
+.light{background:var(--nevoa)}.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}}
+.panel{border-radius:22px;background:#fff;padding:22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+
+/* ---------- ato 1 · alma ---------- */
+.voices{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.voices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.voice{position:relative;border-radius:22px;background:#fff;padding:24px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.voice:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.voice .vk{font:500 12px var(--mono);color:var(--royal)}
+.voice b{display:block;margin-top:auto;font-size:clamp(44px,4.6vw,64px);font-weight:500;letter-spacing:-.06em;line-height:.9}
+.voice b small{font-size:.42em;letter-spacing:-.02em}
+.voice p{margin:10px 0 0;font-size:15px;color:var(--texto2);line-height:1.45}
+.voice svg{width:44px;height:44px;margin-top:18px}
+.storefront{margin-top:14px;border-radius:22px;overflow:hidden;background:#A9F70B;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.storefront img{width:100%}
+.storefront figcaption{background:#fff;font-size:13px;color:var(--texto3);padding:10px 16px}
+.host{margin:14px 0 0;border-radius:22px;overflow:hidden;background:var(--marinho);box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.host-st{position:relative;height:clamp(300px,30vw,400px);overflow:hidden;background:radial-gradient(90% 80% at 60% 30%,#24405f,var(--marinho) 70%)}
+.host-ring{position:absolute;left:50%;top:54%;width:min(78%,380px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(166,249,6,.22),rgba(166,249,6,0) 62%);box-shadow:inset 0 0 0 2px rgba(166,249,6,.55)}
+.host img{position:absolute;left:50%;bottom:-6%;height:106%;width:auto;max-width:none;translate:-50% 0;transition:transform 1s var(--ease2)}
+.host:hover img{transform:scale(1.03)}
+.host-tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.host-tag i{width:8px;height:8px;border-radius:50%;background:#FF4D4D;animation:recp 1.6s ease-out infinite}
+.host figcaption{background:#fff;font-size:13px;color:var(--texto3);padding:12px 16px}
+.host figcaption b{color:var(--tinta);font-weight:600;margin-right:6px}
+.bubble{position:relative;margin:28px 0 0;padding:22px 24px;border-radius:22px 22px 22px 6px;background:var(--tinta);color:#fff;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.2;max-width:560px}
+.bubble .eqm{display:flex;gap:3px;align-items:flex-end;height:18px;margin-bottom:12px}
+.bubble .eqm i{width:4px;height:100%;border-radius:2px;background:var(--ceu);transform-origin:50% 100%;animation:eqm 1.1s ease-in-out infinite}
+@keyframes eqm{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* ---------- ato 2 · razão: os pilares ---------- */
+.eqn{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:stretch;margin-top:56px}
+@media(min-width:1000px){.eqn{grid-template-columns:repeat(3,minmax(0,1fr)) 40px minmax(0,1.25fr)}}
+.pil{position:relative;border-radius:22px;background:#fff;padding:24px;min-height:280px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);border:0;text-align:left;transition:transform .6s var(--ease2),background .4s,color .4s}
+.pil .pn{font:500 12px var(--mono);color:var(--royal);transition:color .4s}
+.pil svg{width:84px;height:84px;margin:26px 0 auto}
+.pil h3{margin:18px 0 4px;font-size:26px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.pil p{margin:0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--texto2);transition:color .4s}
+.pil .plus{position:absolute;right:-14px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;display:none;place-items:center;font-size:18px;z-index:2}
+@media(min-width:1000px){.pil .plus{display:grid}.pil:nth-child(3) .plus{display:none}}
+.pil.on,.pil:hover{background:var(--marinho);color:#fff;transform:translateY(-8px)}
+.pil.on .pn,.pil:hover .pn{color:var(--lima)}.pil.on p,.pil:hover p{color:var(--claro2)}
+.pil .ink{stroke:var(--tinta);transition:stroke .4s}.pil .fillc{fill:var(--rosa);transition:fill .4s}
+.pil.on .ink,.pil:hover .ink{stroke:#fff}.pil.on .fillc,.pil:hover .fillc{fill:var(--lima)}
+.eqsign{display:none;place-items:center;font-size:40px;font-weight:300;color:var(--texto3)}
+@media(min-width:1000px){.eqsign{display:grid}}
+.res{border-radius:22px;background:var(--marinho);padding:28px 22px 20px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 60px -40px rgba(22,29,37,.5)}
+.res .oa-logo{width:100%}
+.res small{display:block;margin-top:14px;font:500 12px var(--mono);color:var(--claro2);text-align:center}
+
+/* ---------- ato 3 · transformação ---------- */
+.lstage{position:relative;border-radius:22px;background:var(--marinho);padding:48px 28px 24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.6);overflow:hidden}
+.lstage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:18px 18px}
+.lstage .oa-logo{max-width:470px}
+.ptabs{position:relative;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:28px}
+.ptabs button{border:0;border-radius:999px;padding:9px 14px;min-height:40px;background:rgba(255,255,255,.08);color:#fff;font-size:13.5px;font-weight:500;transition:background .3s,color .3s}
+.ptabs button[aria-pressed="true"]{background:var(--lima);color:var(--marinho)}
+.ptabs button small{font:500 11px var(--mono);opacity:.7;margin-left:6px}
+.vers{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:640px){.vers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vers figure{margin:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--linha);transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.vers figure:hover{transform:rotate(0) translateY(-6px)}
+.vers .im{aspect-ratio:4/2.4;display:grid;place-items:center;padding:14px;background:#fff}
+.vers img{max-height:100%;width:auto;object-fit:contain}
+.vers figcaption{font-size:13px;padding:10px 14px;color:var(--texto3);border-top:1px solid var(--linha)}
+.sw2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.sw2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.swatch{position:relative;border:0;text-align:left;border-radius:22px;padding:24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .6s var(--ease2)}
+.swatch:hover{transform:translateY(-6px)}
+.swatch.v{background:var(--lima);color:var(--marinho)}.swatch.a{background:var(--marinho);color:#fff}
+.swatch .hx{font:500 14px var(--mono);display:flex;justify-content:space-between;align-items:center}
+.swatch .hx span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.08)}
+.swatch.a .hx span{background:rgba(255,255,255,.12)}
+.swatch b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,4vw,58px);line-height:.95}
+.swatch p{margin:8px 0 0;font-size:15.5px;line-height:1.45}
+.swatch .big3{position:absolute;right:-10px;bottom:-34px;font:400 180px/1 var(--anton);opacity:.1;pointer-events:none}
+.ratio{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--nevoa);font-size:14.5px;color:var(--texto2)}
+.white .ratio{background:var(--nevoa)}
+.ratio .aa{display:grid;place-items:center;width:52px;height:44px;border-radius:10px;background:var(--marinho);color:var(--lima);font:400 22px var(--anton);flex:none}
+.ratio b{font:500 13px var(--mono);color:#0d7248;margin-left:auto;white-space:nowrap}
+/* carrossel de capas */
+.carr{margin-top:8px;padding-top:56px;border-top:1px solid var(--linha)}
+.carr-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.carr-cap{margin:0;max-width:640px;font-size:16px;color:var(--texto2);text-align:right}
+.carr-cap b{font-weight:600;color:var(--tinta);margin-right:6px}.carr-cap span{color:var(--texto3)}
+.carr-stage{position:relative;height:calc(min(380px,64vw) + 60px);margin-top:28px;perspective:1400px;touch-action:pan-y;user-select:none}
+.cv{position:absolute;left:50%;top:30px;width:min(380px,64vw);aspect-ratio:1;margin-left:calc(min(380px,64vw) / -2);padding:0;border:0;background:none;border-radius:20px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(22,29,37,.55);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .5s;cursor:pointer}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cv::after{content:"";position:absolute;inset:0;background:#F1F1F3;opacity:var(--dim,0);transition:opacity .6s}
+.cv.on{box-shadow:0 50px 80px -30px rgba(22,29,37,.6),0 0 0 1px rgba(22,29,37,.06)}
+.carr-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}
+.carr-arr{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--tinta);display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(22,29,37,.4),0 0 0 1px var(--linha);transition:background .2s,color .2s,transform .3s var(--ease2)}
+.carr-arr:hover{background:var(--royal);color:#fff;transform:scale(1.06)}
+.carr-dots{display:flex;gap:2px}
+.carr-dots button{width:24px;height:28px;border:0;padding:0;background:none;display:grid;place-items:center}
+.carr-dots button::after{content:"";width:8px;height:8px;border-radius:999px;background:#c5c8cd;transition:width .45s var(--ease),background .3s}
+.carr-dots button[aria-current="true"]{width:36px}.carr-dots button[aria-current="true"]::after{width:26px;background:var(--tinta)}
+@media(max-width:700px){.carr-cap{text-align:left}}
+/* (antigo testador de capa) */
+.fonts{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fspec{border-radius:22px;background:#fff;padding:22px 24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .fspec{background:var(--nevoa);box-shadow:none}
+.fspec .nm{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--texto3)}
+.fspec .gl{margin-top:16px;font-size:72px;line-height:.95;color:var(--marinho)}
+.fspec .ab{margin-top:10px;font-size:20px;line-height:1.3;color:var(--texto2);word-break:break-word}
+.tester{margin-top:14px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.tester{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}}
+.tester label{display:block;font-size:13px;font-weight:600;color:var(--texto3);margin-bottom:8px}
+.tester input{width:100%;height:52px;border:1px solid var(--linha);border-radius:14px;padding:0 16px;font:500 16px var(--sans);color:var(--tinta);background:#fff}
+.tester .hint{margin:10px 0 0;font-size:14px;color:var(--texto3)}
+.cover{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#1f4a6a 0%,var(--marinho) 50%,#0f1826 100%);color:#fff;padding:22px 22px 20px;display:flex;flex-direction:column;box-shadow:0 40px 70px -40px rgba(22,29,37,.7);max-width:380px;justify-self:center;width:100%}
+.cover::before{content:"";position:absolute;right:-30px;top:-20px;width:180px;height:180px;background:repeating-radial-gradient(circle at 30% 30%,rgba(166,249,6,.32) 0 4px,transparent 4px 14px);opacity:.5;transform:rotate(20deg);border-radius:50%}
+.cover .ep{font:400 clamp(34px,4vw,48px)/.9 var(--anton);text-transform:uppercase;letter-spacing:.01em}
+.cover .ep span{display:block;-webkit-text-stroke:1px rgba(255,255,255,.55);color:transparent}
+.cover .mini{width:62%;margin:auto auto 8px}
+.cover .tt{border:1.5px solid var(--lima);border-radius:14px;padding:12px 14px;font:600 clamp(17px,1.7vw,21px)/1.12 var(--oswald);text-transform:uppercase;text-align:center;min-height:64px;display:grid;place-items:center;word-break:break-word}
+.cover .gst{margin-top:12px;font:500 10px/1.2 var(--oswald);text-transform:uppercase;letter-spacing:.06em;color:var(--claro2)}
+.cover .gst b{display:block;font:400 22px/1 var(--anton);color:var(--lima);letter-spacing:.01em}
+
+/* ---------- ato 4 · expressão ---------- */
+.ptab{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 20px;padding:0}
+.ptab button{border:0;padding:10px 16px;min-height:44px;border-radius:999px;background:#fff;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1px var(--linha);transition:background .3s,color .3s,box-shadow .3s}
+.ptab button:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+.ptab button[aria-pressed="true"]{background:var(--royal);color:#fff;box-shadow:none}
+.pstage{position:relative;border-radius:22px;background:#fff;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);overflow:hidden;min-height:520px}
+.pview{position:absolute;inset:0;padding:26px;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .2s,transform .6s var(--ease),visibility 0s .2s}
+.pview.on{position:relative;min-height:520px;opacity:1;visibility:visible;transform:none;transition:opacity .45s .15s,transform .6s var(--ease) .15s}
+.pinfo{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:16px}
+.pinfo b{font-size:22px;font-weight:500;letter-spacing:-.03em}
+.pinfo p{margin:0;color:var(--texto2);max-width:440px;text-align:right}
+@media(max-width:700px){.pinfo{flex-direction:column}.pinfo p{text-align:left}}
+.covers3{display:flex;gap:16px;justify-content:flex-start;align-items:center;width:100%}
+.covers3 img{border-radius:14px;box-shadow:0 30px 50px -24px rgba(22,29,37,.6);transition:transform .8s var(--ease2)}
+.covers3 img:nth-child(1){width:min(34%,320px);transform:rotate(-4deg)}.covers3 img:nth-child(2){width:min(28%,251px);transform:rotate(3deg) translateY(20px)}.covers3 img:nth-child(3){width:min(30%,300px);transform:rotate(-2deg)}
+.covers3:hover img{transform:none}
+.studio{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-items:center;width:100%}
+.studio img{height:min(230px,40vw);width:auto;max-width:100%;border-radius:14px;box-shadow:0 24px 40px -24px rgba(22,29,37,.6);transform:rotate(var(--r,0));transition:transform .8s var(--ease2)}
+.studio img:nth-child(1){--r:-2deg}.studio img:nth-child(2){--r:1.5deg}.studio img:nth-child(3){--r:-1deg}.studio img:nth-child(4){--r:2deg}
+.studio:hover img{transform:none}
+.sitev{display:flex;gap:28px;align-items:center;justify-content:flex-start;width:100%}
+.browser{width:min(320px,60%);border-radius:14px;overflow:hidden;background:#0B0E13;box-shadow:0 40px 70px -30px rgba(22,29,37,.7)}
+.browser .bar{height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#232A35}
+.browser .bar i{width:7px;height:7px;border-radius:50%;background:#3A4352}
+.browser .vw{height:440px;overflow:hidden}
+.browser .vw img{width:100%;transition:transform 9s cubic-bezier(.45,0,.55,1)}
+.pview.on .browser .vw img{transform:translateY(calc(-100% + 440px))}
+.sitev ul{list-style:none;margin:0;padding:0;max-width:260px}
+.sitev li{padding:10px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--texto2)}
+.sitev li b{display:block;font:500 11px var(--mono);color:var(--royal)}
+.pview.pv-left{place-items:center start;padding-left:clamp(26px,4vw,56px)}
+.plwrap{width:min(760px,100%);display:flex;flex-direction:column;gap:16px}
+.plats{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.plats{grid-template-columns:minmax(0,1fr)}}
+.plat{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 14px;border-radius:18px;background:var(--nevoa);transition:transform .6s var(--ease2),background .3s,box-shadow .3s}
+.plat:hover{transform:translateY(-4px);background:#fff;box-shadow:0 24px 40px -26px rgba(22,29,37,.45),inset 0 0 0 1px var(--linha)}
+.plat img{width:56px;height:auto;flex:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.plat:hover img{transform:rotate(-8deg) scale(1.08)}
+.plat div{flex:1}
+.plat b{display:block;font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.plat div span{font-size:13.5px;color:var(--texto3)}
+.pbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--tinta);color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap}
+.plat:hover .pbtn{background:var(--royal)}
+.nowp{display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:18px;background:var(--marinho);color:#fff}
+.nowp img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.np-t{flex:1}
+.np-t span{display:block;font:500 11px var(--mono);letter-spacing:.06em;color:var(--lima);text-transform:uppercase}
+.np-t b{display:block;margin-top:4px;font-size:15px;font-weight:500;line-height:1.3}
+.np-bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.np-bar u{display:block;height:100%;width:0;background:var(--lima);border-radius:4px}
+.pview.on .np-bar u{animation:npb 12s linear infinite}
+@keyframes npb{to{width:100%}}
+.np-eq{display:flex;gap:3px;align-items:flex-end;height:22px;flex:none}
+.np-eq i{width:4px;height:100%;border-radius:2px;background:var(--lima);transform-origin:50% 100%;animation:eqm 1s ease-in-out infinite}
+.np-eq i:nth-child(2){animation-delay:-.3s}.np-eq i:nth-child(3){animation-delay:-.6s}.np-eq i:nth-child(4){animation-delay:-.15s}
+/* bastidores */
+.bts{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.bts{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
+.phone{position:relative;width:min(300px,72vw);justify-self:center;padding:8px;border-radius:44px;background:#0B0E13;box-shadow:0 50px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone .v{position:relative;overflow:hidden;border-radius:36px;aspect-ratio:9/16;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone .rec{position:absolute;left:16px;top:16px;font:500 11px var(--mono)}
+.phone .snd{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.btsnote{font-size:13px;color:var(--claro3);margin-top:14px;text-align:center}
+.ctrl{border-radius:20px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.8);transform:rotate(-2deg)}
+.ctrl+.ctrl{transform:rotate(2deg) translateY(-20px);margin-left:20%}
+
+/* ---------- resultados ---------- */
+#resultados{background:var(--tinta);color:#fff}
+.rgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:900px){.rgrid{grid-template-columns:1.3fr 1fr 1fr}}
+.rcard{border-radius:22px;background:var(--escuro2);padding:26px;display:flex;flex-direction:column;min-height:280px}
+.rcard.lime{background:var(--lima);color:var(--marinho)}
+.rcard .rk{font:500 12px var(--mono);letter-spacing:.04em;color:var(--claro2)}
+.rcard.lime .rk{color:var(--marinho)}
+.rcard b{display:block;margin-top:auto;padding-top:18px;font-weight:500;font-size:clamp(52px,5.2vw,92px);letter-spacing:-.06em;line-height:.95;white-space:nowrap}
+.rcard p{position:relative}
+.rcard p{margin:12px 0 0;font-size:15px;color:var(--claro2)}
+.rcard.lime p{color:var(--marinho)}
+.spark{height:60px;margin-top:18px}
+.spark path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .3s}
+.in .spark path,.spark.in path{stroke-dashoffset:0}
+.aud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:900px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aud .rcard{min-height:0}
+.bar2{margin-top:22px}
+.bar2 div{display:flex;justify-content:space-between;font-size:14px;color:var(--claro2);margin-bottom:8px}
+.bar2 div b{display:inline;padding:0;font:500 14px var(--mono);color:#fff;margin:0;letter-spacing:0;white-space:nowrap}
+.bar2 i{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar2 i u{display:block;height:100%;width:0;border-radius:6px;background:var(--ceu);transition:width 1.4s var(--ease)}
+.in .bar2 i u{width:var(--w)}
+.gender{display:flex;height:56px;border-radius:14px;overflow:hidden;margin-top:22px}
+.gender span{display:flex;align-items:center;padding:0 16px;font:500 14px var(--mono);width:0;transition:width 1.4s var(--ease);white-space:nowrap}
+.in .gender span{width:var(--w)}
+.gender .h{background:var(--ceu);color:var(--tinta)}.gender .m{background:var(--rosa);color:var(--tinta)}
+.rnote{margin-top:14px;font-size:14px;color:var(--claro3)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.cred{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+.cred td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.cred td:first-child{color:var(--texto3);width:45%}
+.cred td:last-child{font-weight:500}
+#fim{background:var(--noite);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:48px;grid-template-columns:minmax(0,1fr);align-items:end}
+#t-fim{font-size:clamp(28px,7vw,112px)}
+.in .ln:nth-child(3)>span{transition-delay:.16s}
+.endmark .big em{color:var(--ceu)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+.endlogo{max-width:340px;margin:0 0 48px}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .note{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#papel">como trabalhei.<span>03</span></a></li>
+      <li><a href="#ato1">alma.<span>04</span></a></li>
+      <li><a href="#ato2">razão.<span>05</span></a></li>
+      <li><a href="#ato3">identidade.<span>06</span></a></li>
+      <li><a href="#ato4">expressão.<span>07</span></a></li>
+      <li><a href="#resultados">resultados.<span>08</span></a></li>
+    </ul>
+    <p>case · Por Trás do Balcão · Rede Melhor Compra</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA (no ar) ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <svg id="tex" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="rgba(149,209,246,.08)">
+      <path class="ln2" pathLength="1" d="M100 -10V910"/><path class="ln2" pathLength="1" d="M720 -10V910" style="animation-delay:.1s"/><path class="ln2" pathLength="1" d="M1340 -10V910" style="animation-delay:.2s"/>
+      <path class="ln2" pathLength="1" d="M-10 160H1450" style="animation-delay:.15s"/><path class="ln2" pathLength="1" d="M-10 740H1450" style="animation-delay:.25s"/>
+    </g>
+    <g fill="none" stroke="rgba(149,209,246,.2)">
+      <path class="ln2" pathLength="1" d="M100 740c0-120 98-218 218-218s218 98 218 218" style="animation-delay:1s"/>
+      <path class="ln2" pathLength="1" d="M318 522c-60 0-110-50-110-110" style="animation-delay:1.3s"/>
+    </g>
+    <g fill="#161D25" stroke="rgba(149,209,246,.4)">
+      <circle class="an2" cx="318" cy="522" r="4" style="animation-delay:1.5s"/><circle class="an2" cx="100" cy="740" r="4" style="animation-delay:1.55s"/><circle class="an2" cx="536" cy="740" r="4" style="animation-delay:1.6s"/>
+      <rect class="an2" x="716" y="156" width="8" height="8" style="animation-delay:1.2s"/><rect class="an2" x="1336" y="736" width="8" height="8" style="animation-delay:1.3s"/>
+    </g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div>
+        <span class="pill fade">case · identidade visual · podcast</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>Uma marca</span></span><span class="ln"><span>que <em>se ouve</em></span></span></h1>
+        <p class="intro fade">O Por Trás do Balcão é o podcast da Rede Melhor Compra para farmacêuticos e profissionais do setor farma. Partindo do Método A.R.T.E., criei a identidade visual e ajudei a construir o projeto inteiro: do logotipo que junta microfone, balcão e cápsula às capas de episódio, ao site e à divulgação. Em dois meses, só com alcance orgânico, as visualizações no YouTube cresceram 448%. <b>Desenvolvi o projeto com Nathalia Miranda.</b></p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Identidade visual</li><li>Podcast</li><li>Conceito</li><li>Logotipo</li><li>Capas de episódio</li><li>Site</li><li>Divulgação</li><li>Método A.R.T.E.</li>
+        </ul>
+      </div>
+      <div class="onair fade" id="onair">
+        <div class="oa-top" aria-hidden="true"><span class="rec"><i></i>NO AR</span><span id="tc">00:00:00:00</span></div>
+        <div class="oa-logo" id="heroLogoWrap" role="img" aria-label="Logotipo Por Trás do Balcão se montando: as letras caem, o microfone em forma de cápsula gira e emite ondas de som"></div>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+        <div class="oa-bot"><span>ep. 01 → ep. 03 · ao vivo no YouTube</span><button class="replay" id="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3v4h4M3.5 7A5 5 0 1 1 4 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>montar de novo</button></div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true"><div id="tickerIn"></div></div>
+
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Rede Melhor Compra</dd></div>
+      <div><dt>meu papel.</dt><dd>Identidade visual e construção do projeto, de ponta a ponta</dd></div>
+      <div><dt>equipe.</dt><dd>Nathalia Miranda (copy, roteiro e agendamento)</dd></div>
+      <div><dt>entregas.</dt><dd>Logotipo, cores, tipografia, capas de episódio, stories, cenário do estúdio, material impresso, site e estratégia de divulgação</dd></div>
+      <div><dt>parceiros.</dt><dd>Me Publicidade &amp; Produções Audiovisuais (estúdio) · ABRAFAD (apoio)</dd></div>
+      <div><dt>ano.</dt><dd>2022 · 2 meses</dd></div>
+    </dl>
+
+    <ul class="nums" aria-label="O projeto em números">
+      <li><b>+<span data-count="448">448</span>%</b><span>de visualizações no YouTube</span></li>
+      <li><b>+<span data-count="12.95" data-dec="2">12,95</span>%</b><span>de seguidores no YouTube</span></li>
+      <li><b data-count="2">2</b><span>meses de resultados orgânicos</span></li>
+      <li><b data-count="4">4</b><span>plataformas: Spotify, YouTube, Deezer e Castbox</span></li>
+      <li><b>+<span data-count="700">700</span></b><span>lojas associadas na rede</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="h2 reveal"><span class="ln"><span>O que acontece</span></span><span class="ln"><span><em>por trás do balcão.</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a rede</span><h3>700+ lojas independentes</h3><p>A Rede Melhor Compra é uma rede associativista de drogarias formada só por farmacêuticos independentes, com mais de 700 lojas em todas as regiões do Brasil. Desde 2012, ela deixa cada farmácia crescer sem perder as próprias características.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 30h112" stroke="#161D25" stroke-width="1.5"/><rect x="8" y="30" width="34" height="30" rx="3" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="48" y="30" width="34" height="30" rx="3" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="88" y="30" width="28" height="30" rx="3" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M6 30 16 12h88l10 18" fill="#95D1F6" stroke="#161D25" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Um podcast do zero</h3><p>Criar do zero um podcast para o setor farma: dar nome visual, presença nas plataformas e motivo para o ouvinte voltar todo episódio.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="8" y="6" width="22" height="38" rx="11" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M2 30a17 17 0 0 0 34 0M19 47v12M10 60h18" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M50 32h8M64 20v24M74 12v40M84 22v20M94 28v8M104 18v28" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Microfone, balcão e cápsula</h3><p>Uma marca que fala a língua de quem trabalha no balcão: o microfone vira cápsula, o balcão vira forma, e o verde-limão chama atenção em qualquer tela.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="6" y="14" width="40" height="18" rx="9" fill="#95D1F6" transform="rotate(-20 26 23)"/><path d="M58 30h12" stroke="#fff" stroke-width="1.5"/><rect x="80" y="8" width="36" height="48" rx="8" fill="#A6F906"/><rect x="88" y="14" width="20" height="30" rx="10" fill="none" stroke="#1B2B3F" stroke-width="2.5"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>No ar, em 2 meses</h3><p>Um podcast completo, com identidade, capas, site e divulgação impressa e online, que cresceu de forma orgânica em dois meses.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 56 30 40l20 8 30-30 30-10" fill="none" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="8" r="6" fill="#95D1F6"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO A.R.T.E. ====================== -->
+<section id="metodo" class="sec round" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big reveal" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em style="color:var(--royal)">Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, o projeto seguiu o Método A.R.T.E.: quatro etapas que partem da essência do podcast e terminam na expressão visual. A forma veio depois da estratégia, nunca antes.</p>
+    <div class="arte" id="arte">
+      <article class="letter"><span class="L" aria-hidden="true">A</span><span class="w">Alma</span><span class="s">imersão</span><p>Entender a rede, o apresentador Adão Fonseca e o ouvinte: farmacêuticos que querem dicas práticas numa conversa leve.</p><div class="out"><span>rede</span><span>apresentador</span><span>ouvinte</span></div></article>
+      <article class="letter"><span class="L" aria-hidden="true">R</span><span class="w">Razão</span><span class="s">estratégia</span><p>Definir os três pilares que compõem o nome (comunicação, balcão e setor farmacêutico) e estudar o mercado de podcasts.</p><div class="out"><span>pilares</span><span>mercado</span></div></article>
+      <article class="letter t"><span class="L" aria-hidden="true">T</span><span class="w">Transformação</span><span class="s">direção</span><p>Traduzir os pilares em forma: um microfone com cara de cápsula, letras condensadas e fortes, verde e azul com significado.</p><div class="out"><span>logotipo</span><span>cores</span><span>tipografia</span></div></article>
+      <article class="letter"><span class="L" aria-hidden="true">E</span><span class="w">Expressão</span><span class="s">sistema</span><p>Levar a marca a todos os pontos de contato: capas de episódio, stories, cenário, impresso e site.</p><div class="out"><span>peças</span><span>site</span><span>divulgação</span></div></article>
+    </div>
+    <div class="atrack" aria-hidden="true"><i id="aprog"></i></div>
+    <p class="check fade"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#033AFF"/><path d="m7.5 12 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:var(--tinta);font-weight:600">Checkpoint.</b> Cada etapa terminou com uma validação com a Rede Melhor Compra<span class="conf">a confirmar</span>. A seguinte só começava com a anterior aprovada.</span></p>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="sec round light" aria-labelledby="t-proc">
+  <div class="wrap">
+    <p class="lbl">processo.</p>
+    <h2 id="t-proc" class="h2 reveal"><span class="ln"><span>Do balcão</span></span><span class="ln"><span><em>ao play.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Cada etapa partiu de uma pergunta central, e cada resposta virou parte do podcast.</p>
+    <ol class="plist stg">
+      <li class="prow"><span class="k">01</span><h3>Imersão</h3><p class="q">Para quem é o podcast e quem fala?</p><p>Perfil da rede, do apresentador e do ouvinte</p><span class="selo">A · Alma</span></li>
+      <li class="prow"><span class="k">02</span><h3>Pilares</h3><p class="q">O que o nome precisa carregar?</p><p>Comunicação, balcão e setor farmacêutico</p><span class="selo">R · Razão</span></li>
+      <li class="prow"><span class="k">03</span><h3>Identidade</h3><p class="q">Como os pilares viram marca?</p><p>Logotipo, cores e tipografia</p><span class="selo">T · Transformação</span></li>
+      <li class="prow"><span class="k">04</span><h3>Peças</h3><p class="q">Como cada episódio chega ao ouvinte?</p><p>Capas, stories ao vivo, cenário do estúdio, impresso e site</p><span class="selo">E · Expressão</span></li>
+      <li class="prow"><span class="k">05</span><h3>Resultados</h3><p class="q">O público respondeu?</p><p>Leitura do perfil do público e dos números das plataformas</p><span class="selo">E · Expressão</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="papel" class="sec round" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="h2 reveal"><span class="ln"><span>Um projeto a</span></span><span class="ln"><span><em>quatro mãos.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Construí o Por Trás do Balcão com Nathalia Miranda. A gravação foi feita no estúdio parceiro, e a apresentação é de Adão Fonseca. A matriz mostra quem fez o quê, etapa por etapa.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="legend"><span><i class="dot"></i>fez</span><span><i class="dot half"></i>fez em parte</span></div>
+        <div class="seg" role="group" aria-label="Filtrar a matriz"><button type="button" data-mx="0" aria-pressed="true">time inteiro</button><button type="button" data-mx="1" aria-pressed="false">só a minha parte</button></div>
+      </div>
+      <table class="mxt">
+        <thead><tr><th scope="col">Entrega</th><th scope="col">Tati Ferreira</th><th scope="col">Nathalia Miranda</th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Uma conversa</span></span><span class="ln"><span><em>de balcão</em></span></span></h2>
+    <p class="quote fade">"Um podcast para quem vive o dia a dia da farmácia, feito por quem também viveu."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Quem fala e quem ouve">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">quem fala e quem ouve.</p>
+        <h3 class="h3">A rede, o apresentador <em>e o ouvinte</em></h3>
+        <p class="lead">O projeto começou pelas pessoas. A Rede Melhor Compra queria um canal que entregasse conteúdo aos farmacêuticos em conversas leves, com convidados experientes. O apresentador, Adão Fonseca, passou mais de 20 anos em drogarias de Ipatinga, do balcão à gerência, e há 10 anos está na diretoria da rede. Essa história deu o tom: um podcast que fala de dentro do balcão.</p>
+        <div class="bubble"><span class="eqm" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i></span>um podcast que fala de dentro do balcão.</div>
+      </div>
+      <div>
+        <div class="voices stg">
+          <article class="voice" style="--rot:-1.5deg"><span class="vk">a rede</span>
+            <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 18 9 8h26l5 10" fill="#95D1F6" stroke="#161D25" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 18h36v20H4ZM17 38V26h10v12" fill="none" stroke="#161D25" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <b>+700<small> lojas</small></b><p>De farmacêuticos independentes, fundada em 2012.</p></article>
+          <article class="voice" style="--rot:1deg"><span class="vk">o apresentador</span>
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="15" r="8" fill="#95D1F6" stroke="#161D25" stroke-width="1.5"/><path d="M8 40c0-8 6-13 14-13s14 5 14 13" fill="none" stroke="#161D25" stroke-width="1.5"/></svg>
+            <b>20<small> anos</small></b><p>Alguém que ocupou quase todos os cargos de uma farmácia.</p></article>
+          <article class="voice" style="--rot:-1deg"><span class="vk">o ouvinte</span>
+            <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 26a14 14 0 0 1 28 0" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="5" y="25" width="8" height="13" rx="3" fill="#95D1F6" stroke="#161D25" stroke-width="1.5"/><rect x="31" y="25" width="8" height="13" rx="3" fill="#95D1F6" stroke="#161D25" stroke-width="1.5"/></svg>
+            <b>setor<small> farma</small></b><p>Farmacêuticos em busca de dicas para a farmácia prosperar.</p></article>
+        </div>
+        <figure class="host fade"><div class="host-st"><span class="host-ring" aria-hidden="true"></span><img src="img/adao.webp" alt="Adão Fonseca falando ao microfone" width="639" height="644" loading="lazy"><span class="host-tag" aria-hidden="true"><i></i>no ar</span></div><figcaption><b>Adão Fonseca</b> apresentador do podcast · 20 anos de balcão, 10 na diretoria da rede</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · RAZÃO ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 600C160 640 300 540 260 430S60 360 140 250 420 170 620 120" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Três ideias,</span></span><span class="ln"><span><em>um nome</em></span></span></h2>
+    <p class="quote fade">"O logotipo precisava dizer, de uma vez, sobre o que é o podcast."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Os pilares">
+  <div class="wrap">
+    <p class="kicker fade">os pilares.</p>
+    <h3 class="h3 fade" style="max-width:900px">Três pilares, <em>uma mensagem clara</em></h3>
+    <p class="lead fade">Defini três pilares para compor o nome de maneira intrínseca, para que a mensagem chegasse de forma clara e objetiva. Paralelamente, estudamos o mercado de podcasts e o que o público do setor queria ouvir. Passe o mouse em um pilar para ver onde ele mora no logotipo.</p>
+    <div class="eqn" id="eqn">
+      <button type="button" class="pil" data-p="mic"><span class="pn">pilar 01</span>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><rect class="fillc" x="28" y="8" width="28" height="46" rx="14"/><rect class="ink" x="28" y="8" width="28" height="46" rx="14" fill="none" stroke-width="3"/><path class="ink" d="M18 40a24 24 0 0 0 48 0M42 64v10M30 76h24" fill="none" stroke-width="3" stroke-linecap="round"/><path class="ink" d="M8 24c-4 8-4 16 0 24M76 24c4 8 4 16 0 24" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Microfone</h3><p>= comunicação</p><span class="plus" aria-hidden="true">+</span></button>
+      <button type="button" class="pil" data-p="bal"><span class="pn">pilar 02</span>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path class="fillc" d="M8 30 76 22l-4 40-60 4Z"/><path class="ink" d="M8 30 76 22l-4 40-60 4Z" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>
+        <h3>Forma geométrica</h3><p>= balcão</p><span class="plus" aria-hidden="true">+</span></button>
+      <button type="button" class="pil" data-p="cap"><span class="pn">pilar 03</span>
+        <svg viewBox="0 0 84 84" aria-hidden="true"><g transform="rotate(-40 42 42)"><path class="fillc" d="M42 22h12a20 20 0 0 1 0 40H42Z"/><rect class="ink" x="10" y="22" width="64" height="40" rx="20" fill="none" stroke-width="3"/><path class="ink" d="M42 22v40" stroke-width="3"/></g></svg>
+        <h3>Remédio</h3><p>= setor farmacêutico</p></button>
+      <span class="eqsign" aria-hidden="true">=</span>
+      <div class="res fade"><div class="oa-logo" id="eqLogoWrap" role="img" aria-label="Logotipo com o pilar escolhido em destaque"></div><small id="eqCap">microfone + balcão + cápsula</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 620C440 660 300 560 340 440S560 360 460 230 160 140 -20 90" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · transformação</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>O microfone</span></span><span class="ln"><span><em>vira cápsula</em></span></span></h2>
+    <p class="quote fade">"Os três pilares cabem num símbolo só."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="A identidade">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">logotipo.</p>
+        <h3 class="h3">Um símbolo <em>que se escuta</em></h3>
+        <p class="lead">O logotipo junta os três pilares: o microfone tem forma de cápsula, a base sustenta "Balcão" como um selo e o til vira um traço do próprio desenho. As letras são condensadas e pesadas, com contorno, para funcionar como adesivo, como capa e como cenário. Existe em verde sobre azul e em preto sobre branco.</p>
+      </div>
+      <div>
+        <div class="lstage fade">
+          <div class="oa-logo" id="anatLogoWrap" role="img" aria-label="Logotipo Por Trás do Balcão em destaque, parte por parte"></div>
+          <div class="ptabs" role="group" aria-label="Destacar parte do logotipo" id="ptabs">
+            <button type="button" data-f="" aria-pressed="true">tudo</button>
+            <button type="button" data-f="mic" aria-pressed="false">microfone-cápsula<small>comunicação + farma</small></button>
+            <button type="button" data-f="bal" aria-pressed="false">balcão<small>a base</small></button>
+            <button type="button" data-f="til" aria-pressed="false">til<small>traço</small></button>
+          </div>
+        </div>
+        <div class="vers stg">
+          <figure style="--rot:-2deg"><div class="im"><img src="img/logo-verde.webp" alt="Logotipo em verde-limão com contorno azul" width="650" height="286" loading="lazy"></div><figcaption>verde sobre azul</figcaption></figure>
+          <figure style="--rot:1.5deg"><div class="im"><img src="img/logo-preto.webp" alt="Logotipo em preto sobre branco" width="510" height="258" loading="lazy"></div><figcaption>preto sobre branco</figcaption></figure>
+          <figure style="--rot:-1deg"><div class="im"><img src="img/logo3d.webp" alt="Logotipo em versão 3D, como um adesivo" width="660" height="340" loading="lazy"></div><figcaption>3D, como adesivo</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">cores.</p>
+        <h3 class="h3">Duas cores, <em>dois significados</em></h3>
+        <p class="lead">O verde-limão chama atenção em qualquer tela e fala de crescimento. O azul segura a marca e passa confiança. Juntas, as duas têm contraste de sobra para letras pequenas em capas e stories. Clique em uma cor para copiar o código.</p>
+      </div>
+      <div>
+        <div class="sw2 stg">
+          <button type="button" class="swatch v" data-hex="#A6F906"><span class="hx">#A6F906<span class="cp">copiar</span></span><span><b>Verde</b><p>Crescimento, harmonia e segurança.</p></span><span class="big3" aria-hidden="true">PTB</span></button>
+          <button type="button" class="swatch a" data-hex="#1B2B3F"><span class="hx">#1B2B3F<span class="cp">copiar</span></span><span><b>Azul</b><p>Lealdade, confiança e tranquilidade.</p></span><span class="big3" aria-hidden="true">PTB</span></button>
+        </div>
+        <div class="ratio fade"><span class="aa" aria-hidden="true">Aa</span><span>Verde sobre azul, calculado a partir dos dois códigos</span><b id="ratio">0:1</b></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">tipografia.</p>
+        <h3 class="h3">Letras que <em>aparecem</em></h3>
+        <p class="lead">A Anton Regular, tradicional e em negrito, transmite imponência e confiança e dá destaque ao projeto. A Oswald SemiBold acompanha nos textos de apoio, com boa leitura.</p>
+      </div>
+      <div>
+        <div class="fonts stg">
+          <div class="fspec"><div class="nm"><span>Anton Regular</span><span>títulos</span></div><div class="gl" style="font-family:var(--anton)">Aa Balcão</div><div class="ab" style="font-family:var(--anton)">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div>
+          <div class="fspec"><div class="nm"><span>Oswald SemiBold</span><span>apoio</span></div><div class="gl" style="font-family:var(--oswald);font-weight:600">Aa Balcão</div><div class="ab" style="font-family:var(--oswald);font-weight:600">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carr fade" id="carr" aria-roledescription="carrossel" aria-label="Capas de episódio">
+      <div class="carr-head"><p class="kicker" style="margin:0">capas de episódio.</p><p class="carr-cap" id="carCap" aria-live="polite"></p></div>
+      <div class="carr-stage" id="carStage"><button type="button" class="cv" data-i="0" aria-label="Episódio 04: Se vender remédio é coisa do passado, então qual é o futuro do setor farma?, com Nilson Ribeiro"><img src="img/eps/ep04.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="1" aria-label="Episódio 05: Se sua farmácia não tiver esse diferencial, ela não vai sobreviver no mercado, com Augusto Macêdo"><img src="img/eps/ep05.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="2" aria-label="Episódio 11: Gestão farma: quem não acompanha seus números, não evolui, com Vinícius Andrade"><img src="img/eps/ep11.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="3" aria-label="Episódio 13: A importância da perspectiva feminina no mercado farmacêutico, com Carolina Oliveira"><img src="img/eps/ep13.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="4" aria-label="Episódio 19: Jack Alecrim e o shampoo de cafeína: uma história de sucesso e inovação, com Jack Alecrim"><img src="img/eps/ep19.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="5" aria-label="Episódio 24: Planejamento estratégico: a chave do marketing de vendas, com Sammara Cristina"><img src="img/eps/ep24.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="6" aria-label="Episódio 28: Impulsione suas vendas com treinamento estratégico, com Carlos Célio"><img src="img/eps/ep28.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button><button type="button" class="cv" data-i="7" aria-label="Episódio 31: Mercado farma: momentos históricos que moldaram o presente, com Benício Machado"><img src="img/eps/ep31.webp" alt="" width="380" height="380" loading="lazy" draggable="false"></button></div>
+      <div class="carr-nav">
+        <button type="button" class="carr-arr" id="carPrev" aria-label="Capa anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carr-dots" id="carDots" role="group" aria-label="Escolher capa"></div>
+        <button type="button" class="carr-arr" id="carNext" aria-label="Próxima capa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 320 200 260 300S80 420 200 520 460 600 620 560" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · expressão</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>A marca</span></span><span class="ln"><span><em>em todo lugar</em></span></span></h2>
+    <p class="quote fade">"Um podcast vive de cada episódio. A marca precisava aparecer em todos."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="As peças">
+  <div class="wrap">
+    <p class="kicker fade">do estúdio ao feed.</p>
+    <h3 class="h3 fade">Um sistema <em>para cada episódio</em></h3>
+    <p class="lead fade" style="margin-bottom:40px">Desdobrei a identidade em todos os pontos de contato, do estúdio às plataformas, numa estratégia de divulgação impressa e online.</p>
+    <ul class="ptab" id="ptab" aria-label="Peças"></ul>
+    <div class="pstage fade" id="pstage" aria-live="polite">
+      <div class="pview pv-left"><div class="covers3"><img src="img/ep01.webp" alt="Capa do episódio 01, com Renato Diniz, do Grupo Buzatto's" width="600" height="750" loading="lazy"><img src="img/ep03.webp" alt="Capa do episódio 03, com Nilson Ribeiro, da ABRAFAD" width="251" height="245" loading="lazy"><img src="img/thumb.webp" alt="Arte do podcast com o logotipo sobre foto em azul e verde" width="783" height="745" loading="lazy"></div></div>
+      <div class="pview pv-left"><img src="img/stories.webp" alt="Story &quot;Ao vivo&quot; com Adão Fonseca e o player do podcast em dois celulares" width="1050" height="950" loading="lazy" style="max-height:520px;width:auto"></div>
+      <div class="pview pv-left"><div class="studio"><img class="main" src="img/estudio.webp" alt="Gravação no estúdio, com o logotipo no telão" width="340" height="384" loading="lazy"><img src="img/estudio-tela.webp" alt="Telão do estúdio com a marca" width="296" height="222" loading="lazy"><img src="img/estudio-camera.webp" alt="Câmera gravando o apresentador" width="296" height="222" loading="lazy"><img src="img/estudio-corte.webp" alt="Mesa de corte com o episódio" width="296" height="222" loading="lazy"></div></div>
+      <div class="pview pv-left"><img src="img/divulgacao.webp" alt="Flyer Novidade com QR code, site no tablet e episódio tocando no celular" width="1400" height="1106" loading="lazy" style="max-height:520px;width:auto"></div>
+      <div class="pview pv-left"><div class="sitev"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="vw"><img src="img/site.webp" alt="Página inteira do site do podcast" width="404" height="1281" loading="lazy"></div></div><ul><li><b>01</b>O podcast mais completo do setor farma</li><li><b>02</b>Últimos episódios</li><li><b>03</b>Cadastro de e-mail para novos episódios</li><li><b>04</b>O apresentador e a rede</li><li><b>05</b>Contatos e mapa</li></ul></div></div>
+      <div class="pview pv-left"><div class="plwrap"><ul class="plats" aria-label="Plataformas onde o podcast está"><li class="plat"><img src="img/pl-spotify.webp" alt="" width="100" height="107"><div><b>Spotify</b><span>áudio · episódios completos</span></div><span class="pbtn" aria-hidden="true">ouvir <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4Z" fill="currentColor"/></svg></span></li><li class="plat"><img src="img/pl-youtube.webp" alt="" width="100" height="107"><div><b>YouTube</b><span>vídeo · ao vivo</span></div><span class="pbtn" aria-hidden="true">assistir <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4Z" fill="currentColor"/></svg></span></li><li class="plat"><img src="img/pl-deezer.webp" alt="" width="100" height="107"><div><b>Deezer</b><span>áudio · episódios completos</span></div><span class="pbtn" aria-hidden="true">ouvir <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4Z" fill="currentColor"/></svg></span></li><li class="plat"><img src="img/pl-castbox.webp" alt="" width="100" height="107"><div><b>Castbox</b><span>áudio · episódios completos</span></div><span class="pbtn" aria-hidden="true">ouvir <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4Z" fill="currentColor"/></svg></span></li></ul>
+        <div class="nowp"><img src="img/ep03.webp" alt="" width="251" height="245"><div class="np-t"><span>tocando agora · ep. 03</span><b>Se vender remédio é coisa do passado, então qual é o futuro do setor farma?</b><i class="np-bar"><u></u></i></div><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div></div>
+    </div>
+    <div class="pinfo"><b id="pT"></b><p id="pC"></p></div>
+  </div>
+</section>
+<section class="sec round on-dark" style="background:var(--grafite);color:#fff" aria-labelledby="t-bts">
+  <div class="wrap">
+    <p class="lbl">bastidores.</p>
+    <div class="bts">
+      <div class="fade">
+        <h2 id="t-bts" class="h2">A marca <em>no telão.</em></h2>
+        <p class="lead" style="margin-top:24px">A identidade virou cenário no estúdio da Me Publicidade, em Ipatinga (MG): o logotipo no telão, a luz verde nas paredes e a mesa de corte transmitindo ao vivo para o YouTube.</p>
+      </div>
+      <div>
+        <div class="phone fade"><div class="v"><video id="bts" src="img/bastidores.mp4" poster="img/bastidores.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo dos bastidores da gravação no estúdio"></video><span class="rec"><i></i>BASTIDORES</span><button class="snd" id="btsBtn" type="button" aria-label="Pausar vídeo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" id="btsIc"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <p class="btsnote">vídeo sem som · gravação de um episódio</p>
+      </div>
+      <div class="fade">
+        <div class="ctrl"><img src="img/controle.webp" alt="Sala de controle com mesa de som e o estúdio ao fundo" width="750" height="563" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== RESULTADOS ====================== -->
+<section id="resultados" class="sec round on-dark" aria-labelledby="t-res">
+  <div class="wrap">
+    <p class="lbl">resultados.</p>
+    <h2 id="t-res" class="big reveal"><span class="ln"><span>Dois meses,</span></span><span class="ln"><span><em>só orgânico</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Nos dois primeiros meses, acompanhamos o mercado de podcasts e o que o público queria ouvir. Os dados ajudaram a entender quem ouve e a traçar metas para os próximos episódios.</p>
+    <div class="rgrid stg">
+      <div class="rcard lime"><span class="rk">youtube · visualizações</span><svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 56 C60 54 90 50 130 44 S210 30 240 18 280 6 298 2" fill="none" stroke="#1B2B3F" stroke-width="3" stroke-linecap="round"/></svg><b>+<span data-count="448">448</span>%</b><p>em dois meses, sem mídia paga.</p></div>
+      <div class="rcard"><span class="rk">youtube · seguidores</span><b>+<span data-count="12.95" data-dec="2">12,95</span>%</b><p>novos inscritos no canal.</p></div>
+      <div class="rcard"><span class="rk">spotify · seguidores</span><b style="font-size:clamp(48px,4.6vw,76px)">+61%<br>+118%</b><p>Dois números de seguidores no Spotify<span class="conf">a confirmar o que cada um mede</span></p></div>
+    </div>
+    <div class="aud stg">
+      <div class="rcard"><span class="rk">perfil do público · idade</span>
+        <div class="bar2"><div><span>35 a 44 anos</span><b>48%</b></div><i><u style="--w:48%"></u></i></div>
+        <div class="bar2"><div><span>45 a 59 anos</span><b>18%</b></div><i><u style="--w:18%"></u></i></div>
+      </div>
+      <div class="rcard"><span class="rk">perfil do público · gênero</span>
+        <div class="gender" role="img" aria-label="61% homens e 38% mulheres"><span class="h" style="--w:61%">61% homens</span><span class="m" style="--w:38%">38% mulheres</span></div>
+        <p class="rnote">Conhecer quem ouve ajudou a traçar metas e planejar os próximos episódios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2 reveal"><span class="ln"><span>Uma marca que</span></span><span class="ln"><span><em>se explica.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Um canal próprio</h3><p>A rede ganhou um podcast com marca, estúdio e presença em quatro plataformas.</p></article>
+      <article style="--rot:1deg"><h3>Uma marca que se explica</h3><p>Microfone, balcão e cápsula num símbolo só.</p></article>
+      <article style="--rot:-1deg"><h3>Um sistema por episódio</h3><p>Capas, stories e site seguem a mesma linguagem.</p></article>
+      <article style="--rot:1.5deg"><h3>Crescimento orgânico</h3><p>+448% de visualizações no YouTube em dois meses.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez os três pilares guiarem o desenho do logotipo.</p></li>
+      <li><span>02</span><b>Identidade é o projeto inteiro.</b><p>A marca só funciona quando chega ao estúdio, ao feed, ao impresso e ao site.</p></li>
+      <li><span>03</span><b>Dados mostram o próximo passo.</b><p>Conhecer quem ouve ajudou a planejar os próximos episódios.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="cred fade">
+      <tbody>
+        <tr><td>Identidade visual e construção do projeto</td><td>Tati Ferreira</td></tr>
+        <tr><td>Copy, roteiro e agendamento</td><td>Nathalia Miranda</td></tr>
+        <tr><td>Apresentação</td><td>Adão Fonseca</td></tr>
+        <tr><td>Estúdio</td><td>Me Publicidade &amp; Produções Audiovisuais</td></tr>
+        <tr><td>Cliente</td><td>Rede Melhor Compra</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap">
+    <div class="endlogo oa-logo" id="endLogoWrap" aria-hidden="true"></div>
+    <div class="endmark">
+      <h2 id="t-fim" class="big reveal"><span class="ln"><span>Feita para ser vista</span></span><span class="ln"><span>e, principalmente,</span></span><span class="ln"><span><em>ouvida.</em></span></span></h2>
+      <div class="cta fade">
+        <a class="p" href="/projetos/estudei/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div><p class="pf-note">Imagens tiradas da apresentação original do projeto. O logotipo em movimento é animado a partir do arquivo original da marca.</p></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('.reveal,.fade,.stg,.spark').forEach(x => io.observe(x));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = x => { if (x) { vis.set(x, false); visIO.observe(x); } return x; };
+const isVis = x => vis.get(x);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const fmt = (v, dec) => dec ? v.toFixed(dec).replace('.', ',') : String(Math.round(v));
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const x = e.target, to = +x.dataset.count, dec = +(x.dataset.dec || 0);
+  if (RM) return; const t0 = performance.now(), d = 1500;
+  const step = t => { const k = Math.min(1, (t - t0) / d); x.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec); if (k < 1) requestAnimationFrame(step); };
+  x.textContent = fmt(0, dec); requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(x => cio.observe(x));
+
+/* ---------- pinceladas dos atos ---------- */
+const loops = $$('.act svg.loop path');
+const onScroll = () => loops.forEach(p => { const r = p.closest('section').getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4))); p.style.setProperty('--draw', 1 - k); });
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* =====================================================================
+   LOGO EM MOTION · a partir do arquivo original (332 × 171)
+   a imagem é fatiada em palavras, letras e microfone; cada fatia entra em cena
+   e, ao fim, a imagem inteira volta por cima (sem emendas)
+   ===================================================================== */
+const LW = 332, LH = 171, SPLIT = 62;
+const PIECES = [
+  ['up', 0, 0, 130, SPLIT], ['up', 130, 0, 94, SPLIT], ['do', 224, 0, 32, SPLIT], ['mic', 256, 0, 76, SPLIT],
+  ['low', 0, SPLIT, 69, LH - SPLIT], ['low', 69, SPLIT, 53, LH - SPLIT], ['low', 122, SPLIT, 40, LH - SPLIT],
+  ['low', 162, SPLIT, 48, LH - SPLIT], ['low til', 210, SPLIT, 53, LH - SPLIT], ['low', 263, SPLIT, 69, LH - SPLIT]
+];
+const pct = (v, t) => (v / t * 100) + '%';
+function buildLogo(wrap, opt = {}) {
+  wrap.insertAdjacentHTML('beforeend', `<div class="lg"><img class="base" src="img/logo.png" alt="" width="${LW}" height="${LH}">${PIECES.map(([k, x, y, w, h]) =>
+    `<i class="pc ${k}" style="left:${pct(x, LW)};top:${pct(y, LH)};width:${pct(w, LW)};height:${pct(h, LH)};background-size:${LW / w * 100}% ${LH / h * 100}%;background-position:${w < LW ? x / (LW - w) * 100 : 0}% ${h < LH ? y / (LH - h) * 100 : 0}%"></i>`).join('')}
+    <svg class="waves" viewBox="0 0 100 100" aria-hidden="true">${[18, 30, 42].map(r => `<path d="M${r * .5} ${-r * .87}A${r} ${r} 0 0 1 ${r * .87} ${r * .5}" />`).join('')}</svg></div>`);
+  const lg = wrap.lastElementChild, pcs = [...lg.querySelectorAll('.pc')], waves = [...lg.querySelectorAll('.waves path')];
+  const by = k => pcs.filter(p => p.classList.contains(k));
+  const anims = [], wl = [];
+  const A = (n, kf, o) => { const x = n.animate(kf, { fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)', ...o }); anims.push(x); return x; };
+  const startWaves = () => { wl.forEach(x => x.cancel()); wl.length = 0; if (RM) { waves.forEach(w => w.style.opacity = .9); return; }
+    waves.forEach((w, i) => wl.push(w.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'scale(1.15)' }], { duration: 1800, delay: i * 260, iterations: Infinity, easing: 'ease-out' }))); };
+  let tm = 0;
+  function play() {
+    anims.forEach(x => x.cancel()); anims.length = 0; clearTimeout(tm);
+    if (RM) { lg.classList.remove('split'); startWaves(); return; }
+    lg.classList.add('split');
+    by('low').forEach((p, i) => { const r = (i % 2 ? 1 : -1) * (6 + i * 1.5);
+      A(p, [{ transform: `translateY(-150%) rotate(${r}deg)`, opacity: 0 }, { offset: .55, transform: 'translateY(6%) rotate(0deg)', opacity: 1 }, { offset: .78, transform: 'translateY(-3%)' }, { transform: 'none', opacity: 1 }], { duration: 760, delay: 120 + i * 75 }); });
+    by('up').forEach((p, i) => A(p, [{ transform: 'translateY(60%) scaleY(.4)', opacity: 0 }, { offset: .6, transform: 'translateY(-6%) scaleY(1.06)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: 640 + i * 90 }));
+    by('do').forEach(p => A(p, [{ transform: 'scale(0)', opacity: 0 }, { offset: .6, transform: 'scale(1.3)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 1020 }));
+    by('mic').forEach(p => A(p, [{ transform: 'translateY(40%) rotate(-120deg) scale(.2)', opacity: 0 }, { offset: .6, transform: 'rotate(14deg) scale(1.08)', opacity: 1 }, { offset: .8, transform: 'rotate(-5deg)' }, { transform: 'none', opacity: 1 }], { duration: 900, delay: 1200 }));
+    tm = setTimeout(() => { lg.classList.remove('split'); startWaves(); }, 2150);
+  }
+  let busy = false;
+  function bounce() {
+    if (RM || busy || lg.classList.contains('focus')) return; busy = true; lg.classList.add('split');
+    [...by('up'), ...by('do'), ...by('low')].forEach((p, i) => p.animate([{ transform: 'none' }, { transform: 'translateY(-9%)', offset: .4 }, { transform: 'none' }], { duration: 480, delay: i * 35, easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    by('mic').forEach(p => p.animate([{ transform: 'none' }, { transform: 'rotate(-14deg)', offset: .5 }, { transform: 'none' }], { duration: 700, delay: 200, easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+    setTimeout(() => { busy = false; if (!lg.classList.contains('focus')) lg.classList.remove('split'); }, 950);
+  }
+  const KEY = { mic: 'mic', cap: 'mic', bal: 'low', til: 'til' };
+  function focus(k) {
+    lg.classList.toggle('focus', !!k); lg.classList.toggle('split', !!k);
+    pcs.forEach(p => p.classList.toggle('hl', !!k && p.classList.contains(KEY[k])));
+  }
+  if (opt.noAnim) startWaves();
+  return { play, bounce, focus };
+}
+
+/* ---------- hero: telão no ar ---------- */
+const eq = $('#eq'); eq.innerHTML = '<i></i>'.repeat(38);
+const bars = $$('i', eq);
+const fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('600 20px Oswald')]).then(() => document.fonts.ready).catch(() => {}) : Promise.resolve();
+const onair = watch($('#onair'));
+let hero, eqOn = 0;
+fontsReady.then(() => {
+  hero = buildLogo($('#heroLogoWrap'));
+  hero.play();
+  $('#heroLogoWrap').addEventListener('mouseenter', () => hero.bounce());
+  $('#heroLogoWrap').addEventListener('click', () => hero.bounce());
+  $('#replay').addEventListener('click', () => { hero.play(); eqOn = performance.now(); });
+  eqOn = performance.now();
+
+  /* pilares: logo com destaque */
+  const eqLogo = buildLogo($('#eqLogoWrap'), { noAnim: true });
+  const pils = $$('.pil'), cap = $('#eqCap'), CAPS = { mic: 'microfone → comunicação', bal: 'Balcão, a base do nome → balcão', cap: 'corpo em cápsula → setor farmacêutico' };
+  let pUser = 0, pi = -1;
+  const setP = k => { pi = k; pils.forEach((p, j) => p.classList.toggle('on', j === k)); const key = k >= 0 ? pils[k].dataset.p : ''; eqLogo.focus(key); cap.textContent = key ? CAPS[key] : 'microfone + balcão + cápsula'; };
+  pils.forEach((p, k) => { p.addEventListener('mouseenter', () => { pUser = Date.now(); setP(k); }); p.addEventListener('focus', () => { pUser = Date.now(); setP(k); }); p.addEventListener('click', () => { pUser = Date.now(); setP(k); }); });
+  $('#eqn').addEventListener('mouseleave', () => { pUser = Date.now() - 9000; });
+  const eqnEl = watch($('#eqn'));
+  (async function pLoop() { for (;;) { await wait(2200); if (!isVis(eqnEl) || Date.now() - pUser < 10000) continue; setP(pi >= 2 ? -1 : pi + 1); } })();
+
+  /* anatomia do logotipo */
+  const an = buildLogo($('#anatLogoWrap'));
+  const anW = watch($('#anatLogoWrap'));
+  let anPlayed = false;
+  (async function anWatch() { for (;;) { await wait(300); if (isVis(anW) && !anPlayed) { anPlayed = true; an.play(); return; } } })();
+  $('#anatLogoWrap').addEventListener('mouseenter', () => an.bounce());
+  const ptb = $$('#ptabs button'); let tUser = 0, ti = 0;
+  const setT = k => { ti = k; ptb.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); an.focus(ptb[k].dataset.f); };
+  ptb.forEach((b, k) => b.addEventListener('click', () => { tUser = Date.now(); setT(k); }));
+  (async function tLoop() { await wait(3200); for (;;) { await wait(2400); if (!isVis(anW) || Date.now() - tUser < 12000) continue; setT((ti + 1) % ptb.length); } })();
+
+  /* capa de teste e assinatura final */
+  const endL = buildLogo($('#endLogoWrap'));
+  const endW = watch($('#endLogoWrap')); let endPlayed = false;
+  (async function eW() { for (;;) { await wait(300); if (isVis(endW) && !endPlayed) { endPlayed = true; endL.play(); return; } } })();
+  $('#endLogoWrap').addEventListener('mouseenter', () => endL.bounce());
+});
+
+/* equalizador + timecode do telão */
+let t0 = performance.now();
+const tc = $('#tc'); const p2 = n => String(n).padStart(2, '0');
+(function eqLoop(t) {
+  if (isVis(onair) !== false) {
+    const s = (t - t0) / 1000; tc.textContent = `00:${p2(Math.floor(s / 60))}:${p2(Math.floor(s % 60))}:${p2(Math.floor((s % 1) * 30))}`;
+    if (!RM) { const since = (t - eqOn) / 1000, amp = since < 2.4 ? Math.min(1, since / .6) : .55 + .25 * Math.sin(s * .7);
+      bars.forEach((b, i) => { const v = Math.abs(Math.sin(s * 3.1 + i * .55) * Math.sin(s * 1.7 + i * .23)) * amp + .08; b.style.transform = `scaleY(${Math.min(1, v).toFixed(3)})`; }); }
+  }
+  requestAnimationFrame(eqLoop);
+})(t0);
+if (RM) bars.forEach((b, i) => b.style.transform = `scaleY(${.2 + .6 * Math.abs(Math.sin(i * .5))})`);
+
+/* ticker */
+const TW = ['Entrevistas', '<b>Ao vivo</b>', 'Dicas', '<b>Setor farma</b>', 'Conteúdos', '<b>Episódio novo</b>'];
+const tickRow = TW.map(w => `<span>${w} ✦</span>`).join('');
+$('#tickerIn').innerHTML = tickRow + tickRow + tickRow + tickRow;
+
+/* ---------- A.R.T.E.: percorre as letras ---------- */
+const letters = $$('.letter'), aprog = $('#aprog'), arteEl = watch($('#arte'));
+(async function arte() { let i = 0; for (;;) { await wait(i ? 2300 : 700); if (!isVis(arteEl)) { await wait(400); continue; } letters.forEach((x, k) => x.classList.toggle('on', k === i)); aprog.style.setProperty('--p', (i + 1) / 4); i = (i + 1) % 4; } })();
+
+/* ---------- matriz de quem fez o quê ---------- */
+const MX = [
+  ['Planejamento do projeto', 'f', 'h'], ['Pilares e conceito', 'f', 'h'], ['Logotipo, cores e tipografia', 'f', 'h'],
+  ['Capas, stories e impresso', 'f', 'h'], ['Site', 'f', 'h'], ['Estratégia de divulgação', 'f', 'h'], ['Leitura de público e resultados', 'f', 'h'],
+  ['Copy', 'h', 'f'], ['Roteiro', 'h', 'f'], ['Agendamento', 'h', 'f']
+];
+const cell = (v, n) => v === 'h' ? `<i class="dot half${n ? ' n' : ' me'}" role="img" aria-label="fez em parte"></i>` : v === 'f' ? `<i class="dot${n ? ' n' : ' me'}" role="img" aria-label="fez"></i>` : v === 'fc' ? `<i class="dot${n ? ' n' : ' me'}" role="img" aria-label="fez"></i> <span class="conf">a confirmar</span>` : v === 'c' ? '<span class="conf">a confirmar</span>' : '<span aria-label="não participou" style="color:var(--claro3)">·</span>';
+$('#mxBody').innerHTML = MX.map(([n, t, a]) => `<tr class="${t[0] === 'f' ? 'mine' : 'other'}"><td>${n}</td><td>${cell(t)}</td><td>${cell(a, 1)}</td></tr>`).join('');
+const mxEl = $('#mx'), mxB = $$('[data-mx]');
+mxB.forEach(b => b.addEventListener('click', () => { mxB.forEach(x => x.setAttribute('aria-pressed', x === b)); mxEl.classList.toggle('mine', b.dataset.mx === '1'); }));
+
+/* ---------- cores: copiar + contraste ---------- */
+$$('.swatch').forEach(s => s.addEventListener('click', async () => { const c = $('.cp', s); try { await navigator.clipboard.writeText(s.dataset.hex); c.textContent = 'copiado ✓'; } catch (e) { c.textContent = s.dataset.hex; } setTimeout(() => c.textContent = 'copiar', 1600); }));
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const r = (lum('#A6F906') + .05) / (lum('#1B2B3F') + .05);
+$('#ratio').textContent = r.toFixed(1).replace('.', ',') + ':1 · AAA';
+
+/* ---------- carrossel de capas ---------- */
+{
+const EPS = [["04", "Nilson Ribeiro", "Se vender remédio é coisa do passado, então qual é o futuro do setor farma?"], ["05", "Augusto Macêdo", "Se sua farmácia não tiver esse diferencial, ela não vai sobreviver no mercado"], ["11", "Vinícius Andrade", "Gestão farma: quem não acompanha seus números, não evolui"], ["13", "Carolina Oliveira", "A importância da perspectiva feminina no mercado farmacêutico"], ["19", "Jack Alecrim", "Jack Alecrim e o shampoo de cafeína: uma história de sucesso e inovação"], ["24", "Sammara Cristina", "Planejamento estratégico: a chave do marketing de vendas"], ["28", "Carlos Célio", "Impulsione suas vendas com treinamento estratégico"], ["31", "Benício Machado", "Mercado farma: momentos históricos que moldaram o presente"]];
+const cvs = $$('#carStage .cv'), stage = $('#carStage'), carr = watch($('#carr')), N = cvs.length;
+const dotsEl = $('#carDots'); dotsEl.innerHTML = EPS.map((e, k) => `<button type="button" aria-label="Episódio ${e[0]}"></button>`).join('');
+const dts = $$('button', dotsEl);
+let cur = 0, hold = 0;
+const X = [0, .62, 1.08, 1.42];
+function lay() {
+  cvs.forEach((c, i) => {
+    let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+    const a = Math.abs(d), sg = Math.sign(d);
+    c.style.transform = `translateX(${sg * (X[Math.min(a, 3)] || 1.42) * 100}%) rotateY(${-sg * Math.min(a, 2) * 16}deg) scale(${1 - Math.min(a, 3) * .13})`;
+    c.style.zIndex = 10 - a; c.style.opacity = a > 2 ? 0 : 1; c.style.pointerEvents = a > 2 ? 'none' : '';
+    c.classList.toggle('on', a === 0); c.tabIndex = a === 0 ? 0 : -1;
+    c.style.setProperty('--dim', a === 0 ? 0 : a === 1 ? .08 : .3);
+  });
+  dts.forEach((b, k) => b.setAttribute('aria-current', k === cur));
+  const e = EPS[cur]; $('#carCap').innerHTML = `<b>#ep. ${e[0]}</b> ${e[2]} <span>· com ${e[1]}</span>`;
+}
+const go = (k, user) => { cur = (k + N) % N; if (user) hold = Date.now(); lay(); };
+cvs.forEach((c, i) => c.addEventListener('click', () => { if (moved) return; go(i, true); }));
+dts.forEach((b, k) => b.addEventListener('click', () => go(k, true)));
+$('#carPrev').addEventListener('click', () => go(cur - 1, true));
+$('#carNext').addEventListener('click', () => go(cur + 1, true));
+$('#carr').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); } });
+let hov = false; stage.addEventListener('pointerenter', () => hov = true); stage.addEventListener('pointerleave', () => hov = false);
+let x0 = null, moved = false;
+stage.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1), true); setTimeout(() => moved = false, 50); } });
+lay();
+(async function carLoop() { for (;;) { await wait(3200); if (RM || hov || !isVis(carr) || Date.now() - hold < 8000 || $('#carr').contains(document.activeElement)) continue; go(cur + 1); } })();
+}
+
+/* ---------- peças ---------- */
+const PC = [
+  ['Capas de episódio', 'Apresentam o tema e o convidado, com a assinatura da rede e o apoio da ABRAFAD.'],
+  ['Stories "Ao vivo"', 'Anunciam a transmissão no YouTube, com data, horário e QR code.'],
+  ['Cenário do estúdio', 'A marca no telão do estúdio Me Publicidade, em Ipatinga (MG).'],
+  ['Material impresso', 'Flyer "Novidade" com QR code para o canal, junto do site e do player.'],
+  ['Site', 'Apresenta o podcast, os últimos episódios, o apresentador e a rede, e capta e-mails.'],
+  ['Plataformas', 'Episódios no Spotify, YouTube, Deezer e Castbox.']
+];
+$('#ptab').innerHTML = PC.map(([n], k) => `<li><button type="button" aria-pressed="${k === 0}">${n}</button></li>`).join('');
+const pb = $$('#ptab button'), pv = $$('.pview'), pst = watch($('#pstage'));
+let pk = 0, pUser2 = 0;
+const showP = k => { pk = k; pb.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); pv.forEach((v, j) => v.classList.toggle('on', j === k)); $('#pT').textContent = PC[k][0]; $('#pC').textContent = PC[k][1]; };
+pb.forEach((b, k) => b.addEventListener('click', () => { pUser2 = Date.now(); showP(k); }));
+showP(0);
+(async function pcLoop() { for (;;) { await wait(4200); if (!isVis(pst) || Date.now() - pUser2 < 15000) continue; showP((pk + 1) % PC.length); } })();
+
+/* ---------- bastidores: vídeo só toca quando aparece ---------- */
+const v = $('#bts'), vb = $('#btsBtn'), vi = $('#btsIc'); let vPaused = RM;
+const icon = () => { vi.innerHTML = v.paused ? '<path d="M5 3l8 5-8 5Z" fill="currentColor"/>' : '<path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'; vb.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo'); };
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !vPaused) v.play().catch(() => {}); else v.pause(); icon(); }), { threshold: .3 }).observe(v);
+vb.addEventListener('click', () => { if (v.paused) { vPaused = false; v.play().catch(() => {}); } else { vPaused = true; v.pause(); } setTimeout(icon, 50); });
+v.addEventListener('play', icon); v.addEventListener('pause', icon); icon();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

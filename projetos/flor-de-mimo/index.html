@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Flor de Mimo · Tati Ferreira</title>
+<meta name="description" content="Case Flor de Mimo: briefing, planejamento, copy, UX/UI e apresentação de um e-commerce de cosméticos naturais, seguindo o Double Diamond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,800;1,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio e dos outros cases — confiante, editorial, azul royal + rosa + céu.
+   IDEA: dois losangos (Double Diamond) que abrem e fecham: descobrir, definir, desenvolver, entregar.
+   PICTURE: o método desenhado pela rolagem, as dúvidas da mãe ligadas às partes da loja e uma câmera que percorre as telas.
+   COLOUR/TYPE: tokens da home · Plus Jakarta / Instrument Serif / JetBrains Mono; lilás, oliva, areia e pêssego só dentro da marca.
+   LAYOUT: faixas arredondadas que se sobrepõem; cenas fixas guiadas pela rolagem nos momentos de processo. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --lilas:#938FB9;--lilas2:#C8B6DD;--lilas3:#ECE8F7;--oliva:#A9BE84;--oliva2:#5E6E45;--areia:#E2D9A2;--pessego:#F2BA84;--creme:#F6F2EC;
+  --ceu2:#E3F2FC;--serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--ceu)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(46px,8.4vw,124px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h3{margin:0 0 28px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;word-spacing:.1em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;word-spacing:0;font-size:1.25em;line-height:.9;color:var(--royal)}
+.lead{font-size:18px;line-height:1.65;color:var(--texto2);max-width:620px;margin:0}
+.on-dark .lead{color:var(--claro2)}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.tbc{display:inline-block;font:500 11.5px/1.4 var(--mono);padding:2px 8px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap;vertical-align:middle}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}.stg.in>*:nth-child(8){transition-delay:.42s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}#menu li:nth-child(9){transition-delay:.4s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(28px,3.8vw,38px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* pentágono orgânico da marca */
+.pent{position:absolute;pointer-events:none}
+.pent polygon{stroke-linejoin:round}
+@keyframes drift{0%,100%{transform:rotate(var(--r0,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r0,0deg) + 14deg)) translateY(-14px)}}
+.pent{animation:drift var(--dd,14s) ease-in-out infinite}
+
+/* ---------- 01 · abertura ---------- */
+#abertura{background:var(--noite);color:#fff;padding-top:150px;padding-bottom:140px;overflow:hidden}
+.hero{position:relative;display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:640px}
+.hero .intro b{color:#fff;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cover{position:relative;aspect-ratio:1/.92;max-width:600px;width:100%;justify-self:center}
+.cover .pent{opacity:.9}
+.cover .capa{position:absolute;left:0;right:6%;top:6%;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(-3deg);background:#fff}
+.bar{height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#EEF0F4}
+.bar i{width:7px;height:7px;border-radius:50%;background:#C9CBD0}
+.cover .capa .im{position:relative;overflow:hidden;aspect-ratio:1280/574}
+.cover .capa .im img{width:100%;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-2%,1%)}}
+.pcard{position:absolute;right:0;bottom:0;width:46%;border-radius:18px;background:#fff;color:var(--tinta);padding:10px 10px 14px;box-shadow:0 40px 60px -26px rgba(0,0,0,.7);transform:rotate(4deg)}
+.pcard .ph{border-radius:12px;overflow:hidden;aspect-ratio:1;position:relative;background:var(--lilas2)}
+.pcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.pcard .ph img.on{opacity:1}
+.pcard .nm{margin:10px 4px 0;font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.pcard .tb{display:flex;gap:4px;margin:8px 4px 0}
+.pcard .tb span{flex:1;font-size:10px;text-align:center;padding:4px 0;border-radius:999px;background:var(--nevoa);color:var(--texto2);transition:background .4s,color .4s}
+.pcard .tb span.on{background:var(--royal);color:#fff}
+.float-tok{position:absolute;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:14px;background:#fff;color:var(--tinta);font-size:13px;font-weight:500;line-height:1.2;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);white-space:nowrap;z-index:3}
+.float-tok b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--ceu);font:700 13px var(--sans);color:var(--tinta)}
+.float-tok.b b{background:var(--royal);color:#fff}.float-tok.c b{background:var(--ceu2)}
+.ft1{left:-2%;bottom:34%}.ft2{left:4%;bottom:4%}.ft3{right:4%;top:-3%}
+@media(max-width:600px){.float-tok{font-size:11.5px;padding:7px 10px 7px 7px}.float-tok b{min-width:28px;height:28px;font-size:11.5px}.ft1{bottom:40%}}
+@keyframes bob{50%{translate:0 -8px}}
+.float-tok{animation:bob 5s ease-in-out infinite}.ft2{animation-delay:-1.6s}.ft3{animation-delay:-3.1s}
+.ficha{display:grid;margin:96px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0;margin:72px 0 0;padding:0;list-style:none}
+.nums li{padding:4px 20px 4px 0}
+.nums li:nth-child(2n){padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+@media(min-width:1000px){.nums{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.nums li,.nums li:nth-child(2n){padding:4px clamp(14px,1.8vw,28px);border-left:1px solid rgba(255,255,255,.14)}.nums li:first-child{padding-left:0;border-left:0}}
+.nums b{display:block;font-weight:500;font-size:clamp(44px,4.6vw,76px);letter-spacing:-.06em;line-height:.9;color:var(--ceu);white-space:nowrap}
+.nums span{display:block;margin-top:14px;font-size:15px;color:var(--claro2);max-width:220px}
+
+/* ---------- 02 · contexto ---------- */
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--ceu)}.ccard.hl p{color:rgba(255,255,255,.88)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:64px;width:120px}
+
+/* ---------- 03 · metodologia: double diamond ---------- */
+#metodo{background:var(--grafite);color:#fff;height:520vh;padding:0}
+.dstage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:20px;padding:100px max(5vw,20px) 32px;max-width:1440px;margin:0 auto}
+.dhead{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.dhead{grid-template-columns:minmax(0,1fr) 440px;align-items:end}}
+.dhead .big{font-size:clamp(40px,6.2vw,96px)}
+.dhead .big em{color:var(--ceu)}
+.dbody{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center;min-height:0}
+@media(min-width:1024px){.dbody{grid-template-columns:minmax(0,1fr) 340px;gap:48px}}
+.dd{position:relative;width:min(100%,calc((100svh - 330px) * 2.27));aspect-ratio:1000/440;margin:0 auto}
+.dd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dd .edge{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;vector-effect:non-scaling-stroke}
+.dd .draw{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:var(--d,1);stroke-linecap:round}
+.dd .half{opacity:0;transition:opacity .6s}
+.dd .half.on{opacity:.16}.dd .half.done{opacity:.07}
+.dd .ray{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:var(--d,1);opacity:.6}
+.dd .dot{transition:transform .2s linear}
+.dd text{font-family:var(--sans);fill:rgba(255,255,255,.45);font-size:15px;font-weight:500;letter-spacing:-.01em;transition:fill .4s}
+.dd text.on{fill:#fff}
+.dd text.cap{font:italic 400 24px var(--serif);fill:rgba(255,255,255,.75)}
+.dchips{position:absolute;inset:0;pointer-events:none}
+.dchips span{position:absolute;translate:-50% -50%;font-size:clamp(10px,1vw,13px);font-weight:600;padding:5px 10px;border-radius:999px;color:var(--tinta);white-space:nowrap;opacity:0;scale:.6;transition:opacity .4s,scale .5s cubic-bezier(.2,1.5,.3,1)}
+.dchips span.on{opacity:1;scale:1}
+.dinfo{display:flex;flex-direction:column;gap:12px}
+.dinfo .k{font:500 13px var(--mono);color:var(--claro3)}
+.dinfo h3{margin:0;font-size:clamp(30px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.dinfo h3 small{display:block;margin-top:8px;font:italic 400 clamp(20px,1.8vw,26px) var(--serif);letter-spacing:0;color:var(--claro2)}
+.dinfo p{margin:0;font-size:16px;line-height:1.55;color:var(--claro2)}
+.dinfo .anim{animation:tin .55s var(--ease)}
+.dfoot{display:flex;gap:6px}
+.dfoot i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.dfoot i::after{content:"";position:absolute;inset:0;background:var(--c,#fff);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+@keyframes tin{from{opacity:0;translate:0 10px}}
+@media(max-width:1023px){.dinfo{min-height:200px}.dhead .lead{display:none}}
+@media(max-width:700px){#metodo{height:auto}.dstage{position:static;height:auto;padding:110px 20px 80px}.dd{aspect-ratio:1000/470}.dchips span{font-size:9px;padding:3px 6px}.dinfo{min-height:0}.dfoot{display:none}.dd text{font-size:22px}.dd text.cap{font-size:30px}}
+
+/* ---------- 04 · processo (trilho horizontal) ---------- */
+#processo{background:var(--noite);color:#fff;height:560vh;padding:0}
+.pstage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:96px 0 32px;overflow:hidden}
+.phead{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:0 max(5vw,20px);max-width:1440px}
+@media(min-width:1024px){.phead{grid-template-columns:minmax(0,1fr) 420px;align-items:end}}
+.phead .big{font-size:clamp(40px,6.4vw,100px)}
+.prail{position:relative;height:min(52vh,430px)}
+.ptrack{position:absolute;left:0;top:0;height:100%;display:flex;gap:22px;padding:0 max(5vw,20px);will-change:transform}
+.pline{position:absolute;left:0;right:0;top:46px;height:2px;background:rgba(255,255,255,.12)}
+.pline i{position:absolute;left:0;top:0;height:100%;width:var(--w,0px);background:var(--ceu)}
+.pcur{position:absolute;top:31px;left:0;z-index:4;transition:transform .2s linear;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.pcur b,.mxcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.ps{position:relative;flex:none;width:min(74vw,330px);height:100%;padding-top:80px}
+.ps .dot{position:absolute;left:24px;top:38px;width:18px;height:18px;border-radius:50%;background:var(--noite);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);transition:box-shadow .4s,background .4s}
+.ps.on .dot{background:var(--ceu);box-shadow:0 0 0 6px rgba(149,209,246,.2)}
+.ps .card{height:100%;border-radius:22px;background:#13235A;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .5s,transform .7s var(--ease2),box-shadow .5s;opacity:.55}
+.ps.on .card{opacity:1;background:#1A2D6B;transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(149,209,246,.45),0 40px 60px -30px rgba(0,0,0,.8)}
+.ps .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps .k{font:500 12px var(--mono);color:var(--claro3)}
+.mt{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;color:var(--tinta)}
+.ps h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.ps .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(21px,1.9vw,27px);line-height:1.12;color:#fff}
+.ps .out{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:var(--claro2)}
+.ps .out small{display:block;font:500 11px var(--mono);color:var(--claro3);margin-bottom:4px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(5vw,20px);font:500 13px var(--mono);color:var(--claro3)}
+.pfoot b{font:500 36px/1 var(--sans);letter-spacing:-.05em;color:var(--ceu)}
+@media(max-width:760px){
+  #processo{height:auto}.pstage{position:static;height:auto;padding:110px 0 80px}
+  .prail{height:auto}.ptrack{position:static;flex-direction:column;transform:none!important;padding:0 20px}.ps{width:100%;height:auto;padding:0 0 0 34px}
+  .ps .card{opacity:1;min-height:0}.pline,.pcur{display:none}.ps .dot{left:0;top:24px}.ps::before{content:"";position:absolute;left:8px;top:0;bottom:-22px;width:2px;background:rgba(255,255,255,.12)}.pfoot{display:none}
+}
+
+/* ---------- 05 · como trabalhei ---------- */
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 0;padding:0;list-style:none}
+.roles li{display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:999px;background:#fff;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 1px var(--linha)}
+.roles li i{width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font:600 11px var(--mono);font-style:normal}
+.mx{position:relative;margin-top:44px;border-radius:24px;background:#fff;padding:22px clamp(16px,2.4vw,32px) 28px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.mxbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.mxbar span{font-size:14px;color:var(--texto3)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mxt{width:100%;border-collapse:collapse;font-size:16px}
+.mxt th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:12px 0;border-bottom:1px solid var(--linha)}
+.mxt th:not(:first-child),.mxt td:not(:first-child){text-align:center;width:26%}
+.mxt td{padding:13px 0;border-bottom:1px solid var(--linha);transition:opacity .5s}
+.mxt td:first-child{font-weight:500}
+.mxt tr:last-child td{border-bottom:0}
+.cell{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--nevoa);color:var(--texto3);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.3,1),opacity .3s,background .4s,color .4s}
+.cell.me{background:var(--royal);color:#fff}
+.cell.me.part{background:var(--ceu);color:var(--tinta)}
+.cell.fd{background:var(--tinta);color:#fff}.cell.fd.part{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.cell.tb{background:none;border:1px dashed var(--claro3);color:var(--texto3);font:500 12px var(--mono)}
+.cell svg{width:14px;height:14px}
+tr.lit .cell{transform:none;opacity:1}
+.mx.mine tr.other td{opacity:.18}
+.mx.mine .cell.fd,.mx.mine .cell.tb{opacity:0!important}
+.mxcur{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .4s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mxcur.click svg{transform:scale(.85);transform-origin:3px 3px}
+@media(max-width:600px){.mxt{font-size:14px}.cell{padding:5px 8px;font-size:12px}.cell span{display:none}}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act.nt{background:var(--noite)}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.6vw,136px)}
+.act .big em{color:var(--rosa)}
+.act.nt .big em{color:var(--ceu)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:780px}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.act .phase{position:absolute;right:max(5vw,20px);bottom:56px;display:flex;gap:6px;font:500 12px var(--mono)}
+.act .phase span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--claro2)}
+.act .phase span.on{background:var(--c);color:var(--tinta)}
+@media(max-width:700px){.act .phase{position:static;margin-top:40px;flex-wrap:wrap}}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.light{background:var(--nevoa)}.white{background:#fff}
+
+/* ---------- ato 1 · dúvidas → loja ---------- */
+.qa{position:relative;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.qa{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px}}
+.qlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.qlist button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#fff;font-size:15.5px;font-weight:500;line-height:1.3;box-shadow:0 14px 26px -20px rgba(22,29,37,.5),inset 0 0 0 1px var(--linha);transition:background .35s,color .35s,transform .5s var(--ease2),box-shadow .35s;min-height:44px}
+.qlist button:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.qlist button[aria-pressed="true"]{background:var(--royal);color:#fff;transform:translateX(8px);box-shadow:0 18px 30px -18px rgba(3,58,255,.55)}
+.qlist button small{display:block;font:500 11px var(--mono);opacity:.6;margin-bottom:3px}
+.store{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spage{border-radius:16px;background:#fff;padding:10px;box-shadow:0 30px 60px -40px rgba(22,29,37,.4),inset 0 0 0 1px var(--linha);display:flex;flex-direction:column;gap:6px}
+.spage>b{font:500 11px var(--mono);color:var(--texto3);padding:0 2px 2px}
+.zone{position:relative;border-radius:9px;background:var(--nevoa);font-size:12px;font-weight:600;color:var(--texto3);display:flex;align-items:center;padding:0 10px;transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--ease2)}
+.zone.on{background:var(--ceu2);color:var(--tinta);box-shadow:inset 0 0 0 2px var(--ceu);transform:scale(1.03)}
+.zone.main.on{background:var(--royal);color:#fff;box-shadow:none}
+.zone em{position:absolute;right:8px;font:500 10px var(--mono);font-style:normal;opacity:0;transition:opacity .4s}
+.zone.on em{opacity:1}
+.qline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.qline path{fill:none;stroke:var(--royal);stroke-width:2;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+.qline circle{fill:var(--royal)}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.qans{margin:18px 0 0;min-height:54px;font-size:16px;color:var(--texto2)}
+.qans b{color:var(--tinta)}
+@media(max-width:699px){.qline{display:none}}
+
+/* ---------- ato 2 · jornada e arquitetura ---------- */
+.jour{position:relative;border-radius:24px;background:#fff;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.jcards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,34px)}
+.jc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.jc:focus-visible{outline:2px solid var(--royal);outline-offset:4px;border-radius:14px}
+.jc .th{border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--nevoa);box-shadow:inset 0 0 0 1px var(--linha);transition:box-shadow .4s,transform .6s var(--ease2)}
+.jc .th img{width:100%;transition:transform 2.4s cubic-bezier(.45,0,.55,1)}
+.jc.on .th{box-shadow:0 0 0 3px var(--royal),0 24px 40px -24px rgba(3,58,255,.45);transform:translateY(-6px)}
+.jc.on .th img{transform:translateY(-18%)}
+.jc b{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.jc span{font:500 11px var(--mono);color:var(--texto3)}
+.jarrow{position:absolute;inset:0;pointer-events:none;z-index:1}
+.jtabs{display:flex;gap:6px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.jtabs span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--nevoa);color:var(--texto3);transition:background .4s,color .4s}
+.jtabs span.on{background:var(--royal);color:#fff}
+.jtabs span.cart{background:none;box-shadow:inset 0 0 0 1px var(--linha)}
+.jtabs span.cart.on{background:var(--tinta);color:#fff;box-shadow:none}
+.jout{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ceu2);min-height:72px}
+.jout small{display:block;font:500 11.5px var(--mono);color:var(--royal);margin-bottom:4px}
+.jout p{margin:0;font-size:15.5px;line-height:1.4;animation:tin .5s var(--ease)}
+.jmom{position:absolute;z-index:4;left:0;top:0;pointer-events:none;transition:transform .9s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.jmom b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+/* filtro por necessidade */
+.filt{margin-top:8px;border-radius:24px;background:var(--nevoa);padding:clamp(18px,2.6vw,32px)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fchips button{border:0;border-radius:999px;padding:9px 16px;min-height:42px;font-size:14px;font-weight:500;background:#fff;color:var(--texto2);box-shadow:inset 0 0 0 1px var(--linha);transition:background .3s,color .3s}
+.fchips button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:none}
+.fgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fgrid figure{margin:0;transition:opacity .5s,filter .5s,transform .6s var(--ease2)}
+.fgrid figure img{border-radius:12px 12px 4px 12px;aspect-ratio:1;object-fit:cover;width:100%}
+.fgrid figcaption{margin-top:6px;font-size:12.5px;font-weight:600}
+.fgrid figure.off{opacity:.18;filter:grayscale(1);transform:scale(.92)}
+.fgrid figure.hit{transform:translateY(-6px)}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.fhead b{font-size:15px}.fhead span{font:500 12px var(--mono);color:var(--texto3)}
+/* tom de voz */
+.tone{border-radius:24px;background:var(--tinta);color:#fff;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -40px rgba(22,29,37,.6)}
+.tone .ttl{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--claro3);margin-bottom:22px}
+.tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tcols h4{margin:0 0 10px;font:500 12px var(--mono);color:var(--claro3)}
+.tcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tcols li{position:relative;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.3;background:rgba(255,255,255,.06)}
+.tsay li{background:var(--royal);color:#fff;transform:translateX(-14px);opacity:0;transition:transform .7s var(--ease),opacity .5s}
+.tone.in .tsay li{transform:none;opacity:1}
+.tone.in .tsay li:nth-child(2){transition-delay:.12s}.tone.in .tsay li:nth-child(3){transition-delay:.24s}
+.tavoid li{color:var(--claro2);transition:opacity .6s,color .6s}
+.tavoid li::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:rgba(255,255,255,.75);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.tone.in .tavoid li::after{transform:scaleX(1)}
+.tone.in .tavoid li{opacity:.45}
+.tone.in .tavoid li:nth-child(1)::after{transition-delay:.7s}.tone.in .tavoid li:nth-child(2)::after{transition-delay:.9s}.tone.in .tavoid li:nth-child(3)::after{transition-delay:1.1s}
+.tquote{margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font:italic 400 clamp(24px,2.6vw,34px)/1.1 var(--serif);min-height:2.3em}
+.tquote span{display:inline-block;transition:opacity .35s,transform .5s var(--ease)}
+.tquote span.out{opacity:0;transform:translateY(10px)}
+.tquote small{display:block;margin-top:10px;font:500 11.5px var(--mono);font-style:normal;color:var(--claro3)}
+
+/* ---------- ato 3 · copy e visual ---------- */
+.cdeck{border-radius:22px;background:var(--tinta);color:#fff;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -40px rgba(22,29,37,.6)}
+.cdeck .ttl{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--claro3);margin-bottom:22px}
+.typed{min-height:3.2em;font-weight:800;font-size:clamp(26px,3vw,42px);line-height:1.04;letter-spacing:-.045em}
+.typed em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ceu)}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--ceu);vertical-align:-.08em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wc{display:flex;gap:16px;margin-top:14px;font:500 12px var(--mono);color:var(--claro3)}
+.wc b{color:var(--ceu);font-weight:500}
+.cnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.cnums div{border-radius:14px;background:rgba(255,255,255,.06);padding:14px}
+.cnums b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--ceu);white-space:nowrap}
+.cnums span{display:block;margin-top:8px;font-size:12.5px;line-height:1.3;color:var(--claro2)}
+/* paleta em pétalas */
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw{position:relative;aspect-ratio:1/1.15;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 4px;font:500 11.5px var(--mono);text-align:center}
+.sw svg{position:absolute;left:50%;top:42%;width:88%;translate:-50% -50%;transform:rotate(-30deg) scale(.4);opacity:0;transition:transform 1.1s cubic-bezier(.2,1.3,.3,1),opacity .5s}
+.in .sw svg{transform:rotate(var(--r,0deg)) scale(1);opacity:1}
+.in .sw:nth-child(2) svg{transition-delay:.1s}.in .sw:nth-child(3) svg{transition-delay:.2s}.in .sw:nth-child(4) svg{transition-delay:.3s}
+.sw b{position:relative;font:600 14px var(--sans)}
+.sw span{position:relative}
+.stage{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:300px;transition:background 1s ease;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.stage .tx{padding:clamp(18px,3vw,36px)}
+.stage .tx small{display:block;font:500 11.5px var(--mono);color:rgba(22,29,37,.6)}
+.stage .tx b{display:block;margin-top:8px;font-size:clamp(26px,3vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1;transition:opacity .35s}
+.stage .tx p{margin:10px 0 0;font-size:14.5px;color:rgba(22,29,37,.75)}
+.stage .im{position:relative;height:100%;min-height:300px}
+.stage .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.4s var(--ease)}
+.stage .im img.on{opacity:1;transform:none}
+.sdots{position:absolute;left:clamp(18px,3vw,36px);bottom:18px;display:flex;gap:6px}
+.sdots i{width:8px;height:8px;border-radius:50%;background:rgba(22,29,37,.2);transition:background .4s,width .4s}
+.sdots i.on{width:22px;border-radius:4px;background:var(--tinta)}
+/* fotografia */
+.photos{position:relative;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.photos figure{margin:0;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,29,37,.45)}
+.photos figure:first-child{grid-row:span 2}
+.photos img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--py,0)) scale(1.12);will-change:transform}
+.photos figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600}
+.marq{margin-top:56px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .tr{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq figure{margin:0;width:clamp(140px,14vw,200px)}
+.marq img{border-radius:16px 16px 4px 16px}
+.marq figcaption{margin-top:8px;font-size:13.5px;font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- ato 4 · tour pela loja (cena fixa) ---------- */
+#tour{background:var(--nevoa);height:880vh;padding:0}
+.tstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:14px;padding:92px max(5vw,20px) 24px;max-width:1440px;margin:0 auto}
+@media(min-width:960px){.tstage{grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(28px,4vw,56px);padding-top:104px;padding-bottom:36px}}
+.ttop{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.ttop .t{font-size:15px;font-weight:500}
+.tsegs{display:flex;gap:5px;flex:1;max-width:560px}
+.tsegs i{flex:1;height:3px;border-radius:3px;background:var(--linha);position:relative;overflow:hidden}
+.tsegs i::after{content:"";position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.tinfo{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tinfo .k{font:500 13px var(--mono);color:var(--royal)}
+.tinfo h3{margin:0;font-size:clamp(26px,2.8vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.tinfo p{margin:0;font-size:16px;line-height:1.55;color:var(--texto2)}
+.tinfo .anim{animation:tin .55s var(--ease)}
+.tlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.tlist button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.3;color:var(--texto3);cursor:pointer;transition:background .25s,color .25s}
+.tlist button span{font:500 11px var(--mono);color:var(--claro3)}
+.tlist button:hover{background:#fff;color:var(--tinta)}
+.tlist button[aria-current="true"]{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 10px 20px -16px rgba(22,29,37,.5)}
+.tlist button[aria-current="true"] span{color:var(--royal)}
+.tlist button:focus-visible{outline:2px solid var(--royal);outline-offset:-2px}
+.tbrw{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -40px rgba(22,29,37,.45),0 0 0 1px rgba(22,29,37,.06)}
+.tbrw .bar{height:34px;flex:none;gap:6px;padding:0 14px}
+.tbrw .bar i{width:9px;height:9px}
+.tbrw .bar u{margin-left:12px;flex:1;max-width:340px;height:22px;border-radius:11px;background:#fff;font:12px/22px var(--sans);text-decoration:none;padding-left:12px;color:var(--texto3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvp{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.tcam{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.tcam img{width:100%;position:absolute;left:0;top:0;opacity:0;transition:opacity .5s}
+.tcam img.on{opacity:1}
+.tbox{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--royal),0 0 0 9999px rgba(22,29,37,.32);transition:left 1.1s cubic-bezier(.65,0,.25,1),top 1.1s cubic-bezier(.65,0,.25,1),width 1.1s cubic-bezier(.65,0,.25,1),height 1.1s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.tnote{position:absolute;z-index:3;max-width:min(260px,60%);padding:9px 14px;background:var(--ceu);font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.6vw,22px);line-height:1.05;color:var(--tinta);box-shadow:0 14px 24px -12px rgba(22,29,37,.5);transform:rotate(-3deg);transition:opacity .3s,transform .5s cubic-bezier(.2,1.4,.3,1)}
+.tnote.out{opacity:0;transform:rotate(-3deg) translateY(10px) scale(.9)}
+@media(max-width:959px){.tlist{display:none}.tinfo p{font-size:14.5px}.tinfo h3{font-size:24px}.tstage{padding-top:84px}}
+@media(max-width:600px){.ttop .t{display:none}.tsegs{max-width:none}}
+
+/* ---------- como ficou ---------- */
+#entrega{background:var(--noite);color:#fff;overflow:hidden}
+#entrega .big em{color:var(--ceu)}
+.pages5{display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;align-items:start}
+@media(max-width:1000px){.pages5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(62vw,280px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.pages5 figure{scroll-snap-align:start}}
+.pg{margin:0;transform:rotate(var(--rot,0deg)) translateY(var(--ty,0));transition:transform .8s var(--ease2)}
+.pg:hover,.pg.auto{transform:rotate(0) translateY(-8px)}
+.brw{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.brw .v{aspect-ratio:3/4.4;overflow:hidden}
+.brw img{width:100%;transform:translateY(0);transition:transform 9s cubic-bezier(.45,0,.55,1)}
+.pg:hover .brw img,.pg.auto .brw img{transform:translateY(calc(-100% + var(--vh,400px)))}
+.pg figcaption{margin-top:14px;font-size:14.5px;color:var(--claro2)}
+.pg figcaption b{display:block;color:#fff;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.mobnote{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:48px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:15.5px;color:var(--claro2)}
+.mobnote b{color:#fff}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--ceu2)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.cred{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+.cred th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.cred td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}
+.cred td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+.endmark .big{font-size:clamp(40px,6.4vw,104px)}
+.endmark .big em{color:var(--ceu)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+
+@media(max-width:600px){
+  .act .big{font-size:clamp(40px,12vw,64px)}
+  .big{overflow-wrap:anywhere}
+  .cnums{grid-template-columns:minmax(0,1fr)}.cnums div{display:flex;align-items:baseline;gap:12px}.cnums span{margin:0}
+  .stage{grid-template-columns:minmax(0,1fr)}.stage .im{min-height:240px;order:-1}.sdots{bottom:auto;top:250px}
+  .store{grid-template-columns:minmax(0,1fr)}
+  .tcols{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade,.sw svg,.tsay li{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  tr .cell{transform:none!important;opacity:1!important}
+}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">metodologia.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#papel">como trabalhei.<span>04</span></a></li>
+      <li><a href="#ato1">descobrir.<span>05</span></a></li>
+      <li><a href="#ato2">definir.<span>06</span></a></li>
+      <li><a href="#ato3">desenvolver.<span>07</span></a></li>
+      <li><a href="#ato4">entregar.<span>08</span></a></li>
+      <li><a href="#entrega">como ficou.<span>09</span></a></li>
+    </ul>
+    <p>case · Flor de Mimo · e-commerce</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="sec on-dark" aria-labelledby="t-hero">
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div>
+        <span class="pill fade">case · e-commerce · UX/UI e copy</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>Cuidado</span></span><span class="ln"><span>em forma</span></span><span class="ln"><span><em>de afeto</em></span></span></h1>
+        <p class="intro fade">A Flor de Mimo faz cosméticos naturais para bebês, crianças e famílias, com fórmulas 100% naturais. Seguindo o Double Diamond, planejei, escrevi e desenhei um e-commerce sensível, elegante e funcional, que fala com a mãe real e traduz o propósito da marca numa compra leve e humana. <b>Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação, na agência F.Design.</b></p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>E-commerce</li><li>UX/UI</li><li>Copywriting</li><li>Tom de voz</li><li>Arquitetura de informação</li><li>Design responsivo</li><li>Cosméticos naturais</li><li>Double Diamond</li>
+        </ul>
+      </div>
+      <div class="cover fade" aria-hidden="true">
+        <svg class="pent" viewBox="0 0 100 100" style="left:-8%;top:44%;width:30%;--r0:8deg" ><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#95D1F6" stroke="#95D1F6" stroke-width="12" opacity=".35"/></svg>
+        <svg class="pent" viewBox="0 0 100 100" style="right:-6%;top:-4%;width:24%;--r0:-18deg;--dd:12s"><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#033AFF" stroke="#033AFF" opacity=".55" stroke-width="12"/></svg>
+        <div class="capa"><div class="bar"><i></i><i></i><i></i></div><div class="im"><img src="img/banner.webp" alt="" width="1280" height="574"></div></div>
+        <div class="pcard" id="pcard">
+          <div class="ph"><img class="on" src="img/produto.webp" alt=""><img src="img/thumb2.webp" alt=""><img src="img/thumb3.webp" alt=""></div>
+          <p class="nm">Condicionador Calma de Lavanda &amp; Capim-limão</p>
+          <div class="tb"><span class="on">Descrição</span><span>Composição</span><span>Avaliações</span></div>
+        </div>
+        <span class="float-tok ft1"><b>100%</b>natural, a promessa da loja</span>
+        <span class="float-tok ft2 b"><b>3</b>abas na página de produto</span>
+        <span class="float-tok ft3 c"><b>4</b>garantias na barra de benefícios</span>
+      </div>
+    </div>
+
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>Flor de Mimo</dd></div>
+      <div><dt>serviço.</dt><dd>E-commerce · cosméticos naturais</dd></div>
+      <div><dt>agência.</dt><dd>F.Design</dd></div>
+      <div><dt>meu papel.</dt><dd>Briefing, planejamento, copy, UX/UI, referências e apresentação</dd></div>
+      <div><dt>entregas.</dt><dd>Home, catálogo, página de produto, copy e tom de voz, versão mobile</dd></div>
+      <div><dt>ferramentas.</dt><dd>Figma</dd></div>
+      <div><dt>ano.</dt><dd><span class="tbc">a confirmar</span></dd></div>
+    </dl>
+
+    <ul class="nums" aria-label="O projeto em números">
+      <li><b data-count="3">3</b><span>modelos de página: home, catálogo e produto</span></li>
+      <li><b data-count="3">3</b><span>abas na página de produto: descrição, composição e avaliações</span></li>
+      <li><b data-count="4">4</b><span>garantias na barra de benefícios</span></li>
+      <li><b data-count="5">5</b><span>perguntas no FAQ, respondendo às dúvidas que travam a compra</span></li>
+      <li><b data-count="100" data-suf="%">100%</b><span>natural, a promessa que guia a página</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big reveal"><span class="ln"><span>Mais do que</span></span><span class="ln"><span>cosmético, <em>cuidado</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a marca</span><h3>Nascida de uma mãe</h3><p>A Flor de Mimo nasceu de uma mãe que queria cuidar com verdade, sem medo e com amor. As fórmulas são 100% naturais, sem conservantes e sem químicas agressivas.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><polygon points="30,8 54,26 45,56 15,56 6,26" fill="#95D1F6" stroke="#95D1F6" stroke-width="6" stroke-linejoin="round"/><path d="M78 50c0-14 8-26 22-30-2 14-10 24-22 30Zm0 0c-2-10-10-18-20-18 2 10 10 16 20 18Z" fill="none" stroke="#161D25" stroke-width="1.5"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Vender confiança</h3><p>A mãe precisa sentir segurança antes de usar qualquer coisa no bebê. A loja tinha que ser acolhedora como a marca e clara como um e-commerce.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="10" width="44" height="30" rx="10" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M14 40l-4 12 14-12" fill="none" stroke="#161D25" stroke-width="1.5"/><text x="21" y="31" font-size="18" font-family="Georgia" fill="#161D25">?</text><path d="M64 32h20" stroke="#161D25" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M96 14l18 7v12c0 11-8 18-18 22-10-4-18-11-18-22V21Z" fill="#95D1F6"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Uma mãe falando com outra</h3><p>Uma loja que fala como uma mãe fala com outra: tom afetivo, fotos de produtos em uso e provas de valor em cada passo da compra.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="14" width="46" height="26" rx="13" fill="#95D1F6"/><rect x="62" y="24" width="54" height="26" rx="13" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M76 37c3-5 9-5 9 0 0-5 6-5 9 0-3 5-9 9-9 9s-6-4-9-9Z" fill="#95D1F6"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Responsiva e delicada</h3><p>Um e-commerce responsivo, com navegação por necessidade e por kit, pensado para converter sem perder a delicadeza.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="6" width="70" height="48" rx="6" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="10" y="14" width="24" height="18" rx="4" fill="#95D1F6"/><rect x="38" y="14" width="24" height="18" rx="4" fill="#E3F2FC" stroke="#161D25"/><rect x="84" y="10" width="30" height="50" rx="7" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="90" y="18" width="18" height="14" rx="3" fill="#033AFF"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · METODOLOGIA ====================== -->
+<section id="metodo" class="round on-dark" aria-labelledby="t-met">
+  <div class="dstage">
+    <div class="dhead">
+      <div><p class="lbl" style="margin-bottom:18px">metodologia.</p><h2 id="t-met" class="big">UX com método. <em>Double Diamond</em></h2></div>
+      <p class="lead">Dois ciclos de abrir e fechar. No primeiro, descobri e defini o problema certo; no segundo, desenvolvi e entreguei a solução certa. Cada fase terminou com uma decisão clara.</p>
+    </div>
+    <div class="dbody">
+      <div class="dd" id="dd" role="img" aria-label="Double Diamond: dois losangos com as fases descobrir, definir, desenvolver e entregar">
+        <svg viewBox="0 0 1000 440" aria-hidden="true">
+          <polygon class="half" data-h="0" points="40,220 270,50 270,390" fill="#95D1F6"/>
+          <polygon class="half" data-h="1" points="270,50 500,220 270,390" fill="#FFFFFF"/>
+          <polygon class="half" data-h="2" points="500,220 730,50 730,390" fill="#95D1F6"/>
+          <polygon class="half" data-h="3" points="730,50 960,220 730,390" fill="#FFFFFF"/>
+          <path class="edge" d="M40 220 270 50 500 220 270 390Z M500 220 730 50 960 220 730 390Z"/>
+          <line x1="270" y1="44" x2="270" y2="396" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 6"/><line x1="730" y1="44" x2="730" y2="396" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 6"/>
+          <g id="rays"></g>
+          <path class="draw" data-p="0" pathLength="1" d="M40 220 270 50 M40 220 270 390" stroke="#95D1F6"/>
+          <path class="draw" data-p="1" pathLength="1" d="M270 50 500 220 M270 390 500 220" stroke="#FFFFFF"/>
+          <path class="draw" data-p="2" pathLength="1" d="M500 220 730 50 M500 220 730 390" stroke="#95D1F6"/>
+          <path class="draw" data-p="3" pathLength="1" d="M730 50 960 220 M730 390 960 220" stroke="#FFFFFF"/>
+          <circle cx="40" cy="220" r="6" fill="#fff"/><circle cx="500" cy="220" r="7" fill="#fff"/><circle cx="960" cy="220" r="6" fill="#fff"/>
+          <circle class="dot" id="ddot" cx="0" cy="0" r="9" fill="#fff" stroke="#033AFF" stroke-width="4"/>
+          <text class="cap" x="270" y="24" text-anchor="middle">o problema certo</text>
+          <text class="cap" x="730" y="24" text-anchor="middle">a solução certa</text>
+          <text data-t="0" x="155" y="432" text-anchor="middle">01 · Descobrir</text>
+          <text data-t="1" x="385" y="432" text-anchor="middle">02 · Definir</text>
+          <text data-t="2" x="615" y="432" text-anchor="middle">03 · Desenvolver</text>
+          <text data-t="3" x="845" y="432" text-anchor="middle">04 · Entregar</text>
+        </svg>
+        <div class="dchips" id="dchips"></div>
+      </div>
+      <div class="dinfo" aria-live="polite">
+        <span class="k" id="dk">fase 01 / 04 · abrir</span>
+        <h3 id="dh"></h3>
+        <p id="dp"></p>
+      </div>
+    </div>
+    <div class="dfoot" aria-hidden="true"><i style="--c:#95D1F6"></i><i style="--c:#FFFFFF"></i><i style="--c:#95D1F6"></i><i style="--c:#FFFFFF"></i></div>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="round on-dark" aria-labelledby="t-proc">
+  <div class="pstage">
+    <div class="phead">
+      <h2 id="t-proc" class="big">Do briefing <em>ao carrinho</em></h2>
+      <p class="lead">Cada fase partiu de uma pergunta central, e cada resposta virou parte da loja.</p>
+    </div>
+    <div class="prail">
+      <div class="ptrack" id="ptrack">
+        <div class="pline" aria-hidden="true"><i id="pfill"></i></div>
+        <div class="pcur" id="pcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      </div>
+    </div>
+    <div class="pfoot" aria-hidden="true"><span>role para avançar</span><span><b id="pnum">01</b> / 06</span></div>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="papel" class="sec round light" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="big reveal"><span class="ln"><span>Da primeira palavra</span></span><span class="ln"><span><em>ao último botão</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação, na agência F.Design. A matriz mostra quem fez o quê.</p>
+    <ul class="roles stg" aria-label="Minhas funções">
+      <li><i>01</i>Briefing</li><li><i>02</i>Referências</li><li><i>03</i>Planejamento e arquitetura</li><li><i>04</i>Copy e tom de voz</li><li><i>05</i>UX/UI desktop e mobile</li><li><i>06</i>Apresentação</li>
+    </ul>
+    <div class="mx fade" id="mx">
+      <div class="mxcur" id="mxcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <div class="mxbar"><span>Quem fez o quê</span>
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-f="0" aria-pressed="true">time inteiro</button><button type="button" data-f="1" aria-pressed="false">só a minha parte</button></div></div>
+      <table class="mxt" id="mxt">
+        <thead><tr><th scope="col">Entrega</th><th scope="col">Tati Ferreira</th><th scope="col">F.Design</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · DESCOBRIR ====================== -->
+<section id="ato1" class="sec act nt round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · descobrir</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Primeiro,</span></span><span class="ln"><span><em>ouvir a marca</em></span></span><span class="ln"><span><em>e a mãe</em></span></span></h2>
+    <p class="quote fade">"Antes de vender um shampoo, a loja precisa conquistar a confiança de uma mãe."</p>
+  </div>
+  <div class="phase" aria-hidden="true"><span class="on" style="--c:#95D1F6">descobrir</span><span>definir</span><span>desenvolver</span><span>entregar</span></div>
+</section>
+<section class="sec round light" aria-label="Descobrir">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">briefing e pesquisa.</p>
+        <h3 class="h3">Uma marca <em>que nasceu de uma mãe</em></h3>
+        <p class="lead">No briefing, a história da fundadora apareceu como o centro de tudo: a Mimo foi criada porque toda mãe merece cuidar com verdade, sem medo e com amor. Junto com a pesquisa de referências, mapeei as dúvidas que fazem uma mãe hesitar antes de comprar.</p>
+        <p class="lead" style="margin-top:14px">Toque em uma dúvida para ver onde a loja responde.</p>
+      </div>
+      <div class="fade">
+        <div class="qa" id="qa">
+          <svg class="qline" id="qline" aria-hidden="true"><path d=""/><circle r="5"/></svg>
+          <ul class="qlist" id="qlist" aria-label="Dúvidas da mãe"></ul>
+          <div class="store" aria-hidden="true">
+            <div class="spage"><b>home</b>
+              <div class="zone" data-z="banner" style="height:46px">Banner</div>
+              <div class="zone" data-z="cat" style="height:34px">Categorias<em>por necessidade</em></div>
+              <div class="zone" data-z="prods" style="height:42px">Produtos</div>
+              <div class="zone" data-z="fund" style="height:46px">Fundadora<em>manifesto</em></div>
+              <div class="zone" data-z="faq" style="height:52px">FAQ<em>5 perguntas</em></div>
+            </div>
+            <div class="spage"><b>produto</b>
+              <div class="zone" style="height:70px">Galeria e carrinho</div>
+              <div class="zone" data-z="desc" style="height:34px">Descrição</div>
+              <div class="zone" data-z="comp" style="height:48px">Composição<em>selos</em></div>
+              <div class="zone" data-z="aval" style="height:48px">Avaliações<em>de mães</em></div>
+            </div>
+          </div>
+        </div>
+        <p class="qans" id="qans" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · DEFINIR ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 420 160 360 300S80 420 200 540 520 560 640 660" fill="none" stroke="#95D1F6" stroke-width="30" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · definir</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Um problema,</span></span><span class="ln"><span><em>uma direção</em></span></span></h2>
+    <p class="quote fade">"O problema não era mostrar produtos. Era mostrar por que confiar neles."</p>
+  </div>
+  <div class="phase" aria-hidden="true"><span>descobrir</span><span class="on" style="--c:#95D1F6">definir</span><span>desenvolver</span><span>entregar</span></div>
+</section>
+<section class="sec round white" aria-label="Definir">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">arquitetura.</p>
+        <h3 class="h3">Navegar <em>por necessidade</em></h3>
+        <p class="lead">Planejei a loja para que a mãe encontre o produto pelo que ela precisa, e não só pelo nome: categorias com fotos de momentos reais, produtos organizados por kits e necessidades, e um catálogo com filtros simples.</p>
+      </div>
+      <div class="jour fade" id="jour">
+        <div class="jmom" id="jmom" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#033AFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>mãe</b></div>
+        <div class="jcards" id="jcards">
+          <svg class="jarrow" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M96 30 C 104 20, 108 20, 116 30 M196 30 C 204 20, 208 20, 216 30" fill="none" stroke="#C5C8CD" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/></svg>
+          <button type="button" class="jc" data-j="0"><span class="th"><img src="img/pg-home.webp" alt="" loading="lazy"></span><b>Home</b><span>01 · apresentar</span></button>
+          <button type="button" class="jc" data-j="1"><span class="th"><img src="img/pg-catalogo.webp" alt="" loading="lazy"></span><b>Catálogo</b><span>02 · filtrar</span></button>
+          <button type="button" class="jc" data-j="2"><span class="th"><img src="img/pg-desc.webp" alt="" loading="lazy"></span><b>Produto</b><span>03 · confiar e comprar</span></button>
+        </div>
+        <div class="jtabs" aria-hidden="true"><span data-t="0">Descrição</span><span data-t="1">Composição</span><span data-t="2">Avaliações</span><span class="cart" data-t="3">Adicionar ao carrinho</span></div>
+        <div class="jout" aria-live="polite"><small id="jk">papel na jornada · home</small><p id="jp"></p></div>
+      </div>
+    </div>
+    <div class="filt fade" id="filt">
+      <div class="fhead"><b>Experimente: a navegação por necessidade</b><span id="fcount">7 produtos</span></div>
+      <div class="fchips" role="group" aria-label="Categorias" id="fchips"></div>
+      <div class="fgrid" id="fgrid"></div>
+    </div>
+    <div class="blk" style="margin-top:72px">
+      <div class="fade">
+        <p class="kicker">tom de voz.</p>
+        <h3 class="h3">Uma mãe <em>falando com outra</em></h3>
+        <p class="lead">Defini um tom afetivo e verdadeiro, com empatia e intenção. Nada de promessa exagerada: a loja explica o que tem e o que não tem em cada fórmula.</p>
+      </div>
+      <div class="tone fade" id="tone">
+        <div class="ttl"><span>guia de tom de voz</span><span>Flor de Mimo</span></div>
+        <div class="tcols">
+          <div><h4>a Mimo diz</h4><ul class="tsay"><li>Cuidado, verdade, amor</li><li>"Sem conservantes, sem químicas agressivas, sem excessos"</li><li>Frases curtas e acolhedoras</li></ul></div>
+          <div><h4>a Mimo evita</h4><ul class="tavoid"><li>Promessas milagrosas</li><li>Termos técnicos sem explicação</li><li>Tom frio de catálogo</li></ul></div>
+        </div>
+        <p class="tquote" aria-live="off"><span id="tq">"Porque cuidado nunca é demais."</span><small>frases da loja</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · DESENVOLVER ====================== -->
+<section id="ato3" class="sec act nt round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M640 40C380 120 160 60 200 220S520 300 420 440 120 480 160 700" fill="none" stroke="#95D1F6" stroke-width="30" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · desenvolver</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>Calma, segurança</span></span><span class="ln"><span><em>e profissionalismo</em></span></span></h2>
+    <p class="quote fade">"Cada espaço em branco também faz parte do cuidado."</p>
+  </div>
+  <div class="phase" aria-hidden="true"><span>descobrir</span><span>definir</span><span class="on" style="--c:#95D1F6">desenvolver</span><span>entregar</span></div>
+</section>
+<section class="sec round light" aria-label="Desenvolver">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">copy.</p>
+        <h3 class="h3">Textos <em>com propósito</em></h3>
+        <p class="lead">Escrevi os textos de todas as páginas, do banner ao FAQ. O manifesto resume a marca, e a fala da fundadora dá rosto à promessa.</p>
+      </div>
+      <div class="cdeck fade" id="cdeck">
+        <div class="ttl"><span id="csrc">manifesto · catálogo</span><span id="cidx">1/3</span></div>
+        <div class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
+        <p class="sr">Flor de Mimo é feito do jeito mais puro possível: com ingredientes 100% naturais. Criei a Mimo porque toda mãe merece cuidar com verdade, sem medo e com amor. Porque cuidado nunca é demais. E quando vem da natureza, é amor em forma de toque.</p>
+        <div class="wc" aria-hidden="true"><span>palavras <b id="wcount">0</b></span><span>caracteres <b id="ccount">0</b></span></div>
+        <div class="cnums">
+          <div><b data-count="100" data-suf="%">100%</b><span>ingredientes naturais</span></div>
+          <div><b data-count="7">7</b><span>selos do que a fórmula não tem</span></div>
+          <div><b data-count="5">5</b><span>perguntas no FAQ</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">visual.</p>
+        <h3 class="h3">Cores que <em>acalmam</em></h3>
+        <p class="lead">Usei uma paleta suave de lilás, verde-oliva, areia e pêssego, com tipografia orgânica e respiros generosos. Formas orgânicas nas bordas lembram pétalas e pedras, e cada produto ganha um fundo na cor da sua linha.</p>
+      </div>
+      <div class="fade" id="vis">
+        <div class="pal">
+          <div class="sw" style="--r:-8deg"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#938FB9" stroke="#938FB9" stroke-width="12" stroke-linejoin="round"/></svg><b>Lilás</b><span>#938FB9</span></div>
+          <div class="sw" style="--r:12deg"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#A9BE84" stroke="#A9BE84" stroke-width="12" stroke-linejoin="round"/></svg><b>Oliva</b><span>#A9BE84</span></div>
+          <div class="sw" style="--r:-18deg"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#E2D9A2" stroke="#E2D9A2" stroke-width="12" stroke-linejoin="round"/></svg><b>Areia</b><span>#E2D9A2</span></div>
+          <div class="sw" style="--r:6deg"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,38 77,90 23,90 6,38" fill="#F2BA84" stroke="#F2BA84" stroke-width="12" stroke-linejoin="round"/></svg><b>Pêssego</b><span>#F2BA84</span></div>
+        </div>
+        <div class="stage" id="stage" aria-live="off">
+          <div class="tx"><small>cada linha, uma cor</small><b id="sname">Shampoo</b><p id="sline">Fundo lilás da linha de lavanda</p></div>
+          <div class="im" id="sims"></div>
+          <div class="sdots" id="sdots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">fotografia.</p>
+        <h3 class="h3">Produto <em>em uso</em></h3>
+        <p class="lead">As fotos mostram os produtos no banho, no colo e na rotina da família. A mãe se reconhece na cena antes de ler qualquer texto.</p>
+      </div>
+      <div class="photos" id="photos">
+        <figure><img src="img/foto1.webp" alt="Menina enxugando o cabelo com uma toalha branca" width="640" height="768" loading="lazy" data-sp=".06"><figcaption>na rotina</figcaption></figure>
+        <figure><img src="img/foto2.webp" alt="Bebê tomando banho com espuma no cabelo" width="640" height="371" loading="lazy" data-sp="-.05"><figcaption>no banho</figcaption></figure>
+        <figure><img src="img/manifesto.webp" alt="Mãe abraçando o bebê no colo" width="473" height="550" loading="lazy" data-sp=".04" style="object-position:center 30%"><figcaption>no colo</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-label="Produtos da loja">
+    <div class="tr" id="marq"></div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · ENTREGAR ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · entregar</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>Uma loja</span></span><span class="ln"><span><em>que acolhe e vende</em></span></span></h2>
+    <p class="quote fade">"Converter sem pressionar: o convite vem na hora certa."</p>
+  </div>
+  <div class="phase" aria-hidden="true"><span>descobrir</span><span>definir</span><span>desenvolver</span><span class="on" style="--c:#95D1F6">entregar</span></div>
+</section>
+<section class="sec round light" aria-label="Entregar" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">a loja.</p>
+        <h3 class="h3">Cada recurso, <em>um porquê</em></h3>
+      </div>
+      <div class="fade">
+        <p class="lead">Desenhei a home, o catálogo e a página de produto, no desktop e no mobile, e apresentei o projeto ao cliente. Role a cena abaixo: a câmera percorre as telas e para em cada recurso, com o motivo de ele estar ali.</p>
+        <p class="lead" style="margin-top:14px">O incentivo ao kit completo também entrou na loja, com um destaque sutil para aumentar o ticket.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="tour" aria-labelledby="t-tour">
+  <div class="tstage">
+    <div class="ttop"><span class="t" id="t-tour">tour pela loja.</span><div class="tsegs" id="tsegs" aria-hidden="true"></div></div>
+    <div class="tinfo">
+      <span class="k" id="tk">recurso 01 / 11</span>
+      <h3 id="th"></h3>
+      <p id="tp"></p>
+      <ol class="tlist" id="tlist"></ol>
+    </div>
+    <div class="tbrw" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><u id="turl">flordemimo · home</u></div>
+      <div class="tvp" id="tvp">
+        <div class="tcam" id="tcam">
+          <img data-pg="home" src="img/pg-home.webp" alt="" width="1200" height="3373">
+          <img data-pg="cat" src="img/pg-catalogo.webp" alt="" width="1200" height="2548" loading="lazy">
+          <img data-pg="desc" src="img/pg-desc.webp" alt="" width="1200" height="3168" loading="lazy">
+          <img data-pg="comp" src="img/pg-comp.webp" alt="" width="1200" height="3168" loading="lazy">
+          <img data-pg="aval" src="img/pg-aval.webp" alt="" width="1200" height="2986" loading="lazy">
+          <div class="tbox" id="tbox"></div>
+        </div>
+        <div class="tnote out" id="tnote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== COMO FICOU ====================== -->
+<section id="entrega" class="sec round on-dark" aria-labelledby="t-ent">
+  <div class="wrap">
+    <p class="lbl">como ficou.</p>
+    <h2 id="t-ent" class="big reveal"><span class="ln"><span>Cinco telas,</span></span><span class="ln"><span><em>uma compra leve</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px;max-width:720px">Da home à aba de avaliações. Cada tela rola sozinha, uma de cada vez; passe o mouse sobre qualquer uma para percorrê-la inteira.</p>
+    <div class="pages5 stg" id="pages5">
+      <figure class="pg" style="--rot:-1.5deg"><div class="brw"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/pg-home.webp" alt="Home da Flor de Mimo: banner com mascote, categorias, produtos, benefícios, fundadora, FAQ e newsletter" width="1200" height="3373" loading="lazy"></div></div><figcaption><b>Home</b>Marca, categorias e fundadora</figcaption></figure>
+      <figure class="pg" style="--rot:1deg;--ty:28px"><div class="brw"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/pg-catalogo.webp" alt="Catálogo com filtros por categoria e manifesto da marca" width="1200" height="2548" loading="lazy"></div></div><figcaption><b>Catálogo</b>Filtros e manifesto</figcaption></figure>
+      <figure class="pg" style="--rot:-1deg"><div class="brw"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/pg-desc.webp" alt="Página de produto na aba de descrição, com fotos de uso" width="1200" height="3168" loading="lazy"></div></div><figcaption><b>Produto · descrição</b>Como usar e fotos de uso</figcaption></figure>
+      <figure class="pg" style="--rot:1.5deg;--ty:28px"><div class="brw"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/pg-comp.webp" alt="Página de produto na aba de composição, com os selos" width="1200" height="3168" loading="lazy"></div></div><figcaption><b>Produto · composição</b>INCI e selos</figcaption></figure>
+      <figure class="pg" style="--rot:-1deg"><div class="brw"><div class="bar"><i></i><i></i><i></i></div><div class="v"><img src="img/pg-aval.webp" alt="Página de produto na aba de avaliações de mães" width="1200" height="2986" loading="lazy"></div></div><figcaption><b>Produto · avaliações</b>A voz de outras mães</figcaption></figure>
+    </div>
+    <p class="mobnote fade"><b>Versão mobile.</b> As mesmas páginas foram adaptadas para o celular, para manter a leveza em qualquer tela.</p>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-fech">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-fech" class="big reveal"><span class="ln"><span>Acolhedora</span></span><span class="ln"><span><em>e clara</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma loja com a cara da marca.</h3><p>Acolhedora como a Mimo e clara como um e-commerce.</p></article>
+      <article style="--rot:1deg"><h3>Confiança em cada passo.</h3><p>Composição, selos, fundadora, FAQ e avaliações respondem às dúvidas antes que elas virem abandono.</p></article>
+      <article style="--rot:-1deg"><h3>Navegação por necessidade.</h3><p>Produtos organizados por kits e momentos de uso.</p></article>
+      <article style="--rot:1.5deg"><h3>Copy e design juntos.</h3><p>Texto e layout nasceram no mesmo processo, com o mesmo tom.</p></article>
+    </div>
+    <p class="lbl" style="margin:96px 0 0">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Descobrir antes de desenhar.</b><p>O Double Diamond mostrou que o problema era confiança, não vitrine.</p></li>
+      <li><span>02</span><b>Tom de voz é UX.</b><p>Falar como uma mãe fala com outra reduz a distância até a compra.</p></li>
+      <li><span>03</span><b>Delicadeza também converte.</b><p>Um CTA sutil, no lugar certo, funciona melhor do que um botão gritando.</p></li>
+    </ol>
+    <p class="lbl" style="margin:96px 0 0">créditos.</p>
+    <table class="cred fade">
+      <thead><tr><th scope="col">Função</th><th scope="col">Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Briefing, planejamento, copy, UX/UI, referências e apresentação</td><td>Tati Ferreira</td></tr>
+        <tr><td>Agência</td><td>F.Design</td></tr>
+        <tr><td>Validação e desenvolvimento</td><td>F.Design</td></tr>
+        <tr><td>Cliente</td><td>Flor de Mimo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <div class="wrap">
+    <div class="endmark">
+      <h2 id="t-fim" class="big reveal"><span class="ln"><span>Com verdade,</span></span><span class="ln"><span>sem medo</span></span><span class="ln"><span><em>e com amor.</em></span></span></h2>
+      <p class="lead fade" style="max-width:640px">Uma loja feita do jeito mais puro possível.</p>
+      <div class="cta fade">
+        <a class="p" href="/projetos/renova-ai/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const ez = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const onView = (el, fn, th = .3) => new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold: th }).observe(el);
+
+/* menu */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+const setMenu = o => { document.body.classList.toggle('menu-open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); o ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* contadores */
+const count = el => {
+  const to = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  const out = v => el.textContent = pre + fmt(v, d) + suf;
+  if (RM) { out(to); return; }
+  const t0 = performance.now(), dur = 1500;
+  const step = t => { const p = clamp((t - t0) / dur, 0, 1); out(to * ez(p)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+/* entradas */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const t = e.target; t.classList.add('in');
+  $$('[data-count]', t).forEach(count);
+  io.unobserve(t);
+}), { threshold: .18 });
+$$('.reveal,.fade,.stg,.nums').forEach(el => io.observe(el));
+
+/* capa: o cartão de produto troca de foto e de aba */
+{ const ims = $$('#pcard .ph img'), tbs = $$('#pcard .tb span'); let k = 0;
+  if (!RM) setInterval(() => { k = (k + 1) % 3; ims.forEach((x, j) => x.classList.toggle('on', j === k)); tbs.forEach((x, j) => x.classList.toggle('on', j === k)); }, 2600); }
+
+/* divisores: pincelada desenhada pela rolagem */
+const loops = $$('.act svg.loop');
+const drawLoops = () => loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); s.style.setProperty('--draw', 1 - p * 1.3); });
+
+/* ===== double diamond ===== */
+const DD = [
+  ['Descobrir', 'abrir', 'Briefing com a marca, a história da fundadora, os produtos, as dúvidas das mães e referências de lojas de cosméticos naturais.', ['Briefing', 'Referências', 'Público'], '#95D1F6'],
+  ['Definir', 'fechar', 'O problema central: a mãe precisa confiar antes de comprar. Daí saíram o tom de voz, a arquitetura da loja e os pontos de prova.', ['Problema', 'Tom', 'Arquitetura'], '#FFFFFF'],
+  ['Desenvolver', 'abrir', 'Planejamento das páginas, copy e explorações de layout, cores, tipografia e fotografia.', ['Copy', 'Layout', 'Visual'], '#95D1F6'],
+  ['Entregar', 'fechar', 'Design final de home, catálogo e produto, versão mobile e apresentação ao cliente.', ['UI', 'Responsivo', 'Apresentação'], '#FFFFFF']
+];
+/* raios: abrir = leque saindo do vértice; fechar = leque chegando ao vértice */
+const RAYS = []; const rays = $('#rays');
+[[40, 270, 0], [270, 500, 1], [500, 730, 2], [730, 960, 3]].forEach(([a, b, h]) => {
+  const open = h % 2 === 0;
+  [-.62, -.3, 0, .3, .62].forEach(f => {
+    const vx = open ? a : b, ex = open ? b - 18 : a + 18, ey = 220 + f * 300 * (1 - .12);
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('class', 'ray'); p.setAttribute('pathLength', '1'); p.setAttribute('stroke', DD[h][4]);
+    p.setAttribute('d', open ? `M${vx} 220 Q ${(vx + ex) / 2} ${220 + f * 120} ${ex} ${ey}` : `M${ex} ${ey} Q ${(vx + ex) / 2} ${220 + f * 120} ${vx} 220`);
+    rays.append(p); RAYS.push([h, p]);
+  });
+});
+const CHIPS = [[[120, 170], [175, 245], [120, 300]], [[350, 150], [395, 220], [350, 290]], [[580, 170], [635, 245], [580, 300]], [[810, 150], [855, 220], [810, 290]]];
+$('#dchips').innerHTML = DD.map((d, h) => d[3].map((c, k) => `<span data-h="${h}" style="left:${CHIPS[h][k][0] / 10}%;top:${CHIPS[h][k][1] / 4.4}%;background:${d[4]};transition-delay:${k * .12}s">${c}</span>`).join('')).join('');
+const metodo = $('#metodo'), draws = $$('.dd .draw'), halves = $$('.dd .half'), dtx = $$('.dd text[data-t]'), chips = $$('#dchips span'), dfoot = $$('.dfoot i'), ddot = $('#ddot');
+const dk = $('#dk'), dh = $('#dh'), dp = $('#dp');
+const PATHPTS = [[40, 220], [270, 50], [500, 220], [730, 390], [960, 220]];
+let dI = -1;
+const setD = i => {
+  if (i === dI) return; dI = i;
+  dk.textContent = `fase 0${i + 1} / 04 · ${DD[i][1]}`;
+  dh.innerHTML = `${DD[i][0]}<small>${['quem é a Mimo e quem compra?', 'o que a mãe precisa para confiar?', 'como a loja fala e se mostra?', 'está pronta para vender?'][i]}</small>`;
+  dp.textContent = DD[i][2];
+  [dh, dp].forEach(el => { el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); });
+};
+const tickD = () => {
+  let p;
+  if (innerWidth <= 700) p = .9999;
+  else { const r = metodo.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight), 0, .9999); }
+  if (RM) p = Math.max(p, 0);
+  const i = Math.floor(p * 4), s = p * 4 - i;
+  setD(innerWidth <= 700 ? 0 : i);
+  draws.forEach((d, k) => d.style.setProperty('--d', k < i ? 0 : k === i ? 1 - ez(s * 1.6) : 1));
+  RAYS.forEach(([h, r]) => r.style.setProperty('--d', h < i ? 0 : h === i ? 1 - ez(s * 1.4 - .15) : 1));
+  halves.forEach((hf, k) => { hf.classList.toggle('on', k === i); hf.classList.toggle('done', k < i); });
+  dtx.forEach((t, k) => t.classList.toggle('on', k <= i));
+  chips.forEach(c => c.classList.toggle('on', +c.dataset.h < i || (+c.dataset.h === i && s > .35)));
+  dfoot.forEach((g, k) => g.style.setProperty('--f', k < i ? 1 : k === i ? s : 0));
+  /* ponto que percorre o contorno superior/inferior alternado */
+  const a = PATHPTS[i], b = PATHPTS[i + 1], e = ez(s * 1.2);
+  ddot.setAttribute('cx', a[0] + (b[0] - a[0]) * e); ddot.setAttribute('cy', a[1] + (b[1] - a[1]) * e);
+};
+
+/* ===== processo ===== */
+const PHC = { Descobrir: '#95D1F6', Definir: '#FFFFFF', Desenvolver: '#95D1F6', Entregar: '#FFFFFF' };
+const STEPS = [
+  ['01', 'Briefing', 'Descobrir', 'Quem é a Mimo e quem compra?', 'Briefing, história da fundadora e mapa de produtos'],
+  ['02', 'Referências', 'Descobrir', 'Como outras marcas vendem cuidado?', 'Pesquisa de referências visuais e de e-commerce'],
+  ['03', 'Planejamento', 'Definir', 'O que a mãe precisa ver para confiar?', 'Arquitetura da loja, jornada de compra e pontos de prova'],
+  ['04', 'Copy', 'Desenvolver', 'Como a marca fala?', 'Tom de voz e textos de todas as páginas'],
+  ['05', 'Design', 'Desenvolver', 'Como a loja transmite calma e segurança?', 'Layout, paleta, tipografia e fotografia'],
+  ['06', 'Apresentação', 'Entregar', 'Está pronta para vender?', 'Home, catálogo, produto, mobile e apresentação']
+];
+const ptrack = $('#ptrack');
+ptrack.insertAdjacentHTML('beforeend', STEPS.map(s => `<article class="ps"><span class="dot" aria-hidden="true"></span><div class="card"><div class="top"><span class="k">fase ${s[0]} / 06</span><span class="mt" style="background:${PHC[s[2]]}">${s[2]}</span></div><h3>${s[1]}</h3><p class="q">${s[3]}</p><div class="out"><small>entregas da fase</small>${s[4]}</div></div></article>`).join(''));
+const processo = $('#processo'), pss = $$('.ps'), pfill = $('#pfill'), pcur = $('#pcur'), pnum = $('#pnum');
+const tickP = () => {
+  if (innerWidth <= 760) { pss.forEach(p => p.classList.add('on')); return; }
+  const r = processo.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  const over = Math.max(0, ptrack.scrollWidth - innerWidth);
+  ptrack.style.transform = `translateX(${-over * p}px)`;
+  const first = pss[0].offsetLeft + 33, last = pss[pss.length - 1].offsetLeft + 33;
+  const x = first + (last - first) * p;
+  pfill.parentElement.style.setProperty('--w', x + 'px'); pcur.style.transform = `translateX(${x - 3}px)`;
+  const i = Math.min(5, Math.round(p * 5)); pss.forEach((s, k) => s.classList.toggle('on', k === i)); pnum.textContent = STEPS[i][0];
+};
+
+/* ===== matriz ===== */
+const ROWS = [['Briefing', 'part', 'fdp'], ['Referências', 'me', 'fdp'], ['Planejamento e arquitetura', 'me', ''], ['Copy e tom de voz', 'me', 'fdp'], ['UX/UI desktop e mobile', 'me', ''], ['Apresentação', 'me', 'fdf'], ['Validação e desenvolvimento', '', 'fdf']];
+const ck = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const cellFor = v => v === 'me' ? `<span class="cell me">${ck}<span>fez</span></span>` : v === 'part' ? `<span class="cell me part">${ck}<span>participou</span></span>` : v === 'fdf' ? `<span class="cell fd">${ck}<span>fez</span></span>` : v === 'fdp' ? `<span class="cell fd part">${ck}<span>participou</span></span>` : v === 'tb' ? '<span class="cell tb">a confirmar</span>' : '<span class="cell" style="background:none">—</span>';
+$('#mxt tbody').innerHTML = ROWS.map(r => `<tr class="${r[1] ? '' : 'other'}"><td>${r[0]}</td><td>${cellFor(r[1])}</td><td>${cellFor(r[2])}</td></tr>`).join('');
+const mx = $('#mx'), mxcur = $('#mxcur'), trs = $$('#mxt tbody tr');
+$$('#mx .seg button').forEach(b => b.addEventListener('click', () => { $$('#mx .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); mx.classList.toggle('mine', b.dataset.f === '1'); }));
+const runMx = () => {
+  if (RM) { trs.forEach(t => t.classList.add('lit')); mxcur.style.display = 'none'; return; }
+  let k = 0;
+  const next = () => {
+    if (k >= trs.length) { setTimeout(() => { mxcur.style.opacity = 0; }, 500); return; }
+    const tr = trs[k], c = tr.cells[ROWS[k][1] ? 1 : 2], mr = mx.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    mxcur.style.transform = `translate(${cr.left - mr.left + cr.width / 2}px,${cr.top - mr.top + cr.height / 2}px)`;
+    setTimeout(() => { mxcur.classList.add('click'); tr.classList.add('lit'); setTimeout(() => mxcur.classList.remove('click'), 160); k++; setTimeout(next, 300); }, 600);
+  };
+  next();
+};
+onView(mx, runMx, .45);
+
+/* ===== ato 1 · dúvidas ligadas à loja ===== */
+const QS = [
+  ['É seguro para recém-nascidos?', ['faq'], '<b>FAQ</b>, logo na primeira pergunta, e selo de indicação pediátrica <span class="tbc">a confirmar</span>.'],
+  ['É vegano? Tem conservantes ou fragrâncias artificiais?', ['faq', 'comp'], '<b>FAQ e aba de composição</b>, com os selos do que a fórmula não tem.'],
+  ['Serve para adultos também?', ['faq', 'cat'], '<b>FAQ e categorias por necessidade</b>, com fotos de toda a família.'],
+  ['Quem está por trás da marca?', ['fund'], '<b>Seção da fundadora e manifesto</b>, que dão rosto e verdade à marca.'],
+  ['Outras mães aprovam?', ['aval'], '<b>Avaliações na página de produto</b>, na voz de outras mães.']
+];
+$('#qlist').innerHTML = QS.map((q, i) => `<li><button type="button" aria-pressed="false" data-q="${i}"><small>dúvida 0${i + 1}</small>${q[0]}</button></li>`).join('');
+const qa = $('#qa'), qbtns = $$('#qlist button'), zones = $$('.zone[data-z]'), qline = $('#qline'), qpath = $('#qline path'), qdot = $('#qline circle'), qans = $('#qans');
+let qI = 0, qT;
+const lineQ = () => {
+  const b = qbtns[qI], z = zones.find(x => x.dataset.z === QS[qI][1][0]); if (!b || !z) return;
+  const r = qa.getBoundingClientRect(), br = b.getBoundingClientRect(), zr = z.getBoundingClientRect();
+  const x1 = br.right - r.left, y1 = br.top - r.top + br.height / 2, x2 = zr.left - r.left, y2 = zr.top - r.top + zr.height / 2;
+  qline.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+  qpath.setAttribute('d', `M${x1} ${y1} C ${x1 + 50} ${y1}, ${x2 - 50} ${y2}, ${x2} ${y2}`);
+  qdot.setAttribute('cx', x2); qdot.setAttribute('cy', y2);
+};
+const setQ = i => {
+  qI = i; qbtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  zones.forEach(z => { const at = QS[i][1].indexOf(z.dataset.z); z.classList.toggle('on', at >= 0); z.classList.toggle('main', at === 0); });
+  qans.innerHTML = QS[i][2];
+  setTimeout(lineQ, 520); lineQ();
+};
+const autoQ = () => { clearInterval(qT); if (!RM) qT = setInterval(() => setQ((qI + 1) % QS.length), 3400); };
+qbtns.forEach((b, i) => b.addEventListener('click', () => { setQ(i); clearInterval(qT); }));
+setQ(0);
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (autoQ(), lineQ()) : clearInterval(qT)), { threshold: .3 }).observe(qa);
+addEventListener('resize', lineQ);
+
+/* ===== ato 2 · jornada da mãe ===== */
+const JR = [
+  ['home', 'Apresentar a marca, as categorias, os produtos, a fundadora e as garantias.', 0, -1],
+  ['catálogo', 'Filtrar por categoria e reforçar o manifesto da marca.', 1, -1],
+  ['produto · descrição', 'Descrever o produto, como usar e os cuidados, com fotos de uso.', 2, 0],
+  ['produto · composição', 'Mostrar a composição completa e os selos do que a fórmula não tem.', 2, 1],
+  ['produto · avaliações', 'Reunir as avaliações de outras mães antes da decisão.', 2, 2],
+  ['carrinho', 'Com as dúvidas respondidas, o convite para comprar vem na hora certa.', 2, 3]
+];
+const jour = $('#jour'), jcs = $$('.jc'), jts = $$('.jtabs span'), jmom = $('#jmom'), jk = $('#jk'), jp = $('#jp');
+let jI = 0, jT;
+const setJ = i => {
+  jI = i; const [n, t, c, tab] = JR[i];
+  jcs.forEach((x, k) => x.classList.toggle('on', k === c));
+  jts.forEach((x, k) => x.classList.toggle('on', k === tab));
+  jk.textContent = 'papel na jornada · ' + n; jp.textContent = t; jp.style.animation = 'none'; void jp.offsetWidth; jp.style.animation = '';
+  const target = tab >= 0 ? jts[tab] : jcs[c].querySelector('.th');
+  const r = jour.getBoundingClientRect(), tr = target.getBoundingClientRect();
+  jmom.style.transform = `translate(${tr.left - r.left + tr.width * (tab >= 0 ? .5 : .62)}px,${tr.top - r.top + tr.height * (tab >= 0 ? .5 : .55)}px)`;
+};
+const autoJ = () => { clearInterval(jT); if (!RM) jT = setInterval(() => setJ((jI + 1) % JR.length), 2800); };
+jcs.forEach((b, i) => b.addEventListener('click', () => { setJ([0, 1, 2][i]); clearInterval(jT); }));
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (setJ(jI), autoJ()) : clearInterval(jT)), { threshold: .35 }).observe(jour);
+addEventListener('resize', () => setJ(jI));
+
+/* filtro por necessidade */
+const PRODS = [['Shampoo', 'prod1', 'cap'], ['Condicionador', 'prod2', 'cap'], ['Pomada', 'prod3', 'pom'], ['Óleo corporal', 'prod4', 'oleo'], ['Sal de banho', 'prod5', 'banho'], ['Vapor de banho', 'prod6', 'banho'], ['Hidratante', 'prod7', 'hid']];
+const CATS = [['', 'Todos'], ['hid', 'Hidratantes'], ['cap', 'Produtos capilares'], ['oleo', 'Óleo corporal'], ['pom', 'Pomada'], ['banho', 'Itens para banho']];
+$('#fchips').innerHTML = CATS.map((c, i) => `<button type="button" data-c="${c[0]}" aria-pressed="${i === 0}">${c[1]}</button>`).join('');
+$('#fgrid').innerHTML = PRODS.map(p => `<figure data-c="${p[2]}"><img src="img/${p[1]}.webp" alt="${p[0]} Flor de Mimo" width="305" height="305" loading="lazy"><figcaption>${p[0]}</figcaption></figure>`).join('');
+const fbtns = $$('#fchips button'), figs = $$('#fgrid figure'), fcount = $('#fcount');
+let fI = 0, fT;
+const setF = i => {
+  fI = i; const c = CATS[i][0];
+  fbtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  let n = 0; figs.forEach(f => { const hit = !c || f.dataset.c === c; f.classList.toggle('off', !hit); f.classList.toggle('hit', !!c && hit); if (hit) n++; });
+  fcount.textContent = n + (n === 1 ? ' produto' : ' produtos');
+};
+fbtns.forEach((b, i) => b.addEventListener('click', () => { setF(i); clearInterval(fT); }));
+new IntersectionObserver(es => es.forEach(e => { clearInterval(fT); if (e.isIntersecting && !RM) fT = setInterval(() => setF((fI + 1) % CATS.length), 2200); }), { threshold: .4 }).observe($('#filt'));
+
+/* tom de voz */
+onView($('#tone'), () => $('#tone').classList.add('in'), .35);
+const TQ = ['"Porque cuidado nunca é demais."', '"É amor em forma de toque."', '"Sem conservantes, sem químicas agressivas, sem excessos."', '"Cuidar com verdade, sem medo e com amor."'];
+{ let k = 0; const tq = $('#tq'); if (!RM) setInterval(() => { tq.classList.add('out'); setTimeout(() => { k = (k + 1) % TQ.length; tq.textContent = TQ[k]; tq.classList.remove('out'); }, 350); }, 3600); }
+
+/* ===== ato 3 · copy digitada ===== */
+const LINES = [
+  ['Flor de Mimo é feito do jeito mais puro possível: ', 'com ingredientes 100% naturais.', 'manifesto · catálogo'],
+  ['Criei a Mimo porque toda mãe merece cuidar ', 'com verdade, sem medo e com amor.', 'fundadora · home'],
+  ['E quando vem da natureza… ', 'é amor em forma de toque.', 'fundadora · home']
+];
+const typed = $('#typed'), wcount = $('#wcount'), ccount = $('#ccount'), cidx = $('#cidx'), csrc = $('#csrc');
+const paint = (a, b) => { typed.textContent = a; if (b) { const em = document.createElement('em'); em.textContent = b; typed.append(em); } const s = a + (b || ''); ccount.textContent = s.length; wcount.textContent = s.trim() ? s.trim().split(/\s+/).length : 0; };
+const typeLoop = async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let li = 0;
+  for (;;) {
+    const [a, b, src] = LINES[li], full = a + b; cidx.textContent = (li + 1) + '/3'; csrc.textContent = src;
+    for (let n = 0; n <= full.length; n++) { paint(full.slice(0, Math.min(n, a.length)), n > a.length ? full.slice(a.length, n) : ''); await wait(36); }
+    await wait(2600);
+    for (let n = full.length; n >= 0; n -= 3) { paint(full.slice(0, Math.min(n, a.length)), n > a.length ? full.slice(a.length, n) : ''); await wait(12); }
+    await wait(300); li = (li + 1) % LINES.length;
+  }
+};
+if (RM) paint(LINES[0][0], LINES[0][1]); else onView($('#cdeck'), typeLoop);
+
+/* cor da linha: palco que troca de produto e de fundo */
+const LINEC = [['Shampoo', 'prod1', '#C9B5DC', 'Fundo lilás, da linha de lavanda'], ['Condicionador', 'prod2', '#F2BA84', 'Fundo pêssego'], ['Pomada', 'prod3', '#F2CC8E', 'Fundo amarelo, da calêndula'], ['Óleo corporal', 'prod4', '#F4E6D2', 'Fundo areia clara'], ['Sal de banho', 'prod5', '#DADAA3', 'Fundo verde-claro, da menta'], ['Vapor de banho', 'prod6', '#AABF84', 'Fundo oliva'], ['Hidratante', 'prod7', '#EBBABF', 'Fundo rosa']];
+const stage = $('#stage'), sims = $('#sims'), sname = $('#sname'), sline = $('#sline'), sdots = $('#sdots');
+sims.innerHTML = LINEC.map((p, i) => `<img src="img/${p[1]}.webp" alt="" loading="lazy"${i === 0 ? ' class="on"' : ''}>`).join('');
+sdots.innerHTML = LINEC.map(() => '<i></i>').join('');
+const sImgs = $$('img', sims), sD = $$('i', sdots);
+let sI = 0;
+const setS = i => { sI = i; stage.style.background = LINEC[i][2]; sname.textContent = LINEC[i][0]; sline.textContent = LINEC[i][3]; sImgs.forEach((x, k) => x.classList.toggle('on', k === i)); sD.forEach((x, k) => x.classList.toggle('on', k === i)); };
+setS(0); if (!RM) setInterval(() => setS((sI + 1) % LINEC.length), 2400);
+onView($('#vis'), () => $('#vis').classList.add('in'), .25);
+
+/* fotografia: paralaxe */
+const pims = $$('#photos img');
+const tickPh = () => { if (RM) return; pims.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const c = (r.top + r.height / 2 - innerHeight / 2); im.style.setProperty('--py', (c * +im.dataset.sp).toFixed(1) + 'px'); }); };
+
+/* vitrine que corre */
+$('#marq').innerHTML = [...PRODS, ...PRODS].map((p, i) => `<figure${i >= PRODS.length ? ' aria-hidden="true"' : ''}><img src="img/${p[1]}.webp" alt="${i >= PRODS.length ? '' : p[0]}" width="305" height="305" loading="lazy"><figcaption>${p[0]}</figcaption></figure>`).join('');
+
+/* ===== ato 4 · tour pela loja (câmera) ===== */
+const PGH = { home: 5398, cat: 4078, desc: 5070, comp: 5070, aval: 4780 };
+const PGN = { home: 'home', cat: 'catálogo', desc: 'produto · descrição', comp: 'produto · composição', aval: 'produto · avaliações' };
+const TOUR = [
+  ['home', 320, 100, 1600, 790, 'Banner com mascote', 'Dar personalidade e destacar o lançamento: o mascote lilás apresenta a Serenidade de Lavanda & Capim-limão.', 'o mascote apresenta o lançamento'],
+  ['home', 148, 830, 1773, 1262, 'Categorias com fotos reais', 'Navegar por necessidade. Cada categoria mostra um momento real de uso, do hidratante aos itens para banho.', 'momentos reais, não só embalagens'],
+  ['home', 300, 1400, 1620, 2240, 'Vitrine por cor de linha', 'Os produtos aparecem cada um no fundo da sua linha, o que deixa a vitrine organizada e leve.', 'cada linha, uma cor'],
+  ['home', 281, 2318, 1640, 2430, 'Barra de benefícios', 'Frete grátis, garantia, suporte e pagamento flexível na mesma linha, antes que a dúvida apareça.', '4 garantias numa linha'],
+  ['home', 200, 2510, 1640, 3225, 'Seção da fundadora', 'Dar rosto e verdade à marca: "Criei a Mimo porque toda mãe merece cuidar com verdade, sem medo e com amor."', 'a fala da fundadora'],
+  ['cat', 240, 520, 1640, 1050, 'Catálogo com filtros', 'Filtrar por categoria, com filtros simples e a contagem de produtos em cada uma.', 'filtros simples'],
+  ['cat', 140, 1230, 1640, 1950, 'Manifesto no catálogo', 'O catálogo reforça o propósito: ingredientes 100% naturais, sem conservantes, sem químicas agressivas, sem excessos.', 'o propósito perto da compra'],
+  ['desc', 300, 180, 1620, 1010, 'Página de produto', 'Galeria com fotos em cena, preço, descrição curta e o botão de carrinho na primeira dobra.', 'tudo para decidir, sem rolar'],
+  ['desc', 230, 1090, 1690, 2200, 'Aba de descrição', 'Como usar, cuidados e fotos de uso, sem poluir a tela.', 'aba 1 · descrição'],
+  ['comp', 280, 1090, 1650, 1910, 'Aba de composição com selos', 'Composição INCI, composição em português e os sete selos do que a fórmula não tem.', 'aba 2 · o que tem e o que não tem'],
+  ['aval', 200, 1090, 1720, 1770, 'Aba de avaliações', 'A voz de outras mães, com nota, data e o relato de quem já usou.', 'aba 3 · outras mães aprovam'],
+  ['home', 70, 3320, 1850, 4430, 'FAQ, newsletter e WhatsApp', 'Tirar dúvidas e manter o contato: cinco perguntas que travam a compra, cadastro de novidades e atendimento pelo WhatsApp.', 'dúvida respondida, contato aberto']
+];
+const NT = TOUR.length;
+$('#tsegs').innerHTML = TOUR.map(() => '<i></i>').join('');
+$('#tlist').innerHTML = TOUR.map((t, i) => `<li><button type="button"><span>${String(i + 1).padStart(2, '0')}</span>${t[5]}</button></li>`).join('');
+$('#tk').textContent = `recurso 01 / ${NT}`;
+const tourS = $('#tour'), tvp = $('#tvp'), tcam = $('#tcam'), tbox = $('#tbox'), tnote = $('#tnote'), turl = $('#turl'), timgs = $$('#tcam img'), tsegs = $$('#tsegs i'), tbtns = $$('#tlist button');
+const tk = $('#tk'), th = $('#th'), tp = $('#tp');
+let tI = -1;
+const camT = i => {
+  const [pg, x0, y0, x1, y1] = TOUR[i], W = tvp.clientWidth, V = tvp.clientHeight, k = W / 1920;
+  const s = Math.min(1.5, .84 * V / ((y1 - y0) * k), .94 * W / ((x1 - x0) * k));
+  const tx = W / 2 - s * k * (x0 + x1) / 2, ty = V / 2 - s * k * (y0 + y1) / 2;
+  tcam.style.height = (PGH[pg] * k) + 'px';
+  tcam.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  Object.assign(tbox.style, { left: x0 * k + 'px', top: y0 * k + 'px', width: (x1 - x0) * k + 'px', height: (y1 - y0) * k + 'px' });
+  /* nota no canto superior da caixa, dentro da tela */
+  const bx = tx + s * k * x0, by = ty + s * k * y0;
+  tnote.style.left = clamp(bx + 8, 8, W - 200) + 'px'; tnote.style.top = clamp(by - 22, 8, V - 60) + 'px';
+};
+const setT = i => {
+  if (i === tI) return; tI = i;
+  const t = TOUR[i];
+  timgs.forEach(im => im.classList.toggle('on', im.dataset.pg === t[0]));
+  turl.textContent = 'flordemimo · ' + PGN[t[0]];
+  tk.textContent = `recurso ${String(i + 1).padStart(2, '0')} / ${NT}`; th.textContent = t[5]; tp.textContent = t[6];
+  [th, tp].forEach(el => { el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); });
+  tbtns.forEach((b, k) => b.setAttribute('aria-current', k === i));
+  tnote.classList.add('out');
+  camT(i);
+  clearTimeout(setT.t); setT.t = setTimeout(() => { tnote.textContent = t[7]; tnote.classList.remove('out'); }, 700);
+};
+tbtns.forEach((b, i) => b.addEventListener('click', () => { const top = tourS.offsetTop + (tourS.offsetHeight - innerHeight) * ((i + .5) / NT); scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); }));
+const tickT = () => {
+  const r = tourS.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, .9999);
+  const i = Math.floor(p * NT), s = p * NT - i;
+  setT(i);
+  tsegs.forEach((g, k) => g.style.setProperty('--f', k < i ? 1 : k === i ? s : 0));
+};
+addEventListener('resize', () => { if (tI >= 0) camT(tI); });
+
+/* ===== como ficou: uma tela rola por vez ===== */
+const pgs = $$('#pages5 .pg');
+const setVh = () => pgs.forEach(p => p.style.setProperty('--vh', p.querySelector('.v').clientHeight + 'px'));
+setVh(); addEventListener('resize', setVh);
+{ let k = -1, T; const run = () => { pgs.forEach(p => p.classList.remove('auto')); k = (k + 1) % pgs.length; pgs[k].classList.add('auto'); };
+  if (!RM) new IntersectionObserver(es => es.forEach(e => { clearInterval(T); if (e.isIntersecting) { run(); T = setInterval(run, 9800); } else pgs.forEach(p => p.classList.remove('auto')); }), { threshold: .3 }).observe($('#pages5')); }
+
+/* laço de rolagem */
+let raf = 0;
+const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; drawLoops(); tickD(); tickP(); tickT(); tickPh(); }); };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+drawLoops(); tickD(); tickP(); tickT(); tickPh();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

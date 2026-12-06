@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case DPI Páscoa · Tati Ferreira</title>
+<meta name="description" content="Case DPI Indústria Mecânica: campanha de endomarketing Páscoa Premiada, do Método A.R.T.E. aos dois concursos e às peças do refeitório ao Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Lilita+One&display=swap">
+<style>
+/* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a campanha entra em cena como campanha.
+   IDEA: um jogo de Páscoa. A página se comporta como a própria campanha: letras de doce, uma urna, um estandarte e um coelho anfitrião.
+   PICTURE: a abertura é o key visual com confeitos caindo; o processo é uma trilha de caça aos ovos; a mecânica é um concurso que dá para jogar.
+   COLOUR/TYPE: tokens da home (tinta, royal, rosa, céu, névoa) · Plus Jakarta / Instrument Serif / JetBrains Mono.
+   LAYOUT: o roxo, o chocolate, a Anton e a Lilita One da campanha só dentro das peças e das demonstrações da campanha. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --dv:#5B1FC8;--rx:#5B1FC8;--rx2:#3D1192;--rx3:#26085E;--ouro:#E7B04A;--choc:#6B3A23;--choc2:#3E1E0F;--grama:#46A83A;--fita:#D8323C;--glace:#F59FC3;--cand:#E5487D;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --pesada:'Anton',Impact,sans-serif;--doce:'Lilita One','Anton',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.7,.5,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,#abertura button:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em,.white .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+.tbd{display:inline-block;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}.stg.in>*:nth-child(8){transition-delay:.42s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto;overflow-y:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}#menu li:nth-child(8){transition-delay:.35s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 0;font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:24px 0 0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- ficha + números ---------- */
+#ficha{background:var(--tinta);color:#fff;padding-top:120px}
+.intro{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:1040px;color:#fff;text-wrap:pretty}
+.intro b{color:var(--rosa);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 80px;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.08);color:var(--claro2)}
+.ficha{display:grid;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:80px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--rosa)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:220px}
+.nums .tbd{margin-top:10px;color:var(--claro3)}
+
+/* ---------- 02 · contexto + 03 · método ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2),box-shadow .4s,background .4s}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--rosa)}.ccard.hl p{color:rgba(255,255,255,.92)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:70px;width:120px}
+#metodo{background:#fff}
+#metodo .ccard{background:var(--nevoa);box-shadow:none;min-height:360px}
+.ccard .ph{display:block;margin-top:auto;padding-top:22px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto3)}
+#metodo .ccard .q{margin:18px 0 10px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--tinta)}
+#metodo .ccard.on{background:var(--tinta);color:#fff}
+#metodo .ccard.on p,#metodo .ccard.on .q{color:#fff}#metodo .ccard.on .ph{color:var(--claro2)}#metodo .ccard.on .n{color:var(--ceu)}
+.gate{position:absolute;right:18px;top:18px;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:#fff;color:var(--texto3);transition:background .3s,color .3s}
+.gate svg{width:12px;height:12px}
+.ccard.ok .gate{background:var(--rosa);color:var(--tinta)}
+.arte-rail{position:relative;height:6px;border-radius:6px;background:var(--linha);margin:28px 0 0;overflow:hidden}
+.arte-rail i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--ease)}
+.checkp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;font-size:15px;color:var(--texto2)}
+.checkp b{font:500 12px var(--mono);letter-spacing:.04em;color:#fff;background:var(--tinta);padding:6px 10px;border-radius:999px}
+
+/* ---------- 04 · processo: linha de montagem ---------- */
+#processo{background:var(--nevoa)}
+.line{margin-top:56px;border-radius:24px;background:var(--tinta);color:#fff;padding:28px clamp(16px,3vw,36px) 30px;overflow:hidden}
+.lhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.lhead b{color:#fff;font-weight:500}
+.track{position:relative;margin:48px 0 0}
+.tl{position:absolute;left:calc(100% / 12);right:calc(100% / 12);top:28px;height:2px;background:#3A4552}
+.tl i{position:absolute;inset:0;background:var(--rosa);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tl b{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 6px rgba(254,246,240,.16),0 0 26px rgba(254,246,240,.7)}
+.nodes{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.nodes li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.nodes .c{width:56px;height:56px;margin-bottom:8px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);box-shadow:inset 0 0 0 1.5px #3A4552;color:var(--claro3);transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--pop)}
+.nodes .c svg{width:24px;height:24px;overflow:visible}
+.nodes small{font:500 11px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.nodes b{font-size:14px;font-weight:500;color:var(--claro3);transition:color .3s}
+.nodes li.past .c{background:#fff;color:var(--tinta);box-shadow:none}
+.nodes li.cur .c{background:var(--rosa);color:var(--tinta);box-shadow:0 0 0 8px rgba(254,246,240,.14);transform:scale(1.14)}
+.nodes li.past b,.nodes li.cur b{color:#fff}
+.ldet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--escuro2)}
+.ln2{font-weight:500;font-size:clamp(64px,8vw,112px);letter-spacing:-.06em;line-height:.85;color:var(--rosa);font-variant-numeric:tabular-nums}
+.lm{margin:0;font:500 12px var(--mono);color:var(--ceu);letter-spacing:.04em}
+.lq{margin:8px 0 6px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,36px);line-height:1.1;color:#fff;text-wrap:balance}
+.le{margin:0;color:var(--claro2);font-size:16px}
+.ldet.sw>*{animation:sw .55s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:640px){.nodes .c{width:40px;height:40px}.nodes .c svg{width:18px;height:18px}.tl{top:20px}.nodes b{display:none}.ldet{gap:18px}}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--linha);transition:background .4s}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr) 170px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3,.drow.cur h3{transform:translateX(12px);color:var(--royal)}
+.drow .q{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.15;grid-column:2}
+.drow .e{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(min-width:900px){.drow .q,.drow .e,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- 05 · como trabalhei: matriz + passagem ---------- */
+#equipe{background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mx{margin-top:56px;border-radius:24px;background:var(--nevoa);padding:8px clamp(12px,2.4vw,28px) 20px;overflow-x:auto}
+.mx .seg{background:#fff}
+.mxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texto3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mx table{width:100%;min-width:640px;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--texto3);text-align:center;padding:12px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th.me{color:var(--royal)}
+.mx th small{display:block;font:500 11px var(--mono);color:var(--texto3);font-weight:400}
+.mx td{padding:14px 6px;border-bottom:1px solid var(--linha);text-align:center;transition:opacity .5s,background .4s;font-size:13px;color:var(--texto3)}
+.mx td:first-child b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--tinta)}
+.mx td:first-child small{font:500 11.5px var(--mono);color:var(--texto3)}
+.mx tr:last-child td{border-bottom:0}
+.mx td span.c{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.35,.3,1)}
+.dot.f{background:var(--c,var(--tinta))}
+.dot.h{background:conic-gradient(var(--c,var(--tinta)) 0 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--c,var(--tinta))}
+.mx.in .dot{transform:scale(1)}
+.mx td.me{background:rgba(3,58,255,.05);color:var(--tinta)}
+.mx td.me .dot{--c:var(--royal)}
+.mx.mine td:not(.me):not(:first-child),.mx.mine th:not(.me):not(:first-child){opacity:.2}
+.mx tr.scan td{background:rgba(149,209,246,.2)}
+.mx tr.scan td.me{background:rgba(3,58,255,.1)}
+.flow{margin-top:20px;border-radius:24px;background:var(--tinta);color:#fff;padding:24px clamp(16px,3vw,32px) 26px}
+.ttl{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);color:var(--claro3);letter-spacing:.04em}
+.fnodes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fn{position:relative;border-radius:18px;background:var(--escuro2);padding:18px 16px 20px;display:flex;flex-direction:column;gap:4px;transition:background .4s,box-shadow .4s}
+.fn i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--sans);font-style:normal;background:#3A4552;margin-bottom:10px;transition:background .4s,color .4s}
+.fn b{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.fn span{font-size:14px;color:var(--claro2);line-height:1.4}
+.fn.on{background:#2F3B49;box-shadow:inset 0 0 0 1px rgba(149,209,246,.4)}
+.fn.on i{background:var(--royal)}
+.stamp{position:absolute;right:12px;top:12px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rosa);border:2px solid currentColor;border-radius:8px;padding:3px 7px;opacity:0;transform:scale(1.8) rotate(-14deg);transition:opacity .2s,transform .4s var(--pop)}
+.fn.done .stamp{opacity:1;transform:rotate(-8deg)}
+.fdoc{position:absolute;top:30px;left:0;width:30px;height:38px;border-radius:5px;background:#fff;box-shadow:0 10px 20px -8px rgba(0,0,0,.6);z-index:2;transition:left .8s var(--ease),opacity .3s;opacity:0}
+.fdoc::before{content:"";position:absolute;left:6px;right:6px;top:8px;height:4px;border-radius:2px;background:var(--dv);box-shadow:0 8px 0 #C5C8CD,0 15px 0 #C5C8CD}
+.flog{margin:16px 0 0;min-height:1.5em;font-size:15px;color:var(--claro2)}
+@media(max-width:700px){.fnodes{grid-template-columns:minmax(0,1fr)}.fdoc{display:none}}
+
+/* ---------- divisores de ato: linhas de velocidade dos quadrinhos ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act.nt{background:var(--tinta)}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(46px,8.4vw,132px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.3;pointer-events:none}
+.act.nt svg.loop{opacity:.4}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.sig{position:relative;display:inline-block}.sig svg{position:absolute;left:-6px;right:-10px;bottom:-14px;width:calc(100% + 16px);height:22px;overflow:visible}.sig svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .3s}footer.in .sig svg path{stroke-dashoffset:0}
+.aicon{position:absolute;right:9%;top:50%;width:clamp(90px,13vw,190px);aspect-ratio:1;margin-top:calc(clamp(90px,13vw,190px)/-2);pointer-events:none;animation:bob 5s ease-in-out infinite}
+.aicon svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg) scale(1.04)}}
+@media(max-width:899px){.aicon{right:6%;top:auto;bottom:40px;margin-top:0;width:84px;opacity:.9}}
+
+/* ---------- blocos dos atos ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.panel{border-radius:22px;background:#fff;padding:24px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.white .panel{background:var(--nevoa);box-shadow:none}
+.shint{margin:12px 0 0;font-size:14px;color:var(--texto3)}
+.note{margin:16px 0 0;font-size:13px;color:var(--texto3)}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--tinta);display:grid;place-items:center;transition:background .2s,color .2s}
+.rbtn:hover{background:var(--tinta);color:#fff}
+.mini{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:#fff;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.mini:hover{background:var(--tinta);color:#fff}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+.dtable{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:last-child{font-weight:600}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+#cvFim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.endmark{position:relative;display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.ltf{position:relative;margin:0;width:clamp(260px,46vw,660px)}
+.ltf img{width:100%}
+.ltf .shine{opacity:0}
+.ltf.in .shine{animation:shine 1.6s ease .4s forwards}
+.endmark .close{color:#fff;margin-top:40px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{position:relative;margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm .sig{color:#fff}footer .nm .sig>span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .fnote{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+  .pn{opacity:1!important;transform:none!important}
+}
+
+/* ---------- 01 · abertura: o key visual, com confeitos ---------- */
+#abertura{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#8FCBF2 0%,#CBE8FA 46%,#7BC860 70%,#3F9A35 100%)}
+.kvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 2.6s var(--ease)}
+#abertura.go .kvimg{opacity:1;transform:none}
+@media(max-aspect-ratio:4/3){.kvimg{object-fit:contain;-webkit-mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}}
+#cvHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.vig{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(16,24,12,.5));pointer-events:none;z-index:3}
+.hbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,20px) 32px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 16px 8px 8px;font-size:13px;font-weight:500;color:#fff;background:rgba(38,8,94,.62);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pill svg{width:28px;height:28px;flex:none}
+.hbar .gofade{opacity:0;transition:opacity .8s ease .9s}
+#abertura.go .hbar .gofade{opacity:1}
+.scrollhint{font:500 12px var(--mono);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+@media(max-width:640px){.scrollhint{display:none}}
+
+/* ---------- método: letras de chocolate ---------- */
+.ltr{display:inline-block;position:relative;margin-top:18px;font:400 clamp(78px,7.4vw,112px)/.9 var(--doce);color:var(--choc);-webkit-text-stroke:1.5px #8A5233;text-shadow:0 1px 0 #5a2f1b,0 2px 0 #52291a,0 3px 0 #4a2416,0 4px 0 #421f12,0 5px 0 #3a1b0f,0 8px 14px rgba(40,18,8,.35);width:max-content}
+.ltr::after{content:attr(data-l);position:absolute;inset:0;color:var(--glace);-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(0 0,100% 0,100% 30%,92% 33%,86% 48%,80% 34%,64% 36%,58% 56%,52% 37%,36% 34%,30% 46%,24% 33%,10% 35%,4% 44%,0 36%);transform:translateY(-1px)}
+#metodo .ccard.on .ltr{animation:wob .9s var(--pop)}
+@keyframes wob{30%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(4deg)}}
+
+/* ---------- processo: a trilha de ovos ---------- */
+.tl b{border-radius:50% 50% 50% 50%/58% 58% 42% 42%;width:14px;height:18px;margin:-9px 0 0 -7px}
+
+/* ---------- ato 1 · o caminho da campanha ---------- */
+.route{border-radius:22px;background:#fff;padding:20px 20px 22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.rhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.rhead b{color:var(--tinta);font-weight:500}
+.route svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+.route .trk{fill:none;stroke:var(--linha);stroke-width:2;stroke-dasharray:4 7}
+.route .run{fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round}
+.route .nd circle{fill:#fff;stroke:var(--linha);stroke-width:2;transition:fill .4s,stroke .4s}
+.route .nd .ig{fill:none;stroke:var(--texto3);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.route .nd text{font:600 13px var(--sans);fill:var(--texto3);transition:fill .3s}
+.route .nd text.s{font:500 10.5px var(--mono);letter-spacing:.03em}
+.route .nd.col.on circle{fill:var(--royal);stroke:var(--royal)}
+.route .nd.fam.on circle{fill:var(--cand);stroke:var(--cand)}
+.route .nd.emp.on circle{fill:var(--tinta);stroke:var(--tinta)}
+.route .nd.on .ig{stroke:#fff}
+.route .nd.on text{fill:var(--tinta)}
+.route .nd .pulse{fill:none;stroke-width:2;opacity:0}
+.route .nd.hit .pulse{animation:pulse .9s ease-out}
+@keyframes pulse{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.route .ctr{font:400 30px var(--doce);fill:var(--choc)}
+.route .ctr2{font:500 11px var(--mono);fill:var(--texto3);letter-spacing:.04em}
+.rcap{display:flex;gap:14px;align-items:center;margin-top:10px;padding-top:14px;border-top:1px solid var(--linha);min-height:64px}
+.rcap i{flex:none;font:500 12px var(--mono);font-style:normal;color:#fff;background:var(--tinta);border-radius:999px;padding:5px 10px;transition:background .3s}
+.rcap i.col{background:var(--royal)}.rcap i.fam{background:var(--cand)}
+.rcap p{margin:0;font-size:16px;color:var(--texto2)}
+.rcap p b{color:var(--tinta);font-weight:600}
+.rleg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--texto3)}
+.rleg span{display:inline-flex;align-items:center;gap:6px}.rleg i{width:12px;height:12px;border-radius:50%}
+
+/* ---------- ato 2 · os dois concursos ---------- */
+.duo{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cz{position:relative;border-radius:22px;background:var(--nevoa);padding:24px 22px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.cz.k{background:var(--tinta);color:#fff}
+.cz .tg{font:500 12px var(--mono);letter-spacing:.04em;color:var(--royal)}
+.cz.k .tg{color:var(--rosa)}
+.cz h4{margin:0;font:400 clamp(26px,2.4vw,34px)/1 var(--pesada);text-transform:uppercase;letter-spacing:.01em;transform:skewX(-7deg);transform-origin:0 100%}
+.cz dl{margin:0;display:grid;gap:10px}
+.cz dt{font:500 11.5px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.cz.k dt{color:var(--claro3)}
+.cz dd{margin:2px 0 0;font-size:15.5px;line-height:1.45}
+.cz.k dd{color:var(--claro2)}
+.mtrk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.mtrk span{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;color:var(--claro3);transition:color .3s}
+.mtrk span i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--escuro2);transition:background .35s,transform .5s var(--pop)}
+.mtrk span i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mtrk span.on{color:#fff}.mtrk span.on i{background:var(--cand);transform:scale(1.12)}
+.likes{display:flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--claro2)}
+.likes b{font:500 22px var(--sans);letter-spacing:-.03em;color:#fff;min-width:2.4ch}
+.likes svg{width:18px;height:18px;fill:var(--cand)}
+.likes.bump svg{animation:bump .4s var(--pop)}
+@keyframes bump{50%{transform:scale(1.4)}}
+
+/* ato 2 · o jogo das letras */
+.game{border-radius:24px;background:linear-gradient(180deg,#9CD3F4 0%,#D7EEFB 55%,#8CCB6A 55.2%,#5CB048 100%);padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.gtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font:500 12px var(--mono);color:var(--rx3);letter-spacing:.04em}
+.gtop .demo{background:#fff;border-radius:999px;padding:5px 10px;color:var(--texto2)}
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);margin-top:14px;align-items:end}
+.jar{position:relative;text-align:center}
+.jar svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto;overflow:visible}
+.jar .lt{font:400 250px var(--pesada);fill:rgba(255,255,255,.35);stroke:#fff;stroke-width:3;paint-order:stroke}
+.jar .cd{transform-box:fill-box;transform-origin:center;opacity:0;transform:translateY(-120px)}
+.jars.fill .cd{animation:drop .6s var(--pop) forwards;animation-delay:var(--d)}
+@keyframes drop{to{opacity:1;transform:none}}
+.jar .cd.ct{animation:none!important;opacity:1;transform:none;stroke:#fff;stroke-width:2.4}
+.jar .cnt{position:absolute;left:50%;top:6%;translate:-50% 0;font:400 clamp(26px,3.4vw,44px)/1 var(--doce);color:#fff;text-shadow:0 3px 0 var(--rx3);opacity:0;transition:opacity .3s}
+.jar.counting .cnt,.jar.done .cnt{opacity:1}
+.jar .base{height:10px;margin:-4px auto 0;width:70%;border-radius:50%;background:rgba(20,60,10,.25);filter:blur(4px)}
+.gform{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;margin-top:18px;padding:16px;border-radius:18px;background:rgba(255,255,255,.92)}
+.gform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--texto2)}
+.gform input{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--linha);padding:0 12px;font:600 18px var(--sans);color:var(--tinta);background:#fff}
+.gform input:focus-visible{outline:2px solid var(--royal);outline-offset:2px;border-color:var(--royal)}
+.gbtn2{height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--rx);color:#fff;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,transform .2s}
+.gbtn2:hover{background:var(--rx2)}.gbtn2:active{transform:scale(.97)}
+.gbtn2:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){.gform{grid-template-columns:repeat(3,minmax(0,1fr))}.gbtn2{grid-column:1/-1}}
+.gmsg{margin:10px 2px 0;min-height:1.4em;font-size:14.5px;color:var(--rx3);font-weight:500}
+.urnrow{position:relative;pointer-events:none;display:flex;justify-content:center;margin-top:8px;height:0;transition:height .5s var(--ease)}
+.game.playing .urnrow{height:150px}
+.urna{position:absolute;bottom:0;width:170px;height:104px;border-radius:12px 12px 16px 16px;background:linear-gradient(180deg,#7A3CF0,var(--rx2));box-shadow:0 20px 30px -18px rgba(38,8,94,.9);display:grid;place-items:center;font:400 22px var(--pesada);color:#fff;letter-spacing:.04em;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .6s var(--pop)}
+.urna::before{content:"";position:absolute;top:14px;left:50%;width:84px;height:8px;margin-left:-42px;border-radius:6px;background:var(--rx3)}
+.game.playing .urna{opacity:1;transform:none}
+.tk{position:absolute;bottom:96px;width:150px;padding:10px 12px;border-radius:8px;background:#fff;box-shadow:0 10px 20px -10px rgba(0,0,0,.4);font:500 11px var(--mono);color:var(--texto2);text-align:left;z-index:2;opacity:0;transform:translateY(-40px) rotate(-6deg);transition:opacity .3s,transform .5s var(--ease),clip-path .9s var(--ease);clip-path:inset(0 0 0 0)}
+.tk b{display:block;font:400 14px var(--pesada);color:var(--fita);letter-spacing:.02em;margin-bottom:4px}
+.tk.show{opacity:1;transform:none}
+.tk.in{transform:translateY(64px);clip-path:inset(0 0 100% 0)}
+.res{margin-top:16px;border-radius:18px;background:#fff;padding:16px 18px;display:none}
+.res.on{display:block;animation:sw .6s var(--ease)}
+.res table{width:100%;border-collapse:collapse;font-size:15px}
+.res th{font-size:12px;font-weight:600;color:var(--texto3);text-align:left;padding:6px 8px 8px 0;border-bottom:1px solid var(--linha)}
+.res td{padding:10px 8px 10px 0;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+.res td:first-child{font:400 18px var(--pesada)}
+.res tr:last-child td{border-bottom:0}
+.res .pr{display:inline-block;font:600 12px var(--sans);padding:3px 9px;border-radius:999px;background:var(--nevoa);color:var(--texto3)}
+.res .pr.w{background:var(--fita);color:#fff}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.rfoot p{margin:0;font-size:15px;color:var(--texto2)}.rfoot p b{color:var(--tinta)}
+@media(max-width:560px){.res th:nth-child(4),.res td:nth-child(4){display:none}}
+
+/* ---------- ato 3 · anatomia do key visual ---------- */
+.anat{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.kvbox{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1460/777;background:#9CD3F4}
+.kvbox img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;border-radius:18px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(14,19,25,.58);transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease),box-shadow .6s;pointer-events:none}
+.spot.all{box-shadow:0 0 0 2px rgba(255,255,255,0),0 0 0 9999px rgba(14,19,25,0)}
+.spot em{position:absolute;left:10px;top:10px;font:600 12px var(--sans);font-style:normal;background:#fff;color:var(--tinta);padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.spot em::before{content:"●";color:var(--royal);margin-right:6px;font-size:8px;vertical-align:1px}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.layers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.layers button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:3px;width:100%;min-height:64px;padding:12px 14px;border-radius:14px;background:#fff;overflow:hidden;transition:background .3s,color .3s}
+.layers button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.layers i{font:500 11px var(--mono);font-style:normal;color:var(--texto3)}
+.layers b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.layers small{font-size:12.5px;color:var(--texto3);line-height:1.35}
+.layers button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.layers button[aria-pressed="true"] i,.layers button[aria-pressed="true"] small{color:var(--claro2)}
+.layers button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--ceu);transform:scaleX(0);transform-origin:0 50%}
+.layers button.run::after{animation:hlfill 3.4s linear forwards}
+@keyframes hlfill{to{transform:scaleX(1)}}
+
+/* ato 3 · lettering de doce, camada por camada */
+.forno{position:relative;border-radius:22px;background:radial-gradient(90% 90% at 50% 40%,#CFEBFB,#8FCBF2);overflow:hidden;aspect-ratio:16/8;display:grid;place-items:center}
+.forno::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#7BC860,#46A83A)}
+.word{position:relative;z-index:2;font:400 clamp(62px,10.5vw,150px)/1 var(--doce);letter-spacing:.01em;transform:rotate(-4deg)}
+.word .w0{display:block;color:transparent;-webkit-text-stroke:2px rgba(22,29,37,.6);transition:color .6s,-webkit-text-stroke-color .6s,text-shadow .6s}
+.forno[data-s="2"] .w0,.forno[data-s="3"] .w0,.forno[data-s="4"] .w0{color:var(--choc);-webkit-text-stroke:2px #8A5233;text-shadow:0 2px 0 #5a2f1b,0 4px 0 #4a2416,0 6px 0 #3a1b0f,0 8px 0 #2e150b,0 14px 22px rgba(40,18,8,.45)}
+.word .w1{position:absolute;inset:0;color:var(--glace);clip-path:polygon(0 0,100% 0,100% 30%,95% 34%,90% 50%,85% 34%,70% 36%,64% 58%,58% 37%,42% 34%,36% 52%,30% 33%,16% 35%,10% 48%,5% 34%,0 36%);transform:translateY(-2px);opacity:0;transition:opacity .5s,clip-path .8s var(--ease)}
+.forno[data-s="3"] .w1,.forno[data-s="4"] .w1{opacity:1}
+.spr{position:absolute;inset:0;pointer-events:none}
+.spr i{position:absolute;width:10px;height:3.5px;border-radius:3px;opacity:0;transform:rotate(var(--r)) scale(.2);transition:opacity .3s,transform .5s var(--pop);transition-delay:var(--d)}
+.forno[data-s="3"] .spr i,.forno[data-s="4"] .spr i{opacity:1;transform:rotate(var(--r))}
+.fita{position:absolute;z-index:3;left:50%;bottom:-6%;translate:-50% 0;padding:.12em .9em .1em;font:400 clamp(24px,4vw,56px)/1 var(--pesada);letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#E9474F,#B71F29);border-radius:6px;box-shadow:0 10px 20px -8px rgba(80,0,0,.6);transform:rotate(-8deg) scale(.2);opacity:0;transition:transform .7s var(--pop),opacity .3s;white-space:nowrap}
+.fita::before,.fita::after{content:"";position:absolute;top:22%;width:.9em;height:100%;background:#9A1620;z-index:-1}
+.fita::before{left:-.6em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.fita::after{right:-.6em;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.forno[data-s="4"] .fita{transform:rotate(-8deg);opacity:1}
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;padding:0;list-style:none}
+.fsteps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;min-height:56px;padding:10px 12px;border-radius:14px;background:#fff;transition:background .3s,color .3s}
+.fsteps button:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.fsteps i{font:500 11px var(--mono);font-style:normal;color:var(--texto3)}
+.fsteps b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fsteps button[aria-pressed="true"]{background:var(--tinta)!important;color:#fff}
+.fsteps button[aria-pressed="true"] i{color:var(--ceu)}
+@media(max-width:560px){.fsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ato 3 · o estandarte e a hierarquia */
+.std{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:700px){.std{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mast{position:relative;justify-self:center;width:min(100%,300px);padding-top:14px}
+.mast .bar{position:absolute;left:-6%;right:-6%;top:6px;height:10px;border-radius:6px;background:linear-gradient(180deg,#F2C66B,#B7832A);z-index:2}
+.mast .pole{position:absolute;left:50%;top:0;bottom:-70px;width:8px;margin-left:-4px;border-radius:4px;background:linear-gradient(90deg,#F2C66B,#B7832A);z-index:0}
+.flag{position:relative;z-index:1;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 20px 26px rgba(38,8,94,.35))}
+@keyframes sway{50%{transform:rotate(1.6deg) skewX(-1deg)}}
+.flag .cl{clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);background:linear-gradient(90deg,#4B14B3,#6A2BDF 50%,#4B14B3);padding:30px 26px 74px;text-align:center;color:#fff}
+.flag .cl::before{content:"";position:absolute;inset:9px;clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);box-shadow:inset 0 0 0 2.5px var(--ouro);pointer-events:none}
+.flag p{margin:0;font-family:var(--pesada);text-transform:uppercase;transform:skewX(-8deg);transition:opacity .4s,transform .5s var(--pop);line-height:.98}
+.flag .h{font-size:clamp(24px,2.6vw,32px)}
+.flag .d{font-size:clamp(14px,1.4vw,17px);color:#F3C15F;margin-top:6px;letter-spacing:.01em}
+.flag .m{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0;font-size:15px}
+.flag .m::before,.flag .m::after{content:"";width:34px;height:2px;background:var(--ouro);border-radius:2px}
+.flag .gap{height:2px}
+.flag.focus p{opacity:.22}
+.flag.focus p.on{opacity:1;transform:skewX(-8deg) scale(1.08)}
+.hier{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.hier button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;width:100%;padding:12px 6px;border-bottom:1px solid var(--linha);transition:background .3s}
+.hier button:focus-visible{outline:2px solid var(--royal);outline-offset:-2px}
+.hier i{grid-row:1/3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--sans);font-style:normal;background:var(--nevoa);color:var(--texto3);transition:background .3s,color .3s}
+.hier b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.hier span{font-size:14px;color:var(--texto3)}
+.hier button[aria-pressed="true"]{background:#fff}
+.hier button[aria-pressed="true"] i{background:var(--rx);color:#fff}
+
+/* ---------- ato 4 · o quadro das peças ---------- */
+.kb{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:40px}
+@media(min-width:900px){.kb{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lane{border-radius:22px;background:#fff;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.lane h4{margin:0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.lane h4 small{font:500 11.5px var(--mono);color:var(--texto3);letter-spacing:.03em}
+.lane p.lp{margin:-6px 4px 4px;font-size:14px;color:var(--texto3)}
+.lane .dot2{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.slot{border-radius:16px;min-height:120px;box-shadow:inset 0 0 0 1.5px var(--linha);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(22,29,37,.03) 10px 20px)}
+.card{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;border-radius:16px;background:var(--nevoa);overflow:hidden;transition:transform .9s var(--ease),opacity .4s,box-shadow .3s;will-change:transform}
+.card:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.card:hover{box-shadow:0 20px 40px -24px rgba(22,29,37,.5)}
+.card .im{aspect-ratio:16/10;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform .8s var(--ease2)}
+.card:hover img{transform:scale(1.05)}
+.card .cp{padding:10px 12px 12px;font-size:13.5px;line-height:1.4;color:var(--texto3)}
+.card .cp b{display:block;color:var(--tinta);font-size:15px;font-weight:600;margin-bottom:2px}
+.kbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.kbbar p{margin:0;font-size:14px;color:var(--texto3)}
+dialog.lb{border:0;padding:0;background:transparent;color:#fff;width:min(1240px,94vw);max-width:none;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(14,19,25,.88);backdrop-filter:blur(6px)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.lb img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px;object-fit:contain;background:#fff}
+.lb figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--claro2)}
+.lb figcaption b{color:#fff;font-weight:600;margin-right:6px}
+.lbnav{display:flex;gap:8px}
+.lb .rbtn{border-color:rgba(255,255,255,.3);background:transparent;color:#fff}
+.lb .rbtn:hover{background:#fff;color:var(--tinta)}
+
+/* ---------- fim ---------- */
+#cvFim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ltf{position:relative;margin:0;display:inline-block;font:400 clamp(64px,10vw,150px)/1 var(--doce);color:var(--choc);-webkit-text-stroke:2px #8A5233;text-shadow:0 2px 0 #5a2f1b,0 4px 0 #4a2416,0 6px 0 #3a1b0f,0 8px 0 #2e150b,0 18px 26px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.ltf::after{content:attr(data-l);position:absolute;inset:0;color:var(--glace);-webkit-text-stroke:0;text-shadow:none;clip-path:polygon(0 0,100% 0,100% 30%,95% 34%,90% 50%,85% 34%,70% 36%,64% 58%,58% 37%,42% 34%,36% 52%,30% 33%,16% 35%,10% 48%,5% 34%,0 36%)}
+.ltf .fita{opacity:1;transform:rotate(-6deg);bottom:-18%;font-size:clamp(20px,3vw,40px)}
+.ltf.in .fita{animation:fitain .9s var(--pop) .3s both}
+@keyframes fitain{from{transform:rotate(-6deg) scale(.2);opacity:0}}
+@media(max-width:600px){.route .nd text{font-size:20px}.route .nd text.s{display:none}.route .ctr{font-size:40px}.route .ctr2{display:none}}
+@media(prefers-reduced-motion:reduce){.flag{animation:none}.jar .cd{opacity:1;transform:none}.card{transition:none}}
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#metodo">método.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#equipe">como trabalhei.<span>04</span></a></li>
+      <li><a href="#ato1">alma.<span>05</span></a></li>
+      <li><a href="#ato2">razão.<span>06</span></a></li>
+      <li><a href="#ato3">transformação.<span>07</span></a></li>
+      <li><a href="#ato4">expressão.<span>08</span></a></li>
+    </ul>
+    <p>case · DPI Indústria Mecânica · campanha de endomarketing de Páscoa</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" aria-labelledby="t-hero">
+  <h1 id="t-hero" class="sr-only">Uma Páscoa que vale prêmio · Páscoa Premiada, DPI Indústria Mecânica</h1>
+  <img class="kvimg" src="img/kv.webp" alt="Key visual da campanha: um coelho 3D sai de um ovo de chocolate com a marca DPI, a palavra Páscoa feita de doces, a fita vermelha Premiada e um estandarte roxo com os dois concursos" width="1460" height="777">
+  <canvas id="cvHero" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="hbar">
+    <span class="pill gofade"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#5B1FC8"/><path d="M14 6c-3.6 0-6 5.2-6 9.2 0 3.6 2.6 6.3 6 6.3s6-2.7 6-6.3C20 11.2 17.6 6 14 6z" fill="#fff"/><path d="M8.6 14.2c1.8-1.3 3.6 1.2 5.4 0s3.6 1.2 5.4 0" fill="none" stroke="#E5487D" stroke-width="1.6" stroke-linecap="round"/></svg>case · campanha de endomarketing · Páscoa</span>
+    <span class="scrollhint gofade" aria-hidden="true">role para ver o case ↓</span>
+  </div>
+</section>
+
+<section id="ficha" class="sec round on-dark" aria-label="Sobre o case e ficha técnica">
+  <div class="wrap">
+    <p class="lbl">DPI Indústria Mecânica.</p>
+    <h2 class="big" style="margin-bottom:40px"><span class="ln"><span>Uma Páscoa que</span></span><span class="ln"><span><em>vale prêmio</em></span></span></h2>
+    <p class="intro fade">Na Páscoa, a DPI Indústria Mecânica quis envolver não só os colaboradores, mas também as famílias deles. Partindo do Método A.R.T.E., criei a campanha "Páscoa Premiada": dois concursos, um de palpites para os colaboradores e um de desenhos para os filhos, com um universo visual lúdico, um coelho que convida a participar e regras claras do cartaz ao celular. <b>Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação, na agência 2P.</b></p>
+    <ul class="tags stg" aria-label="Tags">
+      <li>Endomarketing</li><li>Campanha</li><li>Conceito</li><li>Key visual</li><li>Gamificação</li><li>Redes sociais</li><li>Peças impressas</li><li>Método A.R.T.E.</li>
+    </ul>
+    <dl class="ficha stg">
+      <div><dt>cliente.</dt><dd>DPI Indústria Mecânica</dd></div>
+      <div><dt>agência.</dt><dd>2P</dd></div>
+      <div><dt>meu papel.</dt><dd>Briefing, planejamento, copy, design, referências e apresentação</dd></div>
+      <div><dt>aprovação final.</dt><dd>2P</dd></div>
+      <div><dt>entregas.</dt><dd>Key visual, cartaz, painel, display de mesa, cédula de votação, regulamento digital, stories, posts do concurso e telas dos computadores</dd></div>
+      <div><dt>ano.</dt><dd>2022 <span class="tbd">prazo a confirmar</span></dd></div>
+    </dl>
+    <ul class="nums" aria-label="A campanha em números">
+      <li><b data-count="2">2</b><span>concursos: palpites para colaboradores e desenhos para os filhos</span></li>
+      <li><b data-count="10">10</b><span>colaboradores premiados no concurso de palpites</span></li>
+      <li><b data-count="3">3</b><span>letras recheadas de doces: D, P e I</span></li>
+      <li><b>4 a 12</b><span>anos, a faixa das crianças no concurso de desenhos</span></li>
+      <li><b data-count="9" data-pre="+">+9</b><span>formatos de peça, do impresso ao digital</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="big" style="color:var(--tinta)"><span class="ln"><span>Uma data para</span></span><span class="ln"><span><em>a família inteira</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a empresa</span><h3>Uma indústria mecânica</h3><p>A DPI é uma indústria mecânica de Ipatinga (MG), com colaboradores na fábrica e no administrativo.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 64V34l18 10V34l18 10V34l18 10V14h14v50z" fill="none" stroke="#161D25" stroke-width="1.5" stroke-linejoin="round"/><path d="M66 14V4h8v10" fill="none" stroke="#161D25" stroke-width="1.5"/><ellipse cx="98" cy="46" rx="12" ry="16" fill="#95D1F6"/><path d="M87 44c3-2 6 2 11 0s7 2 11 0" fill="none" stroke="#5B1FC8" stroke-width="2" stroke-linecap="round"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Mais do que um chocolate</h3><p>Fazer da Páscoa mais do que a entrega de um chocolate: criar participação de verdade, alcançar também as famílias e explicar regras de concurso sem complicar.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="6" y="20" width="40" height="40" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M6 32h40M26 20v40" stroke="#161D25" stroke-width="1.5"/><path d="M18 20c0-8 8-10 8 0 0-10 8-8 8 0" fill="none" stroke="#E5487D" stroke-width="2"/><text x="64" y="52" font-family="Instrument Serif" font-style="italic" font-size="44" fill="#033AFF">?</text><circle cx="98" cy="30" r="5" fill="#95D1F6"/><circle cx="108" cy="46" r="4" fill="#95D1F6"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>A data vira um jogo</h3><p>Transformar a data num jogo: um palpite que vale prêmio para os colaboradores e um concurso de desenhos para os filhos, com uma identidade divertida que chama todo mundo para participar.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 18h56v12a6 6 0 0 0 0 12v12H8V42a6 6 0 0 0 0-12z" fill="#95D1F6"/><path d="M36 18v36" stroke="#033AFF" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M84 54l8-34 8 34M80 40h24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="92" cy="14" r="5" fill="#95D1F6"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Em todo lugar</h3><p>Uma campanha completa, com peças no refeitório, nos murais, nas telas dos computadores e no Instagram da empresa.</p>
+        <svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="8" width="26" height="40" rx="3" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="36" y="14" width="40" height="28" rx="3" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M50 42v8h12v-8" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="84" y="14" width="18" height="34" rx="4" fill="none" stroke="#161D25" stroke-width="1.5"/><rect x="8" y="16" width="14" height="10" rx="2" fill="#5B1FC8"/><path d="M86 60l8 6 22-24" fill="none" stroke="#033AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MÉTODO ====================== -->
+<section id="metodo" class="sec round white" aria-labelledby="t-met">
+  <div class="wrap">
+    <p class="lbl">metodologia.</p>
+    <h2 id="t-met" class="big" style="color:var(--tinta)"><span class="ln"><span>Design é estratégia.</span></span><span class="ln"><span><em>Método A.R.T.E.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Antes de qualquer desenho, a campanha seguiu o Método A.R.T.E.: quatro etapas que partem da essência da ação e terminam nas peças. A forma veio depois da estratégia, nunca antes. As letras do método são de chocolate, como as da campanha.</p>
+    <div class="ctx stg" id="arte">
+      <article class="ccard" style="--rot:-1.5deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">alma · imersão</span><b class="ltr" data-l="A" aria-hidden="true">A</b><p class="q">Quem precisa ser alcançado?</p><p>O briefing com a DPI: o que a empresa queria com a Páscoa e quem precisava ser alcançado, colaboradores e famílias.</p><span class="ph">briefing · públicos</span></article>
+      <article class="ccard" style="--rot:1deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">razão · estratégia</span><b class="ltr" data-l="R" aria-hidden="true">R</b><p class="q">Como todo mundo participa?</p><p>A mecânica dos dois concursos, as datas, os prêmios e o conceito "Páscoa Premiada".</p><span class="ph">mecânica · conceito · cronograma</span></article>
+      <article class="ccard" style="--rot:-1deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">transformação · direção</span><b class="ltr" data-l="T" aria-hidden="true">T</b><p class="q">Como a brincadeira vira imagem?</p><p>Um coelho como anfitrião, letras de chocolate e um estandarte que organiza as informações.</p><span class="ph">referências · direção visual</span></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="gate"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aprovado</span></span><span class="n">expressão · sistema</span><b class="ltr" data-l="E" aria-hidden="true">E</b><p class="q">Como cada peça faz participar?</p><p>O key visual e o desdobramento em peças impressas, digitais e de participação, como a cédula e o regulamento.</p><span class="ph">key visual · peças</span></article>
+    </div>
+    <div class="arte-rail" id="arteRail" aria-hidden="true"><i></i></div>
+    <p class="checkp fade"><b>checkpoint</b> Cada etapa passou pela aprovação da 2P antes de seguir. A seguinte só começava com a anterior aprovada.</p>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO ====================== -->
+<section id="processo" class="sec round light" aria-labelledby="t-pro">
+  <div class="wrap">
+    <p class="lbl">processo.</p>
+    <h2 id="t-pro" class="h2"><span class="ln"><span>Do briefing</span></span><span class="ln"><span><em>ao ovo de Páscoa.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Cada etapa partiu de uma pergunta central, e cada resposta virou parte da campanha. Role a página: o ovo percorre a trilha e só passa para a próxima etapa quando a anterior está pronta.</p>
+    <div class="line fade" id="line">
+      <div class="lhead"><span>a trilha da campanha · role a página</span><span>etapa <b id="lIdx">01</b> / 06</span></div>
+      <div class="track" aria-hidden="true"><div class="tl" id="tl"><i></i><b></b></div><ol class="nodes" id="nodes"></ol></div>
+      <div class="ldet" id="ldet" aria-live="polite"><span class="ln2" id="lnum">01</span><div><p class="lm" id="lm"></p><p class="lq" id="lq"></p><p class="le" id="le"></p></div></div>
+    </div>
+    <ol class="dlist stg" id="dlist">
+      <li class="drow"><span class="k">01</span><h3>Briefing</h3><p class="q">O que a DPI quer com a Páscoa?</p><p class="e">Briefing e públicos da ação</p><span class="selo">A · alma</span></li>
+      <li class="drow"><span class="k">02</span><h3>Mecânica</h3><p class="q">Como fazer todo mundo participar?</p><p class="e">Concurso de palpites, concurso de desenhos, prêmios e datas</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">03</span><h3>Copy</h3><p class="q">Como explicar as regras sem complicar?</p><p class="e">Chamadas, regulamento e textos de cada peça</p><span class="selo">R · razão</span></li>
+      <li class="drow"><span class="k">04</span><h3>Referências</h3><p class="q">Como a Páscoa fica divertida e com a cara da DPI?</p><p class="e">Pesquisa de referências e direção visual</p><span class="selo">T · transformação</span></li>
+      <li class="drow"><span class="k">05</span><h3>Design</h3><p class="q">Como cada peça leva alguém a participar?</p><p class="e">Key visual e todas as peças da campanha</p><span class="selo">E · expressão</span></li>
+      <li class="drow"><span class="k">06</span><h3>Apresentação</h3><p class="q">A campanha está pronta?</p><p class="e">Apresentação e aprovação final da 2P</p><span class="selo">E · expressão</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== 05 · COMO TRABALHEI ====================== -->
+<section id="equipe" class="sec round white" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-eq" class="h2"><span class="ln"><span>Da regra</span></span><span class="ln"><span><em>ao coelho.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">Participei do briefing e fiz o planejamento, a copy, o design, a pesquisa de referências e a apresentação. A 2P foi a agência responsável e fez a aprovação final. A matriz mostra quem fez o quê.</p>
+    <div class="mx fade" id="mx">
+      <div class="mxbar">
+        <div class="seg" role="group" aria-label="Filtro da matriz"><button type="button" data-m="all" aria-pressed="true">time inteiro</button><button type="button" data-m="mine" aria-pressed="false">só a minha parte</button></div>
+        <div class="legend"><span><i class="dot f" style="transform:none;--c:var(--royal)"></i>Tati Ferreira</span><span><i class="dot f" style="transform:none"></i>fez</span><span><i class="dot h" style="transform:none"></i>participou</span></div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira<small>criação · 2P</small></th><th scope="col">2P<small>agência</small></th><th scope="col">DPI<small>cliente</small></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+    <div class="flow fade" id="flow">
+      <div class="ttl"><span>da criação à participação</span><span id="fidx">1/3</span></div>
+      <div class="fnodes" id="fnodes">
+        <span class="fdoc" id="fdoc" aria-hidden="true"></span>
+        <div class="fn"><i>TF</i><b>Tati</b><span>planejamento, copy, design e apresentação</span><em class="stamp">apresentado</em></div>
+        <div class="fn"><i>2P</i><b>2P</b><span>agência responsável</span><em class="stamp">aprovado</em></div>
+        <div class="fn"><i>DPI</i><b>DPI</b><span>colaboradores e famílias participam</span><em class="stamp">em abril</em></div>
+      </div>
+      <p class="flog" id="flog" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · ALMA ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#FEF6F0" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><path d="M-46 4-2-40l44 44v42h-88z" fill="#5B1FC8" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M0 34c-14-9-22-16-22-25 0-6 5-10 10-10 5 0 9 3 12 7 3-4 7-7 12-7 5 0 10 4 10 10 0 9-8 16-22 25z" fill="#95D1F6"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · alma · primeiro, entender quem participa</span>
+    <h2 id="t-a1" class="big"><span class="ln"><span>A Páscoa de</span></span><span class="ln"><span><em>todo mundo</em></span></span></h2>
+    <p class="quote fade">"Uma campanha interna fica maior quando chega em casa."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Alma">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">briefing.</p>
+        <h3 class="h3">Colaboradores <em>e famílias</em></h3>
+        <p class="lead">No briefing, ficou claro que a DPI queria uma Páscoa com participação, não só com presente. Por isso a campanha foi pensada para dois públicos: os colaboradores, que jogam no refeitório, e os filhos deles, que participam desenhando. Assim, a ação sai da fábrica e entra na casa de cada família.</p>
+      </div>
+      <div class="route fade" id="route">
+        <div class="rhead"><b>A · alma</b><span>o caminho da campanha</span></div>
+        <svg viewBox="0 0 600 340" role="img" aria-label="Um ciclo de seis etapas: a DPI lança a campanha, o colaborador vê as letras no refeitório, palpita na cédula, o filho desenha em casa, o desenho é entregue no RH e a votação acontece no Instagram"><g id="routeG"></g></svg>
+        <div class="rcap" aria-live="polite"><i id="rWho">empresa</i><p id="rTxt"></p></div>
+        <div class="rleg"><span><i style="background:var(--tinta)"></i>empresa</span><span><i style="background:var(--royal)"></i>colaboradores</span><span><i style="background:var(--cand)"></i>famílias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · RAZÃO ====================== -->
+<section id="ato2" class="sec act nt round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 120C200 80 420 160 360 300S80 420 200 540 520 560 640 660" fill="none" stroke="#95D1F6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><path d="M-50-26h100v18a10 10 0 0 0 0 20v18h-100V12a10 10 0 0 0 0-20z" fill="#5B1FC8" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M-14-26v56" stroke="#fff" stroke-width="5" stroke-dasharray="7 7"/><path d="M4-6h30M4 8h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · razão · a mecânica</span>
+    <h2 id="t-a2" class="big"><span class="ln"><span>Seu palpite</span></span><span class="ln"><span><em>vale prêmios</em></span></span></h2>
+    <p class="quote fade">"Um bom jogo tem regras simples e um prêmio que dá vontade."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Razão">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">mecânica.</p>
+        <h3 class="h3">Dois concursos, <em>uma Páscoa</em></h3>
+        <p class="lead">Planejei os dois concursos com datas, regras e prêmios claros, e escrevi o regulamento para ser lido em um minuto. Um acontece no refeitório; o outro começa em casa e termina no Instagram da DPI.</p>
+      </div>
+      <div class="duo stg">
+        <article class="cz"><span class="tg">concurso 01 · colaboradores</span><h4>Concurso dos doces</h4>
+          <dl><div><dt>quem participa</dt><dd>Todos os colaboradores DPI (CLT e PJ)</dd></div><div><dt>como funciona</dt><dd>As letras D, P e I ficam expostas no refeitório, recheadas de doces. Cada colaborador dá o palpite numa cédula e deposita na urna.</dd></div><div><dt>prêmio</dt><dd>10 colaboradores premiados: os três mais próximos de cada letra e um pelo total de doces</dd></div></dl></article>
+        <article class="cz k" id="desenho"><span class="tg">concurso 02 · filhos</span><h4>Concurso de desenhos</h4>
+          <dl><div><dt>quem participa</dt><dd>Filhos de colaboradores, de 4 a 12 anos</dd></div><div><dt>prêmio</dt><dd>Os desenhos mais votados ganham um ovo de Páscoa</dd></div></dl>
+          <div class="mtrk" id="mtrk" aria-hidden="true">
+            <span><i><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></i>desenha</span>
+            <span><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg></i>entrega no RH</span>
+            <span><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>votação</span>
+            <span><i><svg viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6 5-6 9a6 6 0 0 0 12 0c0-4-2.5-9-6-9z"/><path d="M6.5 12c2-1.2 3.5 1 5.5 0s3.5 1 5.5 0"/></svg></i>ovo de Páscoa</span>
+          </div>
+          <div class="likes" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></svg><b id="likeN">0</b>curtidas no desenho da demonstração</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="blk" style="display:block">
+      <div class="fade" style="max-width:760px">
+        <p class="kicker">teste a mecânica.</p>
+        <h3 class="h3">Quantos doces <em>tem em cada letra?</em></h3>
+        <p class="lead">Este é o concurso dos doces em versão de bolso. Dê um palpite para cada letra e deposite na urna: a apuração segue a regra da campanha, com três premiados por letra e um pelo total.</p>
+      </div>
+      <div class="game fade" id="game" style="margin-top:36px">
+        <div class="gtop"><span>refeitório da DPI · concurso de Páscoa</span><span class="demo">simulação: doces e colegas inventados</span></div>
+        <div class="jars" id="jars"></div>
+        <div class="urnrow" aria-hidden="true"><div class="tk" id="tk"><b>Concurso de Páscoa DPI</b><span id="tkTxt"></span></div><div class="urna">URNA</div></div>
+        <form class="gform" id="gform" novalidate>
+          <label>Doces na letra D<input type="number" id="gD" inputmode="numeric" min="0" max="999" placeholder="ex.: 60"></label>
+          <label>Na letra P<input type="number" id="gP" inputmode="numeric" min="0" max="999" placeholder="ex.: 50"></label>
+          <label>Na letra I<input type="number" id="gI" inputmode="numeric" min="0" max="999" placeholder="ex.: 30"></label>
+          <button type="submit" class="gbtn2" id="gGo">depositar na urna</button>
+        </form>
+        <p class="gmsg" id="gmsg" aria-live="polite"></p>
+        <div class="res" id="res" aria-live="polite">
+          <table><thead><tr><th>Letra</th><th>Seu palpite</th><th>Na letra</th><th>Diferença</th><th>Resultado</th></tr></thead><tbody id="resB"></tbody></table>
+          <div class="rfoot"><p id="resT"></p><button type="button" class="mini" id="gAgain"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>jogar de novo</button></div>
+        </div>
+      </div>
+      <p class="note">A demonstração compara seu palpite com 29 colegas simulados. Os números de doces da campanha real não foram divulgados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · TRANSFORMAÇÃO ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M640 40C380 120 160 60 200 220S520 300 420 440 120 480 160 700" fill="none" stroke="#FEF6F0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><path d="M-22-14c-6-22-6-42 2-44s12 20 10 40M22-14c6-22 6-42-2-44s-12 20-10 40" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M-16-44c-1 10 0 20 2 28M16-44c1 10 0 20-2 28" stroke="#95D1F6" stroke-width="6" stroke-linecap="round"/><circle cy="14" r="36" fill="#fff"/><circle cx="-12" cy="6" r="6" fill="#161D25"/><circle cx="12" cy="6" r="6" fill="#161D25"/><ellipse cy="20" rx="6" ry="4.5" fill="#E5487D"/><path d="M-6 30h12v8h-12z" fill="#fff" stroke="#161D25" stroke-width="2"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · transformação · a direção visual</span>
+    <h2 id="t-a3" class="big"><span class="ln"><span>Uma Páscoa</span></span><span class="ln"><span><em>de doce</em></span></span></h2>
+    <p class="quote fade">"O coelho é o anfitrião: ele convida, explica e comemora."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Transformação">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">personagem.</p>
+        <h3 class="h3">Um coelho <em>que convida</em></h3>
+        <p class="lead">Escolhi um coelho 3D, simpático e expressivo, como anfitrião da campanha. Ele sai de um ovo de chocolate com a marca da DPI, o que liga a brincadeira à empresa. O key visual foi montado em camadas, e cada uma tem uma função: o cenário cria o clima, o coelho convida, o lettering dá nome à ação e o estandarte explica.</p>
+      </div>
+      <div class="anat fade">
+        <div class="kvbox" id="kvbox"><img src="img/kv.webp" alt="Key visual da Páscoa Premiada, com a camada em destaque iluminada" width="1460" height="777" loading="lazy"><div class="spot all" id="spot"><em id="spotL">cenário</em></div></div>
+        <ul class="layers" id="layers" role="group" aria-label="Camadas do key visual">
+          <li><button type="button" data-k="0" aria-pressed="true"><i>01</i><b>cenário</b><small>céu, grama e ovos coloridos</small></button></li>
+          <li><button type="button" data-k="1" aria-pressed="false"><i>02</i><b>personagem</b><small>o coelho anfitrião</small></button></li>
+          <li><button type="button" data-k="2" aria-pressed="false"><i>03</i><b>lettering</b><small>letras de doce e a fita</small></button></li>
+          <li><button type="button" data-k="3" aria-pressed="false"><i>04</i><b>estandarte</b><small>as regras em destaque</small></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">lettering.</p>
+        <h3 class="h3">Letras <em>de chocolate</em></h3>
+        <p class="lead">A palavra "Páscoa" foi montada com letras de chocolate, biscoito e confeitos, e a fita vermelha "Premiada" fecha o título. As letras de doce também antecipam o concurso das letras D, P e I.</p>
+      </div>
+      <div class="fade">
+        <div class="forno" id="forno" data-s="1" role="img" aria-label="O título Páscoa construído em camadas: forma, chocolate, cobertura com confeitos e a fita Premiada">
+          <div class="word"><span class="w0">Páscoa</span><span class="w1" aria-hidden="true">Páscoa</span><span class="spr" id="spr"></span><span class="fita">PREMIADA</span></div>
+        </div>
+        <ul class="fsteps" id="fsteps" role="group" aria-label="Camadas do lettering">
+          <li><button type="button" data-s="1" aria-pressed="true"><i>01</i><b>forma</b></button></li>
+          <li><button type="button" data-s="2" aria-pressed="false"><i>02</i><b>chocolate</b></button></li>
+          <li><button type="button" data-s="3" aria-pressed="false"><i>03</i><b>cobertura</b></button></li>
+          <li><button type="button" data-s="4" aria-pressed="false"><i>04</i><b>fita</b></button></li>
+        </ul>
+        <p class="note">Uma reconstrução em código para mostrar o raciocínio em camadas; o lettering final, em 3D, está no key visual.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">estandarte.</p>
+        <h3 class="h3">Um estandarte <em>que organiza</em></h3>
+        <p class="lead">As informações dos concursos ficam num estandarte roxo, como um anúncio de torneio. Ele separa o que é chamada do que é regra e mantém o cenário limpo, com céu, grama e ovos coloridos. A ordem de leitura foi pensada em cinco degraus.</p>
+      </div>
+      <div class="std fade">
+        <div class="mast" aria-hidden="true"><span class="pole"></span><span class="bar"></span>
+          <div class="flag" id="flag"><div class="cl">
+            <p class="h" data-h="0">Na DPI<br>o seu palpite<br>vale prêmios</p>
+            <p class="d" data-h="1">Serão contemplados<br>10 colaboradores</p>
+            <p class="m" data-h="2">e mais...</p>
+            <p class="h" data-h="3">Concurso<br>de desenhos</p>
+            <p class="d" data-h="4">Para crianças de<br>4 a 12 anos, filhos<br>de colaboradores</p>
+          </div></div>
+        </div>
+        <ol class="hier" id="hier" aria-label="Hierarquia do estandarte">
+          <li><button type="button" data-h="0" aria-pressed="true"><i>1</i><b>a chamada</b><span>o convite, em letra grande</span></button></li>
+          <li><button type="button" data-h="1" aria-pressed="false"><i>2</i><b>a prova</b><span>quantos ganham, em dourado</span></button></li>
+          <li><button type="button" data-h="2" aria-pressed="false"><i>3</i><b>o respiro</b><span>"e mais..." liga os dois concursos</span></button></li>
+          <li><button type="button" data-h="3" aria-pressed="false"><i>4</i><b>a segunda chamada</b><span>o concurso das crianças</span></button></li>
+          <li><button type="button" data-h="4" aria-pressed="false"><i>5</i><b>para quem</b><span>a regra, só no fim</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · EXPRESSÃO ====================== -->
+<section id="ato4" class="sec act nt round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 80C420 60 300 180 380 280S600 340 520 460 260 520 300 640" fill="none" stroke="#95D1F6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="aicon" aria-hidden="true"><svg viewBox="-64 -64 128 128"><path d="M0-52c-24 0-40 34-40 60a40 40 0 0 0 80 0c0-26-16-60-40-60z" fill="#5B1FC8" stroke="#fff" stroke-width="6"/><path d="M-36 4c12-8 24 6 36 0s24 8 36 0" fill="none" stroke="#FEF6F0" stroke-width="6" stroke-linecap="round"/><circle cx="-14" cy="-20" r="5" fill="#95D1F6"/><circle cx="12" cy="-30" r="4" fill="#fff"/><circle cx="16" cy="26" r="5" fill="#95D1F6"/></svg></div>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · expressão · as peças</span>
+    <h2 id="t-a4" class="big"><span class="ln"><span>Do refeitório</span></span><span class="ln"><span><em>ao Instagram</em></span></span></h2>
+    <p class="quote fade">"Cada peça tinha um papel: avisar, explicar ou fazer participar."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Expressão">
+  <div class="wrap">
+    <div class="fade" style="max-width:760px">
+      <p class="kicker">as peças.</p>
+      <h3 class="h3">Uma campanha <em>em todos os pontos de contato</em></h3>
+      <p class="lead">Desdobrei o key visual em peças para cada momento da ação: o aviso "Vem aí, em abril!", a explicação das regras e a participação. Cada peça entrou na campanha com um papel definido.</p>
+    </div>
+    <div class="kb" id="kb"></div>
+    <div class="kbbar"><p>As peças chegam embaralhadas e se organizam pelo papel. Toque em uma para ampliar.</p><button type="button" class="mini" id="kbR"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>embaralhar e organizar</button></div>
+  </div>
+</section>
+
+<dialog class="lb" id="lb" aria-label="Peça ampliada">
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span>
+      <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round white" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2"><span class="ln"><span>No lugar de só receber,</span></span><span class="ln"><span><em>todo mundo jogou.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg"><h3>Uma Páscoa com participação</h3><p>Os colaboradores jogaram em vez de só receber.</p></article>
+      <article style="--rot:1deg"><h3>A família dentro da empresa</h3><p>Os filhos participaram com os desenhos.</p></article>
+      <article style="--rot:-1deg"><h3>Regras claras</h3><p>Do cartaz ao celular, a mecânica foi explicada sem complicação.</p></article>
+      <article style="--rot:1.5deg"><h3>Uma identidade divertida</h3><p>Coelho, chocolate e cor deixaram a ação leve e chamativa.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Propósito vem antes da forma.</b><p>Seguir o Método A.R.T.E. fez a mecânica dos concursos guiar o design.</p></li>
+      <li><span>02</span><b>Gamificação engaja.</b><p>Um palpite que vale prêmio chama mais atenção do que um aviso.</p></li>
+      <li><span>03</span><b>Copy também é regra.</b><p>Explicar bem o jogo é tão importante quanto torná-lo bonito.</p></li>
+    </ol>
+
+    <p class="lbl" style="margin-top:112px">créditos.</p>
+    <table class="dtable fade">
+      <thead><tr><th>Função</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>Briefing, planejamento, copy, design, referências e apresentação</td><td>Tati Ferreira</td></tr>
+        <tr><td>Agência responsável e aprovação final</td><td>2P</td></tr>
+        <tr><td>Cliente</td><td>DPI Indústria Mecânica</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-labelledby="t-fim">
+  <canvas id="cvFim" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="endmark">
+      <div>
+        <h2 id="t-fim" class="ltf" data-l="Páscoa">Páscoa<span class="fita" aria-hidden="true">PREMIADA</span><span class="sr-only"> Premiada</span></h2>
+        <p class="close fade" style="margin-top:72px">Na DPI, a Páscoa virou jogo, e todo mundo quis jogar.</p>
+      </div>
+      <div class="cta fade">
+        <a class="p" href="/projetos/melver-camocim/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('main h2,.fade,.stg,footer').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, pre = el.dataset.pre || ''; if (RM) return;
+  const t0 = performance.now(), d = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = pre + Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = pre + '0'; requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- confeitos que caem ---------- */
+const SPR = ['#F59FC3', '#95D1F6', '#FCD34D', '#7BC860', '#ffffff', '#B48CFF', '#E9474F'];
+function Sprinkles(cv) {
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, ps = [];
+  const size = () => { D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; };
+  const add = (x, y) => ps.push({ x, y, vy: rnd(.5, 1.4), vx: rnd(-.25, .25), a: rnd(0, 6.28), va: rnd(-.06, .06), l: rnd(7, 12), c: SPR[Math.random() * SPR.length | 0], sw: rnd(0, 6.28) });
+  const step = dt => {
+    const k = dt / 16; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
+    ps = ps.filter(p => p.y < H + 20);
+    ps.forEach(p => {
+      p.sw += .03 * k; p.y += p.vy * k; p.x += (p.vx + Math.sin(p.sw) * .35) * k; p.a += p.va * k;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .9;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-p.l / 2, -2, p.l, 4, 2) : ctx.rect(-p.l / 2, -2, p.l, 4); ctx.fill(); ctx.restore();
+    });
+  };
+  return { size, add, step, get n() { return ps.length; }, get W() { return W; }, get H() { return H; } };
+}
+
+/* ---------- 01 · abertura ---------- */
+const hero = watch($('#abertura')), HS = Sprinkles($('#cvHero'));
+requestAnimationFrame(() => hero.classList.add('go'));
+HS.size(); new ResizeObserver(() => HS.size()).observe(hero);
+let lh = performance.now();
+(function heroLoop(now) {
+  const dt = Math.min(48, now - lh); lh = now;
+  if (isVis(hero) && !RM) { if (HS.n < 46 && Math.random() < .18) HS.add(rnd(0, HS.W), -10); HS.step(dt); }
+  requestAnimationFrame(heroLoop);
+})(lh);
+
+/* ---------- pincelada dos atos ---------- */
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const loops = $$('.act svg.loop');
+
+/* ---------- 03 · A.R.T.E. ---------- */
+const arte = watch($('#arte')), acards = $$('.ccard', arte), arail = $('#arteRail');
+(async function arteLoop() {
+  for (;;) {
+    await wait(300); if (!isVis(arte)) continue;
+    if (RM) { acards.forEach(c => c.classList.add('ok')); arail.style.setProperty('--p', 1); return; }
+    for (let i = 0; i < 4; i++) {
+      acards.forEach((c, k) => c.classList.toggle('on', k === i));
+      arail.style.setProperty('--p', (i + .5) / 4); await wait(1300);
+      acards[i].classList.add('ok'); arail.style.setProperty('--p', (i + 1) / 4); await wait(500);
+    }
+    acards.forEach(c => c.classList.remove('on')); await wait(2600);
+    acards.forEach(c => c.classList.remove('ok')); arail.style.setProperty('--p', 0); await wait(600);
+  }
+})();
+
+/* ---------- 04 · trilha do processo ---------- */
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICO = {
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  gear: '<path d="M4 9h16v12H4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/><path d="M12 13v4"/>',
+  quote: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/>',
+  egg: '<path d="M12 3c-3.5 0-6 5-6 9a6 6 0 0 0 12 0c0-4-2.5-9-6-9z"/><path d="M6.5 12c2-1.2 3.5 1 5.5 0s3.5 1 5.5 0"/>',
+  ok: '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.4"/>'
+};
+const ST = [['briefing', 'doc'], ['mecânica', 'gear'], ['copy', 'quote'], ['referências', 'star'], ['design', 'egg'], ['apresentação', 'ok']];
+const drows = $$('#dlist .drow'), line = $('#line'), tl = $('#tl'), nodes = $('#nodes'), ldet = $('#ldet'), lIdx = $('#lIdx');
+nodes.innerHTML = ST.map(([n, ic], i) => `<li><span class="c">${ico(ICO[ic])}</span><small>${String(i + 1).padStart(2, '0')}</small><b>${n}</b></li>`).join('');
+const nls = $$('li', nodes); let curSt = -1;
+function lineStep() {
+  const r = line.getBoundingClientRect();
+  const p = RM ? 1 : clamp((innerHeight * .78 - r.top) / (r.height + innerHeight * .2));
+  const i = Math.min(5, Math.floor(p * 5.999));
+  tl.style.setProperty('--p', p.toFixed(4));
+  nls.forEach((li, k) => { li.classList.toggle('past', k < i); li.classList.toggle('cur', k === i); });
+  if (i !== curSt) {
+    curSt = i; const row = drows[i], num = String(i + 1).padStart(2, '0');
+    $('#lnum').textContent = num; lIdx.textContent = num;
+    $('#lm').textContent = row.querySelector('.selo').textContent + ' · ' + ST[i][0];
+    $('#lq').textContent = row.querySelector('.q').textContent;
+    $('#le').textContent = row.querySelector('.e').textContent;
+    drows.forEach((d, k) => d.classList.toggle('cur', k === i));
+    if (!RM) { ldet.classList.remove('sw'); void ldet.offsetWidth; ldet.classList.add('sw'); }
+  }
+}
+
+/* ---------- 05 · matriz ---------- */
+const MX = [
+  ['Briefing', 'A · alma', ['participou', '', 'participou']],
+  ['Planejamento e mecânica', 'R · razão', ['fez', '', 'participou']],
+  ['Copy e regulamento', 'R · razão', ['fez', '', '']],
+  ['Referências', 'T · transformação', ['fez', '', '']],
+  ['Design das peças', 'E · expressão', ['fez', '', '']],
+  ['Apresentação', 'E · expressão', ['fez', '', '']],
+  ['Aprovação final', 'checkpoint', ['', 'fez', '']]
+];
+const cell = v => v === '?' ? '<span class="tbd">a confirmar</span>' : v ? `<span class="c"><i class="dot ${v === 'fez' ? 'f' : 'h'}"></i>${v}</span>` : '<span class="sr-only">não participou</span>';
+$('#mxBody').innerHTML = MX.map(([n, m, c]) => `<tr><td><b>${n}</b><small>${m}</small></td><td class="me">${cell(c[0])}</td><td>${cell(c[1])}</td><td>${cell(c[2])}</td></tr>`).join('');
+const mx = watch($('#mx')), mxBtns = $$('.seg button', mx), mxRows = $$('#mxBody tr');
+io.observe(mx);
+mxBtns.forEach(b => b.addEventListener('click', () => { mx.classList.toggle('mine', b.dataset.m === 'mine'); mxBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+(async function scan() { let i = 0; for (;;) { await wait(1300); if (RM || !isVis(mx)) continue; mxRows.forEach((r, k) => r.classList.toggle('scan', k === i)); i = (i + 1) % mxRows.length; } })();
+
+const flow = watch($('#flow')), fns = $$('.fn', flow), fdoc = $('#fdoc'), flog = $('#flog'), fidx = $('#fidx');
+const FLOG = ['Tati planeja, escreve, desenha e apresenta a campanha.', 'A 2P, agência responsável, aprova o que foi apresentado.', 'A DPI leva a campanha aos colaboradores e às famílias, em abril.'];
+(async function fLoop() {
+  for (;;) {
+    await wait(300); if (!isVis(flow)) continue;
+    if (RM) { fns.forEach(f => f.classList.add('done')); flog.textContent = FLOG.join(' '); return; }
+    fns.forEach(f => f.classList.remove('on', 'done'));
+    for (let i = 0; i < 3; i++) {
+      const fr = flow.querySelector('.fnodes').getBoundingClientRect(), r = fns[i].getBoundingClientRect();
+      fdoc.style.opacity = 1; fdoc.style.left = (r.left - fr.left + r.width / 2 - 15) + 'px';
+      fns.forEach((f, k) => f.classList.toggle('on', k === i)); fidx.textContent = `${i + 1}/3`; flog.textContent = FLOG[i];
+      await wait(900); fns[i].classList.add('done'); await wait(1300);
+    }
+    fdoc.style.opacity = 0; await wait(2400);
+  }
+})();
+
+/* ---------- ato 1 · o caminho da campanha ---------- */
+const RI = {
+  fab: '<path d="M-9 9V-1l6 3V-1l6 3V-7h6V9z"/>',
+  ltr: '<path d="M-7-8h5a6 6 0 0 1 0 12h-5zM5-8v16"/>',
+  tkt: '<path d="M-9-5h18v3a2 2 0 0 0 0 4v3h-18V2a2 2 0 0 0 0-4z"/><path d="M-3-5v10" stroke-dasharray="2 2"/>',
+  pen: '<path d="M-8 8l2-6L5-9l4 4-11 11zM2-6l4 4"/>',
+  env: '<rect x="-9" y="-6" width="18" height="13" rx="2"/><path d="M-9-4l9 6 9-6"/>',
+  hrt: '<path d="M0 8s-8-5-8-10a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 5-8 10-8 10z"/>'
+};
+const RS = [
+  ['emp', 'fab', 'DPI', 'lança', 'A <b>DPI lança</b> a Páscoa Premiada: cartaz, painel, telas e Instagram avisam que vem aí, em abril.'],
+  ['col', 'ltr', 'refeitório', 'vê as letras', 'O <b>colaborador</b> encontra as letras D, P e I recheadas de doces no refeitório.'],
+  ['col', 'tkt', 'cédula', 'palpita', 'Ele <b>preenche a cédula</b> com um palpite para cada letra e deposita na urna.'],
+  ['fam', 'pen', 'em casa', 'desenha', 'A campanha chega em casa: o <b>filho desenha</b> a Páscoa, com idade entre 4 e 12 anos.'],
+  ['fam', 'env', 'RH', 'entrega', 'O <b>responsável entrega</b> o desenho no RH da DPI.'],
+  ['emp', 'hrt', 'Instagram', 'vota e premia', 'Os <b>desenhos vão para votação</b> no Instagram, os palpites são apurados e os prêmios, entregues.']
+];
+const routeG = $('#routeG');
+const EP = 'M90 170 A210 118 0 1 1 510 170 A210 118 0 1 1 90 170';
+routeG.innerHTML = `<path class="trk" d="${EP}"/><path class="run" id="rRun" d="${EP}" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><text class="ctr" x="300" y="170" text-anchor="middle">Páscoa</text><text class="ctr2" x="300" y="194" text-anchor="middle" id="rCtr">premiada · etapa 1/6</text><g id="rNodes"></g><g id="rEgg"><ellipse rx="9" ry="11.5" fill="#95D1F6" stroke="#161D25" stroke-width="2"/><path d="M-8 1c3-2 5 2 8 0s5 2 8 0" fill="none" stroke="#5B1FC8" stroke-width="1.8"/></g>`;
+const rPath = $('#rRun'), rLen = rPath.getTotalLength(), rEgg = $('#rEgg');
+const rPts = RS.map((_, i) => rPath.getPointAtLength(rLen * i / RS.length));
+$('#rNodes').innerHTML = RS.map(([w, ic, t, s], i) => {
+  const p = rPts[i], dx = p.x - 300, dy = p.y - 170, m = Math.hypot(dx / 1.7, dy) || 1, ox = dx / 1.7 / m, oy = dy / m;
+  const lx = p.x + ox * 52, ly = p.y + oy * 46 + 4, an = ox > .35 ? 'start' : ox < -.35 ? 'end' : 'middle';
+  return `<g class="nd ${w}" data-i="${i}"><circle class="pulse" cx="${p.x}" cy="${p.y}" r="24" stroke="${w === 'col' ? '#033AFF' : w === 'fam' ? '#E5487D' : '#161D25'}" style="transform-origin:${p.x}px ${p.y}px"/><circle cx="${p.x}" cy="${p.y}" r="24"/><g class="ig" transform="translate(${p.x} ${p.y})">${RI[ic]}</g><text x="${lx}" y="${ly - 7}" text-anchor="${an}">${t}</text><text class="s" x="${lx}" y="${ly + 9}" text-anchor="${an}">${s}</text></g>`;
+}).join('');
+const rNds = $$('#rNodes .nd'), rWho = $('#rWho'), rTxt = $('#rTxt'), rCtr = $('#rCtr');
+const WHO = { emp: 'empresa', col: 'colaboradores', fam: 'famílias' };
+const setEgg = L => { const p = rPath.getPointAtLength(((L % rLen) + rLen) % rLen); rEgg.setAttribute('transform', `translate(${p.x} ${p.y})`); };
+const lightR = i => {
+  rNds.forEach((n, k) => n.classList.toggle('on', k <= i));
+  const n = rNds[i]; n.classList.remove('hit'); void n.getBBox(); n.classList.add('hit');
+  rWho.textContent = WHO[RS[i][0]]; rWho.className = RS[i][0]; rTxt.innerHTML = RS[i][4]; rCtr.textContent = `premiada · etapa ${i + 1}/6`;
+};
+setEgg(0); lightR(0);
+const route = watch($('#route'));
+const tween = (a, b, d, f) => new Promise(res => { const t0 = performance.now(); const s = t => { const k = Math.min(1, (t - t0) / d), e = ease(k); f(a + (b - a) * e); k < 1 ? requestAnimationFrame(s) : res(); }; requestAnimationFrame(s); });
+(async function rLoop() {
+  if (RM) { rNds.forEach(n => n.classList.add('on')); rPath.style.strokeDashoffset = 0; return; }
+  for (;;) {
+    await wait(300); if (!isVis(route)) continue;
+    rPath.style.strokeDashoffset = 1; lightR(0); setEgg(0); await wait(1600);
+    for (let i = 1; i <= RS.length; i++) {
+      await tween((i - 1) / RS.length, i / RS.length, 1000, v => { setEgg(v * rLen); rPath.style.strokeDashoffset = 1 - v; });
+      if (i < RS.length) { lightR(i); await wait(1900); }
+    }
+    rTxt.innerHTML = '<b>Fim do ciclo:</b> 10 colaboradores premiados pelos palpites e ovos de Páscoa para os desenhos mais votados.'; rWho.textContent = 'premiação'; rWho.className = '';
+    await wait(3200);
+  }
+})();
+
+/* ---------- ato 2 · concurso de desenhos (mini trilha) ---------- */
+const mtrk = watch($('#desenho')), msteps = $$('#mtrk span'), likeN = $('#likeN'), likes = $('.likes');
+(async function mLoop() {
+  if (RM) { msteps.forEach(s => s.classList.add('on')); likeN.textContent = '48'; return; }
+  for (;;) {
+    await wait(300); if (!isVis(mtrk)) continue;
+    likeN.textContent = '0';
+    for (let i = 0; i < 4; i++) {
+      msteps.forEach((s, k) => s.classList.toggle('on', k === i));
+      if (i === 2) { for (let n = 1; n <= 48; n += Math.ceil(rnd(1, 4))) { likeN.textContent = n; likes.classList.remove('bump'); void likes.offsetWidth; likes.classList.add('bump'); await wait(70); } likeN.textContent = '48'; await wait(500); }
+      else await wait(1400);
+    }
+    await wait(1600);
+  }
+})();
+
+/* ---------- ato 2 · o jogo das letras ---------- */
+const LET = [{ l: 'D', n: 58, id: 'gD' }, { l: 'P', n: 47, id: 'gP' }, { l: 'I', n: 26, id: 'gI' }];
+const CC = ['#E9474F', '#F59FC3', '#FCD34D', '#7BC860', '#95D1F6', '#B48CFF', '#ffffff', '#F28C18', '#6B3A23'];
+const jars = $('#jars');
+jars.innerHTML = LET.map((L, j) => `<div class="jar" data-j="${j}"><svg viewBox="0 0 200 250" role="img" aria-label="Letra ${L.l} recheada de doces"><text class="lt" x="100" y="232" text-anchor="middle">${L.l}</text><g class="cds"></g></svg><span class="cnt">0</span><div class="base"></div></div>`).join('');
+const jEls = $$('.jar', jars);
+function candyPts(letter, n) {
+  const c = document.createElement('canvas'); c.width = 200; c.height = 250; const x = c.getContext('2d');
+  x.font = '400 250px Anton, Impact, sans-serif'; x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText(letter, 100, 232);
+  const d = x.getImageData(0, 0, 200, 250).data, inside = (px, py, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => { const X = Math.round(px + a), Y = Math.round(py + b); return X >= 0 && Y >= 0 && X < 200 && Y < 250 && d[(Y * 200 + X) * 4 + 3] > 128; });
+  for (let r = 9; r >= 4; r -= .5) {
+    const pts = []; let t = 0;
+    while (pts.length < n && t < 9000) { t++; const px = rnd(0, 200), py = rnd(0, 250); if (inside(px, py, r * .8) && pts.every(p => Math.hypot(p[0] - px, p[1] - py) > r * 1.85)) pts.push([px, py]); }
+    if (pts.length >= n) return { pts, r };
+  }
+  return { pts: [], r: 5 };
+}
+function fillJars() {
+  LET.forEach((L, j) => {
+    const { pts, r } = candyPts(L.l, L.n);
+    pts.sort((a, b) => b[1] - a[1]);
+    $('.cds', jEls[j]).innerHTML = pts.map(([px, py], k) => `<circle class="cd" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${CC[(k * 7 + j * 3) % CC.length]}" style="--d:${(k * 18 + j * 120)}ms"/>`).join('');
+  });
+}
+(document.fonts && document.fonts.load ? document.fonts.load('250px Anton') : Promise.resolve()).catch(() => {}).then(fillJars);
+const game = $('#game');
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { jars.classList.add('fill'); o.disconnect(); } }), { threshold: .3 }).observe(game);
+const gform = $('#gform'), gmsg = $('#gmsg'), gGo = $('#gGo'), tk = $('#tk'), tkTxt = $('#tkTxt'), res = $('#res'), resB = $('#resB'), resT = $('#resT');
+const ordinal = n => n + 'º';
+let playing = false;
+gform.addEventListener('submit', async e => {
+  e.preventDefault(); if (playing) return;
+  const g = LET.map(L => $('#' + L.id).value.trim());
+  if (g.some(v => v === '' || isNaN(+v) || +v < 0)) { gmsg.textContent = 'Preencha um palpite para cada letra, como na cédula de verdade.'; const bad = LET.find((L, k) => g[k] === '' || isNaN(+g[k]) || +g[k] < 0); $('#' + bad.id).focus(); return; }
+  const G = g.map(v => Math.round(+v)); playing = true; gGo.disabled = true; gmsg.textContent = 'Palpite depositado. Apurando...'; res.classList.remove('on');
+  tkTxt.innerHTML = LET.map((L, k) => `letra ${L.l}: ${G[k]}`).join('<br>');
+  game.classList.add('playing'); tk.classList.remove('in', 'show'); await wait(RM ? 0 : 500);
+  tk.classList.add('show'); await wait(RM ? 0 : 900); tk.classList.add('in'); await wait(RM ? 0 : 1000);
+  for (let j = 0; j < 3; j++) {
+    const jar = jEls[j], cds = $$('.cd', jar), cnt = $('.cnt', jar); jar.classList.add('counting');
+    if (RM) { cnt.textContent = LET[j].n; } else { for (let k = 0; k < cds.length; k++) { cds[k].classList.add('ct'); cnt.textContent = k + 1; await wait(Math.max(8, 900 / cds.length)); } }
+    jar.classList.remove('counting'); jar.classList.add('done');
+  }
+  const total = LET.reduce((s, L) => s + L.n, 0), gt = G.reduce((s, v) => s + v, 0);
+  const colleagues = Array.from({ length: 29 }, () => LET.map(L => Math.round(L.n * rnd(.55, 1.45))));
+  const rank = (mine, real, others) => 1 + others.filter(o => Math.abs(o - real) < Math.abs(mine - real)).length;
+  const rows = LET.map((L, k) => { const rk = rank(G[k], L.n, colleagues.map(c => c[k])); return { L: L.l, g: G[k], n: L.n, d: Math.abs(G[k] - L.n), rk, win: rk <= 3 }; });
+  const rkT = rank(gt, total, colleagues.map(c => c[0] + c[1] + c[2])), winT = rkT === 1;
+  resB.innerHTML = rows.map(r => `<tr><td>${r.L}</td><td>${r.g}</td><td>${r.n}</td><td>${r.d === 0 ? 'na mosca' : r.d}</td><td><span class="pr ${r.win ? 'w' : ''}">${r.win ? ordinal(r.rk) + ' · premiado' : ordinal(r.rk) + ' lugar'}</span></td></tr>`).join('') +
+    `<tr><td>Total</td><td>${gt}</td><td>${total}</td><td>${Math.abs(gt - total)}</td><td><span class="pr ${winT ? 'w' : ''}">${winT ? '1º · premiado' : ordinal(rkT) + ' lugar'}</span></td></tr>`;
+  const wins = rows.filter(r => r.win).length + (winT ? 1 : 0);
+  resT.innerHTML = wins ? `Entre 30 participantes, você levaria <b>${wins} ${wins > 1 ? 'prêmios' : 'prêmio'}</b>.` : 'Desta vez não foi, mas a regra ficou clara: <b>três por letra e um pelo total</b>.';
+  res.classList.add('on'); gmsg.textContent = 'Apuração concluída.'; playing = false;
+});
+$('#gAgain').addEventListener('click', () => {
+  res.classList.remove('on'); game.classList.remove('playing'); tk.classList.remove('in', 'show'); gGo.disabled = false; gmsg.textContent = '';
+  jEls.forEach(j => { j.classList.remove('done', 'counting'); $('.cnt', j).textContent = '0'; $$('.cd', j).forEach(c => c.classList.remove('ct')); });
+  LET.forEach(L => { $('#' + L.id).value = ''; }); $('#gD').focus();
+});
+
+/* ---------- ato 3 · anatomia do key visual ---------- */
+const KV = [[0, 0, 100, 100, 'cenário: céu, grama e ovos'], [31, 4, 23, 48, 'personagem: o coelho'], [22, 48, 36, 51, 'lettering: Páscoa + Premiada'], [59, 4, 24, 94, 'estandarte: os concursos']];
+const spot = $('#spot'), spotL = $('#spotL'), lbs = $$('#layers button'), kvbox = watch($('#kvbox'));
+let kUser = 0, kI = 0;
+const setK = i => {
+  kI = i; const [x, y, w, h, t] = KV[i];
+  Object.assign(spot.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' }); spot.classList.toggle('all', i === 0); spotL.textContent = t;
+  lbs.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.remove('run'); });
+  if (!RM && Date.now() - kUser > 9000) { void lbs[i].offsetWidth; lbs[i].classList.add('run'); }
+};
+setK(0);
+lbs.forEach(b => b.addEventListener('click', () => { kUser = Date.now(); setK(+b.dataset.k); }));
+(async function kLoop() { for (;;) { await wait(3400); if (RM || !isVis(kvbox) || Date.now() - kUser < 9000) continue; setK((kI + 1) % KV.length); } })();
+
+/* ---------- ato 3 · lettering em camadas ---------- */
+$('#spr').innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${rnd(4, 94).toFixed(1)}%;top:${rnd(6, 34).toFixed(1)}%;background:${SPR[i % SPR.length]};--r:${rnd(-80, 80).toFixed(0)}deg;--d:${(i * 22)}ms"></i>`).join('');
+const forno = watch($('#forno')), fbs = $$('#fsteps button'); let fUser = 0;
+const setF = s => { forno.dataset.s = s; fbs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === s)); };
+fbs.forEach(b => b.addEventListener('click', () => { fUser = Date.now(); setF(+b.dataset.s); }));
+(async function fgLoop() { let s = 1; for (;;) { await wait(1800); if (RM || !isVis(forno) || Date.now() - fUser < 9000) continue; s = s % 4 + 1; setF(s); if (s === 4) await wait(1800); } })();
+if (RM) setF(4);
+
+/* ---------- ato 3 · hierarquia do estandarte ---------- */
+const flag = watch($('#flag')), fps = $$('#flag p'), hbs = $$('#hier button'); let hUser = 0, hI = 0;
+const setH = i => { hI = i; flag.classList.add('focus'); fps.forEach(p => p.classList.toggle('on', +p.dataset.h === i)); hbs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.h === i)); };
+hbs.forEach(b => b.addEventListener('click', () => { hUser = Date.now(); setH(+b.dataset.h); }));
+(async function hLoop() { for (;;) { await wait(2200); if (RM || !isVis(flag) || Date.now() - hUser < 9000) continue; if (hI === 4) { flag.classList.remove('focus'); hI = -1; await wait(1800); continue; } setH(hI + 1); } })();
+setH(0);
+
+/* ---------- ato 4 · o quadro das peças ---------- */
+const LANES = [['avisar', '#5B1FC8', 'criar expectativa: "Vem aí, em abril!"'], ['explicar', '#033AFF', 'mostrar as regras, datas e o contato do RH'], ['participar', '#E5487D', 'registrar o palpite e votar nos desenhos']];
+const PECAS = [
+  ['cartaz', 0, 'Cartaz "Vem aí, em abril!"', 'criar expectativa nos murais', 'Cartaz da campanha colado num mural, com o coelho, o estandarte roxo e a chamada Vem aí, em abril', 1460, 777, '30% 50%'],
+  ['stories', 0, 'Stories e feed', 'anunciar a ação no Instagram da DPI', 'Dois celulares com o story e o post do feed da campanha', 831, 772, '50% 40%'],
+  ['tela1', 0, 'Telas dos computadores', 'manter a campanha visível no dia a dia', 'Uma pessoa trabalha diante de um monitor com o papel de parede da Páscoa Premiada', 1524, 786, '60% 40%'],
+  ['painel', 1, 'Painel com as regras', 'explicar os dois concursos, com datas e contato do RH', 'Painel iluminado num corredor com o key visual e as regras dos dois concursos', 1133, 772, '50% 40%'],
+  ['regulamento', 1, 'Regulamento digital', 'explicar as regras no celular, por e-mail e WhatsApp', 'Telas do regulamento digital com as regras do concurso de desenhos e do concurso cultural para colaboradores', 1457, 776, '50% 50%'],
+  ['display', 1, 'Display de mesa', 'levar a campanha ao refeitório', 'Display de mesa com o key visual na frente e um cardápio no verso', 1460, 777, '50% 50%'],
+  ['cedula', 2, 'Cédula de votação', 'registrar o palpite de cada letra', 'Duas cédulas do Concurso de Páscoa DPI com campos para nome, telefone e o palpite de doces das letras D, P e I', 1460, 777, '50% 50%'],
+  ['posts', 2, 'Posts do concurso', 'mostrar os desenhos para votação e chamar para os palpites', 'Três posts do Instagram: dois desenhos de crianças para votação e uma chamada para o palpite nas urnas', 831, 772, '50% 50%'],
+  ['maos', 2, 'Story no celular', '"Leia a legenda e saiba mais": o caminho para participar', 'Mãos segurando um celular com o story da campanha', 616, 595, '50% 40%']
+];
+const kb = $('#kb');
+kb.innerHTML = LANES.map(([n, c, d], li) => `<div class="lane"><h4><span><i class="dot2" style="background:${c}"></i>${n}</span><small>${PECAS.filter(p => p[1] === li).length} peças</small></h4><p class="lp">${d}</p>${PECAS.map((p, i) => p[1] === li ? `<button type="button" class="card" data-i="${i}" aria-label="Ampliar: ${p[2]}" style="--op:${p[7]}"><div class="im"><img src="img/${p[0]}.webp" alt="${p[4]}" width="${p[5]}" height="${p[6]}" loading="lazy"></div><div class="cp"><b>${p[2]}</b>${p[3]}</div></button>` : '').join('')}</div>`).join('');
+const cards = $$('.card', kb);
+function deal() {
+  if (RM) return;
+  const kr = kb.getBoundingClientRect(), cx = kr.left + kr.width / 2, cy = kr.top + 60;
+  cards.forEach((c, i) => {
+    c.style.transition = 'none';
+    const r = c.getBoundingClientRect();
+    c.style.transform = `translate(${(cx - r.left - r.width / 2).toFixed(0)}px,${(cy - r.top - r.height / 2).toFixed(0)}px) rotate(${rnd(-12, 12).toFixed(1)}deg) scale(.7)`;
+    c.style.zIndex = 9 - i;
+  });
+  void kb.offsetWidth;
+  const order = cards.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach((i, k) => setTimeout(() => { const c = cards[i]; c.style.transition = ''; c.style.transform = ''; setTimeout(() => c.style.zIndex = '', 900); }, 400 + k * 230));
+}
+let dealt = false;
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !dealt) { dealt = true; deal(); o.disconnect(); } }), { threshold: .2 }).observe(kb);
+$('#kbR').addEventListener('click', deal);
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'); let lbI = 0;
+const openLb = i => { lbI = i; const [f, li, t, d, alt, w, h] = PECAS[i]; lbImg.src = `img/${f}.webp`; lbImg.alt = alt; lbImg.width = w; lbImg.height = h; lbCap.innerHTML = `<b>${t}</b>${LANES[li][0]} · ${d}`; if (!lb.open) lb.showModal(); };
+const moveLb = dir => openLb((lbI + dir + PECAS.length) % PECAS.length);
+kb.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) openLb(+b.dataset.i); });
+$('#lbN').addEventListener('click', () => moveLb(1));
+$('#lbP').addEventListener('click', () => moveLb(-1));
+$('#lbX').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') moveLb(1); if (e.key === 'ArrowLeft') moveLb(-1); });
+
+/* ---------- fim: confeitos ---------- */
+const fim = watch($('#fim')), FS = Sprinkles($('#cvFim'));
+FS.size(); new ResizeObserver(() => FS.size()).observe(fim);
+let lf = performance.now();
+(function fimLoop(now) {
+  const dt = Math.min(48, now - lf); lf = now;
+  if (isVis(fim) && !RM) { if (FS.n < 60 && Math.random() < .2) FS.add(rnd(0, FS.W), -10); FS.step(dt); }
+  requestAnimationFrame(fimLoop);
+})(lf);
+
+/* ---------- rolagem ---------- */
+function onScroll() {
+  loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height * .4)); s.style.setProperty('--draw', RM ? 0 : (1 - ease(clamp(q * 1.25))).toFixed(4)); });
+  lineStep();
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { onScroll(); });
+onScroll();
+}
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>

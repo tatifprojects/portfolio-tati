@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Embaixadores QD · Tati Ferreira</title>
+<meta name="description" content="Case Embaixadores QD: a identidade visual da comunidade de influenciadoras da Queima Diária, dos requisitos ao feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Raleway:wght@400;500;600;700&display=swap">
+<style>
+
+/* VOICE: o mesmo do portfólio (home e case Dash) — confiante, editorial, azul royal + rosa + céu.
+   IDEA: do relatório ao cartão — o mesmo material muda de forma a cada etapa do processo.
+   PICTURE: blocos de texto que viram seções, seções que viram cartões, cartões que viram carrossel.
+   COLOUR/TYPE: tokens do portfólio · Plus Jakarta / Instrument Serif / JetBrains Mono; Raleway + Open Sans só dentro das peças da Queima Diária.
+   LAYOUT: atos em faixas com cantos arredondados que se sobrepõem, como na home. */
+:root{
+  --branco:#fff;--nevoa:#F1F1F3;--tinta:#161D25;--royal:#033AFF;--rosa:#95D1F6;--ceu:#95D1F6;
+  --linha:#DBDCDE;--texto2:#3A414B;--texto3:#5B616B;--escuro2:#2A3440;--claro2:#C5C8CD;--claro3:#A3A7AE;
+  --noite:#161D25;--grafite:#161D25;
+  --serif:'Instrument Serif',Georgia,serif;--sans:Satoshi,'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--app:'Archivo',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--royal);outline-offset:4px}
+.on-dark a:focus-visible,.on-dark button:focus-visible,.on-dark input:focus-visible{outline-color:var(--ceu)}
+.wrap{max-width:1344px;margin:0 auto}
+.sec{position:relative;padding:112px max(5vw,20px)}
+.round{border-radius:32px 32px 0 0;margin-top:-40px}
+@media(min-width:640px){.round{border-radius:44px 44px 0 0;margin-top:-48px}}
+.lbl{font-size:15px;font-weight:500;margin:0 0 36px}
+.on-dark .lbl{color:#fff}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.big{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(48px,8.6vw,128px)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.05em;color:var(--rosa)}
+.light .big em{color:var(--royal)}
+.h2{margin:0;font-weight:500;letter-spacing:-.05em;line-height:.98;font-size:clamp(38px,5.6vw,80px)}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h3{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(30px,4.2vw,60px)}
+.h3 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--royal)}
+.lead{font-size:18px;line-height:1.6;color:var(--texto2);max-width:620px}
+.on-dark .lead{color:var(--claro2)}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:56px 0 0;max-width:820px;text-wrap:balance}
+
+/* entradas (mesmo gesto da home) */
+.ln{display:block;overflow:hidden;padding:.14em 0 .06em;margin-top:-.14em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}.in .ln:nth-child(3)>span{transition-delay:.16s}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.stg>*{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .8s var(--ease),transform .8s var(--ease2),background .3s}
+.stg.in>*{opacity:1;translate:none}
+.stg.in>*:nth-child(2){transition-delay:.06s}.stg.in>*:nth-child(3){transition-delay:.12s}.stg.in>*:nth-child(4){transition-delay:.18s}.stg.in>*:nth-child(5){transition-delay:.24s}.stg.in>*:nth-child(6){transition-delay:.3s}.stg.in>*:nth-child(7){transition-delay:.36s}
+
+/* ---------- menu (da home) ---------- */
+#menuBtn{position:fixed;right:24px;top:24px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);box-shadow:0 0 0 1px rgba(255,255,255,.15);display:grid;place-items:center;transition:background .2s}
+#menuBtn:hover{background:var(--royal)}
+.burger{display:flex;flex-direction:column;gap:5px}.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),background .2s}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open #menuBtn{background:#fff}.menu-open #menuBtn .burger span{background:var(--tinta)}
+#menuWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(22,29,37,.3);opacity:0;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+#menu{position:absolute;right:0;top:0;height:100%;width:100%;max-width:500px;background:var(--tinta);color:#fff;padding:112px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .7s var(--ease);pointer-events:auto}
+.menu-open #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open #menu li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.05s}#menu li:nth-child(3){transition-delay:.1s}#menu li:nth-child(4){transition-delay:.15s}#menu li:nth-child(5){transition-delay:.2s}#menu li:nth-child(6){transition-delay:.25s}#menu li:nth-child(7){transition-delay:.3s}
+#menu a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 0;font-size:clamp(32px,4.4vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1;text-decoration:none}
+#menu a:hover{color:var(--ceu)}#menu a span{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.5)}
+#menu p{color:rgba(255,255,255,.6);font-size:15px;margin:0}
+.back{position:fixed;left:24px;top:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(22,29,37,.72);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.back:hover{background:var(--royal)}
+@media(min-width:640px){#menuBtn{right:48px;top:36px}.back{left:48px;top:36px}}
+
+/* ---------- 01 · abertura ---------- */
+#abertura{background:var(--noite);color:#fff;padding-top:150px;padding-bottom:140px;overflow:hidden}
+#tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes tln{0%{stroke-dashoffset:1;opacity:1}10%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#tex .ln2{stroke-dasharray:1;stroke-dashoffset:1;animation:tln 14s cubic-bezier(.65,0,.35,1) infinite both}
+@keyframes tpop{0%,8%{opacity:0;transform:scale(0)}12%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#tex .an{transform-box:fill-box;transform-origin:center;animation:tpop 14s var(--ease2) infinite both}
+.hero{position:relative;display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--claro2)}
+.hero h1{margin:28px 0 0}
+.hero .intro{margin:32px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--claro2);max-width:620px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cover{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;justify-self:center}
+.cover .capa{position:absolute;left:0;right:8%;top:6%;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(-3deg)}
+.cover .capa img{width:100%;aspect-ratio:1100/618;object-fit:cover}
+.phone-mini{position:absolute;right:0;bottom:0;width:44%;border-radius:30px;padding:6px;background:#0B0E13;box-shadow:0 40px 70px -24px rgba(0,0,0,.8);transform:rotate(5deg)}
+.phone-mini .v{border-radius:24px;overflow:hidden;aspect-ratio:390/844;background:#08090a}
+.phone-mini img{width:100%}
+.float-tok{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:#fff;color:var(--tinta);font:500 12px/1 var(--mono);box-shadow:0 18px 30px -14px rgba(0,0,0,.6);white-space:nowrap}
+.float-tok i{width:18px;height:18px;border-radius:6px;display:block}
+.ft1{left:2%;bottom:24%}.ft2{left:16%;bottom:9%}.ft3{right:30%;top:0}
+@keyframes bob{50%{translate:0 -8px}}
+.float-tok{animation:bob 5s ease-in-out infinite}.ft2{animation-delay:-1.6s}.ft3{animation-delay:-3.1s}
+.ficha{display:grid;gap:0;margin:96px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.ficha div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:760px){.ficha div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.ficha dt{color:var(--claro3);font-size:15px}.ficha dd{margin:0;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:72px 0 0;padding:0;list-style:none}
+@media(min-width:900px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nums b{display:block;font-weight:500;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--ceu)}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--claro2);max-width:200px}
+
+/* ---------- 02 · contexto ---------- */
+#contexto{background:var(--nevoa)}
+.ctx{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:56px;position:relative}
+@media(min-width:760px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.ctx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ccard{position:relative;border-radius:22px;background:#fff;padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transform:rotate(var(--rot,0deg));transition:transform .8s var(--ease2)}
+.ccard:hover{transform:rotate(0) translateY(-6px)}
+.ccard .n{font:500 12px var(--mono);color:var(--royal);letter-spacing:.06em}
+.ccard h3{margin:14px 0 12px;font-size:28px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.ccard p{margin:0;color:var(--texto2);font-size:16px;line-height:1.55}
+.ccard.hl{background:var(--royal);color:#fff}.ccard.hl .n{color:var(--ceu)}.ccard.hl p{color:rgba(255,255,255,.86)}
+.ccard .ic{margin-top:auto;padding-top:26px;height:64px}
+
+/* ---------- 03 · meu papel ---------- */
+#papel{background:#fff}
+.roles{position:relative;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:64px}
+@media(min-width:900px){.roles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.role{position:relative;border-radius:22px;padding:26px;background:var(--nevoa);transition:background .5s,color .5s,transform .6s var(--ease2)}
+.role .rt{display:flex;align-items:center;justify-content:space-between}
+.role .ri{width:52px;height:52px}
+.role .ri .acc{transform:translate(2.4px,2.4px);transition:transform .6s var(--ease2) .1s}
+.role.on{background:var(--tinta);color:#fff;transform:translateY(-8px)}
+.role.on .ri .acc{transform:none}
+.role .step{font:500 12px var(--mono);color:var(--royal)}.role.on .step{color:var(--ceu)}
+.role h3{margin:22px 0 10px;font-size:26px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.role p{margin:0;font-size:15.5px;line-height:1.5;color:var(--texto2);transition:color .5s}.role.on p{color:var(--claro2)}
+.role .out{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.role .out span{font-size:12px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--tinta);transition:background .5s}
+.role.on .out span{background:rgba(255,255,255,.1);color:#fff}
+.rtrack{position:relative;height:2px;background:var(--linha);margin-top:40px;border-radius:2px;overflow:hidden}
+.rtrack i{position:absolute;inset:0;background:var(--royal);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .9s var(--ease)}
+.mcur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transition:transform 1s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.mcur svg{display:block}
+.mcur b{position:absolute;left:16px;top:18px;padding:3px 9px;border-radius:6px 999px 999px 999px;background:var(--royal);color:#fff;font:600 12px/1.3 var(--sans);white-space:nowrap}
+.mcur.click svg{transform:scale(.85);transform-origin:3px 3px;transition:transform .15s}
+
+/* ---------- 04 · decisões ---------- */
+#decisoes{background:var(--nevoa)}
+.dlist{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--linha)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 16px;padding:22px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.drow{grid-template-columns:60px minmax(0,1.1fr) minmax(0,1fr) 150px;align-items:baseline;gap:24px}}
+.drow .k{color:var(--texto3);font-size:15px}
+.drow h3{margin:0;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15;transition:transform .5s var(--ease2),color .2s}
+.drow:hover h3{transform:translateX(12px);color:var(--royal)}
+.drow p{margin:0;color:var(--texto2);font-size:16px;grid-column:2}
+.drow .selo{grid-column:2;justify-self:start;font:500 12px var(--mono);color:var(--royal);border:1px solid rgba(3,58,255,.3);border-radius:999px;padding:4px 10px}
+@media(min-width:900px){.drow p,.drow .selo{grid-column:auto}.drow .selo{justify-self:end}}
+
+/* ---------- divisores de ato ---------- */
+.act{background:var(--royal);color:#fff;overflow:hidden;padding-top:120px;padding-bottom:150px}
+.act .num{font:500 13px var(--mono);letter-spacing:.06em;color:var(--ceu)}
+.act .big{margin-top:24px;font-size:clamp(48px,9vw,140px)}
+.act .big em{color:var(--rosa)}
+.act .quote{margin:44px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.15;max-width:760px;color:#fff}
+.act svg.loop{position:absolute;right:-6%;top:-10%;width:60%;height:120%;opacity:.5;pointer-events:none}
+.act svg.loop path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1);transition:stroke-dashoffset .1s linear}
+
+/* ---------- ato 1 ---------- */
+.light{background:var(--nevoa)}
+.white{background:#fff}
+.blk{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);padding:72px 0;border-top:1px solid var(--linha)}
+.blk:first-of-type{border-top:0;padding-top:0}
+@media(min-width:1024px){.blk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}}
+.blk .h3{margin-bottom:32px;line-height:1.12;letter-spacing:-.03em;word-spacing:.12em;font-size:clamp(28px,3.2vw,46px);text-wrap:balance}
+.blk .h3 em{font-size:1.3em;line-height:.9;letter-spacing:-.01em;word-spacing:0}
+.blk .lead{line-height:1.7;margin:0}
+.kicker{font-size:15px;color:var(--texto3);margin:0 0 22px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--nevoa)}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto2);min-height:36px;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.panel{border-radius:22px;background:#fff;padding:22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.panel h4{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--texto3)}
+/* ---------- ato 4 ---------- */
+.dtable{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+.dtable th{text-align:left;font-size:13px;font-weight:600;color:var(--texto3);padding:10px 0;border-bottom:1px solid var(--linha)}
+.dtable td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.dtable td:first-child{font-weight:600;white-space:nowrap}
+.dtable td:last-child{color:var(--texto2)}
+@media(max-width:600px){.dtable thead{display:none}.dtable tr{display:grid;padding:12px 0;border-bottom:1px solid var(--linha)}.dtable td{border:0;padding:2px 0}}
+.docs3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:64px;align-items:start}
+.docs3 figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -40px rgba(22,29,37,.55);transform:rotate(var(--rot,-2deg)) translateY(var(--ty,0));transition:transform .8s var(--ease2)}
+.docs3 figure:hover{transform:rotate(0) translateY(-8px)}
+.docs3 img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.docs3 figcaption{font-size:13px;padding:10px 14px;color:var(--texto3);border-top:1px solid var(--linha)}
+
+/* ---------- fechamento ---------- */
+.mud{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:760px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.mud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mud article{border-radius:22px;background:var(--nevoa);padding:26px;transform:rotate(var(--rot,0));transition:transform .8s var(--ease2),background .3s}
+.mud article:hover{transform:rotate(0) translateY(-6px);background:var(--rosa)}
+.mud h3{margin:0 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.mud p{margin:0;color:var(--texto2)}
+.learn{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
+.learn li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--linha)}
+@media(min-width:900px){.learn li{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.learn span{color:var(--texto3)}
+.learn b{font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.learn p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.learn p{grid-column:auto}}
+#fim{background:var(--tinta);color:#fff;overflow:hidden;padding-bottom:48px}
+.endmark{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:1024px){.endmark{grid-template-columns:minmax(0,1fr) auto}}
+.endmark .big em{color:var(--ceu)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s,box-shadow .2s}
+.cta .p{background:var(--royal)}.cta .p:hover{background:#0A43FF}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .s:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{margin-top:96px;display:grid;gap:32px;border-top:1px solid var(--escuro2);padding-top:28px;font-size:15px;line-height:1.9}
+@media(min-width:760px){footer{grid-template-columns:2fr 1fr 1fr}}
+footer .nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer .nm span{color:var(--ceu)}
+footer p{margin:0;color:var(--claro3)}footer a{display:block;text-decoration:none}footer a:hover{color:var(--ceu)}
+footer .note{grid-column:1/-1;font-size:13px;color:var(--claro3)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .ln>span,.fade,.tl .s,.lib li{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
+}
+/* papel: entregas da equipe → Tati → página */
+.handoff{display:grid;gap:0;grid-template-columns:minmax(0,1fr);align-items:stretch;margin-top:56px}
+@media(min-width:900px){.handoff{grid-template-columns:minmax(0,1fr) 90px minmax(0,1.25fr) 90px minmax(0,1fr)}}
+.hnode{position:relative;border-radius:22px;padding:22px 24px;background:var(--nevoa)}
+.hnode .who{font:500 12px var(--mono);color:var(--texto3);letter-spacing:.04em}
+.hnode h3{margin:10px 0 6px;font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.hnode p{margin:0;color:var(--texto2);font-size:15px;line-height:1.5}
+.hnode.me{background:var(--tinta);color:#fff}.hnode.me .who{color:var(--ceu)}.hnode.me p{color:var(--claro2)}
+.hnode.out{background:var(--qd);color:#fff}.hnode.out .who{color:#FFE1D3}.hnode.out p{color:#fff}
+.hnode .docs{display:flex;gap:6px;margin-top:14px}
+.hnode .docs i{width:26px;height:32px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);position:relative}
+.hnode .docs i::after{content:"";position:absolute;left:5px;right:5px;top:8px;height:12px;background:repeating-linear-gradient(#C5C8CD 0 2px,transparent 2px 5px)}
+.hnode .mini{display:flex;gap:5px;margin-top:14px}
+.hnode .mini i{width:30px;height:38px;border-radius:6px;background:rgba(255,255,255,.9)}
+.hnode .mini i:nth-child(2){background:var(--lil)}.hnode .mini i:nth-child(3){background:var(--azu)}.hnode .mini i:nth-child(4){background:var(--ama)}
+.pipe{position:relative;min-height:48px}
+.pipe::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--claro2)}
+@media(min-width:900px){.pipe::before{left:6px;right:6px;top:50%;bottom:auto;border-left:0;border-top:2px dashed var(--claro2)}}
+.pipe i{position:absolute;left:calc(50% - 5px);top:0;width:10px;height:10px;border-radius:3px;background:var(--royal);animation:pv 2.4s linear infinite}
+.pipe i:nth-child(2){animation-delay:-.8s;background:var(--rosa)}.pipe i:nth-child(3){animation-delay:-1.6s;background:var(--ceu)}
+@keyframes pv{from{top:0;opacity:0}15%,85%{opacity:1}to{top:calc(100% - 10px);opacity:0}}
+@media(min-width:900px){.pipe i{top:calc(50% - 4px);left:0;animation-name:ph}@keyframes ph{from{left:0;opacity:0}15%,85%{opacity:1}to{left:calc(100% - 10px);opacity:0}}}
+.pipe span{position:absolute;left:calc(50% + 14px);top:50%;translate:0 -50%;font:500 11px var(--mono);color:var(--texto3);white-space:nowrap}
+@media(min-width:900px){.pipe span{left:50%;top:calc(50% + 12px);translate:-50% 0}}
+@media(min-width:1100px){.roles.r5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:1099px){.roles.r5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.roles .role.on .out span{background:rgba(255,255,255,.1)}
+
+/* ---------- processo: do texto denso ao cartão (rolagem) ---------- */
+#processo{position:relative;background:var(--grafite);color:#fff;height:520vh;padding:0}
+.pstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;padding:92px max(5vw,20px) 24px;overflow:hidden}
+@media(min-width:1000px){.pstage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:56px;padding-top:80px}}
+.pside .lbl{margin-bottom:18px}
+.pside .h3 em{color:var(--rosa)}
+.pside .sub{margin:18px 0 0;color:var(--claro2);font-size:17px;max-width:460px}
+.psteps{list-style:none;margin:28px 0 0;padding:0;display:none}
+@media(min-width:1000px){.psteps{display:block}}
+.psteps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:14px 0 14px;border-top:1px solid rgba(255,255,255,.1);opacity:.4;transition:opacity .5s}
+.psteps li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.psteps li.on{opacity:1}
+.psteps li b{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.psteps li .n{font:500 12px var(--mono);color:var(--ceu);padding-top:6px}
+.psteps li p{grid-column:2;margin:0;color:var(--claro2);font-size:15px;line-height:1.45;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.psteps li.on p{max-height:120px}
+.psteps li q{display:block;grid-column:2;font-family:var(--serif);font-style:italic;font-size:19px;color:#fff;quotes:none;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.psteps li.on q{max-height:80px;margin-top:4px}
+.psteps li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--f,0)*100%);background:var(--ceu)}
+.pmob{display:block}
+@media(min-width:1000px){.pmob{display:none}}
+.pmob .cur{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.pmob .cur b{font-size:22px;font-weight:500;letter-spacing:-.02em}.pmob .cur span{font:500 12px var(--mono);color:var(--ceu)}
+.pmob p{margin:4px 0 0;color:var(--claro2);font-size:14.5px;line-height:1.45}
+.pdots2{display:flex;gap:6px;margin-top:12px}.pdots2 i{height:3px;flex:1;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.pdots2 i::after{content:"";position:absolute;inset:0;background:var(--ceu);transform:scaleX(var(--f,0));transform-origin:0 50%}
+.pwrap{display:grid;place-items:center;min-height:0;height:100%}
+.morph{position:relative;width:min(100%,calc(100svh - 330px),600px);aspect-ratio:1;border-radius:28px;background:#1A2029;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;font-family:var(--qdb)}
+@media(min-width:1000px){.morph{width:min(100%,calc(100svh - 150px),640px)}}
+.morph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px}
+.mx{position:absolute;transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease),background-color .7s,border-radius .9s var(--ease),opacity .6s,box-shadow .6s,transform .9s var(--ease)}
+.bit{overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.bit .bt,.bit .pt{font-size:clamp(8px,1.5vw,12px);font-weight:600;color:#161D25;padding:0 8%;opacity:0;transition:opacity .4s}
+.morph[data-step="1"] .bit .bt{opacity:1;transition-delay:.6s}
+.morph[data-step="2"] .bit .pt,.morph[data-step="3"] .bit .pt{opacity:1;transition-delay:.6s}
+.bit .pt{font:700 clamp(6px,1vw,9px)/1 var(--mono);letter-spacing:.06em;color:#5B4B8A;padding:0 10%}
+.bit.ph{background-size:cover!important;background-position:center 30%!important}
+.mx.page{background:#fff;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
+.mx.outline{border:1.5px dashed rgba(255,255,255,.28);border-radius:14px}
+.mx.phone{border-radius:32px;box-shadow:inset 0 0 0 7px #0B0E13,0 30px 60px -20px rgba(0,0,0,.8);background:#fff}
+.mx.gridov{background:repeating-linear-gradient(90deg,rgba(149,209,246,.14) 0 calc((100% - 30px)/4),transparent 0 calc((100% - 30px)/4 + 10px))}
+.fx{position:absolute;opacity:0;transition:opacity .5s;pointer-events:none}
+.morph[data-step="0"] .s0,.morph[data-step="1"] .s1,.morph[data-step="2"] .s2,.morph[data-step="3"] .s3{opacity:1;transition-delay:.45s}
+.mchip{font:500 clamp(9px,1.2vw,12px)/1.3 var(--mono);color:var(--tinta);background:#fff;border-radius:999px;padding:6px 10px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.mchip.dk{background:var(--royal);color:#fff}
+.leg{display:flex;flex-direction:column;gap:6px}
+.leg span{display:flex;align-items:center;gap:6px;font:500 clamp(8px,1.1vw,11px) var(--mono);color:var(--claro2)}
+.leg span i{width:10px;height:10px;border-radius:3px}
+.bigno{font:500 clamp(44px,8vw,88px)/.85 var(--sans);letter-spacing:-.06em;color:var(--ceu)}
+.bigno small{display:block;font:500 clamp(9px,1.2vw,12px) var(--mono);letter-spacing:0;color:var(--claro2);margin-top:6px}
+.ann{display:flex;align-items:center;gap:6px;font:500 clamp(8px,1.1vw,11px) var(--mono);color:#fff}
+.ann::before{content:"";width:clamp(14px,3vw,30px);height:1px;background:var(--ceu)}
+.ann b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ceu);color:var(--tinta);font-size:10px}
+.swipe{display:flex;align-items:center;gap:6px;font:500 clamp(8px,1.1vw,11px) var(--mono);color:var(--claro2)}
+.swipe svg{animation:sw 1.6s var(--ease2) infinite}
+
+/* ================= Embaixadores QD — identidade visual ================= */
+/* VOICE: publicidade e comunicação. IDEA: crescer é um caminho, como o pôr do sol: fase após fase.
+   PICTURE: o céu escurece em laranja, o sol nasce com o scroll, círculos, linhas e radar ganham vida. */
+:root{
+  --ambar:#F39A0D;--tang:#F96C2F;--qd:#F75006;--brasa:#F74000;--telha:#CD2F03;--vinho:#781100;--noite2:#5E0E00;
+  --areia:#F9ECE5;--creme:#FDF6AD;--pessego:#FFD9C0;--breu:#140604;--qdf:'Raleway',var(--sans);
+}
+::selection{background:var(--qd);color:#fff}
+a:focus-visible,button:focus-visible{outline-color:var(--qd)}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--creme)}
+#menuBtn:hover,.back:hover{background:var(--qd)}
+#menu a:hover{color:var(--creme)}
+.big em{color:var(--creme)}
+.light .big em,.h3 em{color:var(--qd)}
+
+/* ---------- hero: o céu ---------- */
+#abertura{padding:0;background:var(--grafite);color:#fff;overflow:hidden}
+.sky{position:relative;min-height:max(760px,100svh);padding:150px max(5vw,20px) 0;overflow:hidden;
+  background:linear-gradient(180deg,var(--breu) 0%,#2A0A03 26%,var(--noite2) 50%,var(--telha) 63%,var(--qd) 71%,var(--tang) 76%,var(--ambar) 80%,#3A0F05 80.3%,#1B0804 91%,var(--grafite) 100%)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 72% 80%,rgba(253,246,173,.35),transparent 70%);pointer-events:none}
+.sun{position:absolute;left:72%;top:80%;width:min(46vw,560px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:1}
+.sun .disc{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFF6C8,#FDF6AD 35%,var(--ambar) 75%,var(--tang));box-shadow:0 0 120px 40px rgba(243,154,13,.45)}
+.sun svg{position:absolute;inset:-60%;width:220%;height:220%;overflow:visible}
+.sun .rg{fill:none;stroke:rgba(253,246,173,.55);stroke-width:1.2;transform-origin:50% 50%;transform-box:view-box;animation:ring 7s cubic-bezier(.2,.6,.3,1) infinite}
+.sun .rg:nth-child(2){animation-delay:-1.75s}.sun .rg:nth-child(3){animation-delay:-3.5s}.sun .rg:nth-child(4){animation-delay:-5.25s}
+@keyframes ring{0%{transform:scale(.32);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:0}}
+.sun .sweep{position:absolute;inset:-30%;border-radius:50%;background:conic-gradient(from 0deg,rgba(253,246,173,.22),transparent 18%,transparent);animation:spin 9s linear infinite;mask:radial-gradient(circle,#000 0 60%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 0 60%,transparent 70%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.horizon{position:absolute;left:0;right:0;top:80.15%;height:1px;background:rgba(253,246,173,.6);z-index:2}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.path path{vector-effect:non-scaling-stroke;fill:none;stroke:rgba(253,246,173,.5);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s 1s var(--ease) forwards}
+.path circle{fill:var(--creme);opacity:0;animation:pop .5s 4.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+.sky .wrap{position:relative;z-index:3}
+.hero2{max-width:1100px}
+.hero2 h1{margin:26px 0 0;font-size:clamp(36px,7.6vw,124px);line-height:.94}
+.hero2 h1 .ln{padding-top:.22em;margin-top:-.22em}
+.hero2 h1 em{color:var(--creme)}
+.hero2 .intro{margin:30px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#F3D9CF;max-width:600px}
+.tags li{background:rgba(20,6,4,.35);box-shadow:inset 0 0 0 1px rgba(253,246,173,.22)}
+.avbadge{position:absolute;z-index:4;right:max(5vw,20px);top:150px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(20,6,4,.55);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(253,246,173,.2);font:500 13px var(--mono);color:#fff;animation:bob 5s ease-in-out infinite}
+.avbadge .av{width:52px;height:52px;border-radius:50%;padding:3px;background:conic-gradient(var(--ambar),var(--qd),var(--telha),var(--ambar));animation:spin 6s linear infinite}
+.avbadge .av img{width:100%;height:100%;border-radius:50%;border:2px solid var(--breu);animation:spin 6s linear infinite reverse}
+.avbadge small{display:block;color:var(--creme);font-size:11px}
+@media(max-width:899px){.avbadge{display:none}}
+.wall{position:relative;z-index:2;margin-top:clamp(48px,8vh,96px);margin-left:-10vw;margin-right:-10vw;transform:rotate(-5deg);display:flex;flex-direction:column;gap:14px;padding-bottom:110px}
+.row{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:70s;margin-left:-180px}
+.row img{width:clamp(130px,13vw,190px);aspect-ratio:4/5;border-radius:12px;object-fit:cover;box-shadow:0 24px 40px -18px rgba(0,0,0,.7)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.belowsky{padding:24px max(5vw,20px) 120px;position:relative}
+.ficha dt{color:#B8A39C}
+.nums b{color:var(--ambar)}
+.nums b.ok{color:var(--creme)}
+
+/* ---------- contexto ---------- */
+.ccard .n{color:var(--qd)}
+.ccard.hl{background:var(--qd)}.ccard.hl .n{color:var(--creme)}.ccard.hl p{color:#fff}
+
+/* ---------- papel ---------- */
+.role .step{color:var(--qd)}.role.on .step{color:var(--ambar)}
+.rtrack i{background:var(--qd)}
+.mcur b{background:var(--qd)}
+.hnode.me .who{color:var(--ambar)}
+.hnode.out{background:var(--qd)}.hnode.out .who{color:var(--creme)}
+.pipe i{background:var(--qd)}.pipe i:nth-child(2){background:var(--ambar)}.pipe i:nth-child(3){background:var(--telha)}
+.hnode .eco{display:flex;gap:6px;margin-top:14px}
+.hnode .eco i{width:30px;height:30px;border-radius:50%;background:var(--qd)}.hnode .eco i:nth-child(2){background:var(--ambar)}.hnode .eco i:nth-child(3){background:#fff;box-shadow:inset 0 0 0 1px var(--linha)}
+.hnode .feed{display:grid;grid-template-columns:repeat(3,22px);gap:3px;margin-top:14px}
+.hnode .feed i{aspect-ratio:4/5;border-radius:3px;background:rgba(255,255,255,.85)}.hnode .feed i:nth-child(odd){background:var(--creme)}
+.hnode .rings{width:64px;height:40px;margin-top:12px}
+
+/* ---------- processo ---------- */
+#processo{background:var(--breu);height:640vh}
+.pside .h3 em{color:var(--ambar)}
+.psteps li .n,.pmob .cur span{color:var(--ambar)}
+.psteps li::after,.pdots2 i::after{background:var(--ambar)}
+.morph{background:#1E0B06;font-family:var(--qdf)}
+.morph::before{background-image:radial-gradient(rgba(253,246,173,.07) 1px,transparent 1px)}
+.bit{justify-content:center;text-align:center}
+.bit span{position:absolute;inset:0;display:grid;place-items:center;padding:0 6%;font:600 clamp(8px,1.35vw,13px)/1.1 var(--qdf);color:var(--tinta);opacity:0;transition:opacity .35s;white-space:normal}
+.bit .t2{font:500 clamp(7px,1vw,11px) var(--mono);justify-items:start;padding-left:5%;color:#fff}
+.bit .t2.dk{color:#3A1A10}
+.morph[data-step="0"] .t0,.morph[data-step="1"] .t1,.morph[data-step="2"] .t2{opacity:1;transition-delay:.55s}
+.morph .fx.s4,.morph .fx.s3{}
+.morph[data-step="4"] .s4{opacity:1;transition-delay:.45s}
+.mchip.dk{background:var(--qd)}
+.bigno{color:var(--ambar)}
+.lsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lsvg path{fill:none;stroke:var(--creme);stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) .5s}
+.morph[data-step="3"] .lsvg path{stroke-dashoffset:0}
+.lsvg .cross{stroke:rgba(253,246,173,.25);stroke-width:.25;stroke-dasharray:none;stroke-dashoffset:0}
+.radar{position:absolute;left:5%;top:5%;width:90%;height:90%;border-radius:50%;background:conic-gradient(from 0deg,rgba(247,80,6,.35),transparent 20%);animation:spin 4s linear infinite}
+
+/* ---------- divisores de ato: faixa laranja ---------- */
+.act{background:linear-gradient(160deg,var(--qd) 0%,var(--brasa) 45%,var(--telha) 100%)}
+.act .num{color:var(--breu);font-weight:600}
+.act .big em{color:var(--creme)}
+.act svg.loop{opacity:.55}
+.act .rings2{position:absolute;right:-10%;bottom:-40%;width:min(70vw,900px);aspect-ratio:1;pointer-events:none;opacity:.35}
+.act .rings2 circle{fill:none;stroke:var(--creme);stroke-width:1}
+
+/* ---------- ato 1 · decupagem ---------- */
+.funnel{border-radius:22px;background:#fff;padding:20px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35)}
+.funnel svg{width:100%;height:auto;display:block;overflow:visible}
+.funnel .fl{fill:none;stroke:#E8DCD5;stroke-width:2;transition:stroke .4s}
+.funnel .fl.on{stroke:var(--qd);stroke-width:3}
+.funnel text{font:500 13px var(--sans);fill:var(--texto2);transition:fill .3s}
+.funnel text.on{fill:var(--tinta);font-weight:700}
+.funnel .dot{fill:var(--qd)}
+.funnel .core{fill:var(--qd)}
+.funnel .core2{fill:none;stroke:var(--qd);stroke-width:1.5;transform-origin:center;transform-box:fill-box;animation:ring2 2.4s ease-out infinite}
+@keyframes ring2{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.funnel .lbc{font:600 13px var(--mono);fill:var(--qd)}
+.rq{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--linha)}
+.rq li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;padding:16px 8px;border-bottom:1px solid var(--linha);border-radius:10px;transition:background .4s}
+@media(min-width:900px){.rq li{grid-template-columns:44px minmax(0,.9fr) minmax(0,1.1fr);align-items:baseline}}
+.rq .k{font:500 12px var(--mono);color:var(--texto3)}
+.rq b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.rq p{margin:0;color:var(--texto2);grid-column:2}
+@media(min-width:900px){.rq p{grid-column:auto}}
+.rq li.on{background:var(--areia)}.rq li.on .k{color:var(--qd)}
+.slide{border-radius:14px;overflow:hidden;background:var(--areia);box-shadow:0 40px 70px -40px rgba(22,29,37,.5);aspect-ratio:16/9;position:relative;font-family:var(--qdf);color:#111}
+.slide .hd{position:absolute;left:4.5%;right:4.5%;top:5%;display:flex;justify-content:space-between;font-size:clamp(7px,.8vw,11px);color:#A9A39F;padding-bottom:3.2%;border-bottom:1px solid #F8D1BA}
+.slide .vl{position:absolute;left:38%;top:15%;bottom:0;border-left:1px solid #F8D1BA}
+.slide .hl2{position:absolute;left:4.5%;width:33.5%;top:65%;border-top:1px solid #F8D1BA}
+.slide h5{position:absolute;left:4.5%;bottom:8%;margin:0;font-weight:400;font-size:clamp(18px,3.3vw,44px);line-height:1.05;color:var(--qd)}
+.slide ul{position:absolute;left:44%;bottom:8%;margin:0;padding-left:1.2em;font-size:clamp(9px,1.4vw,19px);line-height:1.75}
+.slide li{transition:color .3s}
+.slide li.on{color:var(--qd)}
+
+/* ---------- ato 2 · estratégia ---------- */
+.concept{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.6vw,54px);line-height:1.12;letter-spacing:-.01em;max-width:1100px;margin:28px 0 0;text-wrap:balance}
+.concept span{background:linear-gradient(var(--qd),var(--qd)) no-repeat 0 92%/0% 3px;transition:background-size 1.1s var(--ease)}
+.concept.in span{background-size:100% 3px}
+.concept.in span:nth-of-type(2){transition-delay:.4s}.concept.in span:nth-of-type(3){transition-delay:.8s}
+.bal{position:relative;margin-top:56px;border-radius:22px;background:var(--areia);height:clamp(440px,48vw,580px);overflow:hidden}
+.bal .ac{position:absolute;width:clamp(54px,10.5%,116px);aspect-ratio:1;border-radius:50%;background:var(--pessego);display:grid;place-items:center;text-align:center;font:600 clamp(8.5px,.95vw,14px) var(--qdf);letter-spacing:-.01em;color:#111;translate:-50% -50%;transition:left 1s var(--ease),top 1s var(--ease),background .5s,color .5s,transform .6s var(--ease2);z-index:2}
+.bal .ac.a{background:var(--qd);color:#fff}.bal .ac.b{background:var(--creme);color:#3A1A10}
+.bal .beam{position:absolute;left:5%;right:5%;top:56%;height:4px;border-radius:4px;background:var(--tinta);transform-origin:50% 50%;transition:transform 1s cubic-bezier(.3,1.4,.4,1),opacity .4s;opacity:0}
+.bal .post{position:absolute;left:50%;top:56%;width:0;height:0;opacity:0;transition:opacity .4s}
+.bal .post::before{content:"";position:absolute;left:-14px;top:0;border:14px solid transparent;border-bottom:26px solid var(--tinta);border-top:0}
+.bal.on .beam,.bal.on .post{opacity:1}
+.bal .side{position:absolute;top:82%;width:30%;font-size:14.5px;color:var(--texto2);opacity:0;transition:opacity .5s .4s;line-height:1.4}
+.bal .side b{display:block;font-size:15px;color:var(--tinta)}
+.bal .sl{left:5%}.bal .sr{right:5%;text-align:right}
+.bal.on .side{opacity:1}
+.bal .mid{position:absolute;left:33%;right:33%;top:82%;text-align:center;font-size:14.5px;color:var(--texto2);line-height:1.4;margin:0;opacity:0;transition:opacity .5s .9s}.bal .mid b{display:block;font-size:15px;color:var(--tinta)}
+.bal.c .mid{opacity:1}
+.bal .ac.c{background:var(--tinta);color:#fff}
+@media(max-width:640px){.bal .mid{font-size:12px;left:31%;right:31%}.bal .mid b{font-size:13px}}
+.bal .st{position:absolute;left:20px;top:16px;font:500 12px var(--mono);color:var(--texto3)}
+@media(max-width:640px){.bal .side{font-size:12px}.bal .side b{font-size:13px}}
+
+/* ---------- ato 3 · cor ---------- */
+.drop{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.drop img{width:100%;aspect-ratio:1160/634;object-fit:cover}
+.pick{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.4);transition:left 1s cubic-bezier(.65,0,.25,1),top 1s cubic-bezier(.65,0,.25,1),background .3s;z-index:2}
+.pick::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.pick span{position:absolute;left:54px;top:10px;font:500 12px var(--mono);background:#fff;color:var(--tinta);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.sw7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.sw7 div{height:84px;border-radius:10px;background:#F1ECE8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);position:relative;overflow:hidden;transition:background .5s,transform .6s cubic-bezier(.2,1.4,.3,1)}
+.sw7 div.f{transform:translateY(-6px)}
+.sw7 div span{position:absolute;left:8px;bottom:6px;font:500 10.5px/1.3 var(--mono);color:#fff;opacity:0;transition:opacity .4s .2s}
+.sw7 div.f span{opacity:1}
+.sw7 div b{display:block;font:600 11.5px var(--sans)}
+@media(max-width:640px){.sw7 div{height:64px}.sw7 div span{font-size:0}.sw7 div b{font-size:9px}}
+.neut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.neut div{height:46px;border-radius:10px;padding:8px;font:500 10.5px var(--mono);display:flex;align-items:flex-end;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.cb{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.cb li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.cb li i{width:44px;height:44px;border-radius:12px}
+.cb b{display:block;font-size:18px;letter-spacing:-.02em}
+.cb p{margin:2px 0 0;color:var(--texto2)}
+.grads{display:grid;gap:14px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:end}
+.grads .g{border-radius:16px;aspect-ratio:4/5;background:linear-gradient(180deg,#F99801,#E25D2D 30%,#9F3219 55%,#631102 75%,#5F0F01);position:relative;overflow:hidden}
+.grads .g::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(255,255,255,.25),transparent);animation:scan 4s ease-in-out infinite}
+@keyframes scan{to{top:100%}}
+.grads img{border-radius:16px;box-shadow:0 30px 50px -30px rgba(22,29,37,.5);transform:rotate(var(--rot));transition:transform .6s var(--ease2)}
+.grads img:hover{transform:rotate(0) translateY(-6px)}
+.capg{font:500 12px var(--mono);color:var(--texto3);margin-top:10px}
+
+/* ---------- ato 4 · linguagem ---------- */
+.sig{position:relative;border-radius:22px;overflow:hidden;min-height:420px;display:grid;place-items:center;transition:background .6s;background:var(--qd)}
+.sig .lg{position:relative;width:min(78%,440px)}
+.sig .lg img{width:100%;transition:opacity .4s}
+.sig .lg img+img{position:absolute;inset:0}
+.sig .br{position:absolute;font:500 12px var(--mono);display:flex;align-items:center;gap:8px;transition:opacity .4s,color .4s;white-space:nowrap}
+.sig .br i{display:block;border:1.5px solid currentColor;transition:transform .8s var(--ease)}
+.sig .b1{left:0;right:0;top:-34px;justify-content:center}.sig .b1 i{width:96%;height:12px;border-bottom:0;position:absolute;top:22px;left:2%;transform-origin:50% 100%;transform:scaleX(0)}
+.sig .b2{left:0;bottom:-38px}.sig .b2 i{width:72%;height:12px;border-top:0;position:absolute;bottom:22px;left:0;transform-origin:0 0;transform:scaleX(0)}
+.sig.ann .br i{transform:none}
+.sig .br{opacity:0}.sig.ann .br{opacity:1}
+.sig .vn{position:absolute;left:18px;top:16px;font:500 12px var(--mono);transition:color .4s}
+.sig .chips{position:absolute;left:16px;bottom:16px;display:flex;gap:6px}
+.sig .chips i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:transform .3s}
+.sig .chips i.on{transform:scale(1.3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 0 0 2px #fff,0 0 0 3.5px var(--tinta)}
+.avs{display:flex;align-items:center;gap:20px;margin-top:28px}
+.avs .ring{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(#F99801,#E1306C,#C13584,#F99801);animation:spin 6s linear infinite;flex:none}
+.avs .ring img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;animation:spin 6s linear infinite reverse}
+.avs p{margin:0;font-size:15px;color:var(--texto2)}
+.els{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+@media(min-width:900px){.els{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.el{border-radius:22px;background:#fff;padding:22px;box-shadow:0 30px 60px -40px rgba(22,29,37,.35);transition:transform .6s var(--ease2),background .5s,color .5s}
+.el.on{background:var(--breu);color:#fff;transform:translateY(-8px)}
+.el .art{aspect-ratio:16/10;border-radius:14px;background:var(--areia);overflow:hidden;position:relative;transition:background .5s}
+.el.on .art{background:#2A0A03}
+.el svg{width:100%;height:100%;display:block}
+.el h3{margin:18px 0 4px;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.el .rp{font:500 12px var(--mono);color:var(--qd)}.el.on .rp{color:var(--ambar)}
+.el p{margin:8px 0 0;color:var(--texto2);font-size:15px}.el.on p{color:#E8CFC4}
+.e-c circle{fill:none;stroke:var(--qd);stroke-width:1.4;transform-origin:160px 100px;animation:ring 4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.e-c circle:nth-child(2){animation-delay:-1s}.e-c circle:nth-child(3){animation-delay:-2s}.e-c circle:nth-child(4){animation-delay:-3s}
+.e-c .ct{animation:none;opacity:1;fill:var(--qd);stroke:none}
+.e-l path{fill:none;stroke:var(--qd);stroke-width:14;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dl 4.5s var(--ease) infinite}
+.e-l path.thin{stroke-width:1.5;animation-delay:.4s}
+@keyframes dl{0%{stroke-dashoffset:1}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.e-r .ax{stroke:rgba(247,80,6,.35);stroke-width:1;fill:none}
+.e-r .sw{transform-origin:160px 100px;animation:spin 3.6s linear infinite}
+.e-r .pt{fill:var(--qd);opacity:0;animation:blip 3.6s linear infinite}
+@keyframes blip{0%,100%{opacity:0}8%{opacity:1}40%{opacity:.2}}
+/* compositor */
+.comp{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:72px;align-items:center}
+@media(min-width:900px){.comp{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+.layers{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.layers button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -24px rgba(22,29,37,.5);font-weight:500;transition:background .35s,color .35s,transform .45s var(--ease2)}
+.layers button:focus-visible{outline:2px solid var(--qd);outline-offset:3px}
+.layers button i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px currentColor;display:grid;place-items:center;font-style:normal;font-size:13px}
+.layers button[aria-pressed="true"]{background:var(--breu);color:#fff;transform:translateX(6px)}
+.layers button[aria-pressed="true"] i{background:var(--qd);box-shadow:none}
+.layers button small{margin-left:auto;font:500 11px var(--mono);opacity:.6}
+.frame45{position:relative;width:min(100%,420px);justify-self:center;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--areia);box-shadow:0 50px 90px -40px rgba(22,29,37,.6)}
+.frame45 .ly{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform .9s var(--ease)}
+.frame45 .ly.on{opacity:1}
+.frame45 .l-bg{background:radial-gradient(130% 100% at 50% 50%,#F96C2F 0 30%,#F75006 30% 44%,#F96C2F 44% 56%,#F75006 56% 70%,#CD2F03 70%)}
+.frame45 .l-bg2{background:linear-gradient(180deg,#F75006,#CD2F03)}
+.frame45 svg{width:100%;height:100%;display:block}
+.frame45 .l-c circle{fill:none;stroke:#FDF6AD;stroke-width:1.2}
+.frame45 .l-l path{fill:none;stroke:#fff;stroke-width:22;stroke-linecap:round;filter:blur(3px);opacity:.9}
+.frame45 .l-r .ax{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1}
+.frame45 .l-r .pt{fill:#FDF6AD}
+.frame45 .l-t{display:grid;place-content:center;text-align:center;color:#fff;font-family:var(--qdf);padding:12%}
+.frame45 .l-t b{font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.1;text-transform:uppercase}
+.frame45 .l-t img{width:44%;margin:22px auto 0}
+.frame45 .tagf{position:absolute;right:12px;top:12px;font:500 11px var(--mono);background:rgba(20,6,4,.6);color:#fff;padding:4px 8px;border-radius:6px;z-index:3}
+
+/* ---------- ato 5 · na prática ---------- */
+.feedwrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:1000px){.feedwrap{grid-template-columns:minmax(0,1fr) 380px}}
+.iph{justify-self:center;width:min(360px,88vw);border-radius:46px;padding:10px;background:#0B0E13;box-shadow:0 60px 90px -40px rgba(22,29,37,.7)}
+.iph .scr{border-radius:37px;background:#fff;overflow:hidden;padding:46px 0 0;position:relative;font-family:var(--sans)}
+.iph .isl{position:absolute;left:50%;top:12px;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#0B0E13}
+.ig-h{display:flex;align-items:center;gap:16px;padding:6px 16px 0}
+.ig-h .ring{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(#F99801,#E1306C,#C13584,#F99801);flex:none}
+.ig-h .ring img{width:100%;height:100%;border-radius:50%;border:3px solid #fff}
+.ig-h .st{display:flex;gap:16px;text-align:center;font-size:12px;color:#555}
+.ig-h .st b{display:block;font-size:16px;color:#111}
+.ig-b{padding:10px 16px 12px;font-size:12.5px;line-height:1.45;color:#111}
+.ig-b b{font-size:13px}.ig-b a{color:#00376B;text-decoration:none}
+.ig-hl{display:flex;gap:12px;padding:0 16px 12px}
+.ig-hl span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#333}
+.ig-hl i{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1.5px #ddd;background:radial-gradient(circle,var(--tang) 0 40%,var(--qd) 41%);border:3px solid #fff}
+.ig-hl span:nth-child(2) i{background:radial-gradient(circle,#F96C2F 0 40%,#CD2F03 41%)}.ig-hl span:nth-child(3) i{background:radial-gradient(circle,#F75006 0 40%,#781100 41%)}
+.ig-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-top:1px solid #eee;padding-top:2px}
+.ig-g i{aspect-ratio:4/5;background:#F1ECE8;overflow:hidden;position:relative}
+.ig-g img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.2);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.3,1)}
+.ig-g i.in img{opacity:1;transform:none}
+.ig-g i.hl::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--qd);animation:pop .3s forwards}
+.pecas{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--linha)}
+.pecas li{border-bottom:1px solid var(--linha)}
+.pecas button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 14px;padding:14px 10px;border-radius:12px;transition:background .35s}
+.pecas button:focus-visible{outline:2px solid var(--qd);outline-offset:2px}
+.pecas .k{font:500 12px var(--mono);color:var(--texto3);padding-top:4px}
+.pecas b{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.pecas small{grid-column:2;font-size:14.5px;color:var(--texto2);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.pecas li.on button{background:#fff;box-shadow:0 14px 30px -22px rgba(22,29,37,.5)}
+.pecas li.on .k{color:var(--qd)}
+.pecas li.on small{max-height:90px}
+.show{position:relative;border-radius:18px;overflow:hidden;background:var(--areia);aspect-ratio:4/3.4;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s,transform .8s var(--ease)}
+.show img.cover{object-fit:cover}
+.show.sw img{opacity:0;transform:scale(.97)}
+.show .pan{position:absolute;inset:0;overflow:hidden}
+.show .pan img{position:absolute;left:0;top:0;right:auto;bottom:auto;height:100%;width:auto;max-width:none;object-fit:initial;animation:panx 16s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes panx{0%,6%{transform:none}94%,100%{transform:translateX(calc(-100% + var(--vw,400px)))}}
+.show .cap{position:absolute;left:12px;bottom:12px;font:500 12px var(--mono);background:var(--breu);color:#fff;padding:5px 10px;border-radius:999px;z-index:2}
+.pano{position:relative;margin-top:24px;border-radius:16px;overflow:hidden;background:var(--areia);box-shadow:0 40px 80px -40px rgba(22,29,37,.5)}
+.pano .tr{display:flex;transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.pano img{width:300%;max-width:none;flex:none}
+.pano .slices{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,1fr);pointer-events:none}
+.pano .slices i{border-right:1px dashed rgba(22,29,37,.25)}
+.pano .slices i:last-child{border-right:0}
+.pdots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.pdots button{width:30px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center}
+.pdots button i{width:8px;height:8px;border-radius:8px;background:#D8D2CC;transition:width .4s var(--ease),background .3s}
+.pdots button[aria-current="true"] i{width:24px;background:var(--qd)}
+.mocks{display:grid;gap:clamp(12px,2vw,24px);grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px}
+.mocks figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(22,29,37,.55);transform:rotate(var(--rot,0));transition:transform .8s var(--ease2)}
+.mocks figure:hover{transform:rotate(0) translateY(-6px)}
+.mocks img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mocks figcaption{font-size:13px;padding:10px 14px;color:var(--texto3);background:#fff}
+@media(max-width:640px){.mocks{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- fechamento ---------- */
+.mud article:hover{background:var(--areia)}
+#fim{background:linear-gradient(180deg,var(--qd) 0%,var(--telha) 28%,var(--noite2) 48%,var(--breu) 70%);position:relative}
+#fim .endmark .big em{color:var(--creme)}
+#fim .big{font-size:clamp(34px,7vw,110px)}
+#fim .sunring{display:grid;place-items:center;margin:0 auto 64px;width:min(320px,60vw);aspect-ratio:1;position:relative}
+#fim .sunring img{width:56%;border-radius:50%;box-shadow:0 0 0 6px rgba(253,246,173,.3),0 30px 60px -20px rgba(0,0,0,.6);position:relative;z-index:2}
+#fim .sunring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#fim .sunring circle{fill:none;stroke:rgba(253,246,173,.6);stroke-width:1;transform-origin:50% 50%;transform-box:view-box;animation:ring 6s cubic-bezier(.2,.6,.3,1) infinite}
+#fim .sunring circle:nth-child(2){animation-delay:-2s}#fim .sunring circle:nth-child(3){animation-delay:-4s}
+.cta .p{background:var(--creme);color:var(--breu)}.cta .p:hover{background:#fff}
+#fim .endmark{grid-template-columns:minmax(0,1fr)}
+.cta .s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+footer{border-top-color:rgba(255,255,255,.14)}
+footer .nm span{color:var(--ambar)}
+footer a:hover{color:var(--creme)}
+footer p{color:#C9B3AB}footer .note{color:#C9B3AB}
+@media(prefers-reduced-motion:reduce){.row{animation:none!important}.ig-g img{opacity:1!important;transform:none!important}.sw7 div span{opacity:1}}
+.h3{word-spacing:.14em}.h3 em{word-spacing:0}
+/* painel de peças sem fundo: a imagem no seu próprio tamanho */
+.show{background:none;box-shadow:none;overflow:visible;border-radius:0}
+.show img,.show img.cover{inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:initial;border-radius:14px;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.show .pan{border-radius:14px;box-shadow:0 40px 70px -40px rgba(22,29,37,.55)}
+.show .cap{left:50%;bottom:-14px;translate:-50% 0;white-space:nowrap}
+.show img.tall{height:100%;width:auto;max-height:100%}
+.show img.wide{width:100%;height:auto}
+.show img,.show img.cover{inset:auto;left:50%;top:50%;translate:-50% -50%;margin:0}
+#fim .endmark{justify-items:center}#fim .cta{justify-content:center}
+@media(max-width:640px){.bal .ac{width:50px;font-size:8px}}
+.show .pan img{translate:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+
+html{overflow-x:clip}</style>
+</head>
+<body id="topo">
+
+<a class="back" href="/"><span aria-hidden="true">←</span> voltar para home</a>
+<button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
+<div id="menuWrap">
+  <div class="scrim" id="scrim"></div>
+  <nav id="menu" class="on-dark" aria-label="Seções do case" inert>
+    <ul>
+      <li><a href="#contexto">contexto.<span>01</span></a></li>
+      <li><a href="#papel">meu papel.<span>02</span></a></li>
+      <li><a href="#processo">processo.<span>03</span></a></li>
+      <li><a href="#ato1">decupagem.<span>04</span></a></li>
+      <li><a href="#ato2">estratégia.<span>05</span></a></li>
+      <li><a href="#ato3">cor.<span>06</span></a></li>
+      <li><a href="#ato4">linguagem.<span>07</span></a></li>
+      <li><a href="#ato5">na prática.<span>08</span></a></li>
+    </ul>
+    <p>case · Embaixadores QD</p>
+  </nav>
+</div>
+
+<main>
+
+<!-- ====================== 01 · ABERTURA ====================== -->
+<section id="abertura" class="on-dark" aria-labelledby="t-hero">
+  <div class="sky" id="sky">
+    <div class="sun" id="sun" aria-hidden="true">
+      <div class="sweep"></div>
+      <svg viewBox="0 0 100 100"><circle class="rg" cx="50" cy="50" r="50"/><circle class="rg" cx="50" cy="50" r="50"/><circle class="rg" cx="50" cy="50" r="50"/><circle class="rg" cx="50" cy="50" r="50"/></svg>
+      <div class="disc"></div>
+    </div>
+    <svg class="path" viewBox="0 0 1440 1400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-20 980C200 900 360 1060 560 1040S860 940 920 1020 1000 1100 1040 1118"/></svg>
+    <span class="horizon" aria-hidden="true"></span>
+    <div class="avbadge" aria-hidden="true"><span class="av"><img src="img/avatar.webp" alt=""></span><span>@embaixadoresqd<small>comunidade exclusiva</small></span></div>
+    <div class="wrap">
+      <div class="hero2">
+        <span class="pill fade">case · identidade visual · estratégia de comunidade</span>
+        <h1 id="t-hero" class="big reveal"><span class="ln"><span>Crescer é</span></span><span class="ln"><span>consequência.</span></span><span class="ln"><span><em>Pertencer vem primeiro.</em></span></span></h1>
+        <p class="intro fade">A Queima Diária criou uma comunidade exclusiva para as influenciadoras que representam a marca. Desenhei a identidade visual dessa comunidade: um sistema que fala de crescimento com direção, em que caminhos estratégicos se conectam com as pessoas, guiados por visão e foco para gerar impacto real.</p>
+        <ul class="tags stg" aria-label="Tags">
+          <li>Identidade visual</li><li>Estratégia de marca</li><li>Conceito</li><li>Paleta</li><li>Linguagem gráfica</li><li>Social media</li><li>Comunidade</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="row" id="row1"></div>
+      <div class="row r2" id="row2"></div>
+    </div>
+  </div>
+  <div class="belowsky">
+    <div class="wrap">
+      <dl class="ficha stg" style="margin-top:0">
+        <div><dt>cliente.</dt><dd>Queima Diária · comunidade Embaixadores QD</dd></div>
+        <div><dt>meu papel.</dt><dd>Conceito, identidade visual e peças para redes sociais</dd></div>
+        <div><dt>entregas.</dt><dd>Assinatura visual, avatar, paleta, linguagem gráfica (círculos, linhas e radar) e peças para Instagram</dd></div>
+        <div><dt>ferramentas.</dt><dd>Figma</dd></div>
+        <div><dt>ano.</dt><dd>2026</dd></div>
+      </dl>
+      <ul class="nums" aria-label="O projeto em números">
+        <li><b data-count="5">5</b><span>requisitos que guiaram o projeto</span></li>
+        <li><b data-count="9">9</b><span>atributos de marca</span></li>
+        <li><b data-count="3">3</b><span>elementos gráficos no sistema</span></li>
+        <li><b class="ok">1</b><span>conceito de cor: o pôr do sol</span></li>
+        <li><b data-count="31">31</b><span>peças criadas para o Instagram</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 02 · CONTEXTO ====================== -->
+<section id="contexto" class="sec round light" aria-labelledby="t-ctx">
+  <div class="wrap">
+    <p class="lbl">ponto de partida.</p>
+    <h2 id="t-ctx" class="h2 reveal"><span class="ln"><span>Uma comunidade que precisava</span></span><span class="ln"><span>de <em>cara própria.</em></span></span></h2>
+    <div class="ctx stg">
+      <article class="ccard" style="--rot:-2deg"><span class="n">01 · a comunidade</span><h3>Embaixadoras QD</h3><p>As Embaixadoras QD são influenciadoras que representam a Queima Diária e ganham um espaço exclusivo para crescer com a marca.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><circle cx="20" cy="32" r="14" fill="#F75006"/><circle cx="46" cy="32" r="14" fill="#F96C2F"/><circle cx="72" cy="32" r="14" fill="#F39A0D"/><circle cx="98" cy="32" r="14" fill="none" stroke="#161D25" stroke-width="1.5" stroke-dasharray="3 3"/></svg></article>
+      <article class="ccard" style="--rot:1.5deg"><span class="n">02 · o desafio</span><h3>Travadas</h3><p>Elas travam por falta de posicionamento, medo de se expor, inconstância nos posts e falta de estratégia. A comunidade precisava de uma cara que inspirasse confiança e direção.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 40c14-20 22 10 34-6s16-18 22-2" fill="none" stroke="#A3A7AE" stroke-width="2" stroke-linecap="round"/><path d="M66 32h10" stroke="#161D25" stroke-width="2"/><rect x="84" y="14" width="30" height="36" rx="6" fill="none" stroke="#161D25" stroke-width="1.5"/><path d="M92 26h14M92 32h10M92 38h12" stroke="#C5C8CD" stroke-width="2"/></svg></article>
+      <article class="ccard hl" style="--rot:-1deg"><span class="n">03 · minha proposta</span><h3>Processo, não perfeição</h3><p>Uma identidade sobre o processo, não sobre a perfeição. Um sistema que mostra caminho, progresso e construção coletiva.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 54C30 54 30 14 60 14s34 28 52 20" fill="none" stroke="#FDF6AD" stroke-width="3" stroke-linecap="round"/><circle cx="112" cy="34" r="6" fill="#FDF6AD"/><circle cx="4" cy="54" r="3" fill="#fff"/></svg></article>
+      <article class="ccard" style="--rot:2deg"><span class="n">04 · o resultado</span><h3>Uma identidade viva</h3><p>Uma identidade viva, aplicada ao perfil da comunidade, a carrosséis educativos, rankings e histórias reais de embaixadoras.</p>
+        <svg class="ic" viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="6" width="26" height="32" rx="3" fill="#F75006"/><rect x="32" y="6" width="26" height="32" rx="3" fill="#F9ECE5" stroke="#161D25" stroke-width="1"/><rect x="62" y="6" width="26" height="32" rx="3" fill="#5E0E00"/><rect x="92" y="6" width="26" height="32" rx="3" fill="#F96C2F"/><circle cx="15" cy="22" r="7" fill="none" stroke="#FDF6AD"/><path d="M2 50h116" stroke="#C5C8CD" stroke-width="2"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 03 · MEU PAPEL ====================== -->
+<section id="papel" class="sec round white" aria-labelledby="t-papel">
+  <div class="wrap">
+    <p class="lbl">como trabalhei.</p>
+    <h2 id="t-papel" class="h2 reveal"><span class="ln"><span>Do requisito à peça,</span></span><span class="ln"><span><em>um só fio.</em></span></span></h2>
+    <p class="lead fade" style="margin-top:28px">A Queima Diária trouxe a comunidade e o seu ecossistema de marca. A partir daí, cada etapa da identidade passou por mim: transformar necessidades em requisitos, requisitos em conceito, conceito em sistema e sistema em peças para o Instagram.</p>
+
+    <div class="handoff fade" aria-label="Quem fez o quê">
+      <div class="hnode"><span class="who">queima diária</span><h3>A comunidade e a marca</h3><p>O objetivo da comunidade e o ecossistema visual da Queima Diária.</p><div class="eco" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>briefing</span></div>
+      <div class="hnode me"><span class="who">tati · identidade visual</span><h3>Conceito e sistema</h3><p>Requisitos, estratégia, cor, linguagem gráfica e aplicação.</p>
+        <svg class="rings" viewBox="0 0 64 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#F39A0D"/><circle cx="20" cy="20" r="10" fill="none" stroke="#F96C2F"/><circle cx="20" cy="20" r="4" fill="#F75006"/><path d="M38 34C46 34 44 6 62 6" fill="none" stroke="#FDF6AD" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><span>31 peças</span></div>
+      <div class="hnode out"><span class="who">no ar</span><h3>@embaixadoresqd</h3><p>Perfil, posts, carrosséis, rankings e histórias.</p><div class="feed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+
+    <div class="roles r5" id="roles">
+      <div class="mcur" id="rcur" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1.5 2 18l4.6-4.5 3.4 7 2.8-1.2-3.3-6.8h6.5Z" fill="#F75006" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Tati</b></div>
+      <article class="role"><div class="rt"><span class="step">01</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="4" y="3" width="16" height="4" rx="2" fill="#FFD9C0"/></g><path d="M4 3h16l-6 8v6l-4 3v-9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>Decupagem</h3><p>Requisitos do projeto a partir do ecossistema da Queima Diária.</p>
+        <div class="out"><span>5 requisitos</span><span>filtro</span></div></article>
+      <article class="role"><div class="rt"><span class="step">02</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="7" cy="8" r="4" fill="#FFD9C0"/></g><circle cx="7" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Estratégia</h3><p>Conceito central e atributos de marca.</p>
+        <div class="out"><span>conceito</span><span>9 atributos</span></div></article>
+      <article class="role"><div class="rt"><span class="step">03</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><path d="M5 15a7 7 0 0 1 14 0Z" fill="#F39A0D"/></g><path d="M5 15a7 7 0 0 1 14 0M2 15h20M6 19h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Cor</h3><p>Inspiração no pôr do sol e paleta.</p>
+        <div class="out"><span>pôr do sol</span><span>paleta</span></div></article>
+      <article class="role"><div class="rt"><span class="step">04</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><circle cx="12" cy="12" r="3" fill="#FFD9C0"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width=".8"/></svg></div>
+        <h3>Linguagem</h3><p>Avatar, assinatura e elementos gráficos.</p>
+        <div class="out"><span>assinatura</span><span>3 elementos</span></div></article>
+      <article class="role"><div class="rt"><span class="step">05</span>
+        <svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><g class="acc"><rect x="4" y="4" width="7" height="8" rx="1" fill="#F39A0D"/></g><path d="M4 4h7v8H4ZM13 4h7v8h-7ZM4 14h7v6H4ZM13 14h7v6h-7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>Aplicação</h3><p>Perfil, posts, carrosséis, rankings e histórias.</p>
+        <div class="out"><span>Instagram</span><span>31 peças</span></div></article>
+    </div>
+    <div class="rtrack" aria-hidden="true"><i id="rprog"></i></div>
+  </div>
+</section>
+
+<!-- ====================== 04 · PROCESSO (rolagem) ====================== -->
+<section id="processo" class="round on-dark" aria-labelledby="t-proc">
+  <div class="pstage" id="pstage">
+    <div class="pside">
+      <p class="lbl">processo.</p>
+      <h2 id="t-proc" class="h3">Cinco etapas, <em>um mesmo caminho</em></h2>
+      <p class="sub">Cada etapa da identidade respondeu a uma pergunta, e cada resposta virou regra para a seguinte.</p>
+      <ol class="psteps" id="psteps">
+        <li><span class="n">01</span><b>Decupagem</b><p>Requisitos do projeto a partir do ecossistema da Queima Diária.</p><q>O que a identidade precisa resolver?</q></li>
+        <li><span class="n">02</span><b>Estratégia</b><p>Conceito central e atributos de marca.</p><q>Quem essa comunidade é?</q></li>
+        <li><span class="n">03</span><b>Cor</b><p>Inspiração no pôr do sol e paleta.</p><q>Que sensação a marca transmite?</q></li>
+        <li><span class="n">04</span><b>Linguagem</b><p>Avatar, assinatura e elementos gráficos.</p><q>Como a marca se reconhece em qualquer peça?</q></li>
+        <li><span class="n">05</span><b>Aplicação</b><p>Perfil, posts, carrosséis, rankings e histórias.</p><q>A identidade funciona no dia a dia do Instagram?</q></li>
+      </ol>
+      <div class="pmob" aria-live="polite"><div class="cur"><span id="pmN">01</span><b id="pmT">Decupagem</b></div><p id="pmP"></p><div class="pdots2" id="pdots2"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="pwrap">
+      <div class="morph" id="morph" data-step="0" role="img" aria-label="Animação: cinco requisitos viram nove atributos em círculos, os círculos viram as faixas de cor do pôr do sol, as faixas viram círculos, linha e radar, e tudo se fecha num post da comunidade."></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 1 · DECUPAGEM ====================== -->
+<section id="ato1" class="sec act round on-dark" aria-labelledby="t-a1">
+  <svg class="rings2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="26"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 1 · decupagem</span>
+    <h2 id="t-a1" class="big reveal"><span class="ln"><span>Decupagem</span></span><span class="ln"><span><em>do projeto</em></span></span></h2>
+    <p class="quote fade">"Antes da forma, os requisitos."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Decupagem">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">requisitos como filtro.</p>
+        <h3 class="h3">Cinco <em>requisitos,</em><br>um só <em>filtro.</em></h3>
+        <p class="lead">Comecei traduzindo as necessidades do ecossistema da Queima Diária em requisitos. Eles serviram de filtro para cada decisão da identidade.</p>
+      </div>
+      <div class="funnel fade" id="funnel" role="img" aria-label="Cinco requisitos convergem num único ponto: cada decisão da identidade passa por todos eles.">
+        <svg viewBox="0 0 640 330" id="fsvg"></svg>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">por que cada um importa.</p>
+        <ol class="rq" id="rq">
+          <li><span class="k">01</span><b>Identidade moderna e coerente</b><p>A comunidade precisa parecer parte da Queima Diária, com personalidade própria.</p></li>
+          <li><span class="k">02</span><b>Conteúdos de fácil reconhecimento</b><p>Quem rola o feed precisa identificar a comunidade em um segundo.</p></li>
+          <li><span class="k">03</span><b>Estética limpa e estratégica</b><p>O visual tem de transmitir direção, não excesso.</p></li>
+          <li><span class="k">04</span><b>Versatilidade para diferentes formatos</b><p>Post, carrossel, story, ranking e depoimento usam a mesma linguagem.</p></li>
+          <li><span class="k">05</span><b>Leitura clara no digital</b><p>Tudo é pensado para a tela do celular.</p></li>
+        </ol>
+      </div>
+      <div class="fade">
+        <div class="slide" id="slide" aria-label="O slide Requisitos do projeto, recriado da apresentação no Figma" role="img">
+          <div class="hd"><span>Assinatura visual</span><span>Queima Diária</span><span>QD Embaixadores</span><span>Fev</span><span>2026</span></div>
+          <span class="vl"></span><span class="hl2"></span>
+          <h5>Requisitos<br>do projeto</h5>
+          <ul><li>Identidade moderna e coerente</li><li>Conteúdos de fácil reconhecimento</li><li>Estética limpa e estratégica</li><li>Versátil para diferentes formatos</li><li>Leitura clara no digital</li></ul>
+        </div>
+        <p class="capl">o slide da apresentação, no Figma</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 2 · ESTRATÉGIA ====================== -->
+<section id="ato2" class="sec act round on-dark" aria-labelledby="t-a2">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M-20 600C160 640 300 540 260 430S60 360 140 250 420 170 620 120" fill="none" stroke="#FDF6AD" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 2 · estratégia</span>
+    <h2 id="t-a2" class="big reveal"><span class="ln"><span>Estratégia</span></span><span class="ln"><span><em>antes do desenho</em></span></span></h2>
+    <p class="quote fade">"A identidade nasceu dos valores da comunidade."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Conceito e atributos">
+  <div class="wrap">
+    <p class="kicker">conceito central.</p>
+    <p class="concept fade" id="concept">Uma identidade que representa <span>crescimento com direção,</span> em que <span>caminhos estratégicos</span> se conectam com a comunidade, guiados por <span>visão e foco</span> para gerar impacto real.</p>
+
+    <div class="blk" style="margin-top:96px;border-top:1px solid var(--linha);padding-top:72px">
+      <div class="fade">
+        <p class="kicker">atributos da marca.</p>
+        <h3 class="h3">Nove <em>atributos,</em><br>dois lados em <em>equilíbrio.</em></h3>
+        <p class="lead">Os atributos equilibram dois lados. De um, autoridade, consistência e confiança, porque a comunidade ensina estratégia. Do outro, proximidade, humanidade e autenticidade, porque ela é feita de pessoas reais.</p>
+      </div>
+      <div class="bal" id="bal" role="img" aria-label="Os nove atributos em círculos se separam numa balança: autoridade, consistente e confiável de um lado; próxima, humana e autêntica do outro; acessível, inspiradora e moderna formam a base que sustenta a balança, e ela fica em equilíbrio.">
+        <span class="st" id="balSt">no Figma</span>
+        <div class="beam" id="beam"></div><div class="post"></div>
+        <p class="side sl"><b>Autoridade</b>porque a comunidade ensina estratégia</p>
+        <p class="side sr"><b>Proximidade</b>porque ela é feita de pessoas reais</p>
+        <p class="mid"><b>A base</b>vale para os dois lados</p>
+      </div>
+    </div>
+    <p class="close fade">O processo vale mais do que a busca pela perfeição.</p>
+  </div>
+</section>
+
+<!-- ====================== ATO 3 · COR ====================== -->
+<section id="ato3" class="sec act round on-dark" aria-labelledby="t-a3">
+  <svg class="rings2" viewBox="0 0 200 200" aria-hidden="true" style="left:-12%;right:auto;bottom:-55%"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="50"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 3 · cor</span>
+    <h2 id="t-a3" class="big reveal"><span class="ln"><span>A cor</span></span><span class="ln"><span><em>do pôr do sol</em></span></span></h2>
+    <p class="quote fade">"Todo dia termina e recomeça. Crescer também."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="Paleta do pôr do sol">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">da foto à paleta.</p>
+        <h3 class="h3">Fase após fase,<br><em>cor após cor.</em></h3>
+        <p class="lead">A paleta nasceu do pôr do sol, um ciclo que se repete e evolui todos os dias, como a jornada de quem cria conteúdo.</p>
+        <ul class="cb">
+          <li><i style="background:linear-gradient(180deg,#F39A0D,#F75006,#5E0E00)"></i><div><b>Ciclos e evolução constante</b><p>Uma jornada construída passo a passo, com constância e direção.</p></div></li>
+          <li><i style="background:#F75006"></i><div><b>Tons fortes e energéticos</b><p>Laranjas e vermelhos que traduzem intensidade, movimento e transformação.</p></div></li>
+          <li><i style="background:#F9ECE5;box-shadow:inset 0 0 0 1px var(--linha)"></i><div><b>Neutros quentes de apoio</b><p>Creme e areia para dar respiro e leitura aos textos.</p></div></li>
+        </ul>
+      </div>
+      <div class="fade">
+        <div class="drop" id="drop"><img src="img/sunset.webp" alt="Foto de pôr do sol no mar, referência da paleta" width="1160" height="634"><span class="pick" id="pick" aria-hidden="true"><span id="pickT"></span></span></div>
+        <div class="sw7" id="sw7" aria-label="Paleta principal: sete tons do pôr do sol"></div>
+        <div class="neut" aria-label="Neutros de apoio">
+          <div style="background:#F9ECE5">Areia #F9ECE5</div><div style="background:#FDF6AD">Creme #FDF6AD</div><div style="background:#fff">Branco #FFFFFF</div><div style="background:#000;color:#fff">Preto #000000</div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">os degradês dos fundos.</p>
+        <h3 class="h3">O céu vira <em>fundo.</em></h3>
+        <p class="lead">As fases do pôr do sol viram degradês e anéis concêntricos nos fundos das peças: do âmbar ao vinho, como o céu escurecendo.</p>
+      </div>
+      <div class="grads fade">
+        <div><div class="g" aria-hidden="true"></div><p class="capg">degradê da paleta</p></div>
+        <div><img src="img/p-crescer.webp" alt="Post Crescer é consequência, pertencer vem primeiro, com anéis concêntricos em laranja" style="--rot:-2deg" loading="lazy"><p class="capg">anéis</p></div>
+        <div><img src="img/p-comeco.webp" alt="Post Esse é só o começo do caminho, com fundo em faixas curvas do laranja ao vermelho" style="--rot:2deg" loading="lazy"><p class="capg">horizonte</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATO 4 · LINGUAGEM ====================== -->
+<section id="ato4" class="sec act round on-dark" aria-labelledby="t-a4">
+  <svg class="loop" viewBox="0 0 600 700" aria-hidden="true"><path pathLength="1" d="M620 620C440 660 300 560 340 440S560 360 460 230 160 140 -20 90" fill="none" stroke="#FDF6AD" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 4 · linguagem</span>
+    <h2 id="t-a4" class="big reveal"><span class="ln"><span>Linguagem</span></span><span class="ln"><span><em>um sistema vivo</em></span></span></h2>
+    <p class="quote fade">"Três formas simples que contam a mesma história."</p>
+  </div>
+</section>
+<section class="sec round white" aria-label="Avatar, assinatura e elementos gráficos">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">o avatar e a assinatura.</p>
+        <h3 class="h3">Elas no <em>centro,</em><br>a marca <em>sustentando.</em></h3>
+        <p class="lead">No avatar, o "QD" envolve e sustenta a palavra Embaixadores, reforçando o pertencimento e a conexão direta com a marca. "Embaixadores" fica no centro porque elas são o foco, a força e a voz do movimento. A assinatura tem versões em laranja, preto e branco para funcionar em qualquer fundo.</p>
+        <div class="avs"><span class="ring"><img src="img/avatar.webp" alt="Avatar da comunidade: assinatura Embaixadores Queima Diária em branco sobre laranja"></span><p>O avatar no perfil <b>@embaixadoresqd</b>, com o anel de stories.</p></div>
+      </div>
+      <div class="sig fade" id="sig" role="img" aria-label="A assinatura Embaixadores Queima Diária alterna entre as versões branca, preta e laranja sobre fundos diferentes">
+        <span class="vn" id="sigN"></span>
+        <div class="lg"><img id="sigA" src="img/sig-branca.webp" alt=""><img id="sigB" src="img/sig-preta.webp" alt="" style="opacity:0">
+          <span class="br b1"><i></i>embaixadores · o foco</span><span class="br b2"><i></i>QUEIMA DIÁRIA · sustenta</span></div>
+        <span class="chips" id="sigC"></span>
+      </div>
+    </div>
+
+    <figure class="fade" style="margin:72px 0 0"><img src="img/refs.webp" alt="Referências visuais: uma estrada em curva vista de cima, anéis concêntricos em laranja e um gráfico de radar" width="1200" height="674" loading="lazy" style="border-radius:16px;box-shadow:0 40px 70px -40px rgba(22,29,37,.5)"><figcaption class="capl" style="text-align:left">referências visuais: o caminho, os anéis e o radar</figcaption></figure>
+    <p class="kicker" style="margin-top:40px">os três elementos gráficos.</p>
+    <h3 class="h3 reveal" style="max-width:900px"><span class="ln"><span>Círculos, linhas</span></span><span class="ln"><span><em>e radar.</em></span></span></h3>
+    <div class="els" id="els">
+      <article class="el"><div class="art"><svg class="e-c" viewBox="0 0 320 200" aria-hidden="true"><circle cx="160" cy="100" r="96"/><circle cx="160" cy="100" r="96"/><circle cx="160" cy="100" r="96"/><circle cx="160" cy="100" r="96"/><circle class="ct" cx="160" cy="100" r="8"/></svg></div>
+        <span class="rp">comunidade · impacto · expansão</span><h3>Círculos</h3><p>Ondas concêntricas que conectam e consolidam o pertencimento.</p></article>
+      <article class="el"><div class="art"><svg class="e-l" viewBox="0 0 320 200" aria-hidden="true"><path pathLength="1" d="M-10 170C60 170 70 40 140 60S200 170 260 120 300 30 330 30"/><path class="thin" pathLength="1" d="M10 190C100 150 120 110 200 120S290 60 320 70"/></svg></div>
+        <span class="rp">caminho · direção · jornada</span><h3>Linhas</h3><p>Traços curvos que guiam o olhar e o percurso da evolução.</p></article>
+      <article class="el"><div class="art"><svg class="e-r" viewBox="0 0 320 200" aria-hidden="true"><circle class="ax" cx="160" cy="100" r="86"/><circle class="ax" cx="160" cy="100" r="58"/><circle class="ax" cx="160" cy="100" r="30"/><path class="ax" d="M60 100h200M160 6v188"/><path class="sw" d="M160 100 160 14A86 86 0 0 1 220 38Z" fill="rgba(247,80,6,.25)"/><circle class="pt" cx="200" cy="50" r="5"/><circle class="pt" cx="230" cy="120" r="4" style="animation-delay:.9s"/><circle class="pt" cx="120" cy="160" r="5" style="animation-delay:1.8s"/><circle class="pt" cx="110" cy="70" r="4" style="animation-delay:2.7s"/></svg></div>
+        <span class="rp">estratégia · visão 360° · performance</span><h3>Radar</h3><p>Alvos e pontos que mostram precisão e progresso contínuo.</p></article>
+    </div>
+
+    <div class="comp" id="comp">
+      <div class="fade">
+        <p class="kicker">combinados num fundo.</p>
+        <h3 class="h3">Camada por <em>camada.</em></h3>
+        <p class="lead">Isolados, cada elemento diz uma coisa. Juntos, contam a trajetória: a comunidade em círculos, o caminho em linhas e a estratégia no radar. Ligue e desligue as camadas.</p>
+        <div class="layers" id="layers"></div>
+      </div>
+      <div class="frame45 fade" id="f45" role="img" aria-label="Um post 4 por 5 montado em camadas: fundo, círculos, linhas, radar e texto com a assinatura">
+        <span class="tagf" id="f45t">post · 1080 × 1350</span>
+        <div class="ly l-bg2" data-l="0"></div>
+        <div class="ly" data-l="1"><svg class="l-c" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><circle cx="200" cy="250" r="70"/><circle cx="200" cy="250" r="120"/><circle cx="200" cy="250" r="175"/><circle cx="200" cy="250" r="235"/></svg></div>
+        <div class="ly" data-l="2"><svg class="l-l" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M-40 90C80 40 160 140 120 200S20 300 140 330 380 260 440 420"/></svg></div>
+        <div class="ly" data-l="3"><svg class="l-r" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path class="ax" d="M0 250h400M200 0v500"/><circle class="pt" cx="200" cy="130" r="6"/><circle class="pt" cx="320" cy="250" r="5"/><circle class="pt" cx="110" cy="365" r="7"/><circle class="pt" cx="60" cy="180" r="4"/></svg></div>
+        <div class="ly l-t" data-l="4"><b>Crescer é consequência. Pertencer vem primeiro.</b><img src="img/sig-branca.webp" alt=""></div>
+      </div>
+    </div>
+    <p class="close fade">Um visual focado na trajetória, no progresso e na construção coletiva.</p>
+  </div>
+</section>
+
+<!-- ====================== ATO 5 · NA PRÁTICA ====================== -->
+<section id="ato5" class="sec act round on-dark" aria-labelledby="t-a5">
+  <svg class="rings2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="26"/></svg>
+  <div class="wrap" style="position:relative">
+    <span class="num">ato 5 · na prática</span>
+    <h2 id="t-a5" class="big reveal"><span class="ln"><span>Na prática</span></span><span class="ln"><span><em>no feed</em></span></span></h2>
+    <p class="quote fade">"A identidade só existe quando vira conteúdo."</p>
+  </div>
+</section>
+<section class="sec round light" aria-label="O feed da comunidade">
+  <div class="wrap">
+    <div class="feedwrap">
+      <div class="fade">
+        <p class="kicker">o perfil.</p>
+        <h3 class="h3">O feed se monta,<br><em>peça por peça.</em></h3>
+        <p class="lead">Apliquei o sistema em todos os formatos que a comunidade usa no Instagram. Cada tipo de peça tem uma função, e todas falam a mesma língua visual.</p>
+      </div>
+      <div class="iph" id="iph" aria-label="O perfil @embaixadoresqd no Instagram, com o feed sendo preenchido" role="img">
+        <div class="scr"><span class="isl"></span>
+          <div class="ig-h"><span class="ring"><img src="img/avatar.webp" alt=""></span><div class="st"><span><b>31</b>posts</span><span><b>—</b>seguidores</span></div></div>
+          <div class="ig-b"><b>Embaixadores QD | Queima Diária</b><br>Comunidade exclusiva Embaixadores QD.<br>Cresça com estratégia, amplie a sua influência e potencialize seu impacto.<br><a href="#ato5" tabindex="-1">www.queimadiaria.com.br</a></div>
+          <div class="ig-hl"><span><i></i>QD</span><span><i></i>Dicas</span><span><i></i>Cases</span><span><i></i>Novidade</span></div>
+          <div class="ig-g" id="igg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec round white" aria-label="As peças por função">
+  <div class="wrap">
+    <div class="blk">
+      <div class="fade">
+        <p class="kicker">cada peça, uma função.</p>
+        <h3 class="h3">Sete formatos,<br><em>uma só língua.</em></h3>
+        <ul class="pecas" id="pecas"></ul>
+      </div>
+      <div class="show" id="show"><div class="pan" id="pan"></div><img id="shimg" src="img/perfil.webp" alt=""><span class="cap" id="shcap"></span></div>
+    </div>
+    <p class="kicker" style="margin-top:24px">um carrossel aberto em sequência.</p>
+    <h3 class="h3 reveal"><span class="ln"><span>Seis telas,</span></span><span class="ln"><span><em>uma linha contínua.</em></span></span></h3>
+    <div class="pano fade" id="pano"><div class="tr" id="ptr"><img src="img/carrossel.webp" alt="Carrossel educativo É sobre conexão, com seis telas ligadas por uma linha laranja: antes da venda vem a confiança, mostre o processo, venda é consequência de relacionamento, um depoimento e o fechamento" width="3200" height="667"></div><div class="slices" aria-hidden="true"><i></i><i></i></div></div>
+    <div class="pdots" id="pdots"></div>
+    <div class="mocks stg">
+      <figure style="--rot:-1deg"><img src="img/m-hero.webp" alt="Mockup do perfil @embaixadoresqd no celular com dois posts da comunidade" loading="lazy"><figcaption>Perfil e posts</figcaption></figure>
+      <figure style="--rot:1deg"><img src="img/m-carrossel.webp" alt="Mockup do carrossel É sobre conexão aberto sobre um celular" loading="lazy"><figcaption>Carrossel educativo</figcaption></figure>
+      <figure style="--rot:1deg"><img src="img/m-pecas.webp" alt="Peças impressas: ranking, dicas, posts de comunidade e uma enquete no celular" loading="lazy"><figcaption>Ranking, dicas e enquete</figcaption></figure>
+      <figure style="--rot:-1deg"><img src="img/m-bone.webp" alt="Dois bonés com a assinatura Embaixadores Queima Diária, um branco e um laranja" loading="lazy"><figcaption>Brinde: o boné da comunidade</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FECHAMENTO ====================== -->
+<section id="fechamento" class="sec round light" aria-labelledby="t-mud">
+  <div class="wrap">
+    <p class="lbl">o que mudou.</p>
+    <h2 id="t-mud" class="h2 reveal"><span class="ln"><span>Uma comunidade com cara,</span></span><span class="ln"><span><em>um sistema com regras.</em></span></span></h2>
+    <div class="mud stg">
+      <article style="--rot:-1.5deg;background:#fff"><h3>Para as embaixadoras</h3><p>Um espaço com cara própria, que dá orgulho de fazer parte.</p></article>
+      <article style="--rot:1deg;background:#fff"><h3>Para a Queima Diária</h3><p>Uma comunidade reconhecível, coerente com a marca principal.</p></article>
+      <article style="--rot:-1deg;background:#fff"><h3>Para quem cria o conteúdo</h3><p>Um sistema com regras claras, fácil de aplicar em qualquer formato.</p></article>
+      <article style="--rot:1.5deg;background:#fff"><h3>Para a audiência</h3><p>Conteúdos que se reconhecem no feed e passam confiança.</p></article>
+    </div>
+
+    <p class="lbl" style="margin-top:112px">aprendizados.</p>
+    <ol class="learn stg">
+      <li><span>01</span><b>Requisito é filtro.</b><p>Os cinco requisitos decidiram mais do que qualquer preferência de gosto.</p></li>
+      <li><span>02</span><b>Conceito simples rende muito.</b><p>O pôr do sol deu cor, ritmo e significado ao sistema inteiro.</p></li>
+      <li><span>03</span><b>Identidade é sistema.</b><p>Três formas bem definidas bastaram para dezenas de peças diferentes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="fim" class="sec round on-dark" aria-label="Encerramento">
+  <div class="wrap">
+    <div class="sunring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/><circle cx="50" cy="50" r="50"/><circle cx="50" cy="50" r="50"/></svg><img src="img/avatar.webp" alt=""></div>
+    <div class="endmark">
+      <div class="cta fade">
+        <a class="p" href="/projetos/queima-diaria-10-anos/">próximo case <span aria-hidden="true">→</span></a>
+        <a class="s" href="/#trabalhos">voltar para todos os cases</a>
+      </div>
+    </div>
+    <footer class="pf"><style>footer.pf{position:relative;z-index:2;margin-top:96px;display:grid;gap:40px;border-top:1px solid #2A3440;padding-top:32px;font-size:15px;line-height:1.9;color:#fff}@media(min-width:640px){footer.pf{grid-template-columns:1fr 1fr}}@media(min-width:1024px){footer.pf{grid-template-columns:2fr 1fr 1fr 1fr}}footer.pf .pf-nm{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}footer.pf .pf-nm span{color:#95D1F6}footer.pf p{margin:0;color:#A3A7AE;font-size:15px;line-height:1.9}footer.pf a{display:block;color:inherit;text-decoration:none;transition:color .2s}footer.pf a:hover{color:#95D1F6}footer.pf .pf-nm a{display:inline}footer.pf a.soc{display:flex;align-items:center;gap:10px;width:max-content}footer.pf .soc-i{width:16px;height:16px;flex:none}footer.pf .pf-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:#A3A7AE}</style><div class="pf-nm"><a href="/" aria-label="Tati Ferreira · voltar para a home">Tati Ferreira<span>.</span></a></div><div><p>navegação.</p><a href="/#trabalhos">trabalhos</a><a href="/#servicos">serviços</a><a href="/#sobre">quem sou</a><a href="/#historia">trajetória</a></div><div><p>redes.</p><a href="https://www.linkedin.com/in/fstati/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a><a href="https://www.behance.net/fstati" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5.5c.7 0 1.33.06 1.9.18.58.12 1.07.32 1.48.6.41.27.73.64.96 1.1.22.46.33 1.03.33 1.7 0 .73-.17 1.34-.5 1.83-.34.49-.83.89-1.49 1.2.9.26 1.57.71 2.01 1.36.45.65.67 1.43.67 2.35 0 .74-.15 1.38-.43 1.92-.29.54-.68.98-1.17 1.32-.49.34-1.05.59-1.68.75-.63.16-1.27.24-1.94.24H0V5.5h6.94Zm-.42 5.8c.57 0 1.04-.14 1.4-.41.37-.27.55-.71.55-1.31 0-.34-.06-.61-.18-.83a1.33 1.33 0 0 0-.49-.5 2.06 2.06 0 0 0-.7-.25 4.4 4.4 0 0 0-.83-.07H3.3v3.37h3.22Zm.18 6.1c.32 0 .62-.03.9-.09.29-.06.54-.16.76-.31.22-.14.39-.34.52-.59.13-.25.19-.57.19-.96 0-.77-.22-1.32-.65-1.65-.44-.33-1.01-.49-1.73-.49H3.3v4.09h3.4ZM16.99 17.34c.45.44 1.1.66 1.94.66.6 0 1.12-.15 1.56-.45.43-.3.7-.62.8-.96h2.64c-.42 1.31-1.07 2.25-1.94 2.81-.87.56-1.92.85-3.15.85-.86 0-1.63-.14-2.32-.41a4.83 4.83 0 0 1-1.75-1.17 5.26 5.26 0 0 1-1.11-1.82 6.65 6.65 0 0 1-.39-2.33c0-.82.13-1.58.4-2.28.27-.7.65-1.31 1.14-1.82.49-.51 1.07-.91 1.75-1.2a5.66 5.66 0 0 1 2.28-.44c.93 0 1.74.18 2.43.54.69.36 1.26.84 1.7 1.45.45.6.77 1.29.96 2.07.2.77.27 1.58.21 2.43h-7.87c.04.97.29 1.68.72 2.12Zm3.39-5.7c-.36-.39-.9-.59-1.63-.59-.48 0-.87.08-1.19.24-.31.16-.56.36-.75.6-.19.24-.32.49-.4.76-.07.27-.12.51-.13.72h4.88c-.14-.76-.42-1.33-.78-1.73ZM15.62 6.5h6.09v1.48h-6.09z"/></svg>Behance</a><a href="https://www.instagram.com/fstatiane/" target="_blank" rel="noopener" class="soc"><svg class="soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a></div><div><p>contato.</p><a href="mailto:tatifprojects@gmail.com">tatifprojects@gmail.com</a><a href="#topo" class="pf-top">voltar ao topo ↑</a></div><p class="pf-note">Imagens tiradas do arquivo QD no Figma (página Embaixadores).</p></footer><script>document.querySelectorAll('.pf-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pad2 = n => String(n).padStart(2, '0');
+
+/* ---------- visibilidade ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('.reveal,.fade,.stg,.concept').forEach(el => io.observe(el));
+const vis = new Map();
+const visIO = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { threshold: .2 });
+const watch = el => { if (el) { vis.set(el, false); visIO.observe(el); } return el; };
+const isVis = el => vis.get(el);
+
+/* ---------- menu ---------- */
+const btn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', ''); };
+btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click', () => setMenu(false));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- números que contam ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count;
+  if (RM) return; const t0 = performance.now(), d = 1400;
+  const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- hero: mural de posts ---------- */
+const POSTS = ['p-perfil', 'p-crescer', 'p-processo', 'p-comeco', 'p-depo', 'p-fazparte', 'p-10anos', 'p-meme', 'p-noticia', 'p-transf'];
+const rowHTML = list => [...list, ...list].map(n => `<img src="img/${n}.webp" alt="" width="512" height="640">`).join('');
+$('#row1').innerHTML = rowHTML(POSTS.slice(0, 5).concat(POSTS.slice(5, 7)));
+$('#row2').innerHTML = rowHTML(POSTS.slice(5).concat(POSTS.slice(0, 2)));
+
+/* ---------- scroll: sol nasce, pinceladas, processo ---------- */
+const sun = $('#sun'), loops = $$('.act svg.loop path');
+const onScroll = () => {
+  const y = scrollY;
+  if (!RM && y < innerHeight * 1.6) sun.style.translate = `-50% calc(-50% - ${y * .45}px)`;
+  loops.forEach(p => { const r = p.closest('section').getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4))); p.style.setProperty('--draw', 1 - k); });
+  processo();
+};
+addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- meu papel: cursor percorre as funções ---------- */
+const roles = $$('.role'), rcur = $('#rcur'), rprog = $('#rprog'), rolesEl = watch($('#roles'));
+(async function papel() {
+  let i = 0;
+  for (;;) {
+    await wait(i ? 2300 : 600);
+    if (!isVis(rolesEl)) { await wait(400); continue; }
+    const r = roles[i], box = rolesEl.getBoundingClientRect(), rb = r.getBoundingClientRect();
+    rcur.style.transform = `translate(${rb.left - box.left + rb.width - 70}px,${rb.top - box.top + 26}px)`;
+    await wait(950);
+    rcur.classList.add('click'); setTimeout(() => rcur.classList.remove('click'), 180);
+    roles.forEach((x, k) => x.classList.toggle('on', k === i));
+    rprog.style.setProperty('--p', (i + 1) / roles.length);
+    i = (i + 1) % roles.length;
+  }
+})();
+
+/* ---------- processo: o mesmo material muda de forma a cada etapa ---------- */
+const REQ = ['Moderna e coerente', 'Fácil reconhecimento', 'Limpa e estratégica', 'Versátil nos formatos', 'Leitura clara no digital'];
+const ATR = ['Autêntica', 'Próxima', 'Inspiradora', 'Confiável', 'Moderna', 'Acessível', 'Consistente', 'Autoridade', 'Humana'];
+const PAL = ['#F39A0D', '#F96C2F', '#F75006', '#F74000', '#CD2F03', '#781100', '#5E0E00'];
+const STEPS = [['Decupagem', 'Requisitos do projeto a partir do ecossistema da Queima Diária.'], ['Estratégia', 'Conceito central e atributos de marca.'], ['Cor', 'Inspiração no pôr do sol e paleta.'], ['Linguagem', 'Avatar, assinatura e elementos gráficos.'], ['Aplicação', 'Perfil, posts, carrosséis, rankings e histórias.']];
+const N = 12;
+const morph = $('#morph'), procSec = $('#processo'), psteps = $$('#psteps li'), pd2 = $$('#pdots2 i');
+morph.innerHTML =
+  `<div class="mx page" id="mPage"></div>` +
+  Array.from({ length: N }, (_, i) => `<div class="mx bit">${i < 5 ? `<span class="t0">${REQ[i]}</span>` : ''}${i < 9 ? `<span class="t1">${ATR[i]}</span>` : ''}${i < 7 ? `<span class="t2">${PAL[i]}</span>` : ''}${i === 7 ? '<span class="t2 dk">#F9ECE5</span>' : ''}${i === 8 ? '<span class="t2 dk">#FDF6AD</span>' : ''}</div>`).join('') +
+  `<span class="fx s0 mchip" style="left:5%;top:3%">ecossistema Queima Diária</span>` +
+  `<span class="fx s0 mchip dk" style="right:5%;bottom:4%">filtro de cada decisão</span>` +
+  `<span class="fx s1 mchip" style="left:5%;top:5%">crescimento com direção</span>` +
+  `<div class="fx s1 bigno" style="left:6%;bottom:6%">9<small>atributos de marca</small></div>` +
+  `<span class="fx s2 mchip dk" style="left:5%;bottom:4%">o pôr do sol</span>` +
+  `<div class="fx s3 radar" aria-hidden="true"></div>` +
+  `<svg class="fx s3 lsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="cross" d="M50 4v92M4 50h92"/><path pathLength="1" d="M0 86C20 86 22 60 40 62S58 80 70 64 82 30 100 24"/></svg>` +
+  `<span class="fx s3 mchip" style="left:4%;top:4%">círculos</span><span class="fx s3 mchip" style="right:4%;top:14%">linhas</span><span class="fx s3 mchip dk" style="left:6%;bottom:6%">radar</span>` +
+  `<span class="fx s4 mchip" style="left:5%;top:3%">@embaixadoresqd</span><span class="fx s4 mchip dk" style="right:5%;bottom:4%">post · 4:5</span>` +
+  `<div class="fx s4" style="left:27%;top:68.5%;width:46%;display:flex;gap:10px;color:#FDF6AD;font:500 clamp(8px,1vw,11px) var(--mono)" aria-hidden="true"><span>curtir</span><span>comentar</span><span style="margin-left:auto">salvar</span></div>`;
+const bits = $$('.bit', morph), mPage = $('#mPage');
+const put = (el, o) => {
+  const s = el.style;
+  if (o.x != null) { s.left = o.x + '%'; s.top = o.y + '%'; s.width = o.w + '%'; s.height = o.h + '%'; }
+  s.backgroundColor = o.bg || 'transparent'; s.backgroundImage = o.img || 'none'; s.backgroundSize = 'cover'; s.backgroundPosition = 'center';
+  s.borderRadius = o.r || '3px'; s.opacity = o.o ?? 1; s.boxShadow = o.sh || ''; s.zIndex = o.z || 1;
+};
+const ring = (d, c = '#F75006', w = 1.5) => ({ x: 50 - d / 2, y: 50 - d / 2, w: d, h: d, r: '50%', sh: `inset 0 0 0 ${w}px ${c}` });
+function layout(step) {
+  const B = [];
+  if (step === 0) {
+    put(mPage, { x: 12, y: 12, w: 76, h: 76, bg: '#FFF8F3', r: '12px', sh: '0 30px 50px -20px rgba(0,0,0,.7)' });
+    for (let i = 0; i < 5; i++) B.push({ x: 18, y: 19 + i * 12.6, w: 64, h: 9, bg: '#fff', r: '99px', z: 2, sh: 'inset 0 0 0 1.5px #F75006' });
+    for (let i = 5; i < N; i++) B.push({ x: 48, y: 48, w: 4, h: 4, bg: '#F75006', r: '50%', o: 0 });
+  } else if (step === 1) {
+    put(mPage, { x: 12, y: 12, w: 76, h: 76, bg: '#FFF8F3', r: '50%', o: 0 });
+    for (let i = 0; i < 9; i++) { const top = i < 5; B.push({ x: top ? 3 + i * 19 : 12.5 + (i - 5) * 19, y: top ? 25 : 44, w: 17, h: 17, bg: '#FFD9C0', r: '50%', z: 2 }); }
+    for (let i = 9; i < N; i++) B.push({ x: 48, y: 48, w: 4, h: 4, bg: '#FFD9C0', r: '50%', o: 0 });
+  } else if (step === 2) {
+    put(mPage, { x: 6, y: 6, w: 88, h: 88, o: 0 });
+    for (let i = 0; i < 7; i++) B.push({ x: 6, y: 6 + i * 10.5, w: 58, h: 10.5, bg: PAL[i], r: i === 0 ? '10px 10px 0 0' : i === 6 ? '0 0 10px 10px' : '0', z: 2 });
+    B.push({ x: 78, y: 6, w: 16, h: 35.5, bg: '#F9ECE5', r: '10px', z: 2 }, { x: 78, y: 44, w: 16, h: 35.5, bg: '#FDF6AD', r: '10px', z: 2 });
+    B.push({ x: 67.5, y: 6, w: 7, h: 73.5, img: 'linear-gradient(180deg,#F99801,#E25D2D 30%,#9F3219 55%,#631102 75%,#5F0F01)', r: '6px', z: 2 });
+    for (let i = 10; i < N; i++) B.push({ x: 70, y: 40, w: 2, h: 2, o: 0 });
+  } else if (step === 3) {
+    put(mPage, { x: 6, y: 6, w: 88, h: 88, o: 0 });
+    [88, 70, 52, 34].forEach((d, i) => B.push({ ...ring(d, i % 2 ? '#F96C2F' : '#F75006', i === 0 ? 1 : 1.5), z: 2 }));
+    B.push({ x: 46, y: 46, w: 8, h: 8, bg: '#F75006', r: '50%', z: 3 });
+    [[50, 6], [80, 30], [24, 74], [70, 82], [14, 38]].forEach(([x, y]) => B.push({ x: x - 1.6, y: y - 1.6, w: 3.2, h: 3.2, bg: '#FDF6AD', r: '50%', z: 3 }));
+    for (let i = 10; i < N; i++) B.push({ x: 50, y: 50, w: 1, h: 1, o: 0 });
+  } else {
+    put(mPage, { x: 27, y: 8, w: 46, h: 57.5, bg: '#F75006', r: '14px', sh: '0 30px 50px -20px rgba(0,0,0,.7)', z: 1 });
+    const cx = 50, cy = 36.75;
+    [[44, '#F96C2F'], [33, '#F75006'], [22, '#F96C2F']].forEach(([d, c], i) => B.push({ x: cx - d / 2, y: cy - d / 2, w: d, h: d, bg: c, r: '50%', z: 2 + i }));
+    B.push({ x: 36, y: 32.5, w: 28, h: 2.6, bg: '#fff', r: '3px', z: 6 }, { x: 39, y: 37, w: 22, h: 2.6, bg: '#fff', r: '3px', z: 6 });
+    B.push({ x: 43, y: 58, w: 14, h: 2, bg: '#FDF6AD', r: '3px', z: 6 });
+    B.push({ x: 4, y: 22, w: 18, h: 22.5, img: 'url(img/p-processo.webp)', r: '8px', z: 0, o: .9 }, { x: 78, y: 22, w: 18, h: 22.5, img: 'url(img/p-depo.webp)', r: '8px', z: 0, o: .9 });
+    B.push({ x: 4, y: 46, w: 18, h: 22.5, img: 'url(img/p-comeco.webp)', r: '8px', z: 0, o: .6 }, { x: 78, y: 46, w: 18, h: 22.5, img: 'url(img/p-fazparte.webp)', r: '8px', z: 0, o: .6 });
+    B.push({ x: 4, y: 70, w: 18, h: 22.5, img: 'url(img/p-10anos.webp)', r: '8px', z: 0, o: .3 });
+  }
+  bits.forEach((b, i) => { b.style.transitionDelay = RM ? '0s' : `${i * 30}ms`; put(b, B[i] || { o: 0 }); });
+}
+let pStep = -1;
+function processo() {
+  const r = procSec.getBoundingClientRect(), tot = r.height - innerHeight;
+  const p = Math.min(.9999, Math.max(0, -r.top / tot)), s = Math.floor(p * 5), f = p * 5 - s;
+  psteps.forEach((li, k) => li.style.setProperty('--f', k < s ? 1 : k === s ? f : 0));
+  pd2.forEach((d, k) => d.style.setProperty('--f', k < s ? 1 : k === s ? f : 0));
+  if (s === pStep) return; pStep = s;
+  morph.dataset.step = s; layout(s);
+  psteps.forEach((li, k) => li.classList.toggle('on', k === s));
+  $('#pmN').textContent = pad2(s + 1); $('#pmT').textContent = STEPS[s][0]; $('#pmP').textContent = STEPS[s][1];
+}
+
+/* ---------- ato 1: cinco requisitos, um filtro ---------- */
+const FL = ['moderna e coerente', 'fácil reconhecimento', 'limpa e estratégica', 'versátil nos formatos', 'leitura clara no digital'];
+const fsvg = $('#fsvg');
+const NARROW = matchMedia('(max-width: 640px)').matches;
+if (NARROW) $('#fsvg').setAttribute('viewBox', '170 0 470 330');
+fsvg.innerHTML = FL.map((t, i) => {
+  const y = 34 + i * 65, d = `M215 ${y}C360 ${y} 380 165 530 165`;
+  return `<text x="${NARROW ? 176 : 0}" y="${y + 5}" data-i="${i}" ${NARROW ? 'style="font-size:20px"' : ''}>${NARROW ? pad2(i + 1) : `${pad2(i + 1)} · ${t}`}</text><path class="fl" data-i="${i}" d="${d}"/>` +
+    (RM ? '' : `<circle class="dot" r="4"><animateMotion dur="${2.4 + i * .3}s" repeatCount="indefinite" path="${d}"/></circle>`);
+}).join('') + `<circle class="core2" cx="548" cy="165" r="16"/><circle class="core" cx="548" cy="165" r="16"/><text class="lbc" x="548" y="212" ${NARROW ? 'style="font-size:20px"' : ''} text-anchor="middle">cada decisão</text>`;
+const fls = $$('.fl', fsvg), fts = $$('text[data-i]', fsvg), rqs = $$('#rq li'), sls = $$('#slide li'), funnel = watch($('#funnel'));
+const setReq = k => { [fls, fts, rqs, sls].forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === k))); };
+let rqi = 0, rqUser = 0;
+rqs.forEach((li, k) => { li.tabIndex = 0; const go = () => { rqUser = Date.now(); rqi = k; setReq(k); }; li.addEventListener('click', go); li.addEventListener('focus', go); });
+setReq(0);
+(async function rqLoop() { for (;;) { await wait(2400); if (!isVis(funnel) && !isVis(rqs[0].parentElement)) continue; if (Date.now() - rqUser < 10000) continue; rqi = (rqi + 1) % 5; setReq(rqi); } })();
+watch($('#rq'));
+
+/* ---------- ato 2: a balança dos atributos ---------- */
+const bal = watch($('#bal')), beam = $('#beam'), balSt = $('#balSt');
+bal.insertAdjacentHTML('beforeend', ATR.map(a => `<span class="ac">${a}</span>`).join(''));
+const acs = $$('.ac', bal);
+const GRID = ATR.map((_, i) => i < 5 ? [14 + i * 18, 30] : [23 + (i - 5) * 18, 52]);
+const L = { 'Autoridade': [11, 47], 'Consistente': [31, 47], 'Confiável': [21, 31] };
+const R = { 'Próxima': [69, 47], 'Humana': [89, 47], 'Autêntica': [79, 31] };
+const C = { 'Acessível': [33, 70], 'Inspiradora': [50, 70], 'Moderna': [67, 70] };
+const place = (el, [x, y], dy = 0) => { el.style.left = x + '%'; el.style.top = `calc(${y}% + ${dy}px)`; };
+const tiltDy = (x, deg) => (x - 50) / 100 * bal.clientWidth * Math.tan(deg * Math.PI / 180);
+function balState(st) {
+  const deg = st === 1 ? -7 : 0;
+  bal.classList.toggle('on', st > 0); bal.classList.toggle('c', st >= 2); beam.style.transform = `rotate(${deg}deg)`;
+  let wk = 0;
+  acs.forEach((el, i) => {
+    const a = ATR[i]; el.classList.remove('a', 'b', 'c'); el.style.transform = '';
+    if (st === 0) return place(el, GRID[i]);
+    if (L[a]) { el.classList.add('a'); return place(el, L[a], tiltDy(L[a][0], deg)); }
+    if (R[a] && st >= 2) { el.classList.add('b'); return place(el, R[a]); }
+    if (C[a] && st >= 2) { el.classList.add('c'); return place(el, C[a]); }
+    // etapa 1: os que ainda esperam ficam menores numa fila no topo, sem encostar na balança
+    el.style.transform = 'scale(.72)'; place(el, [18 + 13 * wk++, 13]);
+  });
+  balSt.textContent = ['no Figma', 'autoridade pesa…', 'proximidade equilibra, a base sustenta'][st];
+}
+balState(0);
+(async function balLoop() { for (;;) { await wait(2600); if (!isVis(bal)) continue; balState(1); await wait(1800); balState(2); await wait(5200); balState(0); } })();
+
+/* ---------- ato 3: conta-gotas no pôr do sol ---------- */
+const PICK = [[54.3, 45.4], [35.2, 30.3], [46.0, 68.1], [56.9, 66.2], [26.4, 47.3], [51.7, 92.7], [52.8, 78.5]];
+const sw7 = $('#sw7'); sw7.innerHTML = PAL.map(() => `<div><span></span></div>`).join('');
+const sws = $$('div', sw7), pick = $('#pick'), pickT = $('#pickT'), drop = watch($('#drop'));
+const fillSw = (k, on) => { sws[k].style.background = on ? PAL[k] : ''; sws[k].classList.toggle('f', on); $('span', sws[k]).textContent = PAL[k]; };
+if (RM) PAL.forEach((_, k) => fillSw(k, true));
+(async function pickLoop() {
+  let k = 0;
+  for (;;) {
+    await wait(k ? 1500 : 800); if (!isVis(drop)) continue;
+    if (k === 0) PAL.forEach((_, j) => fillSw(j, false));
+    const [x, y] = PICK[k]; pick.style.left = x + '%'; pick.style.top = y + '%'; pick.style.background = PAL[k]; pickT.textContent = PAL[k];
+    await wait(1000); fillSw(k, true);
+    k = (k + 1) % PAL.length; if (k === 0) await wait(2600);
+  }
+})();
+
+/* ---------- ato 4: assinatura nas três versões ---------- */
+const SIG = [['#F75006', 'sig-branca', 'versão branca · fundo laranja', '#fff'], ['#FFFFFF', 'sig-laranja', 'versão laranja · fundo branco', '#9A3300'], ['#F9ECE5', 'sig-preta', 'versão preta · fundo areia', '#3A1A10']];
+const sig = watch($('#sig')), sA = $('#sigA'), sB = $('#sigB'), sigN = $('#sigN'), sigC = $('#sigC');
+sigC.innerHTML = SIG.map(v => `<i style="background:${v[0]}"></i>`).join(''); const sci = $$('i', sigC);
+let sgi = 0, front = sA;
+const setSig = k => {
+  const [bg, img, n, c] = SIG[k]; sig.style.background = bg; sig.style.color = c; sigN.textContent = n;
+  const back = front === sA ? sB : sA; back.src = `img/${img}.webp`; back.style.opacity = 1; front.style.opacity = 0; front = back;
+  sci.forEach((el, j) => el.classList.toggle('on', j === k));
+};
+sA.style.opacity = 1; setSig(0);
+(async function sigLoop() { for (;;) { await wait(1200); if (!isVis(sig)) continue; sig.classList.add('ann'); await wait(3400); sig.classList.remove('ann'); await wait(600); sgi = (sgi + 1) % SIG.length; setSig(sgi); } })();
+
+/* os três elementos, um de cada vez */
+const els = $$('.el'), elsW = watch($('#els'));
+(async function elLoop() { let i = 0; for (;;) { await wait(2600); if (!isVis(elsW)) continue; els.forEach((e, j) => e.classList.toggle('on', j === i)); i = (i + 1) % els.length; } })();
+
+/* compositor de camadas */
+const LAY = ['Fundo em degradê', 'Círculos', 'Linhas', 'Radar', 'Texto e assinatura'];
+const layers = $('#layers'), lys = $$('.frame45 .ly'), f45 = watch($('#f45'));
+layers.innerHTML = LAY.map((n, i) => `<button type="button" aria-pressed="false"><i aria-hidden="true">${i + 1}</i>${n}<small>camada ${i + 1}</small></button>`).join('');
+const lbs = $$('button', layers), lon = [false, false, false, false, false]; let lUser = 0;
+const setL = (i, on) => { lon[i] = on; lbs[i].setAttribute('aria-pressed', on); lys[i].classList.toggle('on', on); };
+lbs.forEach((b, i) => b.addEventListener('click', () => { lUser = Date.now(); setL(i, !lon[i]); }));
+setL(0, true);
+(async function lLoop() {
+  for (;;) {
+    await wait(900); if (!isVis(f45) || Date.now() - lUser < 15000) continue;
+    for (let i = 1; i < 5; i++) { setL(i, true); await wait(1300); }
+    await wait(2800); for (let i = 4; i > 0; i--) setL(i, false);
+  }
+})();
+
+/* ---------- ato 5: o feed se monta ---------- */
+const FEED = ['p-perfil', 'p-10anos', 'p-noticia', 'p-crescer', 'p-depo', 'p-meme', 'p-processo', 'p-fazparte', 'p-comeco'];
+const igg = $('#igg'); igg.innerHTML = FEED.map(n => `<i><img src="img/${n}.webp" alt=""></i>`).join('');
+const cells = $$('i', igg), iph = watch($('#iph'));
+(async function feedLoop() {
+  for (;;) {
+    await wait(700); if (!isVis(iph)) continue;
+    for (const c of cells) { c.classList.add('in'); await wait(RM ? 0 : 380); }
+    await wait(5200); if (RM) { await wait(1e9); }
+    cells.forEach(c => c.classList.remove('in')); await wait(700);
+  }
+})();
+
+/* cada peça, uma função */
+const PEC = [
+  ['Perfil @embaixadoresqd', 'Apresenta a comunidade: "cresça com estratégia, amplie sua influência e potencialize seu impacto".', 'perfil', 'contain'],
+  ['Carrosséis educativos', 'Ensinam estratégia, como "Transformar audiência em venda não é sobre convencer. É sobre conexão."', 'carrossel', 'pan'],
+  ['Rankings de performance', 'Reconhecem quem está crescendo e estimulam constância.', 'c-ranking', 'cover'],
+  ['Peças de comunidade', 'Reforçam o pertencimento: "Crescer é consequência. Pertencer vem primeiro."', 'p-crescer', 'contain'],
+  ['Histórias reais', 'Depoimentos de clientes e embaixadoras que mostram o impacto.', 'p-depo', 'contain'],
+  ['Stories e enquetes', 'Abrem conversa, como "O que mais trava o crescimento de uma influenciadora hoje?"', 'c-enquete', 'cover'],
+  ['Brindes', 'Levam a marca para fora da tela, como o boné da comunidade.', 'm-bone', 'cover']
+];
+const pecas = $('#pecas'), show = watch($('#show')), shimg = $('#shimg'), pan = $('#pan'), shcap = $('#shcap');
+pecas.innerHTML = PEC.map((p, k) => `<li><button type="button" aria-expanded="false"><span class="k">${pad2(k + 1)}</span><b>${p[0]}</b><small>${p[1]}</small></button></li>`).join('');
+const pli = $$('li', pecas); let pi = 0, pUser = 0;
+async function setPec(k) {
+  pi = k; pli.forEach((li, j) => { li.classList.toggle('on', j === k); $('button', li).setAttribute('aria-expanded', j === k); });
+  show.classList.add('sw'); await wait(RM ? 0 : 320);
+  const [t, , img, mode] = PEC[k];
+  shcap.textContent = t;
+  if (mode === 'pan') {
+    shimg.style.display = 'none';
+    pan.innerHTML = `<img src="img/${img}.webp" alt="Carrossel educativo aberto, com as seis telas em sequência">`;
+    pan.style.setProperty('--vw', show.clientWidth + 'px'); pan.style.display = '';
+  } else {
+    pan.innerHTML = ''; pan.style.display = 'none'; shimg.style.display = '';
+    shimg.className = ''; shimg.src = `img/${img}.webp`; shimg.alt = `${t}: exemplo da peça`;
+    await new Promise(r => shimg.complete ? r() : shimg.addEventListener('load', r, { once: true }));
+    const tall = shimg.naturalWidth / shimg.naturalHeight < show.clientWidth / show.clientHeight;
+    shimg.classList.toggle('tall', tall); shimg.classList.toggle('wide', !tall);
+  }
+  show.classList.remove('sw');
+}
+pli.forEach((li, k) => $('button', li).addEventListener('click', () => { pUser = Date.now(); setPec(k); }));
+setPec(0);
+(async function pecLoop() { for (;;) { await wait(4200); if (!isVis(show) || Date.now() - pUser < 15000) continue; setPec((pi + 1) % PEC.length); } })();
+
+/* carrossel em sequência */
+const ptr = $('#ptr'), pdots = $('#pdots'), pano = watch($('#pano'));
+pdots.innerHTML = Array.from({ length: 5 }, (_, k) => `<button type="button" aria-label="Telas ${k + 1} e ${k + 2}" aria-current="${k === 0}"><i></i></button>`).join('');
+const pdb = $$('button', pdots); let ci = 0, cUser = 0;
+const setPano = k => { ci = k; ptr.style.transform = `translateX(${-k * 50}%)`; pdb.forEach((b, j) => b.setAttribute('aria-current', j === k)); };
+pdb.forEach((b, k) => b.addEventListener('click', () => { cUser = Date.now(); setPano(k); }));
+(async function panoLoop() { for (;;) { await wait(2600); if (!isVis(pano) || Date.now() - cUser < 12000) continue; setPano((ci + 1) % 5); } })();
+
+addEventListener('resize', () => { pStep = -1; processo(); balState(0); pan.style.setProperty('--vw', show.clientWidth + 'px'); });
+onScroll();
+}
+
+</script>
+<style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
+<script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+</body>
+</html>
