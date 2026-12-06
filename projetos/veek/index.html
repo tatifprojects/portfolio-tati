@@ -590,7 +590,44 @@ footer p{margin:0;color:rgba(255,255,255,.75)}footer a{display:block;text-decora
   .ln>span,.fade{transform:none!important;opacity:1!important}.stg>*{translate:none!important;opacity:1!important}
   .post{opacity:1!important;transform:rotate(var(--r))!important}
 }
-html{overflow-x:clip}</style>
+html{overflow-x:clip}
+/* matriz: rolagem lateral sinalizada (mobile) */
+.mx { overflow:visible;position:relative }
+.mxs { overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;outline:0 }
+.mxs:focus-visible { box-shadow:0 0 0 2px var(--royal);border-radius:8px }
+.mxhint { display:none;margin:0 0 6px;font:500 12px var(--mono);color:var(--royal) }
+.mxhint span { display:inline-block;animation:mxn 1.4s ease-in-out infinite }
+@keyframes mxn { 50% { transform:translateX(5px) } }
+@media (max-width:760px){
+  .mxhint { display:block }
+  .mx::after { content:"";position:absolute;top:96px;bottom:20px;right:0;width:44px;border-radius:0 24px 24px 0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none;transition:opacity .3s }
+  .mx.end::after { opacity:0 }
+  .mx.moved .mxhint { opacity:.45 }
+  .mx th:first-child,.mx td:first-child { position:sticky;left:0;z-index:1;background:#fff;box-shadow:6px 0 8px -8px rgba(11,18,31,.25) }
+  .mx tr.scan td:first-child { background:#EEF8FE }
+  .mx td:first-child { width:150px;min-width:150px;max-width:150px;padding-right:12px }
+  .mx td:first-child b { font-size:14px;line-height:1.25 }
+  .mx table { min-width:560px }
+  .mxhint { font-size:12.5px;padding:8px 12px;border-radius:999px;background:rgba(3,58,255,.07);width:max-content;max-width:100% }
+}
+/* ato 1: notas não cobrem os títulos (mobile) */
+@media (max-width:760px){
+  .aff { aspect-ratio:auto;height:410px }
+  .aff .col b { font-size:9.5px;letter-spacing:.02em }
+  .note { font-size:11px;padding:6px 6px }
+}
+
+/* processo: cabe na tela do celular */
+@media (max-width:899px){
+  .pstage { padding:84px max(5vw,20px) 24px;gap:18px }
+  .pbody { gap:18px }
+  .pinfo { display:grid;min-height:0;margin-top:16px }
+  .pi { position:relative;inset:auto;grid-area:1/1 }
+  .pi .q { font-size:clamp(22px,6.4vw,28px);margin-bottom:12px }
+  .pi dd { font-size:15px }
+  .book { width:min(100%,calc((100svh - 420px) * 1.54));min-width:240px }
+}
+</style>
 </head>
 <body id="topo">
 
@@ -784,11 +821,14 @@ html{overflow-x:clip}</style>
         <div class="seg" role="group" aria-label="Filtro"><button type="button" data-m="0" aria-pressed="true">time inteiro</button><button type="button" data-m="1" aria-pressed="false">só a minha parte</button></div>
         <div class="legend"><span><i class="dot f" style="transform:none"></i>fez</span><span><i class="dot h" style="transform:none"></i>direção ou ideia</span></div>
       </div>
+      <p class="mxhint" aria-hidden="true">arraste para o lado <span>→</span></p>
+      <div class="mxs" id="mxs" tabindex="0" role="region" aria-label="Matriz de participação, role para o lado">
       <table>
         <caption class="sr">Quem fez cada parte do projeto Veek</caption>
         <thead><tr><th scope="col">Entrega</th><th scope="col" class="me">Tati Ferreira</th><th scope="col">Rael Gouvêa</th><th scope="col">Emillyn Alves</th><th scope="col">Lucas Cardoso</th></tr></thead>
         <tbody id="mxb"></tbody>
       </table>
+      </div>
     </div>
   </div>
 </section>
@@ -1418,6 +1458,7 @@ const ROWS = [
 ];
 const LBL = ['', 'direção ou ideia', 'fez'];
 $('#mxb').innerHTML = ROWS.map(([n, s, v], r) => `<tr class="${v[0] ? 't' : ''}"><td><b>${n}</b><small>${s}</small></td>${v.map((x, k) => `<td class="${k === 0 ? 'me' : ''}">${x ? `<span class="dot ${x === 2 ? 'f' : 'h'}" style="transition-delay:${r * 70 + k * 40}ms"><span class="sr">${LBL[x]}</span></span>` : ''}</td>`).join('')}</tr>`).join('');
+{ const sc = $('#mxs'), box = $('#mx'), upd = () => { box.classList.toggle('end', sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4); if (sc.scrollLeft > 8) box.classList.add('moved'); }; sc.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); }
 const mx = watch($('#mx')), mxBtns = $$('.mxbar button', mx), mxRows = $$('#mxb tr');
 let mxUser = false;
 const setMx = m => { mx.classList.toggle('mine', !!m); mxBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m == m)); };
@@ -1434,7 +1475,7 @@ const NOTES = [
 aff.insertAdjacentHTML('beforeend', NOTES.map(([t, g, c]) => `<span class="note" style="background:${c}">${t}</span>`).join(''));
 const notes = $$('.note', aff);
 const scatter = () => notes.forEach((n, k) => { const x = 4 + ((k * 37) % 70), y = 6 + ((k * 53) % 62), r = ((k * 17) % 14) - 7; n.style.transform = `translate(${x / 100 * aff.clientWidth}px,${y / 100 * aff.clientHeight}px) rotate(${r}deg)`; });
-const group = () => { const cnt = [0, 0, 0]; notes.forEach((n, k) => { const g = NOTES[k][1], i = cnt[g]++; const x = (4 + g * 32 + 2) / 100 * aff.clientWidth, y = aff.clientHeight * .14 + i * aff.clientHeight * .12; n.style.transform = `translate(${x}px,${y}px) rotate(${(k % 2 ? 1 : -1) * 1.5}deg)`; }); };
+const group = () => { const W = aff.clientWidth, H = aff.clientHeight, top = H * .07 + 30, gap = Math.max(6, H * .012), acc = [top, top, top]; notes.forEach((n, k) => { const g = NOTES[k][1], x = (4 + g * 32 + 2) / 100 * W, y = acc[g]; acc[g] += n.offsetHeight + gap; n.style.transform = `translate(${x}px,${y}px) rotate(${(k % 2 ? 1 : -1) * 1.5}deg)`; }); };
 scatter();
 (async function affLoop() { for (;;) { await wait(1200); if (!isVis(aff)) continue; aff.classList.add('grp'); group(); await wait(1500); aff.classList.add('sum'); await wait(4200); aff.classList.remove('sum', 'grp'); scatter(); await wait(1800); } })();
 addEventListener('resize', () => aff.classList.contains('grp') ? group() : scatter());
