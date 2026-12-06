@@ -1644,5 +1644,37 @@ onScroll();
 </script>
 <style id="navhide">.back,#menuBtn{transition:translate .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,background .25s}html.nav-hide .back,html.nav-hide #menuBtn{translate:0 -150%;opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.back,#menuBtn{transition:none}}</style>
 <script>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,b=document.getElementById('menuBtn'),open=b&&b.getAttribute('aria-expanded')==='true';if(Math.abs(n-y)<6)return;document.documentElement.classList.toggle('nav-hide',n>y&&n>200&&!open);y=n},{passive:true})}</script>
+<!-- tf-cta:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<style>
+.tf-cta{background:#161D25;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:112px 24px 56px;position:relative;z-index:5}
+.tf-cta *{box-sizing:border-box;margin:0}
+.tf-cta__in{max-width:1344px;margin:0 auto}
+.tf-cta__k{font-size:15px;font-weight:500;margin-bottom:40px}
+.tf-cta h2{font-size:52px;font-weight:500;line-height:.95;letter-spacing:-.05em;margin-bottom:40px;color:#fff}
+.tf-cta__pills{display:flex;flex-wrap:wrap;gap:12px;max-width:1000px}
+.tf-cta__pills a{display:inline-block;border:1px solid #3A414B;border-radius:999px;padding:12px 24px;font-size:18px;font-weight:500;letter-spacing:-.02em;color:#fff;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s}
+.tf-cta__pills a:hover,.tf-cta__pills a:focus-visible{background:#fff;color:#161D25;border-color:#fff;outline:none}
+.tf-cta__hint{margin-top:40px;color:#A3A7AE;font-size:15px}
+.tf-cta__hint a{color:#95D1F6;text-decoration:none}
+@media (min-width:640px){.tf-cta{padding:144px 48px 64px}.tf-cta h2{font-size:96px}.tf-cta__pills a{padding:12px 28px;font-size:22px}}
+</style>
+<section class="tf-cta" aria-labelledby="tfCtaTitle">
+  <div class="tf-cta__in">
+    <p class="tf-cta__k">contato.</p>
+    <h2 id="tfCtaTitle">Eu preciso de</h2>
+    <div class="tf-cta__pills" role="group" aria-label="Tipo de projeto">
+      <a href="/#briefing-interface-ux">interface / ux.</a>
+      <a href="/#briefing-design-system">design system.</a>
+      <a href="/#briefing-landing-page">landing page.</a>
+      <a href="/#briefing-campanha-digital">campanha digital.</a>
+      <a href="/#briefing-identidade-visual">identidade visual.</a>
+      <a href="/#briefing-redes-sociais">redes sociais &amp; conteúdo.</a>
+      <a href="mailto:tatifprojects@gmail.com">outra coisa.</a>
+    </div>
+    <p class="tf-cta__hint">escolha uma opção para abrir um briefing rápido. leva menos de 2 minutos.</p>
+  </div>
+</section>
+<!-- tf-cta:end -->
 </body>
 </html>
