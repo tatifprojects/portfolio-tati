@@ -7,7 +7,7 @@
 <meta name="description" content="Case DPI Indústria Mecânica: campanha de endomarketing Páscoa Premiada, do Método A.R.T.E. aos dois concursos e às peças do refeitório ao Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Lilita+One&display=swap">
 <style>
 /* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a campanha entra em cena como campanha.
    IDEA: um jogo de Páscoa. A página se comporta como a própria campanha: letras de doce, uma urna, um estandarte e um coelho anfitrião.
@@ -549,7 +549,7 @@ html{overflow-x:clip}</style>
 <!-- ====================== 01 · ABERTURA ====================== -->
 <section id="abertura" aria-labelledby="t-hero">
   <h1 id="t-hero" class="sr-only">Uma Páscoa que vale prêmio · Páscoa Premiada, DPI Indústria Mecânica</h1>
-  <img class="kvimg" src="img/kv.webp" alt="Key visual da campanha: um coelho 3D sai de um ovo de chocolate com a marca DPI, a palavra Páscoa feita de doces, a fita vermelha Premiada e um estandarte roxo com os dois concursos" width="1460" height="777">
+  <img fetchpriority="high" class="kvimg" src="img/kv.webp" alt="Key visual da campanha: um coelho 3D sai de um ovo de chocolate com a marca DPI, a palavra Páscoa feita de doces, a fita vermelha Premiada e um estandarte roxo com os dois concursos" width="1460" height="777">
   <canvas id="cvHero" aria-hidden="true"></canvas>
   <div class="vig" aria-hidden="true"></div>
   <div class="hbar">
@@ -778,7 +778,7 @@ html{overflow-x:clip}</style>
         <p class="lead">Escolhi um coelho 3D, simpático e expressivo, como anfitrião da campanha. Ele sai de um ovo de chocolate com a marca da DPI, o que liga a brincadeira à empresa. O key visual foi montado em camadas, e cada uma tem uma função: o cenário cria o clima, o coelho convida, o lettering dá nome à ação e o estandarte explica.</p>
       </div>
       <div class="anat fade">
-        <div class="kvbox" id="kvbox"><img src="img/kv.webp" alt="Key visual da Páscoa Premiada, com a camada em destaque iluminada" width="1460" height="777" loading="lazy"><div class="spot all" id="spot"><em id="spotL">cenário</em></div></div>
+        <div class="kvbox" id="kvbox"><img decoding="async" src="img/kv.webp" alt="Key visual da Páscoa Premiada, com a camada em destaque iluminada" width="1460" height="777" loading="lazy"><div class="spot all" id="spot"><em id="spotL">cenário</em></div></div>
         <ul class="layers" id="layers" role="group" aria-label="Camadas do key visual">
           <li><button type="button" data-k="0" aria-pressed="true"><i>01</i><b>cenário</b><small>céu, grama e ovos coloridos</small></button></li>
           <li><button type="button" data-k="1" aria-pressed="false"><i>02</i><b>personagem</b><small>o coelho anfitrião</small></button></li>
@@ -860,7 +860,7 @@ html{overflow-x:clip}</style>
 
 <dialog class="lb" id="lb" aria-label="Peça ampliada">
   <figure>
-    <img id="lbImg" src="" alt="">
+    <img decoding="async" loading="lazy" id="lbImg" src="" alt="">
     <figcaption><span id="lbCap"></span>
       <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
     </figcaption>
@@ -912,7 +912,6 @@ html{overflow-x:clip}</style>
       </div>
     </div>
     <!-- tf-cta:start -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
 <style>
 .tf-cta{background:transparent;color:inherit;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0;margin-top:120px;position:relative;z-index:2}
 .tf-cta *{box-sizing:border-box;margin:0}
@@ -1312,7 +1311,7 @@ function onScroll() {
   loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height * .4)); s.style.setProperty('--draw', RM ? 0 : (1 - ease(clamp(q * 1.25))).toFixed(4)); });
   lineStep();
 }
-addEventListener('scroll', onScroll, { passive: true });
+{ let _sT = false; addEventListener('scroll', () => { if (!_sT) { _sT = true; requestAnimationFrame(() => { _sT = false; onScroll(); }); } }, { passive: true }); }
 addEventListener('resize', () => { onScroll(); });
 onScroll();
 }

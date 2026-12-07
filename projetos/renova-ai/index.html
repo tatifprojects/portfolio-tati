@@ -7,7 +7,7 @@
 <meta name="description" content="Case Renova Aí: identidade visual do treinamento da Melver Educação com a XP Investimentos, do Método A.R.T.E. ao logotipo, ao key visual e às peças.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Titillium+Web:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Titillium+Web:wght@400;700&display=swap">
 <style>
 /* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a marca entra em cena como marca.
    IDEA: o foco. Os quatro cantos amarelos funcionam como o visor de uma câmera que procura, erra e trava no "Aí".
@@ -552,8 +552,8 @@ html{overflow-x:clip}</style>
       </div>
       <div>
         <div class="lens fade" id="lens">
-          <img class="soft" src="img/kv.webp" alt="" width="1920" height="1080" aria-hidden="true">
-          <img class="sharp" src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite sob a luz de uma luminária, dentro dos cantos de foco amarelos" width="1920" height="1080">
+          <img decoding="async" loading="lazy" class="soft" src="img/kv.webp" alt="" width="1920" height="1080" aria-hidden="true">
+          <img decoding="async" loading="lazy" class="sharp" src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite sob a luz de uma luminária, dentro dos cantos de foco amarelos" width="1920" height="1080">
           <div class="lf" aria-hidden="true"><span>foco</span></div>
         </div>
         <p class="shint">Mova o cursor (ou o dedo) sobre a imagem: só o que está dentro do quadro fica nítido.</p>
@@ -603,7 +603,7 @@ html{overflow-x:clip}</style>
         <p class="lead">O key visual leva o conceito para a cena: uma pessoa estudando à noite, com os cantos de foco em volta dela e a frase "Foco em você" em primeiro plano. O enquadramento deixa claro que o curso é sobre quem está do outro lado.</p>
       </div>
       <div class="kvf fade" id="kvf">
-        <img src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite com os cantos de foco amarelos em volta dele e a frase em primeiro plano" width="1920" height="1080" loading="lazy">
+        <img decoding="async" src="img/kv.webp" alt="Key visual Foco em você: um homem estuda à noite com os cantos de foco amarelos em volta dele e a frase em primeiro plano" width="1920" height="1080" loading="lazy">
       </div>
     </div>
 
@@ -622,7 +622,7 @@ html{overflow-x:clip}</style>
 
 <dialog class="lb" id="lb" aria-label="Peça ampliada">
   <figure>
-    <img id="lbImg" src="" alt="">
+    <img decoding="async" loading="lazy" id="lbImg" src="" alt="">
     <figcaption><span id="lbCap"></span>
       <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
     </figcaption>
@@ -674,7 +674,6 @@ html{overflow-x:clip}</style>
       </div>
     </div>
     <!-- tf-cta:start -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
 <style>
 .tf-cta{background:transparent;color:inherit;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0;margin-top:120px;position:relative;z-index:2}
 .tf-cta *{box-sizing:border-box;margin:0}
@@ -843,7 +842,7 @@ function onScroll() {
     ps.forEach((p, i) => p.style.setProperty('--draw', RM ? 0 : 1 - clamp(q * 1.6 - (i % 7) * .07)));
   });
 }
-addEventListener('scroll', onScroll, { passive: true });
+{ let _sT = false; addEventListener('scroll', () => { if (!_sT) { _sT = true; requestAnimationFrame(() => { _sT = false; onScroll(); }); } }, { passive: true }); }
 addEventListener('resize', onScroll);
 
 /* ---------- matriz ---------- */

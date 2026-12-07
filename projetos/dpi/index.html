@@ -7,7 +7,7 @@
 <meta name="description" content="Case DPI Indústria Mecânica: campanha de endomarketing para o Dia Internacional da Mulher, do Método A.R.T.E. ao lettering em metal e à semana de conteúdo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap">
 <style>
 /* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é publicidade: a campanha entra em cena como campanha.
    IDEA: metal e mosaico. O "MULHER" cai como uma peça de aço sobre o mosaico vermelho e solta faíscas, como no chão de fábrica da DPI.
@@ -480,7 +480,7 @@ html{overflow-x:clip}</style>
 
 <!-- ====================== 01 · ABERTURA ====================== -->
 <section id="abertura" aria-labelledby="t-hero">
-  <div class="mos" aria-hidden="true"><img src="img/mosaico.webp" alt="" width="1118" height="629"></div>
+  <div class="mos" aria-hidden="true"><img fetchpriority="high" src="img/mosaico.webp" alt="" width="1118" height="629"></div>
   <div class="vig" aria-hidden="true"></div>
   <h1 id="t-hero" class="sr-only">Ser fundamental é ser mulher · 8 de março, Dia Internacional da Mulher</h1>
   <img class="kvimg" src="img/kv.webp" alt="Key visual da campanha: o lettering MULHER em metal sobre o mosaico vermelho de mulheres, com Ser fundamental é ser e 8 de março, Dia Internacional da Mulher" width="1384" height="774">
@@ -725,7 +725,7 @@ html{overflow-x:clip}</style>
       <div class="fade">
         <div class="forge" id="forge" data-s="1" role="img" aria-label="O lettering MULHER construído em camadas: forma, borda vermelha, metal e luz">
           <div class="word"><span class="flat">Mulher</span></div>
-          <div class="word"><div class="real" style="position:relative"><img src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></div></div>
+          <div class="word"><div class="real" style="position:relative"><img decoding="async" src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></div></div>
         </div>
         <ul class="fsteps" id="fsteps" role="group" aria-label="Camadas do lettering">
           <li><button type="button" data-s="1" aria-pressed="true"><i>01</i><b>forma</b></button></li>
@@ -745,9 +745,9 @@ html{overflow-x:clip}</style>
       </div>
       <div class="fade">
         <div class="zoom" id="zoom" role="img" aria-label="O mosaico de mulheres, primeiro de perto em preto e branco, depois de longe tingido de vermelho, até virar o key visual">
-          <div class="zi"><img class="zg" src="img/mosaico.webp" alt="" width="1118" height="629" loading="lazy"></div>
+          <div class="zi"><img decoding="async" class="zg" src="img/mosaico.webp" alt="" width="1118" height="629" loading="lazy"></div>
           <div class="zr"></div>
-          <div class="zk"><img src="img/kv.webp" alt="" width="1384" height="774" loading="lazy"></div>
+          <div class="zk"><img decoding="async" src="img/kv.webp" alt="" width="1384" height="774" loading="lazy"></div>
           <span class="zl" id="zl">de longe · key visual</span>
         </div>
         <div class="zctl"><span>de perto</span><input type="range" class="range" id="zR" min="0" max="100" value="100" aria-label="Distância: de perto, o mosaico em preto e branco; de longe, o key visual em vermelho"><span>de longe</span></div>
@@ -798,7 +798,7 @@ html{overflow-x:clip}</style>
 
 <dialog class="lb" id="lb" aria-label="Peça ampliada">
   <figure>
-    <img id="lbImg" src="" alt="">
+    <img decoding="async" loading="lazy" id="lbImg" src="" alt="">
     <figcaption><span id="lbCap"></span>
       <span class="lbnav"><button class="rbtn" type="button" id="lbP" aria-label="Peça anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbN" aria-label="Próxima peça"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rbtn" type="button" id="lbX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
     </figcaption>
@@ -842,7 +842,7 @@ html{overflow-x:clip}</style>
   <div class="wrap" style="position:relative">
     <div class="endmark">
       <div>
-        <h2 id="t-fim" class="ltf fade" aria-label="Ser fundamental é ser mulher"><img src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></h2>
+        <h2 id="t-fim" class="ltf fade" aria-label="Ser fundamental é ser mulher"><img decoding="async" src="img/mulher.webp" alt="" width="1490" height="510" loading="lazy"><span class="shine"></span></h2>
         <p class="close fade">Toda mulher que abre caminho é fundamental. E toda colaboradora da DPI também.</p>
       </div>
       <div class="cta fade">
@@ -851,7 +851,6 @@ html{overflow-x:clip}</style>
       </div>
     </div>
     <!-- tf-cta:start -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
 <style>
 .tf-cta{background:transparent;color:inherit;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0;margin-top:120px;position:relative;z-index:2}
 .tf-cta *{box-sizing:border-box;margin:0}
@@ -1169,7 +1168,7 @@ function onScroll() {
   loops.forEach(s => { const r = s.parentElement.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height * .4)); s.style.setProperty('--draw', RM ? 0 : (1 - ease(clamp(q * 1.25))).toFixed(4)); });
   lineStep();
 }
-addEventListener('scroll', onScroll, { passive: true });
+{ let _sT = false; addEventListener('scroll', () => { if (!_sT) { _sT = true; requestAnimationFrame(() => { _sT = false; onScroll(); }); } }, { passive: true }); }
 addEventListener('resize', () => { onScroll(); });
 onScroll();
 }

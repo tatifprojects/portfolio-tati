@@ -7,7 +7,7 @@
 <meta name="description" content="Case Criativo Produções: briefing, arquitetura de conteúdo, copy e direção para o site institucional de uma produtora cultural, com método Content-First.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* VOICE: o mesmo do portfólio — confiante, editorial. Aqui o case é de publicidade e comunicação: o protagonista é o texto.
    IDEA: a página em branco que vira site. Folha pautada, marcas de revisão, fitas de anúncio, documento que se transforma em página.
@@ -604,7 +604,7 @@ html{overflow-x:clip}</style>
         </div>
         <div class="site" id="site" aria-hidden="true">
           <div class="sbar"><i></i><i></i><i></i><u>criativoproducoes.com.br</u></div>
-          <div class="sv"><img id="siteImg" src="img/s-onde.webp" alt="" width="1377" height="868"></div>
+          <div class="sv"><img fetchpriority="high" id="siteImg" src="img/s-onde.webp" alt="" width="1377" height="868"></div>
         </div>
         <span class="tick t1" aria-hidden="true"><em>H2</em> título da seção</span>
         <span class="tick t2" aria-hidden="true"><em>→</em> CTA</span>
@@ -682,7 +682,7 @@ html{overflow-x:clip}</style>
           <div class="cb" style="--g:1.15"><div class="lab">projetos</div><div class="tx">Cultura viva em <em>cada canto.</em></div><u style="--w:70%"></u><u style="--w:50%"></u></div>
           <div class="cb" style="--g:1"><div class="lab">como patrocinar</div><div class="tx">Apoie cultura com <em>retorno e propósito.</em></div><u style="--w:78%"></u></div>
           <div class="cb" style="--g:.8"><div class="lab">faq</div><div class="tx">O que é a Criativo Produções?</div><u style="--w:64%"></u></div>
-          <div class="cfshot" id="cfshot"><img src="img/s-long.webp" alt="" width="800" height="6552" loading="lazy"></div>
+          <div class="cfshot" id="cfshot"><img decoding="async" src="img/s-long.webp" alt="" width="800" height="6552" loading="lazy"></div>
         </div>
         <span class="snote sn1" aria-hidden="true">carrossel de projetos</span>
         <span class="snote sn2" aria-hidden="true">cards com imagem e link</span>
@@ -905,7 +905,7 @@ html{overflow-x:clip}</style>
           <div class="exb" id="hnex"><i></i><i></i><i></i></div>
         </div>
         <svg class="harrow" id="harrow" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M4 8C30 4 60 18 86 46"/><path pathLength="1" d="M74 44l13 3 1-13"/></svg>
-        <div class="hbrow" aria-hidden="true"><div class="sbar"><i></i><i></i><i></i><u>criativoproducoes.com.br</u></div><div class="sv" id="hsv"><img src="img/s-hero.webp" alt="" width="1377" height="868"></div></div>
+        <div class="hbrow" aria-hidden="true"><div class="sbar"><i></i><i></i><i></i><u>criativoproducoes.com.br</u></div><div class="sv" id="hsv"><img decoding="async" loading="lazy" src="img/s-hero.webp" alt="" width="1377" height="868"></div></div>
       </div>
     </div>
   </div>
@@ -920,8 +920,8 @@ html{overflow-x:clip}</style>
         <span class="credit fade">design e desenvolvimento · <b>F.Design</b></span>
       </div>
       <div class="lap fade" id="lap" role="img" aria-label="Página inicial do site da Criativo Produções rolando no computador, com a versão para celular ao lado">
-        <div class="win"><div class="sbar" aria-hidden="true"><i></i><i></i><i></i><u>criativoproducoes.com.br</u></div><div class="vw" id="lapvw"><img src="img/s-long.webp" alt="" width="800" height="6552" loading="lazy"></div></div>
-        <div class="ph" aria-hidden="true"><div><img src="img/m-home.webp" alt="" width="488" height="992" loading="lazy"></div></div>
+        <div class="win"><div class="sbar" aria-hidden="true"><i></i><i></i><i></i><u>criativoproducoes.com.br</u></div><div class="vw" id="lapvw"><img decoding="async" src="img/s-long.webp" alt="" width="800" height="6552" loading="lazy"></div></div>
+        <div class="ph" aria-hidden="true"><div><img decoding="async" src="img/m-home.webp" alt="" width="488" height="992" loading="lazy"></div></div>
       </div>
     </div>
   </div>
@@ -968,7 +968,6 @@ html{overflow-x:clip}</style>
     </div>
     <p class="close fade" style="color:var(--claro2)">E o texto deu forma à cultura.</p>
     <!-- tf-cta:start -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
 <style>
 .tf-cta{background:transparent;color:inherit;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0;margin-top:120px;position:relative;z-index:2}
 .tf-cta *{box-sizing:border-box;margin:0}
@@ -1078,7 +1077,7 @@ function onScroll() {
   prows.forEach(row => row.classList.toggle('lit', row.getBoundingClientRect().top < mid));
   arqScroll();
 }
-addEventListener('scroll', onScroll, { passive: true });
+{ let _sT = false; addEventListener('scroll', () => { if (!_sT) { _sT = true; requestAnimationFrame(() => { _sT = false; onScroll(); }); } }, { passive: true }); }
 addEventListener('resize', () => { onScroll(); drawLines(); });
 
 /* ---------- 03 · Content-First ---------- */

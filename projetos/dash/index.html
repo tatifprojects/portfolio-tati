@@ -448,8 +448,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .cp-div{display:flex;align-items:center;gap:12px;width:280px;font-size:13px;color:#6b7280}.cp-div i{flex:1;height:1px;background:#d1d5db}
 .cp-mis{width:300px;background:#deeaff;border-radius:12px;padding:12px 14px}
 .cp-mis div{display:flex;justify-content:space-between;font-size:14px}.cp-mis span{color:#0050d0;font-size:13px;font-weight:600}
-.cp-mis u{display:block;height:5px;border-radius:5px;background:#c7d7f5;margin-top:10px;overflow:hidden;text-decoration:none}.cp-mis u i{display:block;height:100%;width:50%;background:#2a89ef;animation:grow 1.4s var(--ease)}
-@keyframes grow{from{width:0}}
+.cp-mis u{display:block;height:5px;border-radius:5px;background:#c7d7f5;margin-top:10px;overflow:hidden;text-decoration:none}.cp-mis u i{display:block;height:100%;width:50%;background:#2a89ef;transform-origin:0 50%;animation:grow 1.4s var(--ease)}
+@keyframes grow{from{transform:scaleX(0)}}
 .cp-stars{display:flex;gap:4px}
 .cp-tip{display:flex;flex-direction:column;align-items:center;gap:10px}
 .cp-tip .tt{position:relative;background:#080b12;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:6px}
@@ -769,7 +769,7 @@ html{overflow-x:clip}</style>
         </ul>
       </div>
       <div class="cover fade" id="cover" aria-hidden="true">
-        <div class="capa" data-par="-0.04"><img src="img/capa.webp" alt="" width="1100" height="618"></div>
+        <div class="capa" data-par="-0.04"><img fetchpriority="high" src="img/capa.webp" alt="" width="1100" height="618"></div>
         <div class="phone-mini" data-par="0.06"><div class="v"><img src="img/d-home.webp" alt="" width="390" height="1138"></div></div>
         <span class="float-tok ft1"><i style="background:#0050d0"></i>background/brand app</span>
         <span class="float-tok ft2"><i style="background:#deeaff"></i>background/brand-light</span>
@@ -892,7 +892,7 @@ html{overflow-x:clip}</style>
 
           <div class="scene s-cover on">
             <div class="frame"><span class="flabel" id="cvlabel">COVER</span>
-              <div class="fcovers" id="fcovers" data-g="-1"><img class="cv on" data-g="-1" src="img/capa.webp" alt="" width="1100" height="618"><div class="cv gcv" data-g="0"><span class="gc-k">Dash Design System</span><span class="gc-n">03</span><b class="gc-t">Documentação</b><span class="gc-c">3 páginas</span><span class="gc-p"><i>Welcome</i><i>Changelog</i><i>Get started</i></span></div><div class="cv gcv" data-g="1"><span class="gc-k">Dash Design System</span><span class="gc-n">07</span><b class="gc-t">Fundamentos</b><span class="gc-c">7 páginas</span><span class="gc-p"><i>Brand</i><i>Color Palette</i><i>Accessibility</i><i>Typography</i><i>Spacing &amp; Radii</i><i>Scale</i><i>Grid System</i></span></div><div class="cv gcv" data-g="2"><span class="gc-k">Dash Design System</span><span class="gc-n">21</span><b class="gc-t">Componentes</b><span class="gc-c">21 componentes</span><span class="gc-p"><i>Button</i><i>Text Input</i><i>Checkbox</i><i>Badge</i><i>Avatares</i><i>Dropdown</i><i>Alert</i><i>Progress Bar</i><i>+13</i></span></div><div class="cv gcv" data-g="3"><span class="gc-k">Dash Design System</span><span class="gc-n">04</span><b class="gc-t">Telas</b><span class="gc-c">4 conjuntos</span><span class="gc-p"><i>Mobile light</i><i>Mobile dark</i><i>Web light</i><i>Web dark</i></span></div></div>
+              <div class="fcovers" id="fcovers" data-g="-1"><img decoding="async" loading="lazy" class="cv on" data-g="-1" src="img/capa.webp" alt="" width="1100" height="618"><div class="cv gcv" data-g="0"><span class="gc-k">Dash Design System</span><span class="gc-n">03</span><b class="gc-t">Documentação</b><span class="gc-c">3 páginas</span><span class="gc-p"><i>Welcome</i><i>Changelog</i><i>Get started</i></span></div><div class="cv gcv" data-g="1"><span class="gc-k">Dash Design System</span><span class="gc-n">07</span><b class="gc-t">Fundamentos</b><span class="gc-c">7 páginas</span><span class="gc-p"><i>Brand</i><i>Color Palette</i><i>Accessibility</i><i>Typography</i><i>Spacing &amp; Radii</i><i>Scale</i><i>Grid System</i></span></div><div class="cv gcv" data-g="2"><span class="gc-k">Dash Design System</span><span class="gc-n">21</span><b class="gc-t">Componentes</b><span class="gc-c">21 componentes</span><span class="gc-p"><i>Button</i><i>Text Input</i><i>Checkbox</i><i>Badge</i><i>Avatares</i><i>Dropdown</i><i>Alert</i><i>Progress Bar</i><i>+13</i></span></div><div class="cv gcv" data-g="3"><span class="gc-k">Dash Design System</span><span class="gc-n">04</span><b class="gc-t">Telas</b><span class="gc-c">4 conjuntos</span><span class="gc-p"><i>Mobile light</i><i>Mobile dark</i><i>Web light</i><i>Web dark</i></span></div></div>
             </div>
             <div class="grpcards" id="grpcards"><span>Documentação · 3</span><span>Fundamentos · 7</span><span>Componentes · 21</span><span>Telas · 4</span></div>
           </div>
@@ -907,15 +907,15 @@ html{overflow-x:clip}</style>
 
           <div class="scene s-comp">
             <div class="frame"><span class="flabel">❖ Button [1.0]</span>
-              <div class="ib"><img src="img/doc-button-grid.webp" alt="" width="1600" height="1486"><div class="sel" id="sel"></div></div>
+              <div class="ib"><img decoding="async" loading="lazy" src="img/doc-button-grid.webp" alt="" width="1600" height="1486"><div class="sel" id="sel"></div></div>
             </div>
           </div>
 
           <div class="scene s-docs">
             <div class="dtrack" id="dtrack">
-              <div class="frame"><span class="flabel">Welcome</span><img src="img/doc-welcome.webp" alt="" width="1024" height="1278"></div>
-              <div class="frame"><span class="flabel">❖ Button</span><img src="img/doc-button.webp" alt="" width="784" height="2000"></div>
-              <div class="frame"><span class="flabel">Changelog</span><img src="img/doc-changelog.webp" alt="" width="916" height="1400"></div>
+              <div class="frame"><span class="flabel">Welcome</span><img decoding="async" loading="lazy" src="img/doc-welcome.webp" alt="" width="1024" height="1278"></div>
+              <div class="frame"><span class="flabel">❖ Button</span><img decoding="async" loading="lazy" src="img/doc-button.webp" alt="" width="784" height="2000"></div>
+              <div class="frame"><span class="flabel">Changelog</span><img decoding="async" loading="lazy" src="img/doc-changelog.webp" alt="" width="916" height="1400"></div>
             </div>
           </div>
 
@@ -1032,7 +1032,7 @@ html{overflow-x:clip}</style>
       <div class="a11y">
         <div class="panel fade"><h4>contraste calculado a partir dos tokens</h4><div class="ratios" id="ratios"></div></div>
         <div class="panel fade"><h4>simulação de daltonismo</h4>
-          <div class="cvd" id="cvd" role="img" aria-label="Dois cards de tarefa, um urgente em vermelho e um de baixa prioridade em verde, com simulação de daltonismo"><div class="cvc" style="--c:#e61e32;--bg:#fde9eb"><div class="r"><b>Reunião com o chefe</b><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#080b12" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#080b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>12h</span></div><small>Entrega de relatório</small><div class="f"><em>Urgente</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>10% concluído</span></div><div class="pg"><i style="width:10%"></i></div></div><div class="cvc" style="--c:#15be78;--bg:#e8f9f2"><div class="r"><b>Reunião com time comercial</b><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#080b12" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#080b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>14h</span></div><small>Alinhamento de metas</small><div class="f"><em>Baixa</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>60% concluído</span></div><div class="pg"><i style="width:60%"></i></div></div></div>
+          <div class="cvd" id="cvd" role="img" aria-label="Dois cards de tarefa, um urgente em vermelho e um de baixa prioridade em verde, com simulação de daltonismo"><div class="cvc" style="--c:#e61e32;--bg:#fde9eb"><div class="r"><b>Reunião com o chefe</b><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#080b12" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#080b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>12h</span></div><small>Entrega de relatório</small><div class="f"><em>Urgente</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>10% concluído</span></div><div class="pg"><i style="width:10%"></i></div></div><div class="cvc" style="--c:#15be78;--bg:#e8f9f2"><div class="r"><b>Reunião com time comercial</b><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#080b12" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#080b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>14h</span></div><small>Alinhamento de metas</small><div class="f"><em>Baixa</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>60% concluído</span></div><div class="pg"><i style="width:60%"></i></div></div></div>
           <div class="cvmodes" id="cvmodes" role="group" aria-label="Tipo de visão"></div>
           <p class="cvdlbl">Mesmo quando vermelho e verde se confundem, o rótulo ("Urgente", "Baixa") continua dizendo a prioridade.</p>
         </div>
@@ -1079,7 +1079,7 @@ html{overflow-x:clip}</style>
             <div class="r1"><div class="pt p1"><div class="ttl">Reunião com o chefe</div><div class="st">Entrega de relatório</div><span class="tag" style="left:-26px;top:0">1</span></div>
               <div class="pt p2 tm"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#080b12" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#080b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>12h<span class="tag" style="right:-26px;top:0">2</span></div></div>
             <div class="r2"><div class="lft"><div class="pt p3"><span class="bdg">Urgente</span><span class="tag" style="left:50%;margin-left:-11px;bottom:-30px">3</span></div>
-              <div class="pt p4 avs"><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"><span class="tag" style="left:20px;top:34px">4</span></div></div></div>
+              <div class="pt p4 avs"><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"><span class="tag" style="left:20px;top:34px">4</span></div></div></div>
             <div class="pt p5"><div style="display:flex;justify-content:flex-end"><span class="pc">0% concluído</span></div><div class="pg"><i></i></div><span class="tag" style="right:-26px;top:6px">5</span></div>
           </div>
         </div></div>
@@ -1117,7 +1117,7 @@ html{overflow-x:clip}</style>
     <div class="tour" id="tour">
       <div class="phwrap">
         <button class="pnav prev" type="button" id="prevF" aria-label="Fluxo anterior"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ph" id="ph"><div class="view"><div class="scrl" id="scrl"><img id="scrImg" src="img/l-home.webp" alt="Tela Home do app Dash" width="390" height="1138"></div></div><div class="pop" id="pop"><span class="chip" id="chip"></span></div></div>
+        <div class="ph" id="ph"><div class="view"><div class="scrl" id="scrl"><img decoding="async" loading="lazy" id="scrImg" src="img/l-home.webp" alt="Tela Home do app Dash" width="390" height="1138"></div></div><div class="pop" id="pop"><span class="chip" id="chip"></span></div></div>
         <button class="pnav next" type="button" id="nextF" aria-label="Próximo fluxo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="pdots" id="pdots" role="group" aria-label="Escolher fluxo"></div>
       </div>
@@ -1143,7 +1143,7 @@ html{overflow-x:clip}</style>
         <p style="font-size:14px;color:var(--texto3);margin-top:18px">Arraste a linha para comparar.</p>
       </div>
       <div class="cmp fade" id="cmp">
-        <div class="v"><img src="img/l-home.webp" alt="Home no tema claro" width="390" height="1138"><img class="dk" src="img/d-home.webp" alt="Home no tema escuro" width="390" height="1138"><span class="cl a">claro</span><span class="cl b">escuro</span><span class="hand"></span>
+        <div class="v"><img decoding="async" loading="lazy" src="img/l-home.webp" alt="Home no tema claro" width="390" height="1138"><img decoding="async" loading="lazy" class="dk" src="img/d-home.webp" alt="Home no tema escuro" width="390" height="1138"><span class="cl a">claro</span><span class="cl b">escuro</span><span class="hand"></span>
         <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Comparar tema claro e escuro"></div>
       </div>
     </div>
@@ -1181,10 +1181,10 @@ html{overflow-x:clip}</style>
                     <div class="wmis" data-h="Barra de missões"><span class="wchip"></span><div class="t">Missões do dia<span>0 de 4</span></div><div class="wpg"><i style="width:4%"></i></div>Ganhe um cupom ao concluir as 4 tarefas.</div>
                     <div class="wsec"><b>Hoje</b><a>Ver quadro de demandas</a></div>
                     <div class="wcards" data-h="Cards de tarefa em grade"><span class="wchip"></span>
-                      <div class="wc" style="--c:#e61e32;--bg:#fde9eb"><div class="r">Reunião com o chefe<span>12h</span></div><small>Entrega de relatório</small><div class="f"><em>Urgente</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>10% concluído</span></div><div class="wpg"><i style="width:10%"></i></div></div>
-                      <div class="wc" style="--c:#d97706;--bg:#fef3e2"><div class="r">Reunião com time comercial<span>14h</span></div><small>Alinhamento de metas</small><div class="f"><em>Alta</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>20% concluído</span></div><div class="wpg"><i style="width:20%"></i></div></div>
-                      <div class="wc" style="--c:#0d7248;--bg:#e8f9f2"><div class="r">Revisar estratégias Q1<span>15h</span></div><small>Planejamento</small><div class="f"><em>Média</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>80% concluído</span></div><div class="wpg"><i style="width:80%"></i></div></div>
-                      <div class="wc" style="--c:#2a89ef;--bg:#deeaff"><div class="r">Tratar leads da semana<span>16h</span></div><small>CRM</small><div class="f"><em>Baixa</em><s><img src="img/ava1.webp" alt="" width="48" height="48"><img src="img/ava2.webp" alt="" width="50" height="50"></s><span>50% concluído</span></div><div class="wpg"><i style="width:50%"></i></div></div>
+                      <div class="wc" style="--c:#e61e32;--bg:#fde9eb"><div class="r">Reunião com o chefe<span>12h</span></div><small>Entrega de relatório</small><div class="f"><em>Urgente</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>10% concluído</span></div><div class="wpg"><i style="width:10%"></i></div></div>
+                      <div class="wc" style="--c:#d97706;--bg:#fef3e2"><div class="r">Reunião com time comercial<span>14h</span></div><small>Alinhamento de metas</small><div class="f"><em>Alta</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>20% concluído</span></div><div class="wpg"><i style="width:20%"></i></div></div>
+                      <div class="wc" style="--c:#0d7248;--bg:#e8f9f2"><div class="r">Revisar estratégias Q1<span>15h</span></div><small>Planejamento</small><div class="f"><em>Média</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>80% concluído</span></div><div class="wpg"><i style="width:80%"></i></div></div>
+                      <div class="wc" style="--c:#2a89ef;--bg:#deeaff"><div class="r">Tratar leads da semana<span>16h</span></div><small>CRM</small><div class="f"><em>Baixa</em><s><img decoding="async" loading="lazy" src="img/ava1.webp" alt="" width="48" height="48"><img decoding="async" loading="lazy" src="img/ava2.webp" alt="" width="50" height="50"></s><span>50% concluído</span></div><div class="wpg"><i style="width:50%"></i></div></div>
                     </div>
                     <div class="wban">ifood × dash<b>Fã Clube Festival</b></div>
                   </div>
@@ -1214,7 +1214,7 @@ html{overflow-x:clip}</style>
             <div class="wdim"></div>
           </div>
         </div>
-        <div class="miniph" aria-hidden="true"><div><img src="img/l-home.webp" alt="" width="390" height="1138"></div></div>
+        <div class="miniph" aria-hidden="true"><div><img decoding="async" loading="lazy" src="img/l-home.webp" alt="" width="390" height="1138"></div></div>
       </div>
     </div>
   </div>
@@ -1245,9 +1245,9 @@ html{overflow-x:clip}</style>
       </table>
     </div>
     <div class="docs3 stg">
-      <figure style="--rot:-3deg;--ty:24px"><img src="img/doc-welcome.webp" alt="Página de boas-vindas da documentação do Dash" width="1024" height="1278" loading="lazy"><figcaption>Welcome</figcaption></figure>
-      <figure style="--rot:1.5deg"><img src="img/doc-button.webp" alt="Página de documentação do componente Botão" width="784" height="2000" loading="lazy"><figcaption>❖ Button</figcaption></figure>
-      <figure style="--rot:3deg;--ty:40px"><img src="img/doc-changelog.webp" alt="Página de changelog da versão 1.0" width="916" height="1400" loading="lazy"><figcaption>Changelog</figcaption></figure>
+      <figure style="--rot:-3deg;--ty:24px"><img decoding="async" src="img/doc-welcome.webp" alt="Página de boas-vindas da documentação do Dash" width="1024" height="1278" loading="lazy"><figcaption>Welcome</figcaption></figure>
+      <figure style="--rot:1.5deg"><img decoding="async" src="img/doc-button.webp" alt="Página de documentação do componente Botão" width="784" height="2000" loading="lazy"><figcaption>❖ Button</figcaption></figure>
+      <figure style="--rot:3deg;--ty:40px"><img decoding="async" src="img/doc-changelog.webp" alt="Página de changelog da versão 1.0" width="916" height="1400" loading="lazy"><figcaption>Changelog</figcaption></figure>
     </div>
     <p class="close fade" style="margin-top:96px">Quem abre o arquivo pela primeira vez entende o sistema sem precisar me perguntar.</p>
   </div>
@@ -1284,7 +1284,6 @@ html{overflow-x:clip}</style>
       </div>
     </div>
     <!-- tf-cta:start -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
 <style>
 .tf-cta{background:transparent;color:inherit;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0;margin-top:120px;position:relative;z-index:2}
 .tf-cta *{box-sizing:border-box;margin:0}
@@ -1368,7 +1367,7 @@ const onScroll = () => {
   loops.forEach(p => { const r = p.closest('section').getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4))); p.style.setProperty('--draw', 1 - k); });
   arquivo();
 };
-addEventListener('scroll', onScroll, { passive: true });
+{ let _sT = false; addEventListener('scroll', () => { if (!_sT) { _sT = true; requestAnimationFrame(() => { _sT = false; onScroll(); }); } }, { passive: true }); }
 
 /* ---------- 03 · meu papel: cursor "Tati" percorre as etapas ---------- */
 const roles = $$('.role'), rcur = $('#rcur'), rprog = $('#rprog'), rolesEl = watch($('#roles'));
